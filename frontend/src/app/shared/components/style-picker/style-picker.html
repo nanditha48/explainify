@@ -1,0 +1,24 @@
+<fieldset class="picker">
+  <legend class="picker-legend">{{ legend() }}</legend>
+  <div class="options">
+    @for (style of styles; track style.id) {
+      <label class="option" [class.selected]="value() === style.id">
+        <input
+          type="radio"
+          class="visually-hidden"
+          [name]="groupName"
+          [value]="style.id"
+          [checked]="value() === style.id"
+          (change)="value.set(style.id)"
+        />
+        <span class="icon" aria-hidden="true">{{ style.icon }}</span>
+        <span class="text">
+          <span class="label">{{ style.label }}</span>
+          @if (variant() === 'cards') {
+            <span class="description">{{ style.description }}</span>
+          }
+        </span>
+      </label>
+    }
+  </div>
+</fieldset>

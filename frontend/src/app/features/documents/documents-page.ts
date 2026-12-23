@@ -1,0 +1,303 @@
+import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
+import {
+  AskResponse,
+  DocumentInfo,
+  MAX_UPLOAD_MB,
+  RETRIEVAL_MODES,
+  RetrievalMode,
+  SearchResponse,
+  validatePdfFile,
+  validateQuestion,
+} from '../../models/document.model';
+import { DocumentsApi } from '../../services/documents-api';
+import { StateMessage } from '../../shared/components/state-message/state-message';
+import { AnswerCard } from './answer-card';
+import { RetrievalComparison } from './retrieval-comparison';
+
+/** The retrieval lab's side-by-side comparison for one question. */
+export type Comparison =
+  | { status: 'loading' }
+  | { status: 'done'; response: SearchResponse }
+  | { status: 'error'; message: string };
+
+/** One question in the conversation with a document. */
+export interface Turn {
+  id: number;
+  question: string;
+  status: 'loading' | 'done' | 'error';
+  /** Retrieval mode chosen in the lab; undefined = the server's default. */
+  mode?: RetrievalMode;
+  response?: AskResponse;
+  error?: string;
+  comparison?: Comparison;
+}
+
+/** Remembers whether the (developer-facing) retrieval lab is open. */
+export const LAB_STORAGE_KEY = 'explainify.retrievalLab';
+
+type ListState = { status: 'loading' } | { status: 'ready' } | { status: 'error'; message: string };
+
+/** How often to re-check documents that are still processing. */
+export const POLL_MS = 1500;
+
+/**
+ * Document learning page: upload PDFs, watch them get processed, ask questions with citations.
+ * The selected document lives in the URL (?doc=ID), like the topic on the explanation page.
+ */
+@Component({
+  selector: 'app-documents-page',
+  imports: [RouterLink, StateMessage, AnswerCard, RetrievalComparison],
+  templateUrl: './documents-page.html',
+  styleUrl: './documents-page.scss',
+})
+export class DocumentsPage {
+  private readonly api = inject(DocumentsApi);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+
+  /** Bound from the ?doc= query parameter. */
+  readonly doc = input<string | undefined>();
+
+  protected readonly documents = signal<DocumentInfo[]>([]);
+  protected readonly listState = signal<ListState>({ status: 'loading' });
+  protected readonly uploading = signal<{ filename: string; percent: number } | null>(null);
+  protected readonly uploadError = signal<string | null>(null);
+  protected readonly dragging = signal(false);
+  protected readonly deletingId = signal<number | null>(null);
+  protected readonly question = signal('');
+  protected readonly questionTouched = signal(false);
+  private readonly turnsByDoc = signal<Record<number, Turn[]>>({});
+
+  /**
+   * Retrieval lab (Phase 4): optional diagnostics for experimenting with retrieval methods.
+   * Closed by default, so the normal experience stays free of technical detail.
+   */
+  protected readonly labOpen = signal(readLabPreference());
+  protected readonly labMode = signal<RetrievalMode | ''>('');
+  protected readonly retrievalModes = RETRIEVAL_MODES;
+
+  protected readonly maxUploadMb = MAX_UPLOAD_MB;
+  protected readonly selectedId = computed(() => Number(this.doc()) || null);
+  protected readonly selected = computed(
+    () => this.documents().find((d) => d.id === this.selectedId()) ?? null,
+  );
+  protected readonly turns = computed(() => this.turnsByDoc()[this.selectedId() ?? -1] ?? []);
+  /** One question at a time per page: prevents duplicate submissions while the model works. */
+  protected readonly asking = computed(() => this.turns().some((t) => t.status === 'loading'));
+  protected readonly questionError = computed(() => validateQuestion(this.question()));
+
+  private pollTimer?: ReturnType<typeof setTimeout>;
+  private nextTurnId = 1;
+
+  constructor() {
+    this.load();
+    this.destroyRef.onDestroy(() => clearTimeout(this.pollTimer));
+  }
+
+  // --- Document list ---------------------------------------------------------------------------
+
+  protected load(): void {
+    clearTimeout(this.pollTimer);
+    this.api
+      .list()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (docs) => {
+          this.documents.set(docs);
+          this.listState.set({ status: 'ready' });
+          this.schedulePoll();
+        },
+        error: (err: Error) => this.listState.set({ status: 'error', message: err.message }),
+      });
+  }
+
+  /** While anything is processing, re-fetch the list so statuses update by themselves. */
+  private schedulePoll(): void {
+    clearTimeout(this.pollTimer);
+    if (this.documents().some((d) => d.status === 'processing')) {
+      this.pollTimer = setTimeout(() => this.load(), POLL_MS);
+    }
+  }
+
+  protected select(id: number | null): void {
+    this.router.navigate([], { queryParams: { doc: id } });
+  }
+
+  protected remove(doc: DocumentInfo): void {
+    if (this.deletingId() !== null) return;
+    if (!confirm(`Delete “${doc.filename}” and everything learned from it?`)) return;
+    this.deletingId.set(doc.id);
+    this.api
+      .delete(doc.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.deletingId.set(null);
+          this.documents.update((docs) => docs.filter((d) => d.id !== doc.id));
+          this.turnsByDoc.update(({ [doc.id]: _, ...rest }) => rest);
+          if (this.selectedId() === doc.id) this.select(null);
+        },
+        error: (err: Error) => {
+          this.deletingId.set(null);
+          this.uploadError.set(err.message);
+        },
+      });
+  }
+
+  // --- Upload ----------------------------------------------------------------------------------
+
+  protected onFileChosen(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = ''; // so choosing the same file again still triggers (change)
+    if (file) this.startUpload(file);
+  }
+
+  protected onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.dragging.set(false);
+    const file = event.dataTransfer?.files?.[0];
+    if (file) this.startUpload(file);
+  }
+
+  startUpload(file: File): void {
+    if (this.uploading()) return; // one upload at a time
+    const invalid = validatePdfFile(file);
+    this.uploadError.set(invalid);
+    if (invalid) return;
+
+    this.uploading.set({ filename: file.name, percent: 0 });
+    this.api
+      .upload(file)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (event) => {
+          if (event.type === 'progress') {
+            this.uploading.set({ filename: file.name, percent: event.percent });
+            return;
+          }
+          this.uploading.set(null);
+          this.documents.update((docs) => [event.document, ...docs]);
+          this.select(event.document.id);
+          this.schedulePoll();
+        },
+        error: (err: Error) => {
+          this.uploading.set(null);
+          this.uploadError.set(err.message);
+        },
+      });
+  }
+
+  // --- Questions -------------------------------------------------------------------------------
+
+  protected submitQuestion(event: Event, box?: HTMLTextAreaElement): void {
+    event.preventDefault();
+    this.questionTouched.set(true);
+    const doc = this.selected();
+    if (!doc || doc.status !== 'ready' || this.asking() || this.questionError()) return;
+
+    const turn: Turn = {
+      id: this.nextTurnId++,
+      question: this.question().trim(),
+      status: 'loading',
+      mode: (this.labOpen() && this.labMode()) || undefined,
+    };
+    this.question.set('');
+    if (box) box.value = ''; // clear the field even if it was filled programmatically
+    this.questionTouched.set(false);
+    this.runTurn(doc.id, turn);
+  }
+
+  protected retry(turn: Turn): void {
+    const id = this.selectedId();
+    if (id === null || this.asking()) return;
+    this.runTurn(id, { ...turn, status: 'loading', error: undefined });
+  }
+
+  private runTurn(documentId: number, turn: Turn): void {
+    this.setTurn(documentId, turn);
+    this.api
+      .ask(documentId, turn.question, turn.mode)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) =>
+          this.patchTurn(documentId, turn.id, { status: 'done', response, comparison: undefined }),
+        error: (err: Error) =>
+          this.patchTurn(documentId, turn.id, { status: 'error', error: err.message }),
+      });
+  }
+
+  // --- Retrieval lab ---------------------------------------------------------------------------
+
+  protected setLabOpen(open: boolean): void {
+    this.labOpen.set(open);
+    try {
+      localStorage.setItem(LAB_STORAGE_KEY, open ? '1' : '0');
+    } catch {
+      // Storage can be unavailable (private mode); the lab then just isn't remembered.
+    }
+  }
+
+  /** Run all four retrieval methods for a turn's question (retrieval only, no LLM). */
+  protected compare(turn: Turn): void {
+    const documentId = this.selectedId();
+    if (documentId === null || turn.comparison?.status === 'loading') return;
+    this.setTurn(documentId, { ...turn, comparison: { status: 'loading' } });
+    this.api
+      .search(documentId, turn.question)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) =>
+          this.patchTurn(documentId, turn.id, { comparison: { status: 'done', response } }),
+        error: (err: Error) =>
+          this.patchTurn(documentId, turn.id, {
+            comparison: { status: 'error', message: err.message },
+          }),
+      });
+  }
+
+  protected comparisonResult(turn: Turn): SearchResponse | null {
+    return turn.comparison?.status === 'done' ? turn.comparison.response : null;
+  }
+
+  protected comparisonError(turn: Turn): string | null {
+    return turn.comparison?.status === 'error' ? turn.comparison.message : null;
+  }
+
+  protected citedChunkIds(turn: Turn): number[] {
+    return turn.response?.sources.filter((s) => s.cited).map((s) => s.chunkId) ?? [];
+  }
+
+  /** Update fields of the CURRENT version of a turn (it may have changed since a request started). */
+  private patchTurn(documentId: number, turnId: number, patch: Partial<Turn>): void {
+    const current = this.turnsByDoc()[documentId]?.find((t) => t.id === turnId);
+    if (current) this.setTurn(documentId, { ...current, ...patch });
+  }
+
+  private setTurn(documentId: number, turn: Turn): void {
+    this.turnsByDoc.update((all) => {
+      const turns = all[documentId] ?? [];
+      const exists = turns.some((t) => t.id === turn.id);
+      return {
+        ...all,
+        [documentId]: exists ? turns.map((t) => (t.id === turn.id ? turn : t)) : [...turns, turn],
+      };
+    });
+  }
+
+  protected formatSize(bytes: number): string {
+    return bytes < 1024 * 1024
+      ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+      : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+}
+
+function readLabPreference(): boolean {
+  try {
+    return localStorage.getItem(LAB_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}

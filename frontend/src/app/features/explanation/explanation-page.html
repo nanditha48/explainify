@@ -1,0 +1,155 @@
+<div class="container page">
+  <a routerLink="/" class="back">← New topic</a>
+
+  @let s = state();
+  @switch (s.status) {
+    @case ('empty') {
+      <app-state-message
+        icon="🔍"
+        title="No topic yet"
+        message="Pick something you’re curious about and we’ll explain it your way."
+      >
+        <a routerLink="/" class="btn btn-primary">Choose a topic</a>
+      </app-state-message>
+    }
+
+    @case ('invalid') {
+      <app-state-message icon="✏️" title="That topic needs a tweak" [message]="s.message">
+        <a routerLink="/" class="btn btn-primary">Edit topic</a>
+      </app-state-message>
+    }
+
+    @case ('error') {
+      <app-state-message
+        tone="error"
+        icon="⚠️"
+        title="We couldn’t prepare that explanation"
+        [message]="s.message"
+      >
+        <button type="button" class="btn btn-primary" (click)="retry()">Try again</button>
+        <a routerLink="/" class="btn btn-secondary">New topic</a>
+      </app-state-message>
+    }
+
+    @case ('loading') {
+      <div class="loading" aria-busy="true">
+        <p class="hint" role="status">
+          Your local AI model is writing this explanation. This usually takes 20–60 seconds.
+        </p>
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="grid">
+          <div class="card wide"><div class="skeleton skeleton-block"></div></div>
+          <div class="card"><div class="skeleton skeleton-block short"></div></div>
+          <div class="card"><div class="skeleton skeleton-block short"></div></div>
+        </div>
+      </div>
+    }
+
+    @case ('success') {
+      @let e = s.data;
+      <article class="result">
+        <header class="result-header">
+          <p class="eyebrow">
+            Explained · {{ styleLabel(e.style) }}
+            @if (e.title !== e.topic) {
+              · {{ e.topic }}
+            }
+          </p>
+          <h1 class="topic">{{ e.title }}</h1>
+          <p class="summary">{{ e.summary }}</p>
+        </header>
+
+        <app-style-picker
+          variant="compact"
+          legend="Switch style"
+          [value]="currentStyle()"
+          (valueChange)="changeStyle($event)"
+        />
+
+        @if (e.source === 'sample') {
+          <app-sample-notice />
+        } @else {
+          <app-ai-notice [model]="e.model" />
+        }
+
+        <div class="grid">
+          <section class="card wide" aria-labelledby="h-explanation">
+            <h2 id="h-explanation" class="card-eyebrow">📖 Explanation</h2>
+            @for (p of e.explanation; track $index) {
+              <p class="prose">{{ p }}</p>
+            }
+            <div class="depth-actions">
+              @if (simpler(); as s) {
+                <button type="button" class="btn btn-secondary" (click)="changeStyle(s)">
+                  Simplify → {{ styleLabel(s) }}
+                </button>
+              }
+              @if (deeper(); as d) {
+                <button type="button" class="btn btn-secondary" (click)="changeStyle(d)">
+                  Go deeper → {{ styleLabel(d) }}
+                </button>
+              }
+            </div>
+          </section>
+
+          <section class="card accent-card" aria-labelledby="h-analogy">
+            <h2 id="h-analogy" class="card-eyebrow">💡 Analogy</h2>
+            <p class="prose">{{ e.analogy }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="h-example">
+            <h2 id="h-example" class="card-eyebrow">🌍 Real-world example</h2>
+            <p class="prose">{{ e.example }}</p>
+          </section>
+
+          <section class="card wide" aria-labelledby="h-takeaways">
+            <h2 id="h-takeaways" class="card-eyebrow">✅ Key takeaways</h2>
+            <ul class="takeaways">
+              @for (t of e.keyTakeaways; track $index) {
+                <li>{{ t }}</li>
+              }
+            </ul>
+          </section>
+
+          <section class="card wide" aria-labelledby="h-quiz">
+            <h2 id="h-quiz" class="card-eyebrow">🧠 Mini quiz</h2>
+            @let q = quizState();
+            @switch (q.status) {
+              @case ('success') {
+                <app-quiz [questions]="q.questions" />
+              }
+              @case ('error') {
+                <div class="quiz-error" role="alert">
+                  <p>{{ q.message }}</p>
+                  <button type="button" class="btn btn-secondary" (click)="retryQuiz()">
+                    Try again
+                  </button>
+                </div>
+              }
+              @default {
+                <div class="loading" aria-busy="true">
+                  <p class="hint" role="status">Writing quiz questions from this explanation…</p>
+                  <div class="skeleton skeleton-block short"></div>
+                </div>
+              }
+            }
+          </section>
+
+          <section class="card wide" aria-labelledby="h-follow">
+            <h2 id="h-follow" class="card-eyebrow">🔭 Keep exploring</h2>
+            <ul class="follow-ups">
+              @for (q of e.followUpQuestions; track q) {
+                <li>
+                  <button type="button" class="follow-up" (click)="explainFollowUp(q)">
+                    {{ q }} <span aria-hidden="true">→</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+      </article>
+    }
+  }
+</div>

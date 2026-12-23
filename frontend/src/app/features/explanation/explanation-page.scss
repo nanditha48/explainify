@@ -1,0 +1,154 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.back {
+  align-self: flex-start;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  text-decoration: none;
+  &:hover {
+    color: var(--ink);
+  }
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+.topic {
+  margin: 0;
+  font-size: clamp(2rem, 3vw + 1rem, 3rem);
+}
+.summary {
+  margin: var(--space-4) 0 0;
+  max-width: 65ch;
+  font-size: var(--text-lg);
+  color: var(--ink-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.prose {
+  margin: 0 0 var(--space-4);
+  max-width: 70ch;
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+}
+.accent-card {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.depth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+.takeaways {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-6);
+}
+.follow-ups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.follow-up {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:hover {
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+}
+
+/* Loading skeleton */
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+.quiz-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--error);
+  p {
+    margin: 0;
+  }
+}
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 25%,
+    var(--border) 50%,
+    var(--surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.skeleton-title {
+  width: 55%;
+  height: 44px;
+}
+.skeleton-line {
+  width: 80%;
+  height: 18px;
+}
+.skeleton-block {
+  height: 120px;
+  &.short {
+    height: 72px;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

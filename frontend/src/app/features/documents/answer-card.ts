@@ -1,0 +1,155 @@
+import { Component, computed, input } from '@angular/core';
+import { AskResponse, retrievalModeLabel } from '../../models/document.model';
+
+/**
+ * One answer from the document, with the evidence behind it. Showing sources lets the learner
+ * check the answer against the document itself, which matters because the model can still
+ * misread a passage.
+ */
+@Component({
+  selector: 'app-answer-card',
+  template: `
+    @let r = response();
+    <div class="answer">
+      @if (r.supported) {
+        <p class="badge ok">From your document{{ pagesLabel() ? ' · ' + pagesLabel() : '' }}</p>
+      } @else {
+        <p class="badge no">Not covered by this document</p>
+      }
+      <p class="prose">{{ r.answer }}</p>
+
+      @if (r.generalKnowledge) {
+        <aside class="general" aria-label="General knowledge, not from the document">
+          <strong>Beyond the document</strong> (general knowledge, not from your PDF):
+          {{ r.generalKnowledge }}
+        </aside>
+      }
+
+      @if (diagnostics() && r.retrieval; as info) {
+        <p class="diagnostics">
+          Retrieved with {{ modeLabel(info.mode) }} · {{ info.relevant }} of
+          {{ info.retrieved }} passages relevant
+          @if (info.droppedDuplicates) {
+            · {{ info.droppedDuplicates }} duplicate{{ info.droppedDuplicates > 1 ? 's' : '' }}
+            removed
+          }
+          @if (info.timingsMs['total'] !== undefined) {
+            · {{ info.timingsMs['total'].toFixed(0) }} ms
+          }
+        </p>
+        @if (info.fallback) {
+          <p class="diagnostics warn" role="note">{{ info.fallback }}</p>
+        }
+      }
+
+      @if (r.sources.length) {
+        <details class="sources">
+          <summary>Sources · {{ r.sources.length }} passages retrieved</summary>
+          <ol>
+            @for (s of r.sources; track s.chunkId) {
+              <li [class.cited]="s.cited">
+                <p class="meta">
+                  [{{ s.sourceNumber }}] Page {{ s.pageNumber }}
+                  @if (s.similarity !== null) {
+                    · {{ (s.similarity * 100).toFixed(0) }}% match
+                  }
+                  @if (s.cited) {
+                    · <strong>cited</strong>
+                  }
+                </p>
+                <blockquote>{{ s.excerpt }}</blockquote>
+              </li>
+            }
+          </ol>
+        </details>
+      }
+    </div>
+  `,
+  styles: `
+    .answer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .badge {
+      align-self: flex-start;
+      margin: 0;
+      padding: 2px var(--space-3);
+      border-radius: 999px;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      &.ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      &.no {
+        background: var(--warning-soft);
+        color: var(--warning-ink);
+      }
+    }
+    .prose {
+      margin: 0;
+      white-space: pre-line;
+    }
+    .general {
+      padding: var(--space-3) var(--space-4);
+      border-left: 3px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .diagnostics {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      &.warn {
+        color: var(--warning-ink);
+      }
+    }
+    .sources summary {
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    ol {
+      display: grid;
+      gap: var(--space-3);
+      margin: var(--space-3) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      padding: var(--space-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      &.cited {
+        border-color: var(--accent-border);
+      }
+    }
+    .meta {
+      margin: 0 0 var(--space-2);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+    blockquote {
+      margin: 0;
+      max-height: 10rem;
+      overflow: auto;
+      font-size: var(--text-sm);
+    }
+  `,
+})
+export class AnswerCard {
+  readonly response = input.required<AskResponse>();
+  /** Show how the passages were retrieved (retrieval lab only). */
+  readonly diagnostics = input(false);
+
+  protected readonly modeLabel = retrievalModeLabel;
+
+  protected readonly pagesLabel = computed(() => {
+    const pages = this.response().pages;
+    if (!pages.length) return '';
+    return (pages.length === 1 ? 'page ' : 'pages ') + pages.join(', ');
+  });
+}

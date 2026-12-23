@@ -1,0 +1,267 @@
+<div class="container page">
+  <header class="intro">
+    <p class="eyebrow">Learn from your own documents</p>
+    <h1 class="title">Ask your PDF</h1>
+    <p class="lede">
+      Upload a PDF and ask questions about it. Answers come only from your document, with the pages
+      they came from. Everything runs on this computer.
+    </p>
+  </header>
+
+  <div class="layout">
+    <!-- Left: upload + document list -->
+    <section class="card library" aria-labelledby="h-docs">
+      <h2 id="h-docs" class="card-eyebrow">📚 Your documents</h2>
+
+      <label
+        class="dropzone"
+        [class.dragging]="dragging()"
+        [class.busy]="uploading()"
+        (dragover)="$event.preventDefault(); dragging.set(true)"
+        (dragleave)="dragging.set(false)"
+        (drop)="onDrop($event)"
+      >
+        <input
+          type="file"
+          accept="application/pdf,.pdf"
+          class="visually-hidden"
+          [disabled]="!!uploading()"
+          (change)="onFileChosen($event)"
+        />
+        @if (uploading(); as u) {
+          <span class="drop-title"
+            >{{ u.percent < 100 ? 'Uploading' : 'Checking' }} {{ u.filename }}…</span
+          >
+          <span
+            class="progress"
+            role="progressbar"
+            aria-label="Upload progress"
+            [attr.aria-valuenow]="u.percent"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <span class="progress-bar" [style.width.%]="u.percent"></span>
+          </span>
+        } @else {
+          <span class="drop-title">＋ Upload a PDF</span>
+          <span class="drop-hint"
+            >Click or drop a file · up to {{ maxUploadMb }} MB · text-based PDFs</span
+          >
+        }
+      </label>
+      @if (uploadError(); as message) {
+        <p class="inline-error" role="alert">{{ message }}</p>
+      }
+
+      @let list = listState();
+      @switch (list.status) {
+        @case ('loading') {
+          <p class="muted" role="status">Loading your documents…</p>
+        }
+        @case ('error') {
+          <div class="inline-error" role="alert">
+            <p>{{ list.message }}</p>
+            <button type="button" class="btn btn-secondary" (click)="load()">Try again</button>
+          </div>
+        }
+        @default {
+          @if (documents().length === 0) {
+            <p class="muted">No documents yet. Upload one to get started.</p>
+          } @else {
+            <ul class="doc-list">
+              @for (d of documents(); track d.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="doc"
+                    [class.active]="d.id === selectedId()"
+                    [attr.aria-current]="d.id === selectedId() ? 'true' : null"
+                    (click)="select(d.id)"
+                  >
+                    <span class="doc-name">{{ d.filename }}</span>
+                    <span class="doc-meta">
+                      <span class="status" [class]="d.status">{{ d.status }}</span>
+                      {{ d.pageCount }} {{ d.pageCount === 1 ? 'page' : 'pages' }} ·
+                      {{ formatSize(d.sizeBytes) }}
+                    </span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        }
+      }
+    </section>
+
+    <!-- Right: the selected document -->
+    <section class="card workspace" aria-live="polite">
+      @let doc = selected();
+      @if (!doc) {
+        <app-state-message
+          icon="📄"
+          title="Pick a document"
+          message="Upload a PDF or choose one from your list, then ask anything about it."
+        />
+      } @else {
+        <header class="doc-header">
+          <div>
+            <h2 class="doc-title">{{ doc.title || doc.filename }}</h2>
+            <p class="muted small">
+              {{ doc.filename }} · {{ doc.pageCount }} pages
+              @if (doc.status === 'ready') {
+                · {{ doc.chunkCount }} passages indexed
+                @if (doc.pagesWithText !== null && doc.pagesWithText < doc.pageCount) {
+                  · {{ doc.pageCount - doc.pagesWithText }} pages had no text (OCR isn’t supported)
+                }
+              }
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            [disabled]="deletingId() === doc.id"
+            (click)="remove(doc)"
+          >
+            {{ deletingId() === doc.id ? 'Deleting…' : 'Delete' }}
+          </button>
+        </header>
+
+        @switch (doc.status) {
+          @case ('processing') {
+            <div class="processing" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              Reading the PDF, splitting it into passages and indexing them… This usually takes a
+              few seconds.
+            </div>
+          }
+          @case ('failed') {
+            <app-state-message
+              tone="error"
+              icon="⚠️"
+              title="This PDF couldn’t be processed"
+              [message]="doc.error || 'Something went wrong.'"
+            >
+              <button type="button" class="btn btn-secondary" (click)="remove(doc)">
+                Delete it
+              </button>
+            </app-state-message>
+          }
+          @default {
+            @if (turns().length === 0) {
+              <p class="muted">
+                Ask a question in your own words. The answer will cite the pages it used.
+              </p>
+            }
+            <ol class="thread">
+              @for (t of turns(); track t.id) {
+                <li class="turn">
+                  <p class="question">{{ t.question }}</p>
+                  @switch (t.status) {
+                    @case ('loading') {
+                      <div class="processing" role="status">
+                        <span class="spinner" aria-hidden="true"></span>
+                        Searching the document and writing an answer…
+                      </div>
+                    }
+                    @case ('error') {
+                      <div class="inline-error" role="alert">
+                        <p>{{ t.error }}</p>
+                        <button
+                          type="button"
+                          class="btn btn-secondary"
+                          [disabled]="asking()"
+                          (click)="retry(t)"
+                        >
+                          Try again
+                        </button>
+                      </div>
+                    }
+                    @default {
+                      <app-answer-card [response]="t.response!" [diagnostics]="labOpen()" />
+                      @if (labOpen()) {
+                        @let c = t.comparison;
+                        @let result = comparisonResult(t);
+                        @let failure = comparisonError(t);
+                        @if (c?.status === 'loading') {
+                          <div class="processing small" role="status">
+                            <span class="spinner" aria-hidden="true"></span>
+                            Running all four retrieval methods…
+                          </div>
+                        } @else if (result) {
+                          <app-retrieval-comparison
+                            [response]="result"
+                            [citedChunkIds]="citedChunkIds(t)"
+                          />
+                        } @else {
+                          @if (failure) {
+                            <p class="inline-error small" role="alert">{{ failure }}</p>
+                          }
+                          <button
+                            type="button"
+                            class="btn btn-ghost lab-compare"
+                            (click)="compare(t)"
+                          >
+                            {{ failure ? 'Try the comparison again' : 'Compare retrieval methods' }}
+                          </button>
+                        }
+                      }
+                    }
+                  }
+                </li>
+              }
+            </ol>
+
+            <form class="ask" (submit)="submitQuestion($event, box)" novalidate>
+              <label for="question" class="visually-hidden">Your question</label>
+              <textarea
+                #box
+                id="question"
+                rows="2"
+                [placeholder]="
+                  turns().length
+                    ? 'Ask a follow-up question…'
+                    : 'e.g. What is the main idea of chapter 2?'
+                "
+                [value]="question()"
+                (input)="question.set($any($event.target).value)"
+                (keydown.enter)="$any($event).shiftKey || submitQuestion($event, box)"
+                [attr.aria-invalid]="questionTouched() && !!questionError()"
+              ></textarea>
+              <button type="submit" class="btn btn-primary" [disabled]="asking()">
+                {{ asking() ? 'Answering…' : 'Ask' }}
+              </button>
+            </form>
+            @if (questionTouched() && questionError(); as message) {
+              <p class="inline-error" role="alert">{{ message }}</p>
+            }
+
+            <details class="lab" [open]="labOpen()" (toggle)="setLabOpen($any($event.target).open)">
+              <summary>
+                Retrieval lab <span class="muted">· advanced, for experimenting</span>
+              </summary>
+              <label class="lab-field">
+                <span>Retrieval method for new questions</span>
+                <select [value]="labMode()" (change)="labMode.set($any($event.target).value)">
+                  <option value="">Server default</option>
+                  @for (m of retrievalModes; track m.value) {
+                    <option [value]="m.value">{{ m.label }}: {{ m.hint }}</option>
+                  }
+                </select>
+              </label>
+              <p class="muted small">
+                While the lab is open, each answer shows how its passages were retrieved, and
+                <em>Compare retrieval methods</em> shows what dense, BM25, hybrid and reranked
+                search each found, with their scores and timings. Nothing here changes your
+                documents.
+              </p>
+            </details>
+          }
+        }
+      }
+    </section>
+  </div>
+
+  <p class="muted small footnote">
+    Prefer a general explanation? <a routerLink="/">Explain any topic</a> instead.
+  </p>
+</div>

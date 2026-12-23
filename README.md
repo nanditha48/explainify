@@ -1,0 +1,400 @@
+# Explainify
+
+**Understand anything. Your way.**
+
+Explainify is an AI-powered learning companion: enter a topic, pick a learning style (Simple, Like
+I'm Five, Bollywood, Gossip, Technical) and get an explanation with an analogy, a real-world example,
+key takeaways, a mini quiz and follow-up questions. You can also **upload a PDF and ask questions
+about it**, and get answers grounded in the document, with the pages they came from.
+
+It is also a hands-on AI Engineering learning project (LLMs → embeddings → RAG → reranking → agents →
+MCP → evaluation → fine-tuning), built **entirely with free, local, open-source tools**.
+
+> **Current status: Phase 4.** Explanations and quizzes come from an open-source LLM running on your
+> machine through Ollama. Uploaded PDFs are searched with **hybrid retrieval** (BM25 keyword search +
+> local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and the best passages
+> are **reranked by a local cross-encoder** before the LLM answers from them. No cloud, no API keys,
+> no cost.
+>
+> **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,
+> RAG) and [docs/phase4-retrieval.md](docs/phase4-retrieval.md) (BM25, hybrid search, RRF,
+> reranking, retrieval evaluation), each with the measured results.
+
+## Architecture
+
+```
+┌──────────── Browser ─────────────┐      ┌──────────── backend/ (FastAPI) ─────────────┐      ┌─ Ollama ─┐
+│ Angular app (localhost:4200)     │      │                                             │      │          │
+│  ExplanationPage                 │      │  routes/explain.py ─┐                       │      │ llama3.1 │
+│   └─ inject(ExplanationApi)      │ /api │  routes/quiz.py ────┼─► explanation_service │ HTTP │ (or any  │
+│        = HttpExplanationApi ─────┼─────►│  routes/health.py   │     ├─ prompts/       │─────►│  pulled  │
+│          (HttpClient)            │ JSON │                     │     └─ llm_service ───┼─────►│  model)  │
+│  dev-server proxy: /api → :8000  │◄─────│  schemas/ (Pydantic: validate in and out)   │◄─────│ :11434   │
+└──────────────────────────────────┘      └─────────────────────────────────────────────┘      └──────────┘
+```
+
+| Layer | Responsibility | Key files |
+|---|---|---|
+| Angular UI | Topic + style in the URL, loading / error / retry states, quiz | `frontend/src/app/features/` |
+| Angular API service | One HTTP call per endpoint, backend errors → readable messages | `frontend/src/app/services/http-explanation-api.ts` |
+| FastAPI routes | HTTP in / HTTP out, nothing else | `backend/app/api/routes/` |
+| Schemas | Validate requests, constrain + validate LLM output, shape responses | `backend/app/schemas/` |
+| Prompts | System prompt, per-style guides, templates, temperatures | `backend/app/prompts/` |
+| Services | Build prompt → call LLM → assemble response; quiz shuffling | `backend/app/services/explanation_service.py` |
+| LLM client | Talk to Ollama, timeouts, typed errors, validate-and-retry | `backend/app/services/llm_service.py` |
+| Documents (Phase 3) | Upload → extract → chunk → embed → store; retrieve → answer with sources | `backend/app/services/{pdf_service,chunking,embedding_service,document_service,rag_service}.py` |
+| Database (Phase 3) | PostgreSQL + pgvector schema, pool, parameterised SQL | `backend/app/db/` |
+| Retrieval (Phase 4) | BM25, dense, hybrid (RRF), cross-encoder reranking, relevance, context selection | `backend/app/services/retrieval/` |
+
+**Document Q&A (Phase 3)**
+
+```
+Upload:  PDF ─► validate (type, size, %PDF-, opens) ─► 202 "processing"
+                   └─(background)─► PyMuPDF text per page ─► chunks (800 chars, 120 overlap, per page)
+                                    ─► all-MiniLM-L6-v2 embeddings (384-d, normalised)
+                                    ─► INSERT into document_chunks (vector(384)) ─► "ready"
+Ask:     question ─┬─► BM25 over the document's chunks (in-memory index) ─► top 20 ─┐
+                   └─► same model ─► pgvector ORDER BY embedding <=> query ─► top 20 ─┴─► RRF fusion
+                   ─► cross-encoder reranks the top 20 ─► top 4 ─► relevance check (per-signal threshold)
+                   ─► drop near-duplicates, fit the size budget ─► numbered, datamarked <source> blocks
+                   ─► Ollama (structured JSON: answer, cited_sources, supported, general_knowledge)
+                   ─► answer + pages + excerpts (+ how they were retrieved)
+```
+
+The retrieval mode is configurable (`dense`, `bm25`, `hybrid`, `hybrid_with_reranking`); see
+[docs/phase4-retrieval.md](docs/phase4-retrieval.md) for how each works and how they compare.
+
+**Request flow for one explanation**
+
+1. The home page navigates to `/explain?topic=…&style=…`. The URL is the source of truth.
+2. `ExplanationPage` turns the URL into a request and calls `ExplanationApi.explain()` through
+   `switchMap`, which cancels any older in-flight request.
+3. `HttpExplanationApi` POSTs `{topic, style}` to `/api/explain`. The Angular dev server proxies it to
+   FastAPI on port 8000.
+4. FastAPI validates the body with `ExplainRequest` (Pydantic). Bad input → **422** before any LLM work.
+5. `explanation_service` builds the prompt (system prompt + style guide + template) and calls
+   `OllamaClient.generate_structured(prompt, ExplanationDraft)`.
+6. The client POSTs to Ollama's `/api/chat` with `format` = the JSON Schema of `ExplanationDraft`, so
+   the model can only produce matching JSON. The reply is validated with Pydantic; a malformed reply
+   is retried once.
+7. The service adds the facts it already knows (topic, style, model) and returns an `Explanation`,
+   serialised as camelCase JSON, exactly the TypeScript `Explanation` interface.
+8. The page shows the explanation, then sends its text to `/api/quiz`, which works the same way and
+   shuffles the answer options before returning.
+
+Errors travel back the same way. See [Error handling](#error-handling).
+
+## Setup
+
+Requirements:
+
+- **Node.js** 20.19+, 22 LTS or 24 LTS (Node 25 works but Angular prints an "unsupported" warning)
+- **Python** 3.11+ (macOS's built-in `python3` is 3.9: use Homebrew's `python3.12`)
+- **Ollama** and one model (about 5 GB of disk space and 8 GB+ of RAM for an 8B model)
+- **Docker Desktop** for PostgreSQL + pgvector (Phase 3). Alternative without Docker: see below.
+- ~1 GB of disk for Python packages (PyTorch) and ~90 MB for the embedding model (downloaded once)
+
+### 1. Install Ollama and a model
+
+```bash
+brew install ollama            # macOS (or download the app from https://ollama.com/download)
+ollama serve                   # start the server (or just open the Ollama app); leave it running
+ollama pull llama3.1           # ~4.9 GB, 8B parameters, good on 16 GB RAM
+ollama list                    # check it's there
+```
+
+Choosing a model (any model works: set `EXPLAINIFY_MODEL`):
+
+| RAM | Suggested model | Download |
+|---|---|---|
+| 8 GB | `llama3.2:3b` | ~2 GB, faster, less accurate |
+| 16 GB | `llama3.1` (8B) **default** | ~4.9 GB |
+| 32 GB+ | `qwen2.5:14b` | ~9 GB, slower, better |
+
+Check your free disk space (`df -h ~`) before pulling a model.
+
+### 2. Database (PostgreSQL + pgvector)
+
+```bash
+docker compose up -d           # from the project root; PostgreSQL 16 + pgvector on localhost:5433
+docker compose ps              # should show explainify-db as healthy
+```
+
+The backend creates the extension and tables itself on first use. Data persists in a Docker volume;
+`docker compose down -v` deletes it. Port 5433 avoids clashing with a PostgreSQL you may already run.
+
+<details><summary>Without Docker</summary>
+
+Install PostgreSQL 16+ and the pgvector extension (e.g. `brew install postgresql@17 pgvector`, or
+build pgvector from source against your server), create a database, and point
+`EXPLAINIFY_DATABASE_URL` at it, e.g. `postgresql://you@localhost:5432/explainify`.
+</details>
+
+For the backend tests, also create a test database once:
+
+```bash
+docker exec explainify-db psql -U explainify -c "CREATE DATABASE explainify_test"
+```
+
+### 3. Backend
+
+```bash
+cd backend
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt      # runtime + test dependencies
+cp .env.example .env                     # optional: only if you want to change a setting
+uvicorn app.main:app --reload --port 8000
+```
+
+Check it: http://localhost:8000/api/health should say `"status": "ok"`. Interactive API docs are at
+http://localhost:8000/docs. On the first start the embedding model (~90 MB) is downloaded in the
+background; after that everything works offline.
+
+### 4. Frontend
+
+```bash
+cd frontend
+npm install
+npm start          # http://localhost:4200, proxies /api to the backend on :8000
+```
+
+You need **four things running**: Ollama, the database, the backend, and the frontend. Explanations and
+quizzes keep working without the database; only the Documents page needs it. If `npm start` was already
+running before Phase 2, restart it so it picks up the proxy config.
+
+## Configuration
+
+All backend settings are environment variables (or `backend/.env`), prefixed `EXPLAINIFY_`. See
+[`backend/.env.example`](backend/.env.example).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `EXPLAINIFY_OLLAMA_URL` | `http://localhost:11434` | Where Ollama listens |
+| `EXPLAINIFY_MODEL` | `llama3.1` | Any pulled Ollama model |
+| `EXPLAINIFY_LLM_TIMEOUT_SECONDS` | `120` | Max wait for one model reply |
+| `EXPLAINIFY_LLM_MAX_RETRIES` | `1` | Extra attempts after malformed output |
+| `EXPLAINIFY_LLM_NUM_CTX` | `4096` | Context window (tokens) |
+| `EXPLAINIFY_LLM_MAX_TOKENS` | `2048` | Output cap (tokens) |
+| `EXPLAINIFY_CORS_ORIGINS` | `["http://localhost:4200"]` | Origins allowed to call the API directly |
+| `EXPLAINIFY_DATABASE_URL` | `postgresql://explainify:explainify@localhost:5433/explainify` | PostgreSQL + pgvector |
+| `EXPLAINIFY_EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embeds chunks **and** questions |
+| `EXPLAINIFY_EMBEDDING_DIMENSION` | `384` | Must match the model and the `vector(n)` column |
+| `EXPLAINIFY_CHUNK_SIZE` / `_OVERLAP` | `800` / `120` | Characters per chunk / repeated between chunks |
+| `EXPLAINIFY_TOP_K` | `4` | Passages retrieved per question |
+| `EXPLAINIFY_MIN_SIMILARITY` | `0.25` | Cosine similarity below which a passage counts as unrelated |
+| `EXPLAINIFY_RETRIEVAL_MODE` | `hybrid_with_reranking` | `dense`, `bm25`, `hybrid` or `hybrid_with_reranking` |
+| `EXPLAINIFY_CANDIDATES_PER_METHOD` | `20` | Hybrid: candidates from BM25 and from dense before fusion |
+| `EXPLAINIFY_FUSION` / `_RRF_K` | `rrf` / `60` | Fusion strategy (`rrf` or `normalised`) and RRF's k |
+| `EXPLAINIFY_BM25_K1` / `_BM25_B` | `1.2` / `0.75` | BM25 term-frequency saturation / length normalisation |
+| `EXPLAINIFY_MIN_BM25_SCORE` / `_MIN_RERANK_SCORE` | `3.0` / `-10.0` | Relevance thresholds for BM25 and the cross-encoder |
+| `EXPLAINIFY_RERANKER_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Local reranker (~90 MB, CPU) |
+| `EXPLAINIFY_RERANK_CANDIDATES` | `20` | How many fused candidates the cross-encoder re-scores |
+| `EXPLAINIFY_CONTEXT_MAX_CHARS` | `4000` | Max source text sent to the LLM |
+| `EXPLAINIFY_MAX_UPLOAD_MB` / `_MAX_PDF_PAGES` | `20` / `500` | Upload limits |
+
+**Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`: 22M parameters, **384 dimensions**,
+reads up to 256 tokens (~1,100 characters), runs on CPU. Changing the model means re-creating the
+database, because vectors from different models can't be compared.
+
+**Reranker:** `cross-encoder/ms-marco-MiniLM-L-6-v2`: 22.7M parameters, ~90 MB, CPU; about 3.5 ms
+per (question, passage) pair on an Apple M4. Downloaded once on first use. If it can't be loaded,
+retrieval falls back to hybrid order and the response says so.
+
+The frontend contains no backend configuration: it only calls the relative path `/api`.
+
+## API
+
+### `POST /api/explain`
+
+```bash
+curl -s localhost:8000/api/explain -H 'Content-Type: application/json' \
+  -d '{"topic": "Machine Learning", "style": "like_im_five"}'
+```
+
+`style` is one of `simple`, `eli5` (alias `like_im_five`), `bollywood`, `gossip`, `technical`; it
+defaults to `simple`. `topic` is 2–200 characters after trimming.
+
+```json
+{
+  "topic": "Machine Learning",
+  "style": "eli5",
+  "title": "Learning Machines: Fun and Smart Friends",
+  "summary": "Machines can learn from us, just like you do!",
+  "explanation": ["Imagine a toy robot…", "…"],
+  "analogy": "Learning machines are like puppies…",
+  "example": "Your smart speaker can recognise your voice…",
+  "keyTakeaways": ["…", "…", "…"],
+  "followUpQuestions": ["…", "…", "…"],
+  "source": "llm",
+  "model": "llama3.1"
+}
+```
+
+### `POST /api/quiz`
+
+```bash
+curl -s localhost:8000/api/quiz -H 'Content-Type: application/json' \
+  -d '{"topic": "Machine Learning", "explanation": "Machine learning lets computers learn patterns from examples…"}'
+```
+
+`explanation` is the text to quiz on (20–12,000 characters). Returns about 5 questions:
+
+```json
+{
+  "topic": "Machine Learning",
+  "questions": [
+    {
+      "question": "What happens when a machine learns from us?",
+      "options": ["It stays the same", "It gets dumber", "It breaks", "It gets smarter"],
+      "correctIndex": 3,
+      "rationale": "The explanation says machines get smarter as they learn."
+    }
+  ],
+  "model": "llama3.1"
+}
+```
+
+### `GET /api/health`
+
+```json
+{"status": "ok", "ollama_reachable": true, "model": "llama3.1", "model_available": true, "detail": null}
+```
+
+### Documents
+
+| Method & path | What it does | Success |
+|---|---|---|
+| `POST /api/documents/upload` | multipart `file` (PDF). Validates, then processes in the background | **202** + document (`status: processing`) |
+| `GET /api/documents` | All documents, newest first | 200 |
+| `GET /api/documents/{id}` | One document; poll it until `status` is `ready` or `failed` | 200 |
+| `POST /api/documents/{id}/ask` | `{"question": "...", "retrievalMode"?: "..."}` → grounded answer with sources | 200 |
+| `POST /api/documents/{id}/search` | `{"question": "...", "modes"?: [...], "topK"?: n}` → what each retrieval mode finds, with scores and latency (no LLM) | 200 |
+| `DELETE /api/documents/{id}` | Deletes the document and all its chunks | 204 |
+
+```bash
+curl -s -F "file=@notes.pdf;type=application/pdf" localhost:8000/api/documents/upload
+curl -s localhost:8000/api/documents/1                       # → "status": "ready", "chunkCount": 12
+curl -s localhost:8000/api/documents/1/ask -H 'Content-Type: application/json' \
+  -d '{"question": "Why do some germs survive the medicine meant to kill them?"}'
+```
+
+```json
+{
+  "question": "Why do some germs survive the medicine meant to kill them?",
+  "answer": "A few bacteria may carry random mutations that let them survive a drug.",
+  "supported": true,
+  "generalKnowledge": null,
+  "documentId": 6,
+  "documentName": "science-guide.pdf",
+  "pages": [9],
+  "sources": [
+    {"sourceNumber": 1, "chunkId": 9, "chunkIndex": 8, "pageNumber": 9,
+     "excerpt": "Antibiotic resistance. Antibiotics kill bacteria…", "similarity": 0.4638, "cited": true,
+     "scores": {"dense": 0.4638, "bm25": 4.5734, "fusion": 0.0328, "rerank": 1.282}},
+    {"sourceNumber": 2, "pageNumber": 2, "excerpt": "Vaccines and the immune system…", "similarity": 0.3983,
+     "cited": false, "scores": {"dense": 0.3983, "bm25": 2.0658, "fusion": 0.0323, "rerank": -4.1091}, "…": "…"}
+  ],
+  "model": "llama3.1",
+  "retrieval": {"mode": "hybrid_with_reranking", "requestedMode": "hybrid_with_reranking",
+                "fallback": null, "retrieved": 4, "relevant": 2, "droppedDuplicates": 0,
+                "droppedForBudget": 0, "timingsMs": {"embed": 6.26, "search": 16.52, "rerank": 73.28, "total": 96.11}}
+}
+```
+(A real response, shortened. Two of the four retrieved passages passed the reranker threshold and were
+sent to the model.)
+
+Each passage's `scores` are on that method's own scale (cosine, BM25, RRF, cross-encoder logit) and
+must not be compared with each other. In the app, the **Retrieval lab** (below the question box,
+closed by default) lets you pick a mode and compare all four side by side.
+
+When nothing in the document is relevant, the answer is *"The document does not provide enough
+information to answer this question."* with `supported: false` (and no LLM call is made).
+
+### Error handling
+
+Every error has the same body, `{"error": {"code": "...", "message": "..."}}`, and the UI shows
+`message`.
+
+| Status | `code` | When |
+|---|---|---|
+| 422 | `invalid_request` | Empty / too long topic, unsupported style, missing fields |
+| 503 | `llm_unavailable` | Ollama isn't running |
+| 503 | `model_not_found` | The configured model isn't pulled (message includes the `ollama pull` command) |
+| 504 | `llm_timeout` | The model didn't answer within the timeout |
+| 502 | `llm_bad_response` | The model's output stayed malformed or incomplete after retrying |
+| 500 | `internal_error` | A bug in the backend (details are logged, not returned) |
+| 413 | `file_too_large` | Upload over `EXPLAINIFY_MAX_UPLOAD_MB` |
+| 415 | `unsupported_file_type` | Not a PDF (by name, type or the file's first bytes) |
+| 422 | `invalid_pdf` | Corrupted, password-protected, empty, or too many pages |
+| 404 | `document_not_found` | Unknown or deleted document |
+| 409 | `document_not_ready` | Asking a document that is still processing or failed |
+| 503 | `database_unavailable` | PostgreSQL isn't running (`docker compose up -d`) |
+| 503 | `embedding_unavailable` | The embedding model couldn't be loaded / downloaded |
+| — | (`retrieval.fallback`) | The reranker couldn't be loaded: the answer still comes, using hybrid order |
+
+Scanned (image-only) PDFs are accepted but end with `status: "failed"` and a message saying no text was
+found and OCR isn't supported yet. They are never silently treated as processed.
+
+In the browser, `HttpExplanationApi.toUserError()` also covers the cases where no response arrives at
+all (backend not running). The results page shows a **Try again** button; the quiz card has its own.
+
+## Tests
+
+```bash
+cd backend && source .venv/bin/activate
+pytest                 # 205 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
+pytest -m live         # 4 slow tests against your real Ollama + model (skip if it isn't running)
+
+# Experiments and evaluation (learning; not part of the app)
+python experiments/01_embeddings_basics.py   # embeddings + cosine similarity by hand
+python -m experiments.02_chunking            # chunk size / overlap vs retrieval quality
+python -m experiments.03_bm25_basics         # TF, IDF, saturation, length normalisation, by hand
+python -m experiments.04_rrf_and_reranking   # RRF worked example, bi- vs cross-encoder, rerank cost
+python -m evaluation.retrieval_eval          # all retrieval modes: P@K, R@K, MRR, nDCG, latency
+python -m evaluation.retrieval_eval --chunk-size 400 --overlap 60 --rerank-candidates 10 --verbose
+python -m evaluation.near_miss_eval 6         # does the LLM refuse unanswerable near-miss questions? (needs Ollama)
+
+cd frontend
+npm test -- --watch=false   # 50 Vitest tests
+npm run build               # production build into frontend/dist/
+```
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| "Can't reach the Explainify backend" | Start the backend: `uvicorn app.main:app --reload --port 8000` in `backend/` |
+| "Can't reach Ollama" | Run `ollama serve` (or open the Ollama app); check `curl localhost:11434/api/tags` |
+| "The model 'x' isn't installed" | `ollama pull x`, or set `EXPLAINIFY_MODEL` to a model from `ollama list` |
+| "took longer than 120 seconds" | The first request loads the model into memory: retry. Otherwise raise `EXPLAINIFY_LLM_TIMEOUT_SECONDS` or use a smaller model |
+| "incomplete or in the wrong format" | Retry; small models occasionally fail. A larger model is more reliable |
+| Requests 404 at `localhost:4200/api/...` | Restart `npm start` so the dev server loads `proxy.conf.json` |
+| `python3 -m venv` gives Python 3.9 | Use `python3.12 -m venv .venv` (`brew install python@3.12`) |
+| "Can't reach the document database" | `docker compose up -d` (start Docker Desktop first) |
+| Upload ends as "failed: no extractable text" | It's a scanned PDF; OCR isn't implemented. Use a PDF with selectable text |
+| "The embedding model couldn't be loaded" | The first run needs internet to download it (~90 MB); later runs are offline |
+| "database stores vector(384) … model makes vector(768)" | You changed `EXPLAINIFY_EMBEDDING_MODEL`. Switch back, or `docker compose down -v` and re-upload |
+| Answers say "not enough information" for things you know are there | Open the Retrieval lab and click *Compare retrieval methods*: if no method finds the passage, rephrase; if one does, try that mode. Thresholds: `EXPLAINIFY_MIN_RERANK_SCORE`, `_MIN_SIMILARITY` |
+| "Retrieved with Hybrid" although reranking was requested | The cross-encoder couldn't load (first run offline?). See the backend log; it downloads ~90 MB once |
+| Slow on a laptop | Expected: ~20–30 s per explanation for an 8B model on an M-series Mac. Try `llama3.2:3b` |
+
+## Offline demo mode
+
+The Phase 1 sample data still exists. To use it without a backend, change the `ExplanationApi`
+provider in `frontend/src/app/app.config.ts` back to `SampleExplanationApi` (the line is in a comment
+there).
+
+## Roadmap
+
+1. ✅ **Frontend MVP**
+2. ✅ **Local backend**: FastAPI + Ollama, structured JSON output, validation, timeouts
+3. ✅ **Embeddings + RAG**: PDF ingestion, chunking, Sentence Transformers, PostgreSQL + pgvector
+4. ✅ **Advanced retrieval**: BM25, hybrid search, RRF, cross-encoder reranking, retrieval evaluation. *This phase*
+5. LangGraph workflows + MCP
+6. Evaluation & observability: RAGAS, a custom eval set, tracing
+7. Fine-tuning experiments: LoRA/QLoRA
+
+## Zero-cost policy
+
+Only free, open-source, locally run tools. No paid APIs, subscriptions or cloud infrastructure.

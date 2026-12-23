@@ -1,0 +1,25 @@
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+
+# Frontend (Angular)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+frontend/coverage/
+
+# Backend (Python) — used from Phase 2
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Local data — never commit uploaded documents or model weights
+backend/data/
+*.gguf
+
+# Tooling created by a VS Code extension, not part of Explainify
+.github/modernize/

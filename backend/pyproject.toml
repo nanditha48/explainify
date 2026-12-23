@@ -1,0 +1,12 @@
+[project]
+name = "explainify-backend"
+version = "0.2.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Live tests call the real Ollama model and take a while: run them with `pytest -m live`.
+addopts = "-m 'not live'"
+markers = ["live: needs a running Ollama with the configured model (slow)"]
+filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`", "ignore:builtin type swig"]

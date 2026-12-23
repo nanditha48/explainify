@@ -1,0 +1,28 @@
+import { provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+
+import { routes } from './app.routes';
+import { ExplanationApi } from './services/explanation-api';
+import { HttpExplanationApi } from './services/http-explanation-api';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(
+      routes,
+      // Query params like ?topic=…&style=… are bound straight to component `input()`s.
+      withComponentInputBinding(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+    ),
+
+    // HttpClient on its default XHR backend. (withFetch() would use fetch(), which can't report
+    // upload progress, and the PDF upload shows a progress bar.)
+    provideHttpClient(),
+
+    // THE swap point: every component asks for ExplanationApi and gets the backend-backed one.
+    // For an offline demo with Phase 1 sample data, use instead:
+    //   { provide: ExplanationApi, useFactory: () => new SampleExplanationApi() }
+    { provide: ExplanationApi, useClass: HttpExplanationApi },
+  ],
+};

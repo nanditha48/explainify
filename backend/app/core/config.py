@@ -1,0 +1,109 @@
+"""
+Application settings, read from environment variables (or a local `.env` file).
+
+Every variable is prefixed with EXPLAINIFY_ so it can't collide with Ollama's own variables
+(Ollama itself reads OLLAMA_HOST, OLLAMA_MODELS, ...). See `.env.example` for the full list.
+
+Nothing here is ever sent to the browser: the Angular app only knows the path `/api/...`.
+"""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.services.retrieval.types import RetrievalMode
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="EXPLAINIFY_", env_file=".env", extra="ignore")
+
+    # --- Ollama -------------------------------------------------------------------------------
+    ollama_url: str = "http://localhost:11434"
+    # Any model you have pulled with `ollama pull <name>`. Nothing in the code assumes a family.
+    model: str = "llama3.1"
+    # Generation on a laptop is slow: allow time for loading the model into memory + writing JSON.
+    llm_timeout_seconds: float = 120.0
+    # Extra attempts when the model returns JSON that fails validation (0 = no retry).
+    llm_max_retries: int = 1
+    # Context window to request. Our prompts are short, so a modest window saves memory.
+    llm_num_ctx: int = 4096
+    # Upper bound on generated tokens, so a rambling model can't run forever.
+    llm_max_tokens: int = 2048
+
+    # --- Documents & RAG (Phase 3) -------------------------------------------------------------
+    # PostgreSQL with pgvector (see docker-compose.yml). Local-only development credentials.
+    database_url: str = "postgresql://explainify:explainify@localhost:5433/explainify"
+    # Folder where uploads wait until they are processed; each file is deleted afterwards.
+    upload_dir: str = "data/uploads"
+    max_upload_mb: int = 20
+    max_pdf_pages: int = 500
+
+    # The SAME model must embed both document chunks and questions, or their vectors live in
+    # different "spaces" and similarity is meaningless. Changing it means re-uploading documents.
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dimension: int = 384  # must match the model; checked when the model loads
+    embedding_batch_size: int = 32
+    embedding_device: str = "cpu"  # "mps" uses the Apple GPU; cpu is plenty for a 22M-param model
+    embedding_warmup: bool = True  # load the model at startup (in the background)
+
+    # Chunking, in characters. MiniLM reads at most 256 tokens (~1,100 characters of English) and
+    # silently ignores the rest, so chunks must stay below that.
+    chunk_size: int = 800
+    chunk_overlap: int = 120
+
+    # Retrieval: how many chunks to give the LLM, and the cosine similarity below which a chunk is
+    # considered unrelated to the question.
+    top_k: int = 4
+    min_similarity: float = 0.25
+
+    # --- Advanced retrieval (Phase 4) ---------------------------------------------------------
+    # dense | bm25 | hybrid | hybrid_with_reranking. A request may override it (retrievalMode).
+    retrieval_mode: RetrievalMode = RetrievalMode.HYBRID_WITH_RERANKING
+    # Hybrid: how many candidates each method (BM25, dense) nominates before fusion.
+    candidates_per_method: int = 20
+    # rrf (rank-based, the default) or normalised (min-max scaled scores, for comparison).
+    fusion: Literal["rrf", "normalised"] = "rrf"
+    rrf_k: float = 60.0
+    dense_weight: float = 1.0
+    bm25_weight: float = 1.0
+    # BM25 parameters (Lucene / Elasticsearch defaults): k1 = term-frequency saturation,
+    # b = length normalisation strength.
+    bm25_k1: float = 1.2
+    bm25_b: float = 0.75
+    bm25_cache_documents: int = 32  # per-document BM25 indexes kept in memory
+    # Relevance thresholds, one per signal, each on its own scale (tuned with
+    # `python -m evaluation.retrieval_eval`, see docs/phase4-retrieval.md).
+    min_bm25_score: float = 3.0
+    min_rerank_score: float = -10.0
+    # Cross-encoder reranking: how many fused candidates it re-scores (cost grows linearly).
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 20
+    reranker_batch_size: int = 16
+    reranker_device: str = "cpu"
+    reranker_warmup: bool = True
+    # Upper bound on source text sent to the LLM, in characters (≈ 4 characters per token, and
+    # datamarking adds a little). Keeps prompt + answer inside llm_num_ctx.
+    context_max_chars: int = 4000
+    # Two passages whose word sets overlap at least this much (Jaccard) count as duplicates.
+    context_duplicate_threshold: float = 0.8
+
+    # --- HTTP ---------------------------------------------------------------------------------
+    # Only needed if the frontend is served from another origin. In development the Angular
+    # dev server proxies /api, so the browser never makes a cross-origin request.
+    cors_origins: list[str] = ["http://localhost:4200"]
+
+    @model_validator(mode="after")
+    def _check_chunking(self) -> "Settings":
+        if not 0 <= self.chunk_overlap < self.chunk_size:
+            raise ValueError("chunk_overlap must be at least 0 and smaller than chunk_size")
+        if not 1 <= self.top_k <= min(self.candidates_per_method, self.rerank_candidates):
+            raise ValueError("top_k must be between 1 and candidates_per_method / rerank_candidates")
+        return self
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """One Settings instance per process. Tests override this with FastAPI's dependency_overrides."""
+    return Settings()

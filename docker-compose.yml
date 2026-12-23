@@ -1,0 +1,27 @@
+# Local PostgreSQL 16 with the pgvector extension, for Explainify's document search (Phase 3).
+#
+#   docker compose up -d        start (data persists in the named volume)
+#   docker compose down         stop  (add -v to also delete all stored documents)
+#
+# Port 5433 on the host, so it never clashes with a PostgreSQL you may already run on 5432.
+# The credentials are for local development only.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: explainify-db
+    environment:
+      POSTGRES_USER: explainify
+      POSTGRES_PASSWORD: explainify
+      POSTGRES_DB: explainify
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - explainify-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U explainify -d explainify"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  explainify-pgdata:

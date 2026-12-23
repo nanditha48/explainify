@@ -1,0 +1,19 @@
+# Runtime dependencies (all free and open source). Install: pip install -r requirements.txt
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+httpx==0.29.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# Phase 3: documents, embeddings and vector search
+python-multipart==0.0.37        # multipart/form-data parsing for file uploads
+pymupdf==2.3                    # PDF text extraction
+sentence-transformers==6.3.0    # local embedding models (pulls in PyTorch)
+numpy==2.5.5
+psycopg[binary,pool]==3.3.10    # PostgreSQL driver + connection pool
+psycopg-pool==3.3.4
+pgvector==0.5.1                 # numpy <-> pgvector `vector` type adapter for psycopg
+
+# Phase 4: advanced retrieval (the cross-encoder reranker runs on sentence-transformers above)
+rank-bm25==0.2.2                # BM25 scoring (Okapi BM25; we subclass it for Lucene-style IDF)
+snowballstemmer==3.2.1          # English stemming for BM25 ("vaccines" → "vaccin"), pure Python

@@ -1,0 +1,59 @@
+<div class="quiz">
+  <div class="quiz-header">
+    <p class="progress" aria-live="polite">
+      {{ answeredCount() }} of {{ questions().length }} answered
+    </p>
+    @if (answeredCount() > 0) {
+      <button type="button" class="btn btn-ghost" (click)="reset()">Try again</button>
+    }
+  </div>
+
+  <ol class="questions">
+    @for (q of questions(); track $index; let qi = $index) {
+      <li class="question">
+        <fieldset>
+          <legend class="question-text">{{ q.question }}</legend>
+          <div class="options">
+            @for (option of q.options; track $index; let oi = $index) {
+              @let state = optionState(q, qi, oi);
+              <button
+                type="button"
+                class="option"
+                [class]="state"
+                [disabled]="answers()[qi] !== null"
+                [attr.aria-pressed]="answers()[qi] === oi"
+                (click)="choose(qi, oi)"
+              >
+                <span class="letter" aria-hidden="true">{{ letters[oi] }}</span>
+                <span class="option-text">{{ option }}</span>
+                @if (state === 'correct') {
+                  <span class="visually-hidden">(correct answer)</span>
+                } @else if (state === 'wrong') {
+                  <span class="visually-hidden">(your answer, incorrect)</span>
+                }
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        @if (answers()[qi] !== null) {
+          <p class="feedback" [class.right]="answers()[qi] === q.correctIndex" role="status">
+            <strong>{{ answers()[qi] === q.correctIndex ? 'Correct!' : 'Not quite.' }}</strong>
+            {{ q.rationale }}
+          </p>
+        }
+      </li>
+    }
+  </ol>
+
+  @if (finished()) {
+    <div class="result" role="status">
+      You scored <strong>{{ score() }} / {{ questions().length }}</strong>
+      @if (score() === questions().length) {
+        — perfect! 🎉
+      } @else {
+        — review the rationales above and try again.
+      }
+    </div>
+  }
+</div>
