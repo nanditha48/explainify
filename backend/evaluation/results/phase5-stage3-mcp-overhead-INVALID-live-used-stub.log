@@ -1,0 +1,416 @@
+INFO httpx: HTTP Request: GET http://127.0.0.1:56309/api/tags "HTTP/1.0 200 OK"
+INFO explainify: Ollama is reachable and model 'stub-model' is available.
+INFO app.db.database: Database ready.
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 22524.16it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO app.services.embedding_service: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO app.services.document_service: Document 1 ready: 12/12 pages with text, 12 chunks.
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO app.services.document_service: Document 2 ready: 6/6 pages with text, 11 chunks.
+{
+  "protocol": {
+    "explain_topic": {
+      "direct": {
+        "n": 50,
+        "p50": 1.01,
+        "p95": 2.36
+      },
+      "in_memory": {
+        "n": 50,
+        "p50": 1.11,
+        "p95": 1.36
+      },
+      "stdio": {
+        "n": 50,
+        "p50": 1.55,
+        "p95": 1.8
+      },
+      "stdio_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 1.0
+      },
+      "http": {
+        "n": 50,
+        "p50": 1.82,
+        "p95": 2.24
+      },
+      "http_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 1.0
+      },
+      "overhead_p50_ms": {
+        "in_memory": 0.1,
+        "stdio": 0.54,
+        "http": 0.81
+      }
+    },
+    "generate_quiz": {
+      "direct": {
+        "n": 50,
+        "p50": 0.92,
+        "p95": 1.24
+      },
+      "in_memory": {
+        "n": 50,
+        "p50": 1.26,
+        "p95": 1.39
+      },
+      "stdio": {
+        "n": 50,
+        "p50": 1.72,
+        "p95": 1.86
+      },
+      "stdio_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 1.0
+      },
+      "http": {
+        "n": 50,
+        "p50": 1.95,
+        "p95": 2.1
+      },
+      "http_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 1.0
+      },
+      "overhead_p50_ms": {
+        "in_memory": 0.34,
+        "stdio": 0.8,
+        "http": 1.03
+      }
+    }
+  },
+  "live": {
+    "rows": [
+      {
+        "tool": "explain_topic",
+        "args": {
+          "topic": "Photosynthesis",
+          "style": "simple"
+        },
+        "client_ms": 22.1,
+        "is_error": false,
+        "error": null,
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 5.0,
+        "protocol_ms": 17.1
+      },
+      {
+        "tool": "explain_topic",
+        "args": {
+          "topic": "Black holes",
+          "style": "eli5"
+        },
+        "client_ms": 6.6,
+        "is_error": false,
+        "error": null,
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 3.0,
+        "protocol_ms": 3.6
+      },
+      {
+        "tool": "generate_quiz",
+        "args": {
+          "topic": "Photosynthesis",
+          "number_of_questions": 3,
+          "difficulty": "easy"
+        },
+        "client_ms": 9.5,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 7.0,
+        "protocol_ms": 2.5
+      },
+      {
+        "tool": "generate_quiz",
+        "args": {
+          "topic": "Black holes",
+          "explanation": "It lets computers learn patterns from examples instead of hand-written rules."
+        },
+        "client_ms": 9.4,
+        "is_error": false,
+        "error": null,
+        "status": null,
+        "reason": null,
+        "questions": 5,
+        "server_ms": 2.0,
+        "protocol_ms": 7.4
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How do plants turn sunshine into something they can eat?",
+          "document_id": 1
+        },
+        "client_ms": 5839.3,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 5838.0,
+        "protocol_ms": 1.3
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Where does the air we breathe originally come from?",
+          "document_id": 1
+        },
+        "client_ms": 89.1,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 87.0,
+        "protocol_ms": 2.1
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How does an injection prepare my body for an illness I've never had?",
+          "document_id": 1
+        },
+        "client_ms": 81.1,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 80.0,
+        "protocol_ms": 1.1
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Why do my savings grow faster the longer I leave them alone?",
+          "document_id": 1
+        },
+        "client_ms": 75.4,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 74.0,
+        "protocol_ms": 1.4
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How long until my money doubles?",
+          "document_id": 1
+        },
+        "client_ms": 72.0,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 71.0,
+        "protocol_ms": 1.0
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "What happens to light that gets too close to a collapsed star?",
+          "document_id": 1
+        },
+        "client_ms": 86.6,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 85.0,
+        "protocol_ms": 1.6
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How can scientists find something that gives off no light?",
+          "document_id": 1
+        },
+        "client_ms": 86.2,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 85.0,
+        "protocol_ms": 1.2
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Why does the ground suddenly shake in some regions?",
+          "document_id": 1
+        },
+        "client_ms": 80.7,
+        "is_error": true,
+        "error": {
+          "code": "llm_bad_response",
+          "message": "The model's answer was incomplete or in the wrong format. Please try again."
+        },
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 80.0,
+        "protocol_ms": 0.7
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Who won the 2018 football World Cup?",
+          "document_id": 1
+        },
+        "client_ms": 95.4,
+        "is_error": false,
+        "error": null,
+        "status": "abstained",
+        "reason": "no_relevant_passages",
+        "questions": null,
+        "server_ms": 74.0,
+        "protocol_ms": 21.4
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "What is the capital city of Australia?",
+          "document_id": 1
+        },
+        "client_ms": 73.3,
+        "is_error": false,
+        "error": null,
+        "status": "abstained",
+        "reason": "no_relevant_passages",
+        "questions": null,
+        "server_ms": 72.0,
+        "protocol_ms": 1.3
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How do I bake sourdough bread?",
+          "document_id": 1
+        },
+        "client_ms": 75.9,
+        "is_error": false,
+        "error": null,
+        "status": "abstained",
+        "reason": "no_relevant_passages",
+        "questions": null,
+        "server_ms": 74.0,
+        "protocol_ms": 1.9
+      }
+    ],
+    "by_tool": {
+      "explain_topic": {
+        "client_ms": {
+          "n": 2,
+          "p50": 14.35,
+          "p95": 22.1
+        },
+        "server_ms": {
+          "n": 2,
+          "p50": 4.0,
+          "p95": 5.0
+        },
+        "protocol_ms": {
+          "n": 2,
+          "p50": 10.35,
+          "p95": 17.1
+        },
+        "errors": 0,
+        "timeouts": 0
+      },
+      "generate_quiz": {
+        "client_ms": {
+          "n": 2,
+          "p50": 9.45,
+          "p95": 9.5
+        },
+        "server_ms": {
+          "n": 2,
+          "p50": 4.5,
+          "p95": 7.0
+        },
+        "protocol_ms": {
+          "n": 2,
+          "p50": 4.95,
+          "p95": 7.4
+        },
+        "errors": 1,
+        "timeouts": 0
+      },
+      "ask_document": {
+        "client_ms": {
+          "n": 11,
+          "p50": 81.1,
+          "p95": 5839.3
+        },
+        "server_ms": {
+          "n": 11,
+          "p50": 80.0,
+          "p95": 5838.0
+        },
+        "protocol_ms": {
+          "n": 11,
+          "p50": 1.3,
+          "p95": 21.4
+        },
+        "errors": 8,
+        "timeouts": 0
+      }
+    },
+    "rss_mb": {
+      "after_start": 170,
+      "models_loaded": 170,
+      "after_calls": 723
+    },
+    "llm_log_lines": 22
+  }
+}

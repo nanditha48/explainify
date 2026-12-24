@@ -1,0 +1,408 @@
+INFO httpx: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO explainify: Ollama is reachable and model 'llama3.1' is available.
+INFO app.db.database: Database ready.
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14059.73it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/resolve/a150876415327c80daeff35ca6f68f5ed8cf5c24/modules.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/nli-deberta-v3-xsmall, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 21760.61it/s]
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 17076.46it/s]
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+INFO app.services.embedding_service: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO app.services.document_service: Document 1 ready: 12/12 pages with text, 12 chunks.
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO app.services.document_service: Document 2 ready: 6/6 pages with text, 11 chunks.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Verification cross-encoder/nli-deberta-v3-xsmall loaded.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Reranking cross-encoder/ms-marco-MiniLM-L-6-v2 loaded.
+{
+  "protocol": {
+    "explain_topic": {
+      "direct": {
+        "n": 50,
+        "p50": 0.88,
+        "p95": 1.06
+      },
+      "in_memory": {
+        "n": 50,
+        "p50": 1.14,
+        "p95": 1.4
+      },
+      "stdio": {
+        "n": 50,
+        "p50": 1.65,
+        "p95": 2.29
+      },
+      "stdio_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 2.0
+      },
+      "http": {
+        "n": 50,
+        "p50": 1.9,
+        "p95": 2.25
+      },
+      "http_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 1.0
+      },
+      "overhead_p50_ms": {
+        "in_memory": 0.26,
+        "stdio": 0.77,
+        "http": 1.02
+      }
+    },
+    "generate_quiz": {
+      "direct": {
+        "n": 50,
+        "p50": 0.89,
+        "p95": 1.01
+      },
+      "in_memory": {
+        "n": 50,
+        "p50": 1.31,
+        "p95": 1.41
+      },
+      "stdio": {
+        "n": 50,
+        "p50": 1.71,
+        "p95": 1.84
+      },
+      "stdio_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 1.0
+      },
+      "http": {
+        "n": 50,
+        "p50": 1.97,
+        "p95": 2.2
+      },
+      "http_server_tool_ms": {
+        "n": 51,
+        "p50": 1.0,
+        "p95": 1.0
+      },
+      "overhead_p50_ms": {
+        "in_memory": 0.42,
+        "stdio": 0.82,
+        "http": 1.08
+      }
+    }
+  },
+  "live": {
+    "rows": [
+      {
+        "tool": "explain_topic",
+        "args": {
+          "topic": "Photosynthesis",
+          "style": "simple"
+        },
+        "client_ms": 34699.0,
+        "is_error": false,
+        "error": null,
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 34666.0,
+        "protocol_ms": 33.0
+      },
+      {
+        "tool": "explain_topic",
+        "args": {
+          "topic": "Black holes",
+          "style": "eli5"
+        },
+        "client_ms": 20789.9,
+        "is_error": false,
+        "error": null,
+        "status": null,
+        "reason": null,
+        "questions": null,
+        "server_ms": 20767.0,
+        "protocol_ms": 22.9
+      },
+      {
+        "tool": "generate_quiz",
+        "args": {
+          "topic": "Photosynthesis",
+          "number_of_questions": 3,
+          "difficulty": "easy"
+        },
+        "client_ms": 79812.9,
+        "is_error": false,
+        "error": null,
+        "status": null,
+        "reason": null,
+        "questions": 3,
+        "server_ms": 79789.0,
+        "protocol_ms": 23.9
+      },
+      {
+        "tool": "generate_quiz",
+        "args": {
+          "topic": "Black holes",
+          "explanation": "It lets computers learn patterns from examples instead of hand-written rules."
+        },
+        "client_ms": 54689.4,
+        "is_error": false,
+        "error": null,
+        "status": null,
+        "reason": null,
+        "questions": 5,
+        "server_ms": 54670.0,
+        "protocol_ms": 19.4
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How do plants turn sunshine into something they can eat?",
+          "document_id": 1
+        },
+        "client_ms": 27364.7,
+        "is_error": false,
+        "error": null,
+        "status": "supported",
+        "reason": null,
+        "questions": null,
+        "server_ms": 27324.0,
+        "protocol_ms": 40.7
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Where does the air we breathe originally come from?",
+          "document_id": 1
+        },
+        "client_ms": 30571.6,
+        "is_error": false,
+        "error": null,
+        "status": "supported",
+        "reason": null,
+        "questions": null,
+        "server_ms": 30561.0,
+        "protocol_ms": 10.6
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How does an injection prepare my body for an illness I've never had?",
+          "document_id": 1
+        },
+        "client_ms": 16984.2,
+        "is_error": false,
+        "error": null,
+        "status": "supported",
+        "reason": null,
+        "questions": null,
+        "server_ms": 16952.0,
+        "protocol_ms": 32.2
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Why do my savings grow faster the longer I leave them alone?",
+          "document_id": 1
+        },
+        "client_ms": 24085.0,
+        "is_error": false,
+        "error": null,
+        "status": "supported",
+        "reason": null,
+        "questions": null,
+        "server_ms": 24060.0,
+        "protocol_ms": 25.0
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How long until my money doubles?",
+          "document_id": 1
+        },
+        "client_ms": 17828.6,
+        "is_error": false,
+        "error": null,
+        "status": "abstained",
+        "reason": "failed_verification",
+        "questions": null,
+        "server_ms": 17797.0,
+        "protocol_ms": 31.6
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "What happens to light that gets too close to a collapsed star?",
+          "document_id": 1
+        },
+        "client_ms": 14756.9,
+        "is_error": false,
+        "error": null,
+        "status": "supported",
+        "reason": null,
+        "questions": null,
+        "server_ms": 14728.0,
+        "protocol_ms": 28.9
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How can scientists find something that gives off no light?",
+          "document_id": 1
+        },
+        "client_ms": 23010.6,
+        "is_error": false,
+        "error": null,
+        "status": "supported",
+        "reason": null,
+        "questions": null,
+        "server_ms": 22994.0,
+        "protocol_ms": 16.6
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Why does the ground suddenly shake in some regions?",
+          "document_id": 1
+        },
+        "client_ms": 17964.4,
+        "is_error": false,
+        "error": null,
+        "status": "supported",
+        "reason": null,
+        "questions": null,
+        "server_ms": 17944.0,
+        "protocol_ms": 20.4
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "Who won the 2018 football World Cup?",
+          "document_id": 1
+        },
+        "client_ms": 110.9,
+        "is_error": false,
+        "error": null,
+        "status": "abstained",
+        "reason": "no_relevant_passages",
+        "questions": null,
+        "server_ms": 103.0,
+        "protocol_ms": 7.9
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "What is the capital city of Australia?",
+          "document_id": 1
+        },
+        "client_ms": 85.2,
+        "is_error": false,
+        "error": null,
+        "status": "abstained",
+        "reason": "no_relevant_passages",
+        "questions": null,
+        "server_ms": 82.0,
+        "protocol_ms": 3.2
+      },
+      {
+        "tool": "ask_document",
+        "args": {
+          "question": "How do I bake sourdough bread?",
+          "document_id": 1
+        },
+        "client_ms": 110.0,
+        "is_error": false,
+        "error": null,
+        "status": "abstained",
+        "reason": "no_relevant_passages",
+        "questions": null,
+        "server_ms": 108.0,
+        "protocol_ms": 2.0
+      }
+    ],
+    "by_tool": {
+      "explain_topic": {
+        "client_ms": {
+          "n": 2,
+          "p50": 27744.45,
+          "p95": 34699.0
+        },
+        "server_ms": {
+          "n": 2,
+          "p50": 27716.5,
+          "p95": 34666.0
+        },
+        "protocol_ms": {
+          "n": 2,
+          "p50": 27.95,
+          "p95": 33.0
+        },
+        "errors": 0,
+        "timeouts": 0
+      },
+      "generate_quiz": {
+        "client_ms": {
+          "n": 2,
+          "p50": 67251.15,
+          "p95": 79812.9
+        },
+        "server_ms": {
+          "n": 2,
+          "p50": 67229.5,
+          "p95": 79789.0
+        },
+        "protocol_ms": {
+          "n": 2,
+          "p50": 21.65,
+          "p95": 23.9
+        },
+        "errors": 0,
+        "timeouts": 0
+      },
+      "ask_document": {
+        "client_ms": {
+          "n": 11,
+          "p50": 17828.6,
+          "p95": 30571.6
+        },
+        "server_ms": {
+          "n": 11,
+          "p50": 17797.0,
+          "p95": 30561.0
+        },
+        "protocol_ms": {
+          "n": 11,
+          "p50": 20.4,
+          "p95": 40.7
+        },
+        "errors": 0,
+        "timeouts": 0
+      }
+    },
+    "rss_mb": {
+      "after_start": 172,
+      "models_loaded": 713,
+      "after_calls": 400
+    },
+    "llm_log_lines": 16
+  }
+}

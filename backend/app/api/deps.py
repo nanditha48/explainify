@@ -5,28 +5,17 @@ request (`Depends(...)`), and tests swap them out with `app.dependency_overrides
 
 from typing import Annotated
 
-import httpx
 from fastapi import Depends, Request
 
 from app.core.config import Settings, get_settings
 from app.db.documents_repo import DocumentsRepository
 from app.services.embedding_service import EmbeddingService
+from app.services.answering.verifier import AnswerVerifier
+from app.services.container import build_llm, build_verifier  # noqa: F401  (re-exported for tests)
 from app.services.llm_service import OllamaClient
-from app.services.answering.verifier import AnswerVerifier, NliModel
 from app.services.retrieval.bm25_retriever import BM25IndexCache
 from app.services.retrieval.reranker import CrossEncoderReranker
 from app.services.retrieval.retrieval_service import RetrievalService
-
-
-def build_llm(http: httpx.AsyncClient, settings: Settings) -> OllamaClient:
-    return OllamaClient(
-        http,
-        model=settings.model,
-        timeout_seconds=settings.llm_timeout_seconds,
-        num_ctx=settings.llm_num_ctx,
-        max_tokens=settings.llm_max_tokens,
-        max_retries=settings.llm_max_retries,
-    )
 
 
 def get_llm(request: Request, settings: Annotated[Settings, Depends(get_settings)]) -> OllamaClient:
@@ -83,19 +72,8 @@ BM25Cache = Annotated[BM25IndexCache, Depends(get_bm25_cache)]
 
 
 # --- Phase 5: answer verification -------------------------------------------------------------
-# The NLI model is loaded once (main.py); the verifier around it holds only the calibrated settings.
-
-
-def build_verifier(nli: NliModel, settings: Settings) -> AnswerVerifier | None:
-    if not settings.verification_enabled:
-        return None
-    return AnswerVerifier(
-        nli,
-        entailment_threshold=settings.verify_entailment_threshold,
-        contradiction_threshold=settings.verify_contradiction_threshold,
-        premise_window=settings.verifier_premise_window,
-        title_prefix=settings.verifier_title_prefix,
-    )
+# The NLI model is loaded once (services/container.py); the verifier around it holds only the
+# calibrated settings. build_llm and build_verifier live in container.py, shared with the MCP server.
 
 
 def get_verifier(request: Request, settings: AppSettings) -> AnswerVerifier | None:

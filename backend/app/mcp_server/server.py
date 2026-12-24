@@ -1,0 +1,264 @@
+"""
+Explainify as an MCP server: the same explanations, quizzes and document answers the web app
+gets, offered as tools to any MCP client (an IDE assistant, Claude Desktop, the MCP Inspector).
+
+    python -m app.mcp_server                        stdio (the client starts this process)
+    python -m app.mcp_server --transport streamable-http   http://127.0.0.1:8765/mcp
+
+It is a separate process from the FastAPI app, with its own copy of the shared services
+(container.py): no HTTP request lifecycle, no dependency injection, and nothing here that the REST
+API depends on. The tools call the same services (tools.py), so the two interfaces cannot drift.
+
+Every tool returns structured content that matches its declared output schema, or an error result
+(isError) whose structured content is {"error": {"code": ..., "message": ...}}, the same shape
+and codes the REST API uses. Messages are the user-facing ones: no tracebacks, settings or paths.
+Logs go to stderr (stdout carries the protocol over stdio) and hold tool names, outcomes and
+timings, never the arguments: question text, topics and documents stay out of the log.
+"""
+
+import argparse
+import asyncio
+import json
+import logging
+import sys
+import time
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
+from typing import Annotated, Literal, TypeVar
+
+from mcp.server import MCPServer
+from mcp.server.mcpserver import Context
+from mcp.types import CallToolResult, TextContent, ToolAnnotations
+from pydantic import BaseModel, Field, ValidationError
+
+from app.core.config import get_settings
+from app.core.errors import AppError, validation_message
+from app.mcp_server import tools
+from app.schemas.documents import QUESTION_MAX_LENGTH, QUESTION_MIN_LENGTH
+from app.schemas.explanation import TOPIC_MAX_LENGTH, TOPIC_MIN_LENGTH, Explanation
+from app.schemas.quiz import EXPLANATION_MAX_LENGTH, QUIZ_MAX_QUESTIONS, QUIZ_MIN_QUESTIONS
+from app.services.answering.common import question_fingerprint
+from app.services.container import AppServices, app_services
+
+logger = logging.getLogger("app.mcp")
+
+SERVER_VERSION = "0.5.0"
+ServicesFactory = Callable[[], AbstractAsyncContextManager[AppServices]]
+Result = TypeVar("Result", bound=BaseModel)
+
+INSTRUCTIONS = """\
+Explainify runs entirely on this machine with a local model (Ollama), so each call takes seconds \
+to a few minutes. explain_topic explains a topic in a chosen style. generate_quiz writes a \
+multiple-choice quiz (it explains the topic first unless you pass the text to test). ask_document \
+answers a question from an uploaded PDF, with numbered sources and page numbers; it checks the \
+answer against those sources and says it doesn't know rather than guess. Uploading documents is \
+done in the Explainify web app."""
+
+# Annotations are hints to the client, not guarantees: none of these tools changes anything, and
+# none reaches beyond this machine (Ollama and the database are local).
+_READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
+
+Topic = Annotated[str, Field(
+    min_length=TOPIC_MIN_LENGTH, max_length=TOPIC_MAX_LENGTH,
+    description=f"What to explain, {TOPIC_MIN_LENGTH}-{TOPIC_MAX_LENGTH} characters, e.g. 'photosynthesis'.",
+)]
+
+
+def build_server(services: ServicesFactory | None = None) -> MCPServer:
+    """`services` builds what the tools use; by default the real ones, from the environment.
+    Tests pass their own (fake LLM, test database)."""
+
+    @asynccontextmanager
+    async def lifespan(_: MCPServer) -> AsyncIterator[AppServices]:
+        factory = services or (lambda: app_services(get_settings()))
+        async with factory() as built:
+            logger.info(
+                "MCP server ready: model=%s orchestrator=%s timeout=%ss",
+                built.settings.model, built.settings.answer_orchestrator, built.settings.mcp_tool_timeout_seconds,
+            )
+            yield built
+
+    mcp = MCPServer(
+        name="explainify",
+        title="Explainify",
+        description="Explanations, quizzes and document Q&A with a local LLM.",
+        instructions=INSTRUCTIONS,
+        version=SERVER_VERSION,
+        lifespan=lifespan,
+        log_level=None,  # main() configures logging (to stderr)
+    )
+
+    @mcp.tool(
+        name="explain_topic",
+        title="Explain a topic",
+        description=(
+            "Explain a topic in one of five styles, using the local model's general knowledge (not "
+            "the uploaded documents). Returns a title, a short summary, 2-6 paragraphs, an analogy, "
+            "an example, key takeaways and follow-up questions. Takes roughly 10-60 seconds."
+        ),
+        annotations=_READ_ONLY,
+    )
+    async def explain_topic(
+        topic: Topic,
+        ctx: Context,
+        style: Annotated[Literal[tools.STYLES], Field(  # type: ignore[valid-type]
+            description="simple (plain language), eli5 (for a five-year-old), bollywood (as a film "
+                        "story), gossip (as juicy gossip), technical (precise, for practitioners).",
+        )] = "simple",
+    ) -> Annotated[CallToolResult, Explanation]:
+        return await _run(ctx, "explain_topic", lambda s: tools.explain_topic(s, topic, style))
+
+    @mcp.tool(
+        name="generate_quiz",
+        title="Generate a quiz",
+        description=(
+            "Write a multiple-choice quiz (four options, one correct, with a one-line rationale). "
+            "Pass `explanation` to quiz on a specific text; otherwise the topic is explained first "
+            "(in the simple style, returned too) and the quiz tests that explanation, as in the web "
+            "app. `number_of_questions` (3-7, default 5) is enforced exactly. `difficulty` steers "
+            "the wording of the questions; it is an instruction to the model, not a measured "
+            "level. Options are shuffled, so the correct answer can be in any position. Takes "
+            "roughly 20-120 seconds."
+        ),
+        annotations=_READ_ONLY,
+    )
+    async def generate_quiz(
+        topic: Topic,
+        ctx: Context,
+        difficulty: Annotated[Literal[tools.DIFFICULTIES] | None, Field(  # type: ignore[valid-type]
+            description="easy (recall of main ideas), medium (understanding), hard (applying and "
+                        "connecting ideas). Omit for the web app's default questions.",
+        )] = None,
+        number_of_questions: Annotated[int | None, Field(
+            ge=QUIZ_MIN_QUESTIONS, le=QUIZ_MAX_QUESTIONS,
+            description=f"How many questions, {QUIZ_MIN_QUESTIONS}-{QUIZ_MAX_QUESTIONS}. Omit for 5.",
+        )] = None,
+        explanation: Annotated[str | None, Field(
+            min_length=20, max_length=EXPLANATION_MAX_LENGTH,
+            description="Optional study text the questions must be answerable from.",
+        )] = None,
+    ) -> Annotated[CallToolResult, tools.QuizResult]:
+        return await _run(ctx, "generate_quiz", lambda s: tools.generate_quiz(
+            s, topic, difficulty=difficulty, number_of_questions=number_of_questions, explanation=explanation,
+        ))
+
+    @mcp.tool(
+        name="ask_document",
+        title="Ask an uploaded document",
+        description=(
+            "Answer a question from one PDF uploaded to Explainify, using only that document. The "
+            "answer cites numbered sources ([1], [2]) with page numbers and excerpts. Each statement "
+            "is checked against the passages it cites by a separate local model: "
+            "answer.verification.status is supported, partial (unsupported statements removed), "
+            "unverified (the checker was unavailable) or abstained, with a reason such as "
+            "not_in_document or failed_verification; an abstained answer is not an error. Omit "
+            "document_id when only one document is ready. Takes roughly 5-90 seconds."
+        ),
+        annotations=_READ_ONLY,
+    )
+    async def ask_document(
+        question: Annotated[str, Field(
+            min_length=QUESTION_MIN_LENGTH, max_length=QUESTION_MAX_LENGTH,
+            description="One self-contained question about the document.",
+        )],
+        ctx: Context,
+        document_id: Annotated[int | None, Field(
+            ge=1, description="The document to ask. Required when more than one document is ready.",
+        )] = None,
+        diagnostics: Annotated[bool, Field(
+            description="Include the full trace (retrieval scores, claims, workflow steps, timings).",
+        )] = False,
+    ) -> Annotated[CallToolResult, tools.DocumentAnswer]:
+        return await _run(
+            ctx, "ask_document",
+            lambda s: tools.ask_document(s, question, document_id=document_id, diagnostics=diagnostics),
+            fingerprint=question_fingerprint(question),
+        )
+
+    return mcp
+
+
+async def _run(
+    ctx: Context,
+    tool: str,
+    call: Callable[[AppServices], Awaitable[Result]],
+    fingerprint: str | None = None,
+) -> CallToolResult:
+    """Run one tool call with the configured time limit, and turn its result or error into a tool
+    result. The only place errors are mapped, so every tool reports them the same way."""
+    services: AppServices = ctx.request_context.lifespan_context
+    limit = services.settings.mcp_tool_timeout_seconds
+    started = time.perf_counter()
+    outcome = "ok"
+    try:
+        async with asyncio.timeout(limit):
+            result = await call(services)
+        return _success(result)
+    except ValidationError as exc:
+        outcome = "invalid_request"
+        return _failure(outcome, validation_message(exc.errors()))
+    except AppError as exc:  # LLM, document, database and model errors: messages written for users
+        outcome = exc.code
+        return _failure(exc.code, exc.message)
+    except TimeoutError:
+        outcome = "tool_timeout"
+        return _failure(
+            outcome, f"Explainify didn't finish within {limit:g} seconds. Try again, or ask something simpler."
+        )
+    except Exception:
+        outcome = "internal_error"
+        logger.exception("MCP tool %s failed unexpectedly", tool)
+        return _failure(outcome, "Something went wrong in Explainify. Please try again.")
+    finally:
+        extra = f" question={fingerprint}" if fingerprint else ""
+        logger.info("MCP tool=%s outcome=%s ms=%.0f%s", tool, outcome, (time.perf_counter() - started) * 1000, extra)
+
+
+def _success(result: BaseModel) -> CallToolResult:
+    data = result.model_dump(mode="json", by_alias=True)
+    return CallToolResult(
+        content=[TextContent(type="text", text=json.dumps(data, ensure_ascii=False))],
+        structured_content=data,
+    )
+
+
+def _failure(code: str, message: str) -> CallToolResult:
+    error = {"error": {"code": code, "message": message}}
+    return CallToolResult(
+        content=[TextContent(type="text", text=f"{code}: {message}")],
+        structured_content=error,
+        is_error=True,
+    )
+
+
+# --- Running it -------------------------------------------------------------------------------
+
+
+def main(argv: list[str] | None = None) -> None:
+    settings = get_settings()
+    parser = argparse.ArgumentParser(prog="python -m app.mcp_server", description="Explainify MCP server")
+    parser.add_argument("--transport", choices=["stdio", "streamable-http"], default=settings.mcp_transport)
+    parser.add_argument("--host", default=settings.mcp_host, help="streamable-http only; loopback addresses only")
+    parser.add_argument("--port", type=int, default=settings.mcp_port, help="streamable-http only")
+    args = parser.parse_args(argv)
+
+    # stdout is the protocol channel over stdio: every log line, warning and progress bar must go
+    # to stderr. basicConfig's default stream is stderr; make it explicit.
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s", stream=sys.stderr)
+
+    server = build_server()
+    if args.transport == "stdio":
+        server.run("stdio")
+        return
+    if not _is_loopback(args.host):
+        parser.error("the HTTP transport has no authentication, so it only listens on this machine "
+                     f"({', '.join(LOCAL_HOSTS)})")
+    server.run("streamable-http", host=args.host, port=args.port)
+
+
+# The hosts the SDK turns DNS-rebinding protection on for (Host and Origin headers are checked).
+LOCAL_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
+def _is_loopback(host: str) -> bool:
+    return host in LOCAL_HOSTS

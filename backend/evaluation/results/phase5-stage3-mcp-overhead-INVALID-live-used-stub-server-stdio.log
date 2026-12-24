@@ -1,0 +1,310 @@
+INFO httpx: HTTP Request: GET http://127.0.0.1:56309/api/tags "HTTP/1.0 200 OK"
+INFO explainify: Ollama is reachable and model 'stub-model' is available.
+INFO app.db.database: Database ready.
+INFO app.mcp: MCP server ready: model=stub-model orchestrator=graph timeout=300.0s
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=1

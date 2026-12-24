@@ -8,9 +8,9 @@ This module is where they meet.
 import random
 
 from app.prompts.explanation_prompts import build_explanation_prompt
-from app.prompts.quiz_prompts import build_quiz_prompt
+from app.prompts.quiz_prompts import QUIZ_QUESTION_COUNT, build_quiz_prompt
 from app.schemas.explanation import ExplainRequest, Explanation, ExplanationDraft
-from app.schemas.quiz import Quiz, QuizDraft, QuizQuestion, QuizRequest
+from app.schemas.quiz import Quiz, QuizDraft, QuizQuestion, QuizRequest, quiz_draft_with
 from app.services.llm_service import OllamaClient
 
 
@@ -29,13 +29,24 @@ async def generate_explanation(llm: OllamaClient, request: ExplainRequest) -> Ex
 async def generate_quiz(
     llm: OllamaClient, request: QuizRequest, rng: random.Random | None = None
 ) -> Quiz:
-    prompt = build_quiz_prompt(request.topic, request.explanation)
-    draft = await llm.generate_structured(prompt, QuizDraft)
+    # With neither option set (the web app), this is the prompt and contract quizzes always had.
+    count = request.question_count or QUIZ_QUESTION_COUNT
+    prompt = build_quiz_prompt(request.topic, request.explanation, count, request.difficulty)
+    contract = quiz_draft_with(request.question_count) if request.question_count else QuizDraft
+    draft = await llm.generate_structured(prompt, contract)
     rng = rng or random.Random()
     return Quiz(
         topic=request.topic,
         model=llm.model,
         questions=[_shuffled(q.question, q.options, q.correct_index, q.rationale, rng) for q in draft.questions],
+    )
+
+
+def quiz_source_text(explanation: Explanation) -> str:
+    """The text a quiz is written from: the same text the web app sends (quizSourceText in
+    explanation-page.ts), so an MCP quiz tests what a learner would have read."""
+    return "\n\n".join(
+        [explanation.summary, *explanation.explanation, f"Key takeaways: {' '.join(explanation.key_takeaways)}"]
     )
 
 

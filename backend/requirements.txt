@@ -20,3 +20,6 @@ snowballstemmer==3.2.1          # English stemming for BM25 ("vaccines" → "vac
 
 # Phase 5, Stage 2: workflow orchestration (MIT; runs in-process, no server or account needed)
 langgraph==1.3.6
+
+# Phase 5, Stage 3: the MCP server (the official Python SDK, MIT; local stdio or loopback HTTP only)
+mcp==2.4.1

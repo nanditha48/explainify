@@ -85,6 +85,50 @@ def test_quiz_endpoint(make_client):
     assert "Machine learning finds patterns" in fake.chat_requests[0]["messages"][1]["content"]
 
 
+def test_quiz_default_request_is_unchanged_by_the_new_options(make_client):
+    """Stage 3 added optional difficulty and questionCount. Without them (the web app), the
+    prompt, the schema Ollama is constrained by and the response are what they were."""
+    from app.schemas.quiz import QuizDraft
+
+    fake = FakeOllama(chat_reply(VALID_QUIZ))
+    r = make_client(fake).post(
+        "/api/quiz", json={"topic": "ML", "explanation": "Machine learning finds patterns in data."}
+    )
+    sent = fake.chat_requests[0]
+    assert sent["messages"][1]["content"].endswith(
+        "Write 5 multiple-choice questions about this explanation as JSON:\n"
+        '{"questions": [{"question": "...", "options": ["...", "...", "...", "..."], '
+        '"correct_index": 0, "rationale": "..."}]}\n\n'
+        '- "correct_index" is the 0-based position of the correct option.\n'
+        '- "rationale" is one sentence explaining why the correct option is right.'
+    )
+    assert sent["format"] == QuizDraft.model_json_schema()
+    assert set(r.json()) == {"topic", "questions", "model"}
+
+
+def test_quiz_question_count_and_difficulty_over_rest(make_client):
+    three = {"questions": VALID_QUIZ["questions"][:3]}
+    fake = FakeOllama(chat_reply(three))
+    r = make_client(fake).post("/api/quiz", json={
+        "topic": "ML", "explanation": "Machine learning finds patterns in data.",
+        "questionCount": 3, "difficulty": "easy",
+    })
+    assert r.status_code == 200 and len(r.json()["questions"]) == 3
+    prompt = fake.chat_requests[0]["messages"][1]["content"]
+    assert "Write 3 multiple-choice questions" in prompt and prompt.endswith("Difficulty: easy. Ask about "
+                                                                           "the main ideas, stated directly in the explanation.")
+
+
+@pytest.mark.parametrize("extra", [{"questionCount": 2}, {"questionCount": 8}, {"difficulty": "extreme"}])
+def test_quiz_rejects_invalid_options(make_client, extra):
+    fake = FakeOllama(chat_reply(VALID_QUIZ))
+    r = make_client(fake).post(
+        "/api/quiz", json={"topic": "ML", "explanation": "Machine learning finds patterns in data.", **extra}
+    )
+    assert r.status_code == 422 and r.json()["error"]["code"] == "invalid_request"
+    assert fake.chat_requests == []
+
+
 def test_quiz_rejects_missing_explanation(make_client):
     r = make_client(FakeOllama(chat_reply(VALID_QUIZ))).post("/api/quiz", json={"topic": "ML"})
     assert r.status_code == 422

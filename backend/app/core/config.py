@@ -125,6 +125,15 @@ class Settings(BaseSettings):
     # dev server proxies /api, so the browser never makes a cross-origin request.
     cors_origins: list[str] = ["http://localhost:4200"]
 
+    # --- MCP server (Phase 5, Stage 3: python -m app.mcp_server) ------------------------------
+    # stdio: the MCP client starts the server as a subprocess (no port, nothing to secure).
+    # streamable-http: a local URL for clients that connect instead; loopback addresses only.
+    mcp_transport: Literal["stdio", "streamable-http"] = "stdio"
+    mcp_host: str = "127.0.0.1"
+    mcp_port: int = Field(default=8765, ge=1, le=65535)
+    # The most one tool call may take, model calls included (a quiz without text makes two).
+    mcp_tool_timeout_seconds: float = Field(default=300.0, gt=0)
+
     @model_validator(mode="after")
     def _check_chunking(self) -> "Settings":
         if not 0 <= self.chunk_overlap < self.chunk_size:

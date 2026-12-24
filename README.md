@@ -10,21 +10,23 @@ about it**, and get answers grounded in the document, with the pages they came f
 It is also a hands-on AI Engineering learning project (LLMs → embeddings → RAG → reranking → agents →
 MCP → evaluation → fine-tuning), built **entirely with free, local, open-source tools**.
 
-> **Current status: Phase 5, Stage 2 (LangGraph orchestration).** Explanations and quizzes come from an
+> **Current status: Phase 5, Stage 3 (MCP server).** Explanations and quizzes come from an
 > open-source LLM running on your machine through Ollama. Uploaded PDFs are searched with **hybrid
 > retrieval** (BM25 + local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and
 > **reranked by a local cross-encoder**. Every answer sentence is then **checked against the passage it
 > cites by a local NLI model**, with one bounded retry; questions about things the document never
 > mentions are refused, and follow-up questions are rewritten from the conversation. The document
 > question-answering workflow runs as a **LangGraph state graph** with typed state, conditional routing
-> and a bounded retry cycle. No cloud, no API keys, no cost.
+> and a bounded retry cycle. The same features are also offered to AI assistants and IDEs as
+> **Model Context Protocol tools** (`python -m app.mcp_server`). No cloud, no API keys, no cost.
 >
 > **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,
 > RAG), [docs/phase4-retrieval.md](docs/phase4-retrieval.md) (BM25, hybrid search, RRF,
 > reranking, retrieval evaluation), [docs/phase5-stage1-reliability.md](docs/phase5-stage1-reliability.md)
 > (answer verification, abstention, follow-up rewriting, tracing) and
 > [docs/phase5-stage2-langgraph.md](docs/phase5-stage2-langgraph.md) (the answer workflow as a graph:
-> state, nodes, edges, routing), each with the measured results.
+> state, nodes, edges, routing) and [docs/phase5-stage3-mcp.md](docs/phase5-stage3-mcp.md) (the MCP
+> server: tools, schemas, transports, errors), each with the measured results.
 
 ## Architecture
 
@@ -53,6 +55,8 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 | Retrieval (Phase 4) | BM25, dense, hybrid (RRF), cross-encoder reranking, relevance, context selection | `backend/app/services/retrieval/` |
 | Answer reliability (Phase 5.1) | Claim splitting, NLI verification, coverage check, follow-up rewriting | `backend/app/services/answering/{claims,verifier,coverage,rewriter}.py` |
 | Answer workflow (Phase 5.2) | LangGraph state graph orchestrating /ask: typed state, nodes, routers, bounded retry, step trace | `backend/app/services/answering/{graph,common,sequential}.py` |
+| Shared services (Phase 5.3) | Builds the HTTP client, DB pool and local models once per process, for the API and the MCP server | `backend/app/services/container.py` |
+| MCP server (Phase 5.3) | `explain_topic`, `generate_quiz`, `ask_document` as MCP tools over stdio or local HTTP; same services, same errors | `backend/app/mcp_server/` |
 
 **Document Q&A (Phase 3)**
 
@@ -218,6 +222,9 @@ All backend settings are environment variables (or `backend/.env`), prefixed `EX
 | `EXPLAINIFY_CONTEXT_MAX_CHARS` | `4000` | Max source text sent to the LLM |
 | `EXPLAINIFY_MAX_UPLOAD_MB` / `_MAX_PDF_PAGES` | `20` / `500` | Upload limits |
 | `EXPLAINIFY_ANSWER_ORCHESTRATOR` | `graph` | `graph` (LangGraph) or `sequential` (the Stage 1 reference, same results) |
+| `EXPLAINIFY_MCP_TRANSPORT` | `stdio` | MCP server transport: `stdio` (the client starts it) or `streamable-http` |
+| `EXPLAINIFY_MCP_HOST` / `_MCP_PORT` | `127.0.0.1` / `8765` | streamable-http only; loopback addresses only (no authentication) |
+| `EXPLAINIFY_MCP_TOOL_TIMEOUT_SECONDS` | `300` | The most one MCP tool call may take, model calls included |
 
 **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`: 22M parameters, **384 dimensions**,
 reads up to 256 tokens (~1,100 characters), runs on CPU. Changing the model means re-creating the
@@ -264,7 +271,9 @@ curl -s localhost:8000/api/quiz -H 'Content-Type: application/json' \
   -d '{"topic": "Machine Learning", "explanation": "Machine learning lets computers learn patterns from examples…"}'
 ```
 
-`explanation` is the text to quiz on (20–12,000 characters). Returns about 5 questions:
+`explanation` is the text to quiz on (20–12,000 characters). Returns about 5 questions. Optional
+(Phase 5.3): `questionCount` (3–7, enforced exactly) and `difficulty` (`easy` / `medium` / `hard`, an
+instruction to the model). Without them the request is exactly what it was before.
 
 ```json
 {
@@ -392,8 +401,8 @@ all (backend not running). The results page shows a **Try again** button; the qu
 
 ```bash
 cd backend && source .venv/bin/activate
-pytest                 # 444 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
-pytest -m live         # 5 slow tests against your real Ollama + models (skip if it isn't running)
+pytest                 # 498 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
+pytest -m live         # 6 slow tests against your real Ollama + models (skip if it isn't running)
 
 # Experiments and evaluation (learning; not part of the app)
 python experiments/01_embeddings_basics.py   # embeddings + cosine similarity by hand
@@ -406,6 +415,8 @@ python -m evaluation.near_miss_eval 6         # does the LLM refuse unanswerable
 python -m evaluation.verifier_calibration     # NLI verifier: premise design (dev) + thresholds (validation)
 python -m evaluation.nli_model_comparison     # xsmall vs small NLI model on validation (downloads ~540 MB once)
 python -m evaluation.answer_eval --repeat 3 --json out.json   # Phase 4 vs Phase 5 answers, full traces (~1 h, needs Ollama)
+python -m experiments.06_langgraph_overhead   # graph vs sequential orchestration cost (no model)
+PYTHONPATH=. python experiments/07_mcp_overhead.py --live     # MCP protocol overhead; live latency + memory (~10 min)
 
 cd frontend
 npm test -- --watch=false   # 55 Vitest tests
@@ -433,6 +444,40 @@ npm run build               # production build into frontend/dist/
 | A correct answer comes back as "not enough information" | Verification rejects true statements the small NLI model doesn't recognise (≈18% of true claims on validation data). Open the Retrieval lab to see per-sentence verdicts; see docs/phase5-stage1-reliability.md |
 | Slow on a laptop | Expected: ~20–30 s per explanation for an 8B model on an M-series Mac. Try `llama3.2:3b` |
 
+## MCP server (Phase 5, Stage 3)
+
+Explainify's three features as [Model Context Protocol](https://modelcontextprotocol.io) tools, for
+any MCP client (Claude Desktop, an IDE assistant, the MCP Inspector). It is a separate process from
+the API, using the same services, models and database. Details: [docs/phase5-stage3-mcp.md](docs/phase5-stage3-mcp.md).
+
+| Tool | Arguments | Returns |
+|---|---|---|
+| `explain_topic` | `topic`, `style` (simple · eli5 · bollywood · gossip · technical) | the explanation, as `/api/explain` |
+| `generate_quiz` | `topic`, optional `difficulty`, `number_of_questions` (3–7), `explanation` | the quiz (explains the topic first if no text is given) |
+| `ask_document` | `question`, optional `document_id`, `diagnostics` | the verified answer with cited pages, as `/api/documents/{id}/ask` |
+
+```bash
+cd backend && source .venv/bin/activate
+python -m app.mcp_server                                  # stdio: normally started by the client
+python -m app.mcp_server --transport streamable-http       # http://127.0.0.1:8765/mcp
+```
+
+A client configuration (stdio). Use absolute paths, and keep Ollama and the database running:
+
+```json
+{
+  "mcpServers": {
+    "explainify": {
+      "command": "/path/to/explainify/backend/.venv/bin/python",
+      "args": ["-m", "app.mcp_server"],
+      "cwd": "/path/to/explainify/backend"
+    }
+  }
+}
+```
+
+Uploading documents stays in the web app.
+
 ## Offline demo mode
 
 The Phase 1 sample data still exists. To use it without a backend, change the `ExplanationApi`
@@ -447,7 +492,7 @@ there).
 4. ✅ **Advanced retrieval**: BM25, hybrid search, RRF, cross-encoder reranking, retrieval evaluation
 5. **Advanced AI engineering** (in progress, [audit](docs/phase5-audit.md)): ✅ Stage 1 answer
    verification, abstention, follow-up rewriting, tracing · ✅ Stage 2 LangGraph orchestration ·
-   3 MCP server · 4 memory and personalisation · 5 evaluation (RAGAS, locked test set) and
+   ✅ Stage 3 MCP server · 4 memory and personalisation · 5 evaluation (RAGAS, locked test set) and
    observability · 6 fine-tuning experiment (LoRA/QLoRA) · 7 security, integration and final validation
 
 ## Zero-cost policy

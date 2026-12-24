@@ -1,0 +1,90 @@
+INFO httpx: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO explainify: Ollama is reachable and model 'llama3.1' is available.
+INFO app.db.database: Database ready.
+INFO app.mcp: MCP server ready: model=llama3.1 orchestrator=graph timeout=300.0s
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15204.78it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/resolve/a150876415327c80daeff35ca6f68f5ed8cf5c24/modules.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/nli-deberta-v3-xsmall, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 30606.51it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 15620.97it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO app.services.embedding_service: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Verification cross-encoder/nli-deberta-v3-xsmall loaded.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Reranking cross-encoder/ms-marco-MiniLM-L-6-v2 loaded.
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 409 prompt tokens, 383 output tokens, 14.6 tok/s, 34.7s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=34666
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 409 prompt tokens, 265 output tokens, 14.0 tok/s, 20.8s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=20767
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 409 prompt tokens, 361 output tokens, 8.9 tok/s, 41.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 426 prompt tokens, 214 output tokens, 6.8 tok/s, 38.7s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=79789
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 366 output tokens, 7.0 tok/s, 54.7s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=54670
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1450 prompt tokens, 53 output tokens, 8.7 tok/s, 26.6s total
+INFO app.services.rag_service: ask document=1 question=1f29d3b8e9b1 chars=56 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=27315
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=27324 question=1f29d3b8e9b1
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1479 prompt tokens, 56 output tokens, 6.2 tok/s, 21.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1586 prompt tokens, 47 output tokens, 7.8 tok/s, 8.4s total
+INFO app.services.rag_service: ask document=1 question=f7ac0e2d6d30 chars=51 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=1 total_ms=30545
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=30561 question=f7ac0e2d6d30
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 957 prompt tokens, 77 output tokens, 8.3 tok/s, 16.5s total
+INFO app.services.rag_service: ask document=1 question=c0da30ab4833 chars=68 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=16931
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=16952 question=c0da30ab4833
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1469 prompt tokens, 46 output tokens, 7.7 tok/s, 23.3s total
+INFO app.services.rag_service: ask document=1 question=540b1eac4d18 chars=60 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=24047
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=24060 question=540b1eac4d18
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 921 prompt tokens, 32 output tokens, 8.1 tok/s, 7.4s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1007 prompt tokens, 59 output tokens, 8.2 tok/s, 9.4s total
+INFO app.services.rag_service: ask document=1 question=d7dc1f9acc67 chars=32 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=abstained reason=failed_verification retries=1 total_ms=17779
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=17797 question=d7dc1f9acc67
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 928 prompt tokens, 44 output tokens, 6.0 tok/s, 14.0s total
+INFO app.services.rag_service: ask document=1 question=ecb9b6a5850e chars=62 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=14709
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=14728 question=ecb9b6a5850e
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 926 prompt tokens, 64 output tokens, 8.7 tok/s, 10.9s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1044 prompt tokens, 80 output tokens, 8.8 tok/s, 11.3s total
+INFO app.services.rag_service: ask document=1 question=28343d53e18f chars=58 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=22983
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=22994 question=28343d53e18f
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1482 prompt tokens, 57 output tokens, 8.4 tok/s, 17.7s total
+INFO app.services.rag_service: ask document=1 question=839ad91253d0 chars=51 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=17936
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=17944 question=839ad91253d0
+INFO app.services.rag_service: ask document=1 question=5b23829a7d58 chars=36 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=95
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=103 question=5b23829a7d58
+INFO app.services.rag_service: ask document=1 question=e80aa057f095 chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=79
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=82 question=e80aa057f095
+INFO app.services.rag_service: ask document=1 question=1223d7f2ed58 chars=30 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=104
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=108 question=1223d7f2ed58

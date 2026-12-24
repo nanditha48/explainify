@@ -2,7 +2,29 @@
 Application errors. Every error carries its HTTP status and a stable machine-readable `code`;
 one handler in main.py turns any AppError into {"error": {"code": ..., "message": ...}}, and the
 Angular app shows `message` to the learner. So `message` must always be safe and actionable.
+The MCP server (app/mcp_server) reports errors with the same codes and messages.
 """
+
+from collections.abc import Sequence
+from typing import Any
+
+# Validation errors whose message is already written for end users (no field prefix needed).
+FRIENDLY_ERRORS = {
+    "topic_empty", "topic_too_short", "topic_too_long", "style_unsupported",
+    "question_too_short", "question_too_long",
+}
+
+
+def validation_message(errors: Sequence[Any]) -> str:
+    """Turn Pydantic's list of errors into one readable sentence (REST 422s and MCP tool errors)."""
+    parts = []
+    for err in errors:
+        if err["type"] in FRIENDLY_ERRORS:
+            parts.append(err["msg"])
+            continue
+        field = ".".join(str(p) for p in err["loc"] if p != "body") or "body"
+        parts.append(f"{field}: {err['msg']}")
+    return " ".join(parts) or "The request was invalid."
 
 
 class AppError(Exception):

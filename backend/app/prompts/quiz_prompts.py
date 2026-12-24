@@ -35,10 +35,26 @@ Write {count} multiple-choice questions about this explanation as JSON:
 
 QUIZ_QUESTION_COUNT = 5
 
+# Only added when a difficulty is asked for, so the default prompt is unchanged. Every level still
+# obeys rule 1: answerable from the explanation.
+DIFFICULTY_GUIDE = {
+    "easy": "Difficulty: easy. Ask about the main ideas, stated directly in the explanation.",
+    "medium": "Difficulty: medium. Ask questions that need the ideas understood, not just recognised.",
+    "hard": (
+        "Difficulty: hard. Ask questions that need ideas applied or connected across the explanation, "
+        "with wrong options that are close to the right one."
+    ),
+}
 
-def build_quiz_prompt(topic: str, explanation: str, count: int = QUIZ_QUESTION_COUNT) -> Prompt:
+
+def build_quiz_prompt(
+    topic: str, explanation: str, count: int = QUIZ_QUESTION_COUNT, difficulty: str | None = None
+) -> Prompt:
+    user = USER_TEMPLATE.format(topic=topic, explanation=explanation, count=count)
+    if difficulty is not None:
+        user += "\n" + DIFFICULTY_GUIDE[difficulty]
     return Prompt(
         system=SYSTEM_PROMPT,
-        user=USER_TEMPLATE.format(topic=topic, explanation=explanation, count=count),
+        user=user,
         options=GenerationOptions(temperature=0.2, top_p=0.9),
     )

@@ -1,0 +1,104 @@
+INFO httpx: HTTP Request: GET http://127.0.0.1:56309/api/tags "HTTP/1.0 200 OK"
+INFO explainify: Ollama is reachable and model 'stub-model' is available.
+INFO app.db.database: Database ready.
+INFO app.mcp: MCP server ready: model=stub-model orchestrator=graph timeout=300.0s
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=5
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=explain_topic outcome=ok ms=3
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'too_long', 'loc': ('questions',), 'msg': 'List should have at most 3 items after validation, not 5', 'ctx': {'field_type': 'List', 'max_length': 3, 'actual_length': 5}}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'too_long', 'loc': ('questions',), 'msg': 'List should have at most 3 items after validation, not 5', 'ctx': {'field_type': 'List', 'max_length': 3, 'actual_length': 5}}]
+INFO app.mcp: MCP tool=generate_quiz outcome=llm_bad_response ms=7
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+INFO app.mcp: MCP tool=generate_quiz outcome=ok ms=2
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 20327.17it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO app.services.embedding_service: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 14815.38it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Reranking cross-encoder/ms-marco-MiniLM-L-6-v2 loaded.
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=5838 question=1f29d3b8e9b1
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=87 question=f7ac0e2d6d30
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=80 question=c0da30ab4833
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=74 question=540b1eac4d18
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=71 question=d7dc1f9acc67
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=85 question=ecb9b6a5850e
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=85 question=28343d53e18f
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 1/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO httpx: HTTP Request: POST http://127.0.0.1:56309/api/chat "HTTP/1.0 200 OK"
+INFO app.services.llm_service: LLM reply: 10 prompt tokens, 10 output tokens, 10000.0 tok/s, 0.0s total
+WARNING app.services.llm_service: Attempt 2/2: model output failed validation: [{'type': 'missing', 'loc': ('answer',), 'msg': 'Field required'}, {'type': 'missing', 'loc': ('supported',), 'msg': 'Field required'}]
+INFO app.mcp: MCP tool=ask_document outcome=llm_bad_response ms=80 question=839ad91253d0
+INFO app.services.rag_service: ask document=1 question=5b23829a7d58 chars=36 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=72
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=74 question=5b23829a7d58
+INFO app.services.rag_service: ask document=1 question=e80aa057f095 chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=70
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=72 question=e80aa057f095
+INFO app.services.rag_service: ask document=1 question=1223d7f2ed58 chars=30 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=71
+INFO app.mcp: MCP tool=ask_document outcome=ok ms=74 question=1223d7f2ed58

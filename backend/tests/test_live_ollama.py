@@ -161,3 +161,68 @@ def test_verified_answers_near_miss_abstention_and_a_follow_up(live_rag_client, 
     if rewrite["decision"] == "rewritten":
         assert "E-271" in follow["rewrittenQuestion"], rewrite  # resolved "it" from the conversation
     assert follow["question"] == "How do I fix it?"
+
+
+# --- Phase 5, Stage 3: the MCP server, as a real client starts it -------------------------------
+
+
+@pytest.mark.anyio
+async def test_mcp_server_over_stdio_with_the_real_models(live_rag_client, clean_test_db, tmp_path):
+    """`python -m app.mcp_server` over stdio, real Ollama, real embedding/reranking/NLI models, the
+    test database. Then a restart with the sequential orchestrator, to show the setting is honoured."""
+    import os
+    import sys
+    from pathlib import Path
+
+    from mcp import Client, StdioServerParameters
+
+    from evaluation import router_manual
+    from evaluation.corpus import build_pdf
+
+    pdf = build_pdf(tmp_path / "router.pdf", router_manual.PAGES, router_manual.TITLE)
+    r = live_rag_client.post("/api/documents/upload", files={"file": ("router.pdf", pdf.read_bytes(), "application/pdf")})
+    doc_id = r.json()["id"]
+    backend = Path(__file__).resolve().parent.parent
+
+    def server(orchestrator: str) -> StdioServerParameters:
+        env = {**os.environ, "PYTHONPATH": str(backend), "EXPLAINIFY_DATABASE_URL": clean_test_db,
+               "EXPLAINIFY_ANSWER_ORCHESTRATOR": orchestrator}
+        return StdioServerParameters(command=sys.executable, args=["-m", "app.mcp_server"], env=env, cwd=str(backend))
+
+    async with Client(server("graph"), read_timeout_seconds=600) as client:
+        assert {t.name for t in (await client.list_tools()).tools} == {"explain_topic", "generate_quiz", "ask_document"}
+
+        explained = await client.call_tool("explain_topic", {"topic": "Photosynthesis", "style": "eli5"})
+        e = explained.structured_content
+        assert not explained.is_error and e["style"] == "eli5" and e["title"] and len(e["explanation"]) >= 2, e
+
+        quiz = await client.call_tool("generate_quiz", {"topic": "Photosynthesis", "number_of_questions": 3,
+                                                        "difficulty": "easy"})
+        q = quiz.structured_content
+        assert not quiz.is_error, q
+        assert q["explanationSource"] == "generated" and q["difficulty"] == "easy"
+        assert len(q["quiz"]["questions"]) == 3  # enforced, not just requested
+        assert all(len(x["options"]) == 4 and 0 <= x["correctIndex"] < 4 for x in q["quiz"]["questions"])
+
+        answered = (await client.call_tool("ask_document", {"question": "What does error E-271 mean?",
+                                                            "diagnostics": True})).structured_content
+        answer = answered["answer"]
+        assert answered["documentId"] == doc_id and answered["orchestrator"] == "graph"
+        assert answer["supported"] is True and answer["pages"] == [3], answer
+        assert answer["verification"]["status"] in ("supported", "partial")
+        assert any(s["cited"] and s["pageNumber"] == 3 for s in answer["sources"])
+        assert answer["trace"]["orchestrator"] == "graph" and answer["trace"]["steps"][-1]["node"] == "respond"
+
+        refused = (await client.call_tool("ask_document", {"question": "How do I reset my iPhone?"})).structured_content
+        assert refused["answer"]["verification"]["status"] == "abstained"
+        assert refused["answer"]["verification"]["reason"] == "not_in_document"
+
+        bad = await client.call_tool("generate_quiz", {"topic": "Photosynthesis", "number_of_questions": 12})
+        assert bad.is_error
+
+    async with Client(server("sequential"), read_timeout_seconds=600) as client:
+        again = (await client.call_tool("ask_document", {"question": "What does error E-271 mean?",
+                                                         "diagnostics": True})).structured_content
+        assert again["orchestrator"] == "sequential" and again["answer"]["trace"]["orchestrator"] == "sequential"
+        assert again["answer"]["trace"]["steps"] == []
+        assert again["answer"]["pages"] == [3], again["answer"]
