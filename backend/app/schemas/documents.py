@@ -1,13 +1,15 @@
 """Schemas for /api/documents. Same pattern as Phase 2: API contracts plus one LLM contract."""
 
+import uuid
 from datetime import datetime
 from enum import StrEnum
 from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 from pydantic_core import PydanticCustomError
 
 from app.schemas.common import ApiModel
+from app.schemas.memory import ConversationRef
 from app.services.retrieval.types import RetrievalMode
 
 QUESTION_MIN_LENGTH = 3
@@ -79,8 +81,17 @@ class AskRequest(ApiModel):
         description="Up to 3 earlier turns, oldest first, for rewriting follow-up questions.",
     )
     diagnostics: bool = Field(default=False, description="Include the full trace (developer tools).")
+    conversation_id: uuid.UUID | None = Field(
+        default=None, description="Continue this conversation: the server supplies the earlier turns "
+        "(instead of `history`) and stores this one.")
 
     _question = field_validator("question", mode="before")(_clean_question)
+
+    @model_validator(mode="after")
+    def _one_source_of_history(self) -> "AskRequest":
+        if self.conversation_id is not None and self.history:
+            raise ValueError("send either conversationId (the server keeps the history) or history, not both")
+        return self
 
 
 class RetrievalScores(ApiModel):
@@ -226,6 +237,12 @@ class StepTrace(ApiModel):
     ms: float
 
 
+class MemoryTrace(ApiModel):
+    """Short-term memory for this answer (Phase 5, Stage 4)."""
+    turns_loaded: int = Field(description="Earlier turns of the conversation used to resolve follow-ups.")
+    saved: bool = Field(description="Whether this turn was stored.")
+
+
 class AnswerTrace(ApiModel):
     original_question: str
     orchestrator: str = Field(default="graph", description="graph (LangGraph) | sequential (Stage 1 reference)")
@@ -241,6 +258,7 @@ class AnswerTrace(ApiModel):
         default=None, description="Why a partly verified draft was refused instead of trimmed: "
         "no_cited_support | too_little_left")
     timings_ms: dict[str, float] = Field(default_factory=dict)
+    memory: MemoryTrace | None = Field(default=None, description="Only when asked within a conversation.")
 
 
 class AskResponse(ApiModel):
@@ -261,6 +279,7 @@ class AskResponse(ApiModel):
     )
     verification: VerificationInfo | None = None
     trace: AnswerTrace | None = Field(default=None, description="Only when diagnostics were requested.")
+    conversation: ConversationRef | None = Field(default=None, description="When asked within a conversation.")
 
 
 # --- Retrieval-only search (Phase 4: the comparison panel) --------------------------------------

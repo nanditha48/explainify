@@ -5,7 +5,7 @@ lives in app/services.
 
 from fastapi import APIRouter, BackgroundTasks, File, Request, UploadFile, status
 
-from app.api.deps import LLM, AppSettings, BM25Cache, Embedder, Repo, Retrieval, Verifier
+from app.api.deps import LLM, AppSettings, BM25Cache, Embedder, Memory, Repo, Retrieval, SessionToken, Verifier
 from app.core.errors import DocumentNotFoundError, FileTooLargeError
 from app.schemas.common import ErrorResponse
 from app.schemas.documents import AskRequest, AskResponse, DocumentOut, SearchRequest, SearchResponse
@@ -66,19 +66,26 @@ async def delete_document(document_id: int, repo: Repo, bm25_cache: BM25Cache) -
 
 
 @router.post(
-    "/{document_id}/ask", response_model=AskResponse, responses=_errors(404, 409, 422, 502, 503, 504)
+    "/{document_id}/ask", response_model=AskResponse, responses=_errors(404, 409, 410, 422, 502, 503, 504)
 )
 async def ask_document(
     document_id: int, body: AskRequest, repo: Repo, retrieval: Retrieval, llm: LLM, settings: AppSettings,
-    verifier: Verifier,
+    verifier: Verifier, memory: Memory, session_token: SessionToken,
 ) -> AskResponse:
     """Answer a question using only this document: retrieval, generation, then verification of
-    every statement against its cited passages. `history` lets follow-ups be rewritten;
-    `diagnostics` adds the full trace (for the retrieval lab)."""
+    every statement against its cited passages. Follow-ups are rewritten from `conversationId`'s
+    stored turns (Stage 4) or, as before, from `history` sent by the client; `diagnostics` adds
+    the full trace (for the retrieval lab)."""
+    conversation = None
+    if body.conversation_id is not None:
+        session = await memory.optional_session(session_token)
+        conversation = await memory.open_conversation(
+            body.conversation_id, session, kind="document", document_id=document_id)
     return await answer_question(
         repo=repo, retrieval=retrieval, llm=llm, settings=settings,
         document_id=document_id, question=body.question, mode=body.retrieval_mode,
         history=body.history, verifier=verifier, diagnostics=body.diagnostics,
+        memory=memory if conversation else None, conversation=conversation,
     )
 
 

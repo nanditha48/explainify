@@ -29,6 +29,26 @@ export class HttpExplanationApi extends ExplanationApi {
   }
 }
 
+/**
+ * An Error whose message is safe to show, plus the backend's error code (e.g.
+ * conversation_expired), so a page can react to a specific failure. Still an Error: everything
+ * that only reads `message` is unchanged.
+ */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly code?: string,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+export function errorCode(err: unknown): string | undefined {
+  return err instanceof ApiError ? err.code : undefined;
+}
+
 /** The backend's error body: see backend/app/main.py. */
 interface ApiErrorBody {
   error?: { code?: string; message?: string };
@@ -44,12 +64,13 @@ export function toUserError(err: unknown): Error {
     return err instanceof Error ? err : new Error('Something went wrong.');
   }
   if (err.status === 0) {
-    return new Error(
+    return new ApiError(
       'Can’t reach the Explainify backend. Make sure it is running on port 8000, then try again.',
+      0,
     );
   }
-  const message = (err.error as ApiErrorBody | null)?.error?.message;
-  if (message) return new Error(message);
+  const body = (err.error as ApiErrorBody | null)?.error;
+  if (body?.message) return new ApiError(body.message, err.status, body.code);
   // A 5xx without our error body: typically the dev-server proxy answering for a backend that is
   // not running (it replies 500), or a crash the backend didn't handle.
   if (err.status >= 500) {

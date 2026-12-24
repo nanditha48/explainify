@@ -28,6 +28,7 @@ from collections.abc import Sequence
 
 from app.core.config import Settings
 from app.db.documents_repo import DocumentsRepository
+from app.db.memory_repo import ConversationRow
 from app.schemas.documents import (
     AskResponse,
     HistoryTurn,
@@ -46,6 +47,7 @@ from app.services.answering.graph import answer_with_graph
 from app.services.answering.sequential import answer_sequential
 from app.services.answering.verifier import AnswerVerifier
 from app.services.llm_service import OllamaClient
+from app.services.memory.service import MemoryService
 from app.services.retrieval.retrieval_service import RetrievalService
 from app.services.retrieval.types import RetrievalMode
 
@@ -62,11 +64,15 @@ async def answer_question(
     history: Sequence[HistoryTurn] = (),
     verifier: AnswerVerifier | None = None,
     diagnostics: bool = False,
+    memory: MemoryService | None = None,
+    conversation: ConversationRow | None = None,
 ) -> AskResponse:
+    """With `conversation` (Stage 4), its stored turns replace `history`, and this turn is saved."""
     run = answer_sequential if settings.answer_orchestrator == "sequential" else answer_with_graph
     return await run(
         repo=repo, retrieval=retrieval, llm=llm, settings=settings, document_id=document_id,
         question=question, mode=mode, history=history, verifier=verifier, diagnostics=diagnostics,
+        memory=memory, conversation=conversation,
     )
 
 

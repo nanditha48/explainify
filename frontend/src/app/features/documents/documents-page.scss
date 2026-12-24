@@ -250,3 +250,22 @@
   margin-top: var(--space-2);
   font-size: var(--text-xs);
 }
+
+// Phase 5, Stage 4: the server conversation
+.conversation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.restored {
+  margin-block: var(--space-3);
+  font-size: var(--text-sm);
+  summary {
+    cursor: pointer;
+    color: var(--ink-muted);
+  }
+  ol {
+    padding-left: var(--space-6);
+  }
+}

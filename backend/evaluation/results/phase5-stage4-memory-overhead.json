@@ -1,0 +1,104 @@
+{
+  "n": 200,
+  "database": "explainify_test (local PostgreSQL 16 + pgvector, Docker)",
+  "part1_operations_ms": {
+    "create_session (insert)": {
+      "n": 200,
+      "p50": 0.585,
+      "p95": 0.769,
+      "max": 0.966
+    },
+    "require_session (touch + read)": {
+      "n": 200,
+      "p50": 0.563,
+      "p95": 0.67,
+      "max": 0.906
+    },
+    "profile (5 preferences)": {
+      "n": 200,
+      "p50": 0.577,
+      "p95": 0.645,
+      "max": 0.934
+    },
+    "start_conversation (insert)": {
+      "n": 200,
+      "p50": 0.543,
+      "p95": 0.676,
+      "max": 1.112
+    },
+    "open_conversation (read + checks)": {
+      "n": 200,
+      "p50": 0.561,
+      "p95": 0.64,
+      "max": 2.001
+    },
+    "recent_turns (3 of 20)": {
+      "n": 200,
+      "p50": 0.555,
+      "p95": 0.629,
+      "max": 0.745
+    },
+    "save_turn (insert + trim to 20)": {
+      "n": 200,
+      "p50": 1.008,
+      "p95": 1.253,
+      "max": 1.533
+    }
+  },
+  "part2_answer_pipeline": {
+    "graph": {
+      "without_conversation_ms": {
+        "n": 200,
+        "p50": 3.903,
+        "p95": 4.404,
+        "max": 12.661
+      },
+      "with_conversation_ms": {
+        "n": 200,
+        "p50": 6.477,
+        "p95": 7.738,
+        "max": 16.613
+      },
+      "memory_load_ms": {
+        "n": 200,
+        "p50": 0.66,
+        "p95": 1.0,
+        "max": 3.21
+      },
+      "memory_save_ms": {
+        "n": 200,
+        "p50": 1.505,
+        "p95": 2.09,
+        "max": 4.02
+      },
+      "added_p50_ms": 2.573
+    },
+    "sequential": {
+      "without_conversation_ms": {
+        "n": 200,
+        "p50": 1.023,
+        "p95": 1.198,
+        "max": 1.372
+      },
+      "with_conversation_ms": {
+        "n": 200,
+        "p50": 2.879,
+        "p95": 3.565,
+        "max": 5.702
+      },
+      "memory_load_ms": {
+        "n": 200,
+        "p50": 0.59,
+        "p95": 0.75,
+        "max": 2.15
+      },
+      "memory_save_ms": {
+        "n": 200,
+        "p50": 1.24,
+        "p95": 1.6,
+        "max": 3.97
+      },
+      "added_p50_ms": 1.856
+    }
+  }
+}

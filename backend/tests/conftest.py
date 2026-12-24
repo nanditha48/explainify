@@ -233,13 +233,14 @@ def _database_available() -> bool:
 
 @pytest.fixture
 def clean_test_db() -> str:
-    """The test database URL, with all document tables emptied. Skips if PostgreSQL isn't running."""
+    """The test database URL, with all document and memory tables emptied. Skips if PostgreSQL isn't running."""
     if not _database_available():
         pytest.skip("Test database not reachable (start it with: docker compose up -d)")
     with psycopg.connect(TEST_DATABASE_URL, autocommit=True) as conn:
-        exists = conn.execute("SELECT to_regclass('documents') IS NOT NULL").fetchone()[0]
-        if exists:
-            conn.execute("TRUNCATE documents RESTART IDENTITY CASCADE")
+        tables = [t for t in ("documents", "conversations", "learner_sessions")
+                  if conn.execute("SELECT to_regclass(%s) IS NOT NULL", (t,)).fetchone()[0]]
+        if tables:  # CASCADE also empties chunks, turns and preferences
+            conn.execute(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE")
     return TEST_DATABASE_URL
 
 

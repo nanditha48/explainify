@@ -10,6 +10,7 @@ There are two kinds of model here, on purpose:
   facts we already know and should never let the model get wrong.
 """
 
+import uuid
 from enum import StrEnum
 from typing import Any, Literal
 
@@ -17,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic_core import PydanticCustomError
 
 from app.schemas.common import ApiModel, NonEmptyStr
+from app.schemas.memory import ConversationRef, FollowUpInfo
 
 TOPIC_MIN_LENGTH = 2  # Same limits as the frontend's topic-validation.ts.
 TOPIC_MAX_LENGTH = 200
@@ -56,7 +58,10 @@ def clean_topic(value: Any) -> Any:
 
 class ExplainRequest(ApiModel):
     topic: str
+    # Left out: the learner's saved style if memory is on, otherwise simple.
     style: ExplanationStyle = ExplanationStyle.SIMPLE
+    conversation_id: uuid.UUID | None = Field(
+        default=None, description="Continue this conversation: follow-ups like 'make it simpler' refer to it.")
 
     _check_topic = field_validator("topic", mode="before")(clean_topic)
 
@@ -111,3 +116,7 @@ class Explanation(ApiModel):
     follow_up_questions: list[str]
     source: Literal["llm"] = "llm"
     model: str = Field(description="The local Ollama model that wrote this.")
+    # Phase 5, Stage 4 (absent/null/false unless memory was used)
+    conversation: ConversationRef | None = None
+    follow_up: FollowUpInfo | None = None
+    personalised: bool = Field(default=False, description="Whether saved learner preferences shaped it.")

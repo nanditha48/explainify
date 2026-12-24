@@ -13,13 +13,16 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import documents, explain, health, quiz
+from app.api.routes import documents, explain, health, memory, quiz
 from app.core.config import get_settings
 from app.core.errors import AppError, validation_message
 from app.services.container import app_services
+from app.services.memory.service import SESSION_HEADER, RedactConversationIds
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("explainify")
+# Stage 4: request paths can carry conversation ids; the access log gets their fingerprints.
+logging.getLogger("uvicorn.access").addFilter(RedactConversationIds())
 
 
 @asynccontextmanager
@@ -48,8 +51,8 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET", "POST", "DELETE"],
-        allow_headers=["Content-Type"],
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Content-Type", SESSION_HEADER],
     )
 
     @app.exception_handler(AppError)  # LLM, upload, document, database and embedding errors
@@ -67,7 +70,7 @@ def create_app() -> FastAPI:
     async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
         return _error(422, "invalid_request", validation_message(exc.errors()))
 
-    for module in (explain, quiz, health, documents):
+    for module in (explain, quiz, health, documents, memory):
         app.include_router(module.router, prefix="/api")
     return app
 

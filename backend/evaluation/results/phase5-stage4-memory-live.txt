@@ -1,0 +1,30 @@
+1. session, memory on, preferences: [('knowledge_gap', 'photosynthesis and light'), ('learning_preference', 'examples from cooking'), ('studying', 'fractions')]
+
+2. explanation conversation
+   'Photosynthesis'                       -> topic='Photosynthesis' style=technical intent=None personalised=True turns=1 saved=True (34.2s)
+      example: 'A cornfield is an excellent example of photosynthesis in action. The tall stalks of corn absorb CO2 and water '
+   'Make it simpler'                      -> topic='Photosynthesis' style=simple intent=simpler personalised=True turns=2 saved=True (21.5s)
+      example: 'Imagine a lush green garden on a sunny day. The plants in the garden are making their own food through photosy'
+   'Give me another example'              -> topic='Photosynthesis' style=simple intent=another_example personalised=True turns=3 saved=True (22.7s)
+      example: 'A farmer uses photosynthesis to her advantage when growing crops. She plants different types of vegetables and'
+   'Respiration'                          -> topic='Respiration' style=simple intent=None personalised=True turns=4 saved=True (21.5s)
+      example: "Imagine you're baking a cake: just as the oven needs air to mix and cook the batter, our bodies need respirati"
+   'Can you compare the two?'             -> topic='Photosynthesis compared with Respiration' style=simple intent=compare personalised=True turns=5 saved=True (24.4s)
+      example: 'Imagine a forest on a sunny day. The trees are using photosynthesis to make glucose from sunlight, water, and '
+   'What about the previous concept?'     -> topic='Photosynthesis' style=simple intent=previous personalised=True turns=6 saved=True (17.4s)
+      example: 'Consider a field of wheat on a sunny day. The wheat plants use sunlight to make glucose and grow tall and stro'
+
+3. document conversation
+   'Why do bacteria survive antibiotics?'     -> rewritten=None status=supported reason=None memory={'turnsLoaded': 0, 'saved': True} (15.3s)
+      answer: 'A few bacteria may carry random mutations that let them survive a drug. When an antibiotic is used, the susceptible bacteria die and these r'
+   'How quickly can that happen?'             -> rewritten='How quickly can the drug stop working?' status=supported reason=None memory={'turnsLoaded': 1, 'saved': True} (10.3s)
+      answer: 'The drug stops working over time [1].'
+
+4. isolation
+   other session reads the conversation: 404
+   other session continues it: 404
+   other session's preferences: []
+
+5. clean-up
+   delete document: 204 | its conversation afterwards: 404
+   forget both sessions: 204 204 | explanation conversation afterwards: 404

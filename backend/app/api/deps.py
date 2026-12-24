@@ -5,14 +5,16 @@ request (`Depends(...)`), and tests swap them out with `app.dependency_overrides
 
 from typing import Annotated
 
-from fastapi import Depends, Request
+from fastapi import Depends, Header, Request
 
 from app.core.config import Settings, get_settings
 from app.db.documents_repo import DocumentsRepository
+from app.db.memory_repo import MemoryRepository
 from app.services.embedding_service import EmbeddingService
 from app.services.answering.verifier import AnswerVerifier
 from app.services.container import build_llm, build_verifier  # noqa: F401  (re-exported for tests)
 from app.services.llm_service import OllamaClient
+from app.services.memory.service import SESSION_HEADER, MemoryService
 from app.services.retrieval.bm25_retriever import BM25IndexCache
 from app.services.retrieval.reranker import CrossEncoderReranker
 from app.services.retrieval.retrieval_service import RetrievalService
@@ -81,3 +83,25 @@ def get_verifier(request: Request, settings: AppSettings) -> AnswerVerifier | No
 
 
 Verifier = Annotated[AnswerVerifier | None, Depends(get_verifier)]
+
+
+# --- Phase 5, Stage 4: memory -----------------------------------------------------------------
+# The anonymous learner session travels in a header, never in a URL (URLs end up in logs and
+# browser history). It identifies a browser's memory; it is not authentication.
+
+
+def get_memory(request: Request, settings: AppSettings) -> MemoryService:
+    return MemoryService(MemoryRepository(request.app.state.db), settings)
+
+
+_SESSION_HEADER_DOC = "The anonymous learner session (POST /api/memory/session)."
+
+
+def get_session_token(
+    token: Annotated[str | None, Header(alias=SESSION_HEADER, max_length=128, description=_SESSION_HEADER_DOC)] = None,
+) -> str | None:
+    return token.strip() or None if token else None
+
+
+Memory = Annotated[MemoryService, Depends(get_memory)]
+SessionToken = Annotated[str | None, Depends(get_session_token)]

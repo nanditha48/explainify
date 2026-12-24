@@ -92,6 +92,59 @@ class RerankerError(AppError):
     code = "reranker_unavailable"
 
 
+# --- Memory (Phase 5, Stage 4) ----------------------------------------------------------------
+
+
+class MemoryDisabledError(AppError):
+    status_code = 409
+    code = "memory_disabled"
+
+
+class SessionNotFoundError(AppError):
+    """No such learner session, or it expired. The client starts a new one."""
+    status_code = 404
+    code = "session_not_found"
+
+
+class ConversationNotFoundError(AppError):
+    """No such conversation, or not this session's: the same answer, so ids can't be probed."""
+    status_code = 404
+    code = "conversation_not_found"
+
+
+class ConversationExpiredError(AppError):
+    status_code = 410  # Gone: it existed, but its retention period has passed
+    code = "conversation_expired"
+
+
+class ConversationMismatchError(AppError):
+    """An explanation conversation used for a document, or one document's conversation for another."""
+    status_code = 409
+    code = "conversation_mismatch"
+
+
+class NothingToFollowUpError(AppError):
+    """"Make it simpler" with no earlier explanation in the conversation."""
+    status_code = 422
+    code = "nothing_to_follow_up"
+
+
+class InvalidPreferenceError(AppError):
+    status_code = 422
+    code = "invalid_preference"
+
+
+class PreferenceNotFoundError(AppError):
+    status_code = 404
+    code = "preference_not_found"
+
+
+class MemoryOffError(AppError):
+    """Saving a preference while the learner has persistent memory turned off."""
+    status_code = 409
+    code = "memory_off"
+
+
 class VerifierError(AppError):
     """The NLI verification model couldn't be loaded or failed. Answers are then marked unverified."""
 

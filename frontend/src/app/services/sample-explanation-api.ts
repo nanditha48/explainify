@@ -1,6 +1,7 @@
 import { Observable, defer, delay, of, throwError } from 'rxjs';
 import { Explanation, ExplanationRequest, Quiz, QuizRequest } from '../models/explanation.model';
 import { ExplanationApi } from './explanation-api';
+import { DEFAULT_STYLE } from '../models/explanation-styles';
 import {
   FEATURED_SAMPLE_TOPIC,
   featuredSample,
@@ -26,7 +27,7 @@ export class SampleExplanationApi extends ExplanationApi {
     super();
   }
 
-  explain({ topic, style }: ExplanationRequest): Observable<Explanation> {
+  explain({ topic, style = DEFAULT_STYLE }: ExplanationRequest): Observable<Explanation> {
     // `defer` runs the factory once per subscription, so every call behaves like a fresh request.
     return defer(() => {
       const normalised = topic.trim().toLowerCase();

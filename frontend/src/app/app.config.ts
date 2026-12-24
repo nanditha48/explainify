@@ -1,10 +1,12 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
 import { ExplanationApi } from './services/explanation-api';
 import { HttpExplanationApi } from './services/http-explanation-api';
+import { HttpMemoryApi, MemoryApi } from './services/memory-api';
+import { sessionInterceptor } from './services/session-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,11 +20,16 @@ export const appConfig: ApplicationConfig = {
 
     // HttpClient on its default XHR backend. (withFetch() would use fetch(), which can't report
     // upload progress, and the PDF upload shows a progress bar.)
-    provideHttpClient(),
+    // Phase 5, Stage 4: the interceptor adds the anonymous learner session header to /api calls.
+    provideHttpClient(withInterceptors([sessionInterceptor])),
 
     // THE swap point: every component asks for ExplanationApi and gets the backend-backed one.
     // For an offline demo with Phase 1 sample data, use instead:
     //   { provide: ExplanationApi, useFactory: () => new SampleExplanationApi() }
     { provide: ExplanationApi, useClass: HttpExplanationApi },
+
+    // Phase 5, Stage 4: conversations and learner memory. Leave it out and every page works as it
+    // did before Stage 4 (pages inject it as optional).
+    { provide: MemoryApi, useClass: HttpMemoryApi },
   ],
 };

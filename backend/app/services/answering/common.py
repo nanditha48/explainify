@@ -12,8 +12,9 @@ import time
 from collections.abc import Sequence
 
 from app.core.config import Settings
-from app.core.errors import DocumentNotFoundError, DocumentNotReadyError
+from app.core.errors import DatabaseUnavailableError, DocumentNotFoundError, DocumentNotReadyError
 from app.db.documents_repo import DocumentRow, DocumentsRepository
+from app.db.memory_repo import ConversationRow
 from app.prompts.rag_prompts import NOT_ENOUGH_INFORMATION, build_rag_prompt, unmark
 from app.schemas.documents import (
     AbstentionReason,
@@ -24,6 +25,8 @@ from app.schemas.documents import (
     ClaimTrace,
     CoverageTrace,
     DocumentStatus,
+    HistoryTurn,
+    MemoryTrace,
     RagAnswerDraft,
     RetrievalRanks,
     RetrievalScores,
@@ -35,11 +38,13 @@ from app.schemas.documents import (
     VerificationInfo,
     VerificationStatus,
 )
+from app.schemas.memory import ConversationRef
 from app.services.answering.claims import cited_numbers, rebuild
 from app.services.answering.coverage import Coverage, DocumentTerms
 from app.services.answering.rewriter import Rewrite
 from app.services.answering.verifier import AnswerStatus, AnswerVerifier, ClaimCheck, Verdict, Verification
 from app.services.llm_service import OllamaClient
+from app.services.memory.service import MemoryService, fingerprint
 from app.services.retrieval.context import ContextSelection
 from app.services.retrieval.retrieval_service import RetrievalService
 from app.services.retrieval.types import Candidate, RetrievalMode, RetrievalResult
@@ -56,6 +61,41 @@ async def get_ready_document(repo: DocumentsRepository, document_id: int) -> Doc
     if document.status == DocumentStatus.FAILED:
         raise DocumentNotReadyError(f"This document couldn't be processed: {document.error}")
     return document
+
+
+# --- Short-term memory (Phase 5, Stage 4) ---------------------------------------------------------
+
+
+async def load_history(memory: MemoryService, conversation: ConversationRow) -> tuple[list[HistoryTurn], float]:
+    """The conversation's last turns as rewrite history: each earlier question as it was
+    understood (its rewrite, if any), with the answer that was shown."""
+    started = time.perf_counter()
+    turns = await memory.recent_turns(conversation)
+    history = [HistoryTurn(question=t.standalone, answer=t.answer) for t in turns]
+    return history, round((time.perf_counter() - started) * 1000, 2)
+
+
+async def save_turn(memory: MemoryService, conversation: ConversationRow, question: str,
+                    response: AskResponse) -> tuple[ConversationRef, float]:
+    """Store this turn. A failure here doesn't take the answer away: it is returned with
+    saved=false (and the next follow-up has one turn less to go on)."""
+    started = time.perf_counter()
+    try:
+        count = await memory.save_turn(conversation, question=question, resolved=response.rewritten_question,
+                                       answer=response.answer)
+    except DatabaseUnavailableError:
+        logger.warning("memory save failed conversation=%s", fingerprint(conversation.id))
+        count = 0
+    ref = ConversationRef(id=conversation.id, turns=count, saved=count > 0)
+    return ref, round((time.perf_counter() - started) * 1000, 2)
+
+
+def _memory_log(memory_turns: int | None, response: AskResponse) -> str:
+    """The conversation part of the answer log line: a fingerprint, never the id."""
+    if memory_turns is None or response.conversation is None:
+        return ""
+    ref = response.conversation
+    return f" conversation={fingerprint(ref.id)} memory_turns={memory_turns} saved={ref.saved}"
 
 
 def scores_of(candidate: Candidate) -> RetrievalScores:
@@ -232,7 +272,8 @@ def attempt_trace(attempt: int, answer: str, draft: RagAnswerDraft, v: Verificat
 def build_trace(*, question: str, rewrite: Rewrite, query: str, requested: RetrievalMode, result: RetrievalResult,
                 context: ContextSelection, coverage: Coverage | None, attempts: Sequence[AttemptTrace],
                 timings: dict[str, float], partial_rejected: str | None, response: AskResponse,
-                orchestrator: str, steps: Sequence[StepTrace] = ()) -> AnswerTrace:
+                orchestrator: str, steps: Sequence[StepTrace] = (),
+                memory_turns: int | None = None) -> AnswerTrace:
     return AnswerTrace(
         original_question=question,
         orchestrator=orchestrator,
@@ -259,20 +300,23 @@ def build_trace(*, question: str, rewrite: Rewrite, query: str, requested: Retri
         final_sources=[s.chunk_id for s in response.sources],
         partial_rejected=partial_rejected,
         timings_ms=timings,
+        memory=MemoryTrace(turns_loaded=memory_turns, saved=bool(response.conversation and response.conversation.saved))
+        if memory_turns is not None else None,
     )
 
 
 def log_answer(settings: Settings, document_id: int, question: str, rewrite: Rewrite, result: RetrievalResult,
-               response: AskResponse, total_ms: float) -> None:
+               response: AskResponse, total_ms: float, memory_turns: int | None = None) -> None:
     """One line per question. The question itself is logged only as a fingerprint and length,
     unless EXPLAINIFY_LOG_QUESTION_TEXT is on (local debugging)."""
     v = response.verification
     logger.info(
         "ask document=%d question=%s chars=%d rewrite=%s mode=%s relevant=%d/%d status=%s reason=%s "
-        "retries=%d total_ms=%.0f",
+        "retries=%d total_ms=%.0f%s",
         document_id, question_fingerprint(question), len(question), rewrite.decision, result.mode,
         sum(result.relevant), len(result.candidates), v.status if v else "-", (v.reason if v else None) or "-",
         v.retries if v else 0, total_ms,
+        _memory_log(memory_turns, response),
     )
     if settings.log_question_text:
         logger.info("ask question=%s text=%r", question_fingerprint(question), question)

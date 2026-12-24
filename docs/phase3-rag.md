@@ -101,6 +101,10 @@ document_chunks (id, document_id → documents ON DELETE CASCADE, chunk_index, p
                  embedding vector(384), UNIQUE (document_id, chunk_index))
 ```
 
+Phase 5, Stage 4 adds four memory tables (`learner_sessions`, `learner_preferences`,
+`conversations`, `conversation_turns`) without changing these two; `conversations.document_id`
+references `documents` with `ON DELETE CASCADE`. See [phase5-stage4-memory.md](phase5-stage4-memory.md#3-storage).
+
 **Search** (`backend/app/db/documents_repo.py`):
 
 ```sql

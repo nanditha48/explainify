@@ -29,7 +29,7 @@
       <p id="topic-error" class="field-error" role="alert">{{ topicError() }}</p>
     }
 
-    <app-style-picker [(value)]="style" legend="Explain it…" />
+    <app-style-picker [value]="style()" (valueChange)="pickStyle($event)" legend="Explain it…" />
 
     <div class="submit-row">
       <button type="submit" class="btn btn-primary">

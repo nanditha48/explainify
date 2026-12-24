@@ -54,13 +54,26 @@ answers a question from an uploaded PDF, with numbered sources and page numbers;
 answer against those sources and says it doesn't know rather than guess. Uploading documents is \
 done in the Explainify web app."""
 
-# Annotations are hints to the client, not guarantees: none of these tools changes anything, and
-# none reaches beyond this machine (Ollama and the database are local).
+# Annotations are hints to the client, not guarantees. None reaches beyond this machine (Ollama and
+# the database are local). generate_quiz changes nothing. Since Stage 4, explain_topic and
+# ask_document store a turn when called with a conversation, so they are no longer read-only;
+# they never delete or overwrite anything.
 _READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
+_CONVERSATIONAL = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False,
+                                  open_world_hint=False)
 
 Topic = Annotated[str, Field(
     min_length=TOPIC_MIN_LENGTH, max_length=TOPIC_MAX_LENGTH,
     description=f"What to explain, {TOPIC_MIN_LENGTH}-{TOPIC_MAX_LENGTH} characters, e.g. 'photosynthesis'.",
+)]
+ConversationId = Annotated[str | None, Field(
+    description="Continue this conversation (the conversation.id an earlier call returned): "
+                "follow-ups such as 'make it simpler', 'another example', 'compare the two' or "
+                "'what about its limits?' then refer to it. It expires after a day without use.",
+)]
+NewConversation = Annotated[bool, Field(
+    description="Start a conversation; the result's conversation.id continues it. Anyone holding "
+                "the id can continue it: there are no accounts.",
 )]
 
 
@@ -94,19 +107,25 @@ def build_server(services: ServicesFactory | None = None) -> MCPServer:
         description=(
             "Explain a topic in one of five styles, using the local model's general knowledge (not "
             "the uploaded documents). Returns a title, a short summary, 2-6 paragraphs, an analogy, "
-            "an example, key takeaways and follow-up questions. Takes roughly 10-60 seconds."
+            "an example, key takeaways and follow-up questions. Takes roughly 10-60 seconds. In a "
+            "conversation (new_conversation / conversation_id), the topic can be a follow-up such "
+            "as 'make it simpler' or 'compare the two'."
         ),
-        annotations=_READ_ONLY,
+        annotations=_CONVERSATIONAL,
     )
     async def explain_topic(
         topic: Topic,
         ctx: Context,
-        style: Annotated[Literal[tools.STYLES], Field(  # type: ignore[valid-type]
+        style: Annotated[Literal[tools.STYLES] | None, Field(  # type: ignore[valid-type]
             description="simple (plain language), eli5 (for a five-year-old), bollywood (as a film "
-                        "story), gossip (as juicy gossip), technical (precise, for practitioners).",
-        )] = "simple",
+                        "story), gossip (as juicy gossip), technical (precise, for practitioners). "
+                        "Omit for simple, or in a conversation for the style it was using.",
+        )] = None,
+        conversation_id: ConversationId = None,
+        new_conversation: NewConversation = False,
     ) -> Annotated[CallToolResult, Explanation]:
-        return await _run(ctx, "explain_topic", lambda s: tools.explain_topic(s, topic, style))
+        return await _run(ctx, "explain_topic", lambda s: tools.explain_topic(
+            s, topic, style, conversation_id=conversation_id, new_conversation=new_conversation))
 
     @mcp.tool(
         name="generate_quiz",
@@ -152,9 +171,11 @@ def build_server(services: ServicesFactory | None = None) -> MCPServer:
             "answer.verification.status is supported, partial (unsupported statements removed), "
             "unverified (the checker was unavailable) or abstained, with a reason such as "
             "not_in_document or failed_verification; an abstained answer is not an error. Omit "
-            "document_id when only one document is ready. Takes roughly 5-90 seconds."
+            "document_id when only one document is ready. Takes roughly 5-90 seconds. In a "
+            "conversation (new_conversation / conversation_id), follow-up questions are rewritten "
+            "from its earlier turns."
         ),
-        annotations=_READ_ONLY,
+        annotations=_CONVERSATIONAL,
     )
     async def ask_document(
         question: Annotated[str, Field(
@@ -168,10 +189,13 @@ def build_server(services: ServicesFactory | None = None) -> MCPServer:
         diagnostics: Annotated[bool, Field(
             description="Include the full trace (retrieval scores, claims, workflow steps, timings).",
         )] = False,
+        conversation_id: ConversationId = None,
+        new_conversation: NewConversation = False,
     ) -> Annotated[CallToolResult, tools.DocumentAnswer]:
         return await _run(
             ctx, "ask_document",
-            lambda s: tools.ask_document(s, question, document_id=document_id, diagnostics=diagnostics),
+            lambda s: tools.ask_document(s, question, document_id=document_id, diagnostics=diagnostics,
+                                         conversation_id=conversation_id, new_conversation=new_conversation),
             fingerprint=question_fingerprint(question),
         )
 

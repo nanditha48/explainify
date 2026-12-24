@@ -147,10 +147,38 @@
             </app-state-message>
           }
           @default {
-            @if (turns().length === 0) {
+            @if (!hasConversation()) {
               <p class="muted">
                 Ask a question in your own words. The answer will cite the pages it used.
               </p>
+            } @else {
+              <div class="conversation-bar">
+                <span class="muted">Follow-up questions use this conversation.</span>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  [disabled]="asking()"
+                  (click)="newConversation()"
+                >
+                  New conversation
+                </button>
+              </div>
+            }
+            @if (restored().length) {
+              <details class="restored" open>
+                <summary>Earlier in this conversation ({{ restored().length }})</summary>
+                <ol>
+                  @for (r of restored(); track $index) {
+                    <li>
+                      <p class="question">{{ r.question }}</p>
+                      <p class="muted">{{ r.answer }}</p>
+                    </li>
+                  }
+                </ol>
+              </details>
+            }
+            @if (conversationNotice(); as n) {
+              <p class="muted" role="status">{{ n }}</p>
             }
             <ol class="thread">
               @for (t of turns(); track t.id) {
@@ -218,7 +246,7 @@
                 id="question"
                 rows="2"
                 [placeholder]="
-                  turns().length
+                  hasConversation()
                     ? 'Ask a follow-up question…'
                     : 'e.g. What is the main idea of chapter 2?'
                 "

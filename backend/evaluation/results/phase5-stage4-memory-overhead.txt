@@ -1,0 +1,15 @@
+Part 1: memory operations on PostgreSQL, n=200 each (ms)
+  operation                                  p50     p95     max
+  create_session (insert)                   0.58    0.77    0.97
+  require_session (touch + read)            0.56    0.67    0.91
+  profile (5 preferences)                   0.58    0.65    0.93
+  start_conversation (insert)               0.54    0.68    1.11
+  open_conversation (read + checks)         0.56    0.64    2.00
+  recent_turns (3 of 20)                    0.56    0.63    0.74
+  save_turn (insert + trim to 20)           1.01    1.25    1.53
+
+Part 2: /ask pipeline with instant fakes, with and without a conversation, n=200 (ms)
+  graph      without p50   3.90  with p50   6.48  added p50  2.57  (load p50 0.66, save p50 1.50; with p95 7.74)
+  sequential without p50   1.02  with p50   2.88  added p50  1.86  (load p50 0.59, save p50 1.24; with p95 3.56)
+
+Saved evaluation/results/phase5-stage4-memory-overhead.json

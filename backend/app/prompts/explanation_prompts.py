@@ -12,6 +12,7 @@ Each style is a small `StyleGuide` (voice + concrete rules + temperature) rather
 if/else, so a style can be tuned or added without touching anything else.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.schemas.explanation import ExplanationStyle
@@ -119,7 +120,9 @@ Write these JSON fields:
 Write every field in the {label} style."""
 
 
-def build_explanation_prompt(topic: str, style: ExplanationStyle) -> Prompt:
+def build_explanation_prompt(topic: str, style: ExplanationStyle, extra: Sequence[str] = ()) -> Prompt:
+    """`extra` (Phase 5, Stage 4): lines appended for a follow-up ("use a different example") or
+    the learner's saved profile. Without it, the prompt is exactly what it always was."""
     guide = STYLE_GUIDES[style]
     user = USER_TEMPLATE.format(
         topic=topic,
@@ -127,6 +130,8 @@ def build_explanation_prompt(topic: str, style: ExplanationStyle) -> Prompt:
         voice=guide.voice,
         rules="\n".join(f"- {rule}" for rule in guide.rules),
     )
+    if extra:
+        user += "\n\n" + "\n".join(extra)
     return Prompt(
         system=SYSTEM_PROMPT,
         user=user,

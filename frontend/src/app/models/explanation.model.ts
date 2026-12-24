@@ -6,6 +6,8 @@
  * camelCase shapes. The Phase 1 sample-data source implements the same contract.
  */
 
+import { ConversationRef, FollowUpInfo } from './memory.model';
+
 /** The ways a topic can be explained. The string values are what travel over the wire. */
 export type ExplanationStyle = 'simple' | 'eli5' | 'bollywood' | 'gossip' | 'technical';
 
@@ -19,7 +21,10 @@ export interface ExplanationStyleOption {
 
 export interface ExplanationRequest {
   topic: string;
-  style: ExplanationStyle;
+  /** Left out for a conversation follow-up ("make it simpler"): the server picks the style. */
+  style?: ExplanationStyle;
+  /** Phase 5, Stage 4: continue this conversation. */
+  conversationId?: string;
 }
 
 /** Body of POST /api/quiz: the quiz is grounded in the text the learner just read. */
@@ -55,6 +60,12 @@ export interface Explanation {
   source: 'sample' | 'llm';
   /** The local model that generated it (only for source 'llm'). */
   model?: string;
+  /** Phase 5, Stage 4: set when the explanation is part of a conversation. */
+  conversation?: ConversationRef | null;
+  /** How the request was understood in its conversation. */
+  followUp?: FollowUpInfo | null;
+  /** Whether saved learner preferences shaped it. */
+  personalised?: boolean;
 }
 
 /** Response of POST /api/quiz. */

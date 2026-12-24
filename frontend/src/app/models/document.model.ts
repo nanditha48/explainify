@@ -2,6 +2,8 @@
  * Document Q&A (Phase 3) types: the camelCase JSON of backend/app/schemas/documents.py.
  */
 
+import { ConversationRef } from './memory.model';
+
 export type DocumentStatus = 'processing' | 'ready' | 'failed';
 
 export interface DocumentInfo {
@@ -102,6 +104,8 @@ export interface AskResponse {
   verification?: VerificationInfo | null;
   /** Full step-by-step trace; only present when diagnostics were requested (the lab). */
   trace?: AnswerTrace | null;
+  /** Phase 5, Stage 4: set when the question was part of a server conversation. */
+  conversation?: ConversationRef | null;
 }
 
 /** An earlier question and answer, sent with a follow-up so it can be understood on its own. */

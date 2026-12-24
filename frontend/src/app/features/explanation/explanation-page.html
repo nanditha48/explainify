@@ -136,6 +136,109 @@
             }
           </section>
 
+          @if (conversationsAvailable) {
+            <section class="card wide conversation" aria-labelledby="h-conversation">
+              <div class="conversation-head">
+                <h2 id="h-conversation" class="card-eyebrow">💬 Follow up</h2>
+                @if (conversation(); as c) {
+                  <button type="button" class="btn btn-ghost" (click)="newConversation()">
+                    New conversation
+                  </button>
+                }
+              </div>
+              @if (conversationUnavailable()) {
+                <p class="hint">
+                  Follow-ups aren’t available right now: the conversation couldn’t be started.
+                  Explanations still work.
+                </p>
+              } @else {
+                <div class="chips" role="group" aria-label="Quick follow-ups">
+                  @for (phrase of followUpPhrases; track phrase) {
+                    <button type="button" class="chip" (click)="askFollowUp(phrase)">
+                      {{ phrase }}
+                    </button>
+                  }
+                </div>
+                <form class="follow-up-form" (submit)="askFollowUp(followUpText(), $event)">
+                  <label class="visually-hidden" for="follow-up-input">Ask a follow-up</label>
+                  <input
+                    id="follow-up-input"
+                    type="text"
+                    maxlength="200"
+                    placeholder="Ask a follow-up, e.g. “Why does it matter?”"
+                    [value]="followUpText()"
+                    (input)="followUpText.set($any($event.target).value)"
+                  />
+                  <button type="submit" class="btn btn-primary">Ask</button>
+                </form>
+                @if (followUpError(); as err) {
+                  <p class="follow-up-error" role="alert">{{ err }}</p>
+                }
+                @if (e.followUp?.intent; as intent) {
+                  <p class="hint">
+                    Understood “{{ e.followUp!.original }}” as: {{ e.topic }} ({{
+                      styleLabel(e.style)
+                    }})
+                  </p>
+                }
+                @if (e.conversation?.saved === false) {
+                  <p class="hint">
+                    This turn couldn’t be saved, so the next follow-up won’t see it.
+                  </p>
+                }
+                @if (conversation(); as c) {
+                  @if (c.turns.length) {
+                    <details class="turns">
+                      <summary>This conversation ({{ c.turns.length }})</summary>
+                      <ol>
+                        @for (t of c.turns; track $index) {
+                          <li>{{ turnLabel(t) }}</li>
+                        }
+                      </ol>
+                      <p class="hint">
+                        Kept for {{ memoryState()?.retention?.conversationHours ?? 24 }} hours after
+                        its last use.
+                      </p>
+                    </details>
+                  }
+                }
+              }
+              <div class="memory-actions">
+                @if (e.personalised) {
+                  <p class="hint">✨ Shaped by your saved preferences.</p>
+                }
+                @if (memoryState()?.memoryEnabled) {
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    (click)="save('style', e.style, 'preferred style')"
+                  >
+                    Remember {{ styleLabel(e.style) }} as my style
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    (click)="save('studying', e.topic, 'topic')"
+                  >
+                    I’m studying this
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    (click)="save('knowledge_gap', e.topic, 'marked as hard')"
+                  >
+                    I find this hard
+                  </button>
+                } @else {
+                  <a routerLink="/memory" class="hint">Turn on memory to save preferences →</a>
+                }
+                @if (saveNotice(); as n) {
+                  <p class="hint" role="status">{{ n }}</p>
+                }
+              </div>
+            </section>
+          }
+
           <section class="card wide" aria-labelledby="h-follow">
             <h2 id="h-follow" class="card-eyebrow">🔭 Keep exploring</h2>
             <ul class="follow-ups">

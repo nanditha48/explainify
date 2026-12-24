@@ -10,7 +10,7 @@ about it**, and get answers grounded in the document, with the pages they came f
 It is also a hands-on AI Engineering learning project (LLMs → embeddings → RAG → reranking → agents →
 MCP → evaluation → fine-tuning), built **entirely with free, local, open-source tools**.
 
-> **Current status: Phase 5, Stage 3 (MCP server).** Explanations and quizzes come from an
+> **Current status: Phase 5, Stage 4 (memory and personalisation).** Explanations and quizzes come from an
 > open-source LLM running on your machine through Ollama. Uploaded PDFs are searched with **hybrid
 > retrieval** (BM25 + local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and
 > **reranked by a local cross-encoder**. Every answer sentence is then **checked against the passage it
@@ -18,15 +18,19 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 > mentions are refused, and follow-up questions are rewritten from the conversation. The document
 > question-answering workflow runs as a **LangGraph state graph** with typed state, conditional routing
 > and a bounded retry cycle. The same features are also offered to AI assistants and IDEs as
-> **Model Context Protocol tools** (`python -m app.mcp_server`). No cloud, no API keys, no cost.
+> **Model Context Protocol tools** (`python -m app.mcp_server`). Conversations remember their recent
+> turns, so "Make it simpler" or "Compare the two" just work, and a learner can opt in to **saved
+> preferences** (style, how they like to learn, what they find hard) that they can see and delete.
+> No cloud, no API keys, no cost.
 >
 > **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,
 > RAG), [docs/phase4-retrieval.md](docs/phase4-retrieval.md) (BM25, hybrid search, RRF,
 > reranking, retrieval evaluation), [docs/phase5-stage1-reliability.md](docs/phase5-stage1-reliability.md)
 > (answer verification, abstention, follow-up rewriting, tracing) and
 > [docs/phase5-stage2-langgraph.md](docs/phase5-stage2-langgraph.md) (the answer workflow as a graph:
-> state, nodes, edges, routing) and [docs/phase5-stage3-mcp.md](docs/phase5-stage3-mcp.md) (the MCP
-> server: tools, schemas, transports, errors), each with the measured results.
+> state, nodes, edges, routing), [docs/phase5-stage3-mcp.md](docs/phase5-stage3-mcp.md) (the MCP
+> server: tools, schemas, transports, errors) and [docs/phase5-stage4-memory.md](docs/phase5-stage4-memory.md)
+> (short- and long-term memory, follow-ups, privacy), each with the measured results.
 
 ## Architecture
 
@@ -57,6 +61,8 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 | Answer workflow (Phase 5.2) | LangGraph state graph orchestrating /ask: typed state, nodes, routers, bounded retry, step trace | `backend/app/services/answering/{graph,common,sequential}.py` |
 | Shared services (Phase 5.3) | Builds the HTTP client, DB pool and local models once per process, for the API and the MCP server | `backend/app/services/container.py` |
 | MCP server (Phase 5.3) | `explain_topic`, `generate_quiz`, `ask_document` as MCP tools over stdio or local HTTP; same services, same errors | `backend/app/mcp_server/` |
+| Memory (Phase 5.4) | Anonymous learner sessions, conversations (follow-ups), opt-in preferences, retention; isolation per session | `backend/app/services/memory/`, `backend/app/db/memory_repo.py`, `backend/app/api/routes/memory.py` |
+| Angular memory | Session header interceptor, follow-up chips and conversation panel, `/memory` page | `frontend/src/app/services/{memory-api,session-interceptor,learner-session}.ts`, `frontend/src/app/features/memory/` |
 
 **Document Q&A (Phase 3)**
 
@@ -88,6 +94,17 @@ generate ─┬─► verify ─┬─► respond                (supported)
           │           └─► respond | abstain      (out of attempts: partial kept, or nothing verified)
           ├─► respond                            (no verifier; or model refused on the retry)
           └─► abstain                            (model: the sources don't answer it)
+```
+
+In a conversation (Stage 4) the graph also runs `load_memory` after `prepare` (the stored turns
+become the rewrite history) and `save_turn` before the end; without one, it is the graph above.
+
+**Memory (Stage 4)**
+
+```
+X-Explainify-Session header ─► learner session (hash) ─► preferences, only if memory is ON ─► explanation prompt / quiz difficulty
+conversationId ─► conversation (owner, kind, document, not expired) ─► last 3 turns
+                ─► "make it simpler" / "compare the two" / "what about it?" resolved ─► the normal pipeline ─► turn saved
 ```
 
 The retrieval mode is configurable (`dense`, `bm25`, `hybrid`, `hybrid_with_reranking`); see
@@ -225,6 +242,11 @@ All backend settings are environment variables (or `backend/.env`), prefixed `EX
 | `EXPLAINIFY_MCP_TRANSPORT` | `stdio` | MCP server transport: `stdio` (the client starts it) or `streamable-http` |
 | `EXPLAINIFY_MCP_HOST` / `_MCP_PORT` | `127.0.0.1` / `8765` | streamable-http only; loopback addresses only (no authentication) |
 | `EXPLAINIFY_MCP_TOOL_TIMEOUT_SECONDS` | `300` | The most one MCP tool call may take, model calls included |
+| `EXPLAINIFY_MEMORY_ENABLED` | `true` | Conversations and learner memory; `false` turns both off (everything else unchanged) |
+| `EXPLAINIFY_MEMORY_CONVERSATION_TTL_HOURS` | `24` | A conversation is deleted this long after its last use |
+| `EXPLAINIFY_MEMORY_MAX_STORED_TURNS` | `20` | Turns kept per conversation (follow-ups read the last `EXPLAINIFY_REWRITE_HISTORY_TURNS`, 3) |
+| `EXPLAINIFY_MEMORY_SESSION_TTL_DAYS` | `90` | A learner session and its preferences are deleted after this many days unused |
+| `EXPLAINIFY_MEMORY_MAX_PREFERENCES_PER_KIND` | `20` | Most saved values per list preference |
 
 **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`: 22M parameters, **384 dimensions**,
 reads up to 256 tokens (~1,100 characters), runs on CPU. Changing the model means re-creating the
@@ -366,7 +388,25 @@ per-sentence verdicts and NLI probabilities, retries and timings.
 anyone who can reach the backend, and any client can ask about any document id. That is acceptable
 only because it runs on `localhost` for one learner. Do not expose the backend on a network as is.
 Phase 5 Stage 4 adds anonymous sessions for *learning memory*, but documents stay shared by design
-(decision D6 in [docs/phase5-audit.md](docs/phase5-audit.md)).
+(decision D6 in [docs/phase5-audit.md](docs/phase5-audit.md)). A session is a random token, **not**
+authentication, and memory never grants access to a document.
+
+### Memory and conversations (Phase 5, Stage 4)
+
+| Method | Path | Result |
+|---|---|---|
+| POST | `/api/memory/session` | 201 `{sessionToken, memoryEnabled: false}`: send the token as `X-Explainify-Session` |
+| GET / DELETE | `/api/memory` | The session's settings and preferences / forget everything (session, preferences, conversations) |
+| PUT | `/api/memory/settings` | `{memoryEnabled}`: long-term memory on or off (off by default) |
+| POST / DELETE | `/api/memory/preferences` | Save one `{kind, value}` (memory on) / delete all |
+| PUT / DELETE | `/api/memory/preferences/{id}` | Change / delete one |
+| POST | `/api/conversations` | `{kind: "explain"}` or `{kind: "document", documentId}` |
+| GET / DELETE | `/api/conversations/{id}` | Its turns / delete it |
+
+`POST /api/explain` and `POST /api/documents/{id}/ask` accept `conversationId`; their responses then
+carry `conversation: {id, turns, saved}` (explanations also `followUp` and `personalised`). Without
+it, both behave exactly as before. Details, examples and the privacy table:
+[docs/phase5-stage4-memory.md](docs/phase5-stage4-memory.md).
 
 ### Error handling
 
@@ -388,6 +428,11 @@ Every error has the same body, `{"error": {"code": "...", "message": "..."}}`, a
 | 409 | `document_not_ready` | Asking a document that is still processing or failed |
 | 503 | `database_unavailable` | PostgreSQL isn't running (`docker compose up -d`) |
 | 503 | `embedding_unavailable` | The embedding model couldn't be loaded / downloaded |
+| 404 | `session_not_found` / `conversation_not_found` / `preference_not_found` | Unknown, expired, or another session's |
+| 410 | `conversation_expired` | The conversation passed its retention: start a new one |
+| 409 | `conversation_mismatch` | A conversation used for another kind or another document |
+| 409 | `memory_off` / `memory_disabled` | Saving a preference with memory off / memory disabled on the server |
+| 422 | `nothing_to_follow_up` / `invalid_preference` | "Make it simpler" with nothing before it / an invalid or personal-looking preference |
 | — | (`retrieval.fallback`) | The reranker couldn't be loaded: the answer still comes, using hybrid order |
 | — | (`verification.status: unverified`) | The NLI verifier couldn't be loaded: the answer still comes, marked unverified |
 
@@ -401,7 +446,7 @@ all (backend not running). The results page shows a **Try again** button; the qu
 
 ```bash
 cd backend && source .venv/bin/activate
-pytest                 # 498 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
+pytest                 # 613 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
 pytest -m live         # 6 slow tests against your real Ollama + models (skip if it isn't running)
 
 # Experiments and evaluation (learning; not part of the app)
@@ -417,9 +462,11 @@ python -m evaluation.nli_model_comparison     # xsmall vs small NLI model on val
 python -m evaluation.answer_eval --repeat 3 --json out.json   # Phase 4 vs Phase 5 answers, full traces (~1 h, needs Ollama)
 python -m experiments.06_langgraph_overhead   # graph vs sequential orchestration cost (no model)
 PYTHONPATH=. python experiments/07_mcp_overhead.py --live     # MCP protocol overhead; live latency + memory (~10 min)
+PYTHONPATH=. python -m experiments.08_memory_overhead         # memory: each DB operation, and what a conversation adds to /ask
+PYTHONPATH=. python -m experiments.08_memory_live --base http://127.0.0.1:8013   # live walkthrough (needs a running backend)
 
 cd frontend
-npm test -- --watch=false   # 55 Vitest tests
+npm test -- --watch=false   # 76 Vitest tests
 npm run build               # production build into frontend/dist/
 ```
 
@@ -452,9 +499,9 @@ the API, using the same services, models and database. Details: [docs/phase5-sta
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `explain_topic` | `topic`, `style` (simple · eli5 · bollywood · gossip · technical) | the explanation, as `/api/explain` |
+| `explain_topic` | `topic`, optional `style` (simple · eli5 · bollywood · gossip · technical), `new_conversation`, `conversation_id` | the explanation, as `/api/explain` |
 | `generate_quiz` | `topic`, optional `difficulty`, `number_of_questions` (3–7), `explanation` | the quiz (explains the topic first if no text is given) |
-| `ask_document` | `question`, optional `document_id`, `diagnostics` | the verified answer with cited pages, as `/api/documents/{id}/ask` |
+| `ask_document` | `question`, optional `document_id`, `diagnostics`, `new_conversation`, `conversation_id` | the verified answer with cited pages, as `/api/documents/{id}/ask` |
 
 ```bash
 cd backend && source .venv/bin/activate
@@ -476,7 +523,9 @@ A client configuration (stdio). Use absolute paths, and keep Ollama and the data
 }
 ```
 
-Uploading documents stays in the web app.
+Uploading documents stays in the web app. Conversations (Stage 4): pass `new_conversation: true`,
+then the returned `conversation.id` as `conversation_id` for follow-ups. MCP conversations have no
+owner (anyone with the id can continue them), and MCP never uses saved learner preferences.
 
 ## Offline demo mode
 
@@ -492,7 +541,7 @@ there).
 4. ✅ **Advanced retrieval**: BM25, hybrid search, RRF, cross-encoder reranking, retrieval evaluation
 5. **Advanced AI engineering** (in progress, [audit](docs/phase5-audit.md)): ✅ Stage 1 answer
    verification, abstention, follow-up rewriting, tracing · ✅ Stage 2 LangGraph orchestration ·
-   ✅ Stage 3 MCP server · 4 memory and personalisation · 5 evaluation (RAGAS, locked test set) and
+   ✅ Stage 3 MCP server · ✅ Stage 4 memory and personalisation · 5 evaluation (RAGAS, locked test set) and
    observability · 6 fine-tuning experiment (LoRA/QLoRA) · 7 security, integration and final validation
 
 ## Zero-cost policy

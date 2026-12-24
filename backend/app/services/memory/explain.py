@@ -1,0 +1,109 @@
+"""
+Explanations with memory (Phase 5, Stage 4).
+
+    request ─► learner session (header)  ─► saved preferences, if memory is on   [soft: skipped on failure]
+            ─► conversation (conversationId) ─► its recent turns                  [strict: 404/410/503]
+            ─► resolve the follow-up ("make it simpler", "compare the two", "what about it?")
+            ─► the existing explanation service, with a follow-up instruction and the relevant
+               part of the learner profile as extra prompt lines
+            ─► save the turn (the exact text typed, the topic it resolved to, the summary)
+                                                                                  [soft: saved=false]
+
+No session header and no conversationId: nothing here touches the database, and the request is
+exactly the one Explainify always made. Explanations stay plain service code, not a graph: there
+is one LLM call and no retry loop to orchestrate.
+"""
+
+import logging
+
+from app.core.config import Settings
+from app.core.errors import AppError, DatabaseUnavailableError, MemoryDisabledError, SessionNotFoundError
+from app.db.memory_repo import ConversationRow, SessionRow
+from app.schemas.explanation import ExplainRequest, Explanation, ExplanationStyle
+from app.schemas.memory import ConversationRef, FollowUpInfo
+from app.services.explanation_service import generate_explanation
+from app.services.llm_service import OllamaClient
+from app.services.memory.followups import FollowUp, resolve_follow_up
+from app.services.memory.personalise import profile_lines
+from app.services.memory.service import LearnerProfile, MemoryService, fingerprint
+
+logger = logging.getLogger("explainify")
+
+# Failures that mean "no personalisation this time", never a failed explanation.
+_SOFT = (DatabaseUnavailableError, SessionNotFoundError, MemoryDisabledError)
+
+
+async def soft_profile(memory: MemoryService, token: str | None) -> tuple[SessionRow | None, LearnerProfile | None]:
+    """The session and its preferences, or (None, None) if there is no token, the server's
+    memory is off, the token is unknown or expired, or the database is down."""
+    if not token:
+        return None, None
+    try:
+        session = await memory.require_session(token)
+        return session, await memory.profile(session)
+    except _SOFT as exc:
+        logger.info("memory profile skipped reason=%s", exc.code)
+        return None, None
+    except AppError as exc:  # e.g. the schema is out of date: still explain
+        logger.warning("memory profile skipped reason=%s", exc.code)
+        return None, None
+
+
+async def explain_with_memory(
+    llm: OllamaClient, request: ExplainRequest, memory: MemoryService, settings: Settings,
+    session_token: str | None,
+) -> Explanation:
+    conversation: ConversationRow | None = None
+    if request.conversation_id is not None:
+        # A conversation is checked strictly: its owner must be the session that sent it.
+        session = await memory.optional_session(session_token)
+        conversation = await memory.open_conversation(request.conversation_id, session, kind="explain")
+        profile = await _profile_or_none(memory, session)
+    else:
+        _, profile = await soft_profile(memory, session_token)
+
+    # An explicit style always wins; otherwise the saved one; otherwise simple (as before).
+    requested = request.style if "style" in request.model_fields_set else None
+    default = profile.style if profile and profile.style else ExplanationStyle.SIMPLE
+
+    if conversation is not None:
+        turns = await memory.recent_turns(conversation)
+        follow = await resolve_follow_up(llm, request.topic, requested, default, turns,
+                                         rewrite_enabled=settings.rewrite_enabled)
+    else:
+        follow = FollowUp(request.topic, requested or default, None)
+
+    personal = profile_lines(profile, follow.topic)
+    extra = ([follow.instruction] if follow.instruction else []) + personal
+    explanation = await generate_explanation(
+        llm, ExplainRequest(topic=follow.topic, style=follow.style), extra)
+
+    saved_style_used = requested is None and profile is not None and profile.style is not None \
+        and follow.intent is None
+    explanation.personalised = bool(personal) or saved_style_used
+    if conversation is not None:
+        explanation.follow_up = FollowUpInfo(original=request.topic, intent=follow.intent, based_on=follow.based_on)
+        explanation.conversation = await _save(memory, conversation, request.topic, follow, explanation)
+    return explanation
+
+
+async def _profile_or_none(memory: MemoryService, session: SessionRow | None) -> LearnerProfile | None:
+    try:
+        return await memory.profile(session)
+    except AppError as exc:
+        logger.info("memory profile skipped reason=%s", exc.code)
+        return None
+
+
+async def _save(memory: MemoryService, conversation: ConversationRow, original: str, follow: FollowUp,
+                explanation: Explanation) -> ConversationRef:
+    try:
+        count = await memory.save_turn(
+            conversation, question=original, resolved=follow.topic, answer=explanation.summary,
+            style=explanation.style.value, example=explanation.example)
+    except DatabaseUnavailableError:
+        logger.warning("memory save failed conversation=%s", fingerprint(conversation.id))
+        return ConversationRef(id=conversation.id, turns=0, saved=False)
+    logger.info("memory explain conversation=%s intent=%s turns=%d", fingerprint(conversation.id),
+                follow.intent or "new", count)
+    return ConversationRef(id=conversation.id, turns=count, saved=count > 0)

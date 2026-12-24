@@ -23,9 +23,11 @@ from app.core.config import Settings
 from app.core.errors import AppError
 from app.db.database import Database
 from app.db.documents_repo import DocumentsRepository
+from app.db.memory_repo import MemoryRepository
 from app.services.answering.verifier import AnswerVerifier, NliModel
 from app.services.embedding_service import EmbeddingService
 from app.services.llm_service import LLMError, OllamaClient
+from app.services.memory.service import MemoryService
 from app.services.retrieval.bm25_retriever import BM25IndexCache
 from app.services.retrieval.reranker import CrossEncoderReranker
 from app.services.retrieval.retrieval_service import RetrievalService
@@ -78,6 +80,9 @@ class AppServices:
     def verifier(self) -> AnswerVerifier | None:
         return build_verifier(self.nli, self.settings)
 
+    def memory(self) -> MemoryService:
+        return MemoryService(MemoryRepository(self.db), self.settings)
+
 
 @asynccontextmanager
 async def app_services(settings: Settings) -> AsyncIterator[AppServices]:
@@ -120,6 +125,14 @@ async def app_services(settings: Settings) -> AsyncIterator[AppServices]:
         await services.db.ensure_ready()
     except AppError as exc:
         logger.warning("Document features unavailable: %s", exc.message)
+    else:
+        # Stage 4: delete conversations and sessions past their retention (also done when one is
+        # created). Best effort: memory is never a reason not to start.
+        if settings.memory_enabled:
+            try:
+                await services.memory().purge_expired()
+            except AppError as exc:
+                logger.warning("Memory purge skipped: %s", exc.code)
     warmups = []
     # Load models in background threads so the first upload/question isn't slowed by them.
     if settings.embedding_warmup:

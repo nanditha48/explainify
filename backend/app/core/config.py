@@ -120,6 +120,19 @@ class Settings(BaseSettings):
     # Raw question text stays out of logs unless this is on (local debugging only).
     log_question_text: bool = False
 
+    # --- Memory (Phase 5, Stage 4) -------------------------------------------------------------
+    # Off = no conversations, no learner memory: every request is answered on its own, as before.
+    memory_enabled: bool = True
+    # A conversation not used for this long is gone (follow-ups need a fresh one).
+    memory_conversation_ttl_hours: float = Field(default=24.0, gt=0)
+    # Turns kept per conversation; older ones are deleted. Only the last rewrite_history_turns
+    # (3) are used to resolve a follow-up.
+    memory_max_stored_turns: int = Field(default=20, ge=1, le=200)
+    # A learner session (and its saved preferences) not seen for this long is deleted.
+    memory_session_ttl_days: float = Field(default=90.0, gt=0)
+    # Saved preferences per kind (studying, knowledge_gap, learning_preference).
+    memory_max_preferences_per_kind: int = Field(default=20, ge=1, le=100)
+
     # --- HTTP ---------------------------------------------------------------------------------
     # Only needed if the frontend is served from another origin. In development the Angular
     # dev server proxies /api, so the browser never makes a cross-origin request.

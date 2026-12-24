@@ -1,5 +1,6 @@
 import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Observable, catchError, map, of, switchMap, throwError } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import {
   AskResponse,
@@ -13,7 +14,11 @@ import {
   validatePdfFile,
   validateQuestion,
 } from '../../models/document.model';
+import { CONVERSATION_GONE, ConversationTurn } from '../../models/memory.model';
 import { DocumentsApi } from '../../services/documents-api';
+import { errorCode } from '../../services/http-explanation-api';
+import { conversationStore } from '../../services/learner-session';
+import { MemoryApi } from '../../services/memory-api';
 import { StateMessage } from '../../shared/components/state-message/state-message';
 import { AnswerCard } from './answer-card';
 import { RetrievalComparison } from './retrieval-comparison';
@@ -58,6 +63,8 @@ export class DocumentsPage {
   private readonly api = inject(DocumentsApi);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  /** Stage 4: optional. Without it, follow-ups use the turns kept in this page (as before). */
+  private readonly memory = inject(MemoryApi, { optional: true });
 
   /** Bound from the ?doc= query parameter. */
   readonly doc = input<string | undefined>();
@@ -71,6 +78,9 @@ export class DocumentsPage {
   protected readonly question = signal('');
   protected readonly questionTouched = signal(false);
   private readonly turnsByDoc = signal<Record<number, Turn[]>>({});
+  /** Earlier turns of a document's server conversation, restored after a reload (text only). */
+  private readonly restoredByDoc = signal<Record<number, ConversationTurn[]>>({});
+  protected readonly conversationNotice = signal<string | null>(null);
 
   /**
    * Retrieval lab (Phase 4): optional diagnostics for experimenting with retrieval methods.
@@ -86,6 +96,10 @@ export class DocumentsPage {
     () => this.documents().find((d) => d.id === this.selectedId()) ?? null,
   );
   protected readonly turns = computed(() => this.turnsByDoc()[this.selectedId() ?? -1] ?? []);
+  protected readonly restored = computed(() => this.restoredByDoc()[this.selectedId() ?? -1] ?? []);
+  protected readonly hasConversation = computed(
+    () => this.turns().length > 0 || this.restored().length > 0,
+  );
   /** One question at a time per page: prevents duplicate submissions while the model works. */
   protected readonly asking = computed(() => this.turns().some((t) => t.status === 'loading'));
   protected readonly questionError = computed(() => validateQuestion(this.question()));
@@ -95,6 +109,11 @@ export class DocumentsPage {
 
   constructor() {
     this.load();
+    const initial = Number(this.doc()) || null;
+    queueMicrotask(() => {
+      const id = this.selectedId() ?? initial;
+      if (id !== null) this.restoreConversation(id);
+    });
     this.destroyRef.onDestroy(() => clearTimeout(this.pollTimer));
   }
 
@@ -125,6 +144,7 @@ export class DocumentsPage {
 
   protected select(id: number | null): void {
     this.router.navigate([], { queryParams: { doc: id } });
+    if (id !== null) this.restoreConversation(id);
   }
 
   protected remove(doc: DocumentInfo): void {
@@ -139,6 +159,8 @@ export class DocumentsPage {
           this.deletingId.set(null);
           this.documents.update((docs) => docs.filter((d) => d.id !== doc.id));
           this.turnsByDoc.update(({ [doc.id]: _, ...rest }) => rest);
+          this.restoredByDoc.update(({ [doc.id]: _, ...rest }) => rest);
+          conversationStore.set(`doc.${doc.id}`, null); // deleted with the document on the server
           if (this.selectedId() === doc.id) this.select(null);
         },
         error: (err: Error) => {
@@ -221,8 +243,9 @@ export class DocumentsPage {
   private runTurn(documentId: number, turn: Turn): void {
     const history = this.historyBefore(documentId, turn.id);
     this.setTurn(documentId, turn);
-    this.api
-      .ask(documentId, turn.question, { mode: turn.mode, history, diagnostics: this.labOpen() })
+    this.conversationNotice.set(null);
+    const options = { mode: turn.mode, history, diagnostics: this.labOpen() };
+    this.askInConversation(documentId, turn.question, options)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) =>
@@ -230,6 +253,80 @@ export class DocumentsPage {
         error: (err: Error) =>
           this.patchTurn(documentId, turn.id, { status: 'error', error: err.message }),
       });
+  }
+
+  // --- Conversation (Stage 4) ----------------------------------------------------------------
+
+  /**
+   * Ask within the document's server conversation, so follow-ups work after a reload too. If
+   * the conversation can't be started, ask with this page's history, as before Stage 4. If it
+   * has expired, start a new one and say so.
+   */
+  private askInConversation(
+    documentId: number,
+    question: string,
+    options: { mode?: RetrievalMode; history: HistoryTurn[]; diagnostics: boolean },
+  ) {
+    const ask = (conversationId: string | null) =>
+      this.api.ask(documentId, question, conversationId ? { ...options, conversationId } : options);
+    return this.ensureConversation(documentId).pipe(
+      switchMap((id) =>
+        ask(id).pipe(
+          catchError((err: unknown) => {
+            if (!id || !CONVERSATION_GONE.includes(errorCode(err) ?? ''))
+              return throwError(() => err);
+            conversationStore.set(`doc.${documentId}`, null);
+            this.restoredByDoc.update(({ [documentId]: _, ...rest }) => rest);
+            this.conversationNotice.set(
+              'The earlier conversation had expired, so a new one was started.',
+            );
+            return this.ensureConversation(documentId).pipe(switchMap((fresh) => ask(fresh)));
+          }),
+        ),
+      ),
+    );
+  }
+
+  private ensureConversation(documentId: number): Observable<string | null> {
+    if (!this.memory) return of(null);
+    const known = conversationStore.get(`doc.${documentId}`);
+    if (known) return of(known);
+    return this.memory.startConversation('document', documentId).pipe(
+      map((c) => {
+        conversationStore.set(`doc.${documentId}`, c.id);
+        return c.id;
+      }),
+      catchError(() => of(null)),
+    );
+  }
+
+  /** After a reload, show what this tab's conversation with the document already covered. */
+  private restoreConversation(documentId: number): void {
+    const id = conversationStore.get(`doc.${documentId}`);
+    if (!this.memory || !id || (this.turnsByDoc()[documentId] ?? []).length) return;
+    this.memory
+      .conversation(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (c) => this.restoredByDoc.update((all) => ({ ...all, [documentId]: c.turns })),
+        error: () => conversationStore.set(`doc.${documentId}`, null), // expired or gone: start afresh
+      });
+  }
+
+  protected newConversation(): void {
+    const documentId = this.selectedId();
+    if (documentId === null || this.asking()) return;
+    const id = conversationStore.get(`doc.${documentId}`);
+    conversationStore.set(`doc.${documentId}`, null);
+    this.turnsByDoc.update(({ [documentId]: _, ...rest }) => rest);
+    this.restoredByDoc.update(({ [documentId]: _, ...rest }) => rest);
+    this.conversationNotice.set(null);
+    if (id && this.memory) {
+      this.memory
+        .deleteConversation(id)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({ error: () => {} });
+    }
   }
 
   /** The last few answered turns before this one, so the server can resolve "it", "what about …". */

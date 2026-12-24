@@ -20,5 +20,11 @@ export const routes: Routes = [
     title: 'Ask your PDF — Explainify',
     loadComponent: () => import('./features/documents/documents-page').then((m) => m.DocumentsPage),
   },
+  {
+    // Phase 5, Stage 4: what Explainify remembers about this browser, and controls to delete it.
+    path: 'memory',
+    title: 'Your memory — Explainify',
+    loadComponent: () => import('./features/memory/memory-page').then((m) => m.MemoryPage),
+  },
   { path: '**', redirectTo: '' },
 ];

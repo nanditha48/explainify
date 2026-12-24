@@ -293,7 +293,9 @@ async def test_a_real_loop_is_stopped_by_the_recursion_limit(monkeypatch):
         monkeypatch.undo()
         graph.answer_graph.cache_clear()
     assert error.value.status_code == 500 and error.value.code == "workflow_error"
-    assert graph.recursion_limit(2) == 12
+    assert graph.recursion_limit(2) == 12  # unchanged by Stage 4 without a conversation
+    # In a conversation: + load_memory and save_turn
+    assert graph.recursion_limit(2, memory=True) == 14
 
 
 async def test_the_recursion_limit_bounds_llm_calls(monkeypatch):

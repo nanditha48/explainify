@@ -6,6 +6,7 @@ This module is where they meet.
 """
 
 import random
+from collections.abc import Sequence
 
 from app.prompts.explanation_prompts import build_explanation_prompt
 from app.prompts.quiz_prompts import QUIZ_QUESTION_COUNT, build_quiz_prompt
@@ -14,8 +15,12 @@ from app.schemas.quiz import Quiz, QuizDraft, QuizQuestion, QuizRequest, quiz_dr
 from app.services.llm_service import OllamaClient
 
 
-async def generate_explanation(llm: OllamaClient, request: ExplainRequest) -> Explanation:
-    prompt = build_explanation_prompt(request.topic, request.style)
+async def generate_explanation(
+    llm: OllamaClient, request: ExplainRequest, extra: Sequence[str] = ()
+) -> Explanation:
+    """`extra`: prompt lines added by memory (a follow-up instruction, the learner profile).
+    Empty, the prompt is exactly what it was before Stage 4."""
+    prompt = build_explanation_prompt(request.topic, request.style, extra)
     draft = await llm.generate_structured(prompt, ExplanationDraft)
     # Facts we already know come from the request, not from the model.
     return Explanation(

@@ -1,0 +1,189 @@
+<div class="container page">
+  <header class="intro">
+    <p class="eyebrow">Your memory</p>
+    <h1>What Explainify remembers</h1>
+    <p class="lede">
+      Saved preferences shape your explanations: your favourite style, how you like to learn, what
+      you’re studying. Nothing is saved unless you turn memory on and save it yourself.
+    </p>
+  </header>
+
+  @let s = state();
+  @switch (s.status) {
+    @case ('unavailable') {
+      <app-state-message
+        icon="🗂️"
+        title="Memory isn’t available"
+        message="This version of Explainify runs without memory."
+      >
+        <a routerLink="/" class="btn btn-primary">Explain something</a>
+      </app-state-message>
+    }
+    @case ('loading') {
+      <div class="loading" aria-busy="true">
+        <p class="hint" role="status">Loading your memory…</p>
+      </div>
+    }
+    @case ('error') {
+      <app-state-message
+        tone="error"
+        icon="⚠️"
+        title="Couldn’t load your memory"
+        [message]="s.message"
+      >
+        <button type="button" class="btn btn-primary" (click)="load()">Try again</button>
+      </app-state-message>
+    }
+    @case ('ready') {
+      @let m = s.memory;
+      <section class="card">
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="m.memoryEnabled"
+            [disabled]="busy()"
+            (change)="toggle($any($event.target).checked)"
+          />
+          <span>
+            <strong>Long-term memory is {{ m.memoryEnabled ? 'on' : 'off' }}</strong>
+            <span class="hint">
+              {{
+                m.memoryEnabled
+                  ? 'Saved preferences are used for explanations and quizzes.'
+                  : 'Nothing new can be saved, and saved preferences are not used.'
+              }}
+            </span>
+          </span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="h-prefs">
+        <h2 id="h-prefs" class="card-eyebrow">Saved preferences</h2>
+        @if (grouped().length === 0) {
+          <p class="empty">
+            Nothing saved yet.
+            @if (m.memoryEnabled) {
+              Add one below, or use the buttons under an explanation.
+            }
+          </p>
+        }
+        @for (group of grouped(); track group.kind) {
+          <h3 class="group">{{ group.label }}</h3>
+          <ul class="prefs">
+            @for (p of group.items; track p.id) {
+              <li>
+                @if (editing()?.id === p.id) {
+                  <form class="inline" (submit)="saveEdit($event)">
+                    <label class="visually-hidden" [for]="'edit-' + p.id"
+                      >Change {{ label(p.kind) }}</label
+                    >
+                    <input
+                      [id]="'edit-' + p.id"
+                      maxlength="200"
+                      [value]="editing()!.value"
+                      (input)="editing.set({ id: p.id, value: $any($event.target).value })"
+                    />
+                    <button type="submit" class="btn btn-secondary" [disabled]="busy()">
+                      Save
+                    </button>
+                    <button type="button" class="btn btn-ghost" (click)="editing.set(null)">
+                      Cancel
+                    </button>
+                  </form>
+                } @else {
+                  <span class="value">{{ p.value }}</span>
+                  @if (m.memoryEnabled) {
+                    <button type="button" class="btn btn-ghost" (click)="startEdit(p)">Edit</button>
+                  }
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    [disabled]="busy()"
+                    (click)="remove(p)"
+                    [attr.aria-label]="'Delete ' + p.value"
+                  >
+                    Delete
+                  </button>
+                }
+              </li>
+            }
+          </ul>
+        }
+
+        @if (m.memoryEnabled) {
+          <form class="add" (submit)="add($event)">
+            <label class="visually-hidden" for="new-kind">Kind</label>
+            <select
+              id="new-kind"
+              [value]="newKind()"
+              (change)="newKind.set($any($event.target).value)"
+            >
+              @for (k of kinds; track k.kind) {
+                <option [value]="k.kind">{{ k.label }}</option>
+              }
+            </select>
+            <label class="visually-hidden" for="new-value">Value</label>
+            <input
+              id="new-value"
+              maxlength="200"
+              [placeholder]="kinds.find((k) => k.kind === newKind())?.hint ?? ''"
+              [value]="newValue()"
+              (input)="newValue.set($any($event.target).value)"
+            />
+            <button type="submit" class="btn btn-primary" [disabled]="busy() || !newValue().trim()">
+              Save
+            </button>
+          </form>
+          <p class="hint">
+            Learning preferences only: don’t save names, emails, phone numbers or passwords.
+          </p>
+        }
+      </section>
+
+      @if (actionError(); as err) {
+        <p class="action-error" role="alert">{{ err }}</p>
+      }
+      @if (notice(); as n) {
+        <p class="hint" role="status">{{ n }}</p>
+      }
+
+      <section class="card danger">
+        <h2 class="card-eyebrow">Delete</h2>
+        <div class="row">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            [disabled]="busy() || m.preferences.length === 0"
+            (click)="clearAll()"
+          >
+            Delete all preferences
+          </button>
+          <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="forget()">
+            Forget me
+          </button>
+        </div>
+        <p class="hint">“Forget me” also deletes your conversations and this browser’s session.</p>
+      </section>
+
+      <section class="card about">
+        <h2 class="card-eyebrow">How this works</h2>
+        <ul>
+          <li>
+            Conversations (for follow-ups like “make it simpler”) are kept for
+            {{ m.retention.conversationHours }} hours after their last use, then deleted.
+          </li>
+          <li>
+            Unused sessions and their preferences are deleted after
+            {{ m.retention.sessionDays }} days.
+          </li>
+          <li>Everything is stored in Explainify’s local database, on the machine that runs it.</li>
+          <li>
+            There are no accounts. This browser holds a random key to its memory: anyone who uses
+            this browser profile can see and change it, and clearing site data loses it.
+          </li>
+          <li>Document answers never use your preferences: they come only from the document.</li>
+        </ul>
+      </section>
+    }
+  }
+</div>

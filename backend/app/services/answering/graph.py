@@ -1,7 +1,9 @@
 """
 The /ask workflow as a LangGraph state graph (Phase 5, Stage 2).
 
-    START → prepare → classify ─┬─(follow-up)──► rewrite ─┐
+    START → prepare ─┬─(in a conversation)──► load_memory ─┐            (Stage 4)
+                     └────────────────────────────────────┴► classify
+    classify ─┬─(follow-up)──► rewrite ─┐
                                 └─(standalone)────────────┴► retrieve → select_context
     select_context ─┬─(no passages)──────────────────────────────────────────► abstain → END
                     ├─(coverage on)──► check_coverage ─┬─(term missing)──────► abstain
@@ -15,6 +17,8 @@ The /ask workflow as a LangGraph state graph (Phase 5, Stage 2).
               ├─(supported / unverified)───────────────────────────────────► respond
               ├─(attempts left)────────────────────────────────────────────► generate   (the only cycle)
               └─(no attempts left, a partial draft kept)───────────────────► respond
+    respond, abstain ─┬─(in a conversation)──► save_turn → END                         (Stage 4)
+                      └──────────────────────► END
 
 WHY A GRAPH (and why only here). Retrieval, coverage, rewriting and verification are each a
 function with no branching worth drawing; they stay plain functions. What /ask has is CONTROL
@@ -28,6 +32,11 @@ lived in one 160-line function with early returns inside a for-loop. As a graph:
   * the cycle is bounded twice: by the attempt counter in state (max_attempts ≤ 2) and by
     LangGraph's recursion_limit, so a routing bug raises instead of looping;
   * Stage 3 (MCP) and Stage 4 (memory) add nodes and edges instead of more early returns.
+MEMORY (Stage 4) is two nodes at the edges, and only when the request is part of a conversation:
+load_memory supplies the history the rewrite step reads (instead of the client sending it), and
+save_turn stores the question and the answer shown. Who may use which conversation is decided
+before the graph runs (the route opens it through MemoryService), so nodes never see another
+session's memory. Everything between them is unchanged.
 What it costs: one dependency (langgraph, MIT, in-process: no server, no account) and about
 0.33 ms of orchestration per node run, 1.8–3.6 ms per request (experiments/06_langgraph_overhead.py;
 docs/phase5-stage2-langgraph.md), against a request that takes seconds in the LLM.
@@ -54,6 +63,7 @@ from langgraph.runtime import Runtime
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.db.documents_repo import DocumentRow, DocumentsRepository
+from app.db.memory_repo import ConversationRow
 from app.prompts.rag_prompts import unmark
 from app.schemas.documents import (
     AbstentionReason,
@@ -70,6 +80,7 @@ from app.services.answering.coverage import Coverage, check_coverage
 from app.services.answering.rewriter import Rewrite, rewrite_question, skip_rewrite
 from app.services.answering.verifier import AnswerVerifier, Verification
 from app.services.llm_service import OllamaClient
+from app.services.memory.service import MemoryService
 from app.services.retrieval.context import ContextSelection, select_context
 from app.services.retrieval.retrieval_service import RetrievalService
 from app.services.retrieval.types import Candidate, RetrievalMode, RetrievalResult
@@ -89,6 +100,7 @@ class AnswerContext:
     llm: OllamaClient
     settings: Settings
     verifier: AnswerVerifier | None
+    memory: MemoryService | None = None
 
 
 class AnswerState(TypedDict, total=False):
@@ -97,6 +109,9 @@ class AnswerState(TypedDict, total=False):
     question: str
     history: Sequence[HistoryTurn]
     mode: RetrievalMode | None
+    conversation: ConversationRow | None  # already opened (owner, kind, document checked) by the caller
+    # load_memory
+    memory_turns: int | None  # earlier turns loaded; None = not in a conversation
     # prepare
     document: DocumentRow
     title: str
@@ -156,6 +171,14 @@ async def prepare(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
         "attempts": [], "rejected_claims": [], "best": None, "coverage": None,
         "abstain_reason": None, "partial_rejected": None, "timings": {},
     }
+
+
+async def load_memory(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
+    """The conversation's last turns become the history the rewrite step reads (Stage 4)."""
+    ctx = runtime.context
+    assert ctx.memory is not None and state["conversation"] is not None
+    history, ms = await common.load_history(ctx.memory, state["conversation"])
+    return {"history": history, "memory_turns": len(history), "timings": {**state["timings"], "memory_load": ms}}
 
 
 async def classify(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
@@ -285,6 +308,15 @@ async def abstain(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
     return {"response": _response(state, fields)}
 
 
+async def save_turn(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
+    """Store the question as asked and the answer shown, abstentions included (Stage 4)."""
+    ctx = runtime.context
+    assert ctx.memory is not None and state["conversation"] is not None
+    ref, ms = await common.save_turn(ctx.memory, state["conversation"], state["question"], state["response"])
+    return {"response": state["response"].model_copy(update={"conversation": ref}),
+            "timings": {**state["timings"], "memory_save": ms}}
+
+
 def _response(state: AnswerState, fields: dict) -> AskResponse:
     document, rewrite_ = state["document"], state["rewrite"]
     return AskResponse(question=state["question"], document_id=document.id, document_name=document.filename,
@@ -293,6 +325,14 @@ def _response(state: AnswerState, fields: dict) -> AskResponse:
 
 
 # --- Routers: pure functions of the state, so each decision is testable on its own --------------
+
+
+def route_after_prepare(state: AnswerState) -> str:
+    return "load_memory" if state.get("conversation") is not None else "classify"
+
+
+def route_after_answer(state: AnswerState) -> str:
+    return "save_turn" if state.get("conversation") is not None else END
 
 
 def route_after_classify(state: AnswerState) -> str:
@@ -329,9 +369,9 @@ def route_after_verify(state: AnswerState) -> str:
 
 
 NODES: dict[str, Node] = {
-    "prepare": prepare, "classify": classify, "rewrite": rewrite, "retrieve": retrieve,
+    "prepare": prepare, "load_memory": load_memory, "classify": classify, "rewrite": rewrite, "retrieve": retrieve,
     "select_context": select_passages, "check_coverage": coverage_check, "generate": generate,
-    "verify": verify, "respond": respond, "abstain": abstain,
+    "verify": verify, "respond": respond, "abstain": abstain, "save_turn": save_turn,
 }
 
 
@@ -352,7 +392,8 @@ def answer_graph():
     for name, node in NODES.items():
         g.add_node(name, _traced(name, node))
     g.add_edge(START, "prepare")
-    g.add_edge("prepare", "classify")
+    g.add_conditional_edges("prepare", route_after_prepare, ["load_memory", "classify"])
+    g.add_edge("load_memory", "classify")
     g.add_conditional_edges("classify", route_after_classify, ["rewrite", "retrieve"])
     g.add_edge("rewrite", "retrieve")
     g.add_edge("retrieve", "select_context")
@@ -360,15 +401,18 @@ def answer_graph():
     g.add_conditional_edges("check_coverage", route_after_coverage, ["abstain", "generate"])
     g.add_conditional_edges("generate", route_after_generate, ["abstain", "respond", "verify"])
     g.add_conditional_edges("verify", route_after_verify, ["abstain", "respond", "generate"])
-    g.add_edge("respond", END)
-    g.add_edge("abstain", END)
+    g.add_conditional_edges("respond", route_after_answer, ["save_turn", END])
+    g.add_conditional_edges("abstain", route_after_answer, ["save_turn", END])
+    g.add_edge("save_turn", END)
     return g.compile()
 
 
-def recursion_limit(max_attempts: int) -> int:
+def recursion_limit(max_attempts: int, memory: bool = False) -> int:
     """Longest valid path: prepare, classify, rewrite, retrieve, select_context, check_coverage,
-    respond (7) + generate & verify per attempt; +1 so the limit is never the path itself."""
-    return 7 + 2 * max_attempts + 1
+    respond (7) + generate & verify per attempt, + load_memory and save_turn in a conversation;
+    +1 so the limit is never the path itself. Without a conversation the limit is exactly what it
+    was in Stage 2, so a runaway loop still costs no more LLM calls."""
+    return 7 + 2 * max_attempts + (2 if memory else 0) + 1
 
 
 async def answer_with_graph(
@@ -383,15 +427,19 @@ async def answer_with_graph(
     history: Sequence[HistoryTurn] = (),
     verifier: AnswerVerifier | None = None,
     diagnostics: bool = False,
+    memory: MemoryService | None = None,
+    conversation: ConversationRow | None = None,
 ) -> AskResponse:
     started = time.perf_counter()
-    context = AnswerContext(repo=repo, retrieval=retrieval, llm=llm, settings=settings, verifier=verifier)
+    context = AnswerContext(repo=repo, retrieval=retrieval, llm=llm, settings=settings, verifier=verifier,
+                            memory=memory)
     initial: AnswerState = {"document_id": document_id, "question": question, "history": history, "mode": mode,
-                            "steps": []}
+                            "conversation": conversation, "memory_turns": None, "steps": []}
     try:
         state: AnswerState = await answer_graph().ainvoke(
             initial, context=context,
-            config={"recursion_limit": recursion_limit(common.max_attempts(settings, verifier is not None))},
+            config={"recursion_limit": recursion_limit(common.max_attempts(settings, verifier is not None),
+                                                       memory=conversation is not None)},
         )
     except GraphRecursionError as exc:
         raise WorkflowError("The answer workflow ran more steps than allowed.") from exc
@@ -399,12 +447,12 @@ async def answer_with_graph(
     response = state["response"]
     timings = {**state["timings"], "total": _ms(started)}
     common.log_answer(settings, document_id, question, state["rewrite"], state["retrieval"], response,  # type: ignore[arg-type]
-                      timings["total"])
+                      timings["total"], memory_turns=state["memory_turns"])
     if diagnostics:
         response.trace = common.build_trace(
             question=question, rewrite=state["rewrite"], query=state["query"],  # type: ignore[arg-type]
             requested=state["requested_mode"], result=state["retrieval"], context=state["context"],
             coverage=state["coverage"], attempts=state["attempts"], timings=timings,
             partial_rejected=state["partial_rejected"], response=response, orchestrator="graph",
-            steps=state["steps"])
+            steps=state["steps"], memory_turns=state["memory_turns"])
     return response

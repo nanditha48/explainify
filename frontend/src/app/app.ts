@@ -24,6 +24,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
           <a routerLink="/documents" routerLinkActive="active" ariaCurrentWhenActive="page"
             >Documents</a
           >
+          <a routerLink="/memory" routerLinkActive="active" ariaCurrentWhenActive="page">Memory</a>
           <span class="phase-pill">Phase 4 · Hybrid RAG</span>
         </nav>
       </div>

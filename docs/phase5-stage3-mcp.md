@@ -81,6 +81,12 @@ All three are annotated `readOnlyHint: true, destructiveHint: false, openWorldHi
 change nothing, and reach nothing beyond this machine. `idempotentHint` is false, because the LLM
 samples, so a repeat may differ.
 
+*Changed in Stage 4:* `explain_topic` and `ask_document` accept `new_conversation` and
+`conversation_id`, and are now annotated `readOnlyHint: false` (they store a turn when given a
+conversation; still non-destructive and closed-world). `explain_topic.style` is optional (`null` =
+simple, or the conversation's style). Without the new arguments, results are as described here. See
+[phase5-stage4-memory.md §7](phase5-stage4-memory.md#7-mcp).
+
 ### 3.1 `explain_topic(topic, style="simple")`
 
 | | |

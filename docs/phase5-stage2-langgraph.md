@@ -135,6 +135,8 @@ don't mix.
    run. A test replaces the verify router with one that *always* retries: the graph stops with
    `WorkflowError` (HTTP 500 `workflow_error`) after a bounded number of LLM calls, instead of
    looping.
+   *(Stage 4: in a conversation the graph adds `load_memory` and `save_turn`, and the limit is 14 for
+   those requests only; without a conversation it is still 12. See phase5-stage4-memory.md §6.)*
 
 ## 6. One implementation of every content decision
 

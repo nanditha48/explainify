@@ -118,7 +118,13 @@ async def test_lists_exactly_the_three_tools_with_their_schemas(fake, settings_e
 
     explain = listed["explain_topic"].input_schema
     assert explain["required"] == ["topic"]
-    assert explain["properties"]["style"]["enum"] == ["simple", "eli5", "bollywood", "gossip", "technical"]
+    style = explain["properties"]["style"]  # Stage 4: optional (null = simple, or the conversation's)
+    styles = next(s for s in style["anyOf"] if "enum" in s)["enum"]
+    assert styles == ["simple", "eli5", "bollywood", "gossip", "technical"]
+    assert style["default"] is None
+    for tool in ("explain_topic", "ask_document"):
+        props = listed[tool].input_schema["properties"]
+        assert props["new_conversation"]["default"] is False and props["conversation_id"]["default"] is None
     assert explain["properties"]["topic"]["maxLength"] == 200
 
     quiz = listed["generate_quiz"].input_schema["properties"]
@@ -133,7 +139,11 @@ async def test_lists_exactly_the_three_tools_with_their_schemas(fake, settings_e
     for tool in listed.values():
         assert "ctx" not in tool.input_schema["properties"]  # the SDK's Context is not an argument
         assert tool.output_schema and tool.description and tool.title
-        assert tool.annotations.read_only_hint is True and tool.annotations.open_world_hint is False
+        assert tool.annotations.open_world_hint is False and tool.annotations.destructive_hint is False
+    # Stage 4: explain_topic and ask_document store conversation turns when asked to.
+    assert listed["generate_quiz"].annotations.read_only_hint is True
+    assert listed["explain_topic"].annotations.read_only_hint is False
+    assert listed["ask_document"].annotations.read_only_hint is False
     assert set(listed["ask_document"].output_schema["properties"]) == {
         "documentId", "documentTitle", "orchestrator", "answer",
     }

@@ -15,6 +15,8 @@ export interface AskOptions {
   mode?: RetrievalMode;
   history?: HistoryTurn[];
   diagnostics?: boolean;
+  /** Phase 5, Stage 4: the server's conversation; its stored turns replace `history`. */
+  conversationId?: string;
 }
 
 /**
@@ -65,7 +67,8 @@ export class DocumentsApi {
   ask(documentId: number, question: string, options: AskOptions = {}): Observable<AskResponse> {
     const body: Record<string, unknown> = { question };
     if (options.mode) body['retrievalMode'] = options.mode;
-    if (options.history?.length) body['history'] = options.history;
+    if (options.conversationId) body['conversationId'] = options.conversationId;
+    else if (options.history?.length) body['history'] = options.history;
     if (options.diagnostics) body['diagnostics'] = true;
     return this.http
       .post<AskResponse>(`${this.base}/${documentId}/ask`, body)
