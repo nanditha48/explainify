@@ -29,6 +29,12 @@ async def test_returns_validated_object_and_sends_schema_and_options():
     assert sent["options"] == {"temperature": 0.5, "top_p": 0.9, "num_ctx": 2048, "num_predict": 999}
 
 
+async def test_a_configured_seed_is_sent_for_reproducible_runs():
+    fake = FakeOllama(chat_reply(VALID_EXPLANATION))
+    await fake.client(seed=1234).generate_structured(PROMPT, ExplanationDraft)
+    assert fake.chat_requests[0]["options"]["seed"] == 1234
+
+
 async def test_retries_once_after_malformed_json_then_succeeds():
     fake = FakeOllama(chat_reply("{not json"), chat_reply(VALID_EXPLANATION))
     draft = await fake.client().generate_structured(PROMPT, ExplanationDraft)

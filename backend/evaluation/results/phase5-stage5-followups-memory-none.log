@@ -1,0 +1,667 @@
+Running phase5 …
+INFO httpx [req=-]: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO explainify [req=-]: Ollama is reachable and model 'llama3.1' is available.
+INFO app.db.database [req=-]: Database ready.
+INFO explainify [req=7b0c282ee9f8191a]: request method=POST route=/api/documents/upload status=202 ms=16.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model [req=-]: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 17826.74it/s]
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/resolve/a150876415327c80daeff35ca6f68f5ed8cf5c24/modules.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING huggingface_hub.utils._http [req=-]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO sentence_transformers.base.model [req=-]: No modules.json found for cross-encoder/nli-deberta-v3-xsmall, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 26433.59it/s]
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model [req=-]: No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 29036.85it/s]
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO app.services.embedding_service [req=-]: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO app.services.document_service [req=7b0c282ee9f8191a]: Document 10 ready: 7/7 pages with text, 9 chunks.
+INFO explainify [req=96fe5be148ec4e5e]: request method=GET route=/api/documents/{document_id} status=200 ms=2.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: GET http://testserver/api/documents/10 "HTTP/1.1 200 OK"
+INFO explainify [req=4e53144c14ce3788]: request method=POST route=/api/documents/upload status=202 ms=2.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO app.services.document_service [req=4e53144c14ce3788]: Document 11 ready: 7/7 pages with text, 7 chunks.
+INFO explainify [req=fd0482823c76b775]: request method=GET route=/api/documents/{document_id} status=200 ms=1.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: GET http://testserver/api/documents/11 "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder [req=-]: Verification cross-encoder/nli-deberta-v3-xsmall loaded.
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder [req=-]: Reranking cross-encoder/ms-marco-MiniLM-L-6-v2 loaded.
+INFO httpx [req=aa8183eefdae5630]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=aa8183eefdae5630]: LLM reply: 1601 prompt tokens, 38 output tokens, 19.0 tok/s, 2.9s total
+INFO app.services.rag_service [req=aa8183eefdae5630]: ask document=10 question=de232be55ef1 chars=25 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.13 top.bm25=1.789 top.fusion=0.032 top.rerank=-3.335 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=3700 stages.rewrite=0 stages.retrieval=632 stages.coverage=7 stages.generation_1=2942 stages.verification_1=105 llm_calls=1 prompt_tokens=1601 output_tokens=38 llm_ms=2940.8
+INFO explainify [req=aa8183eefdae5630]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=3702.0 llm_calls=1 prompt_tokens=1601 output_tokens=38 llm_ms=2940.8
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=4f72a0416f2abf63]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4f72a0416f2abf63]: LLM reply: 952 prompt tokens, 41 output tokens, 13.9 tok/s, 4.4s total
+INFO app.services.rag_service [req=4f72a0416f2abf63]: ask document=10 question=1bac5d5baf8a chars=16 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=1/4 top.dense=0.167 top.bm25=4.418 top.fusion=0.033 top.rerank=2.37 sources=1 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=4584 stages.rewrite=0 stages.retrieval=71 stages.coverage=0 stages.generation_1=4389 stages.verification_1=114 llm_calls=1 prompt_tokens=952 output_tokens=41 llm_ms=4388.1
+INFO explainify [req=4f72a0416f2abf63]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=4585.7 llm_calls=1 prompt_tokens=952 output_tokens=41 llm_ms=4388.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=3c86709072f8b1cc]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=3c86709072f8b1cc]: LLM reply: 1751 prompt tokens, 32 output tokens, 16.7 tok/s, 11.0s total
+INFO app.services.rag_service [req=3c86709072f8b1cc]: ask document=10 question=06d514b45ac9 chars=22 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.238 top.bm25=2.128 top.fusion=0.033 top.rerank=-2.308 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=11134 stages.rewrite=0 stages.retrieval=61 stages.coverage=0 stages.generation_1=10965 stages.verification_1=95 llm_calls=1 prompt_tokens=1751 output_tokens=32 llm_ms=10963.9
+INFO explainify [req=3c86709072f8b1cc]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=11135.9 llm_calls=1 prompt_tokens=1751 output_tokens=32 llm_ms=10963.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=275c43b9ca0cf276]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=275c43b9ca0cf276]: LLM reply: 1463 prompt tokens, 31 output tokens, 16.6 tok/s, 11.6s total
+INFO httpx [req=275c43b9ca0cf276]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=275c43b9ca0cf276]: LLM reply: 1547 prompt tokens, 43 output tokens, 9.7 tok/s, 6.0s total
+INFO app.services.rag_service [req=275c43b9ca0cf276]: ask document=11 question=221f73e09913 chars=30 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.182 top.bm25=2.996 top.fusion=0.033 top.rerank=-1.504 sources=4 status=supported reason=- retries=1 claims=1/1 model=llama3.1 total_ms=17885 stages.rewrite=0 stages.retrieval=45 stages.coverage=4 stages.generation_1=11597 stages.verification_1=85 stages.generation_2=6041 stages.verification_2=87 llm_calls=2 prompt_tokens=3010 output_tokens=74 llm_ms=17631.1
+INFO explainify [req=275c43b9ca0cf276]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=17888.1 llm_calls=2 prompt_tokens=3010 output_tokens=74 llm_ms=17631.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=d9594829659a7360]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=d9594829659a7360]: LLM reply: 1464 prompt tokens, 71 output tokens, 12.8 tok/s, 15.4s total
+INFO httpx [req=d9594829659a7360]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=d9594829659a7360]: LLM reply: 1584 prompt tokens, 84 output tokens, 12.8 tok/s, 8.4s total
+INFO app.services.rag_service [req=d9594829659a7360]: ask document=11 question=47991bc363c8 chars=16 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.332 top.bm25=0.572 top.fusion=0.032 top.rerank=1.076 sources=4 status=partial reason=- retries=1 claims=1/2 model=llama3.1 total_ms=24179 stages.rewrite=0 stages.retrieval=45 stages.coverage=0 stages.generation_1=15392 stages.verification_1=103 stages.generation_2=8445 stages.verification_2=170 llm_calls=2 prompt_tokens=3048 output_tokens=155 llm_ms=23831.4
+INFO explainify [req=d9594829659a7360]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=24182.3 llm_calls=2 prompt_tokens=3048 output_tokens=155 llm_ms=23831.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=3ccca3d708f6e6fe]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=3ccca3d708f6e6fe]: LLM reply: 1193 prompt tokens, 45 output tokens, 13.3 tok/s, 7.9s total
+INFO httpx [req=3ccca3d708f6e6fe]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=3ccca3d708f6e6fe]: LLM reply: 1292 prompt tokens, 79 output tokens, 12.4 tok/s, 8.2s total
+INFO app.services.rag_service [req=3ccca3d708f6e6fe]: ask document=11 question=e5198872e9f0 chars=22 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,abstain rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=3/4 top.dense=0.23 top.bm25=1.564 top.fusion=0.033 top.rerank=-4.557 sources=3 status=abstained reason=failed_verification retries=1 claims=0/0 model=llama3.1 total_ms=16649 stages.rewrite=0 stages.retrieval=43 stages.coverage=0 stages.generation_1=7947 stages.verification_1=90 stages.generation_2=8152 stages.verification_2=394 llm_calls=2 prompt_tokens=2485 output_tokens=124 llm_ms=16096.5
+INFO explainify [req=3ccca3d708f6e6fe]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=16652.7 llm_calls=2 prompt_tokens=2485 output_tokens=124 llm_ms=16096.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=c02782036f6e9a51]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=c02782036f6e9a51]: LLM reply: 1620 prompt tokens, 41 output tokens, 13.6 tok/s, 12.7s total
+INFO httpx [req=c02782036f6e9a51]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=c02782036f6e9a51]: LLM reply: 1715 prompt tokens, 59 output tokens, 10.9 tok/s, 7.3s total
+INFO app.services.rag_service [req=c02782036f6e9a51]: ask document=10 question=507f566adc1c chars=57 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.515 top.bm25=6.452 top.fusion=0.033 top.rerank=5.247 sources=4 status=supported reason=- retries=1 claims=1/1 model=llama3.1 total_ms=20335 stages.rewrite=0 stages.retrieval=63 stages.coverage=0 stages.generation_1=12727 stages.verification_1=85 stages.generation_2=7322 stages.verification_2=110 llm_calls=2 prompt_tokens=3335 output_tokens=100 llm_ms=20046.7
+INFO explainify [req=c02782036f6e9a51]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=20338.0 llm_calls=2 prompt_tokens=3335 output_tokens=100 llm_ms=20046.7
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=4a9085c109294a77]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4a9085c109294a77]: LLM reply: 1468 prompt tokens, 46 output tokens, 14.0 tok/s, 12.6s total
+INFO app.services.rag_service [req=4a9085c109294a77]: ask document=11 question=30c9fe7ff72d chars=42 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.445 top.bm25=2.887 top.fusion=0.033 top.rerank=2.159 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=12792 stages.rewrite=0 stages.retrieval=45 stages.coverage=0 stages.generation_1=12630 stages.verification_1=83 llm_calls=1 prompt_tokens=1468 output_tokens=46 llm_ms=12627.5
+INFO explainify [req=4a9085c109294a77]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=12794.3 llm_calls=1 prompt_tokens=1468 output_tokens=46 llm_ms=12627.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+  phase5: round 1/3 done
+INFO httpx [req=1e47e5e7f79a1006]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1e47e5e7f79a1006]: LLM reply: 1601 prompt tokens, 38 output tokens, 12.0 tok/s, 3.6s total
+INFO app.services.rag_service [req=1e47e5e7f79a1006]: ask document=10 question=de232be55ef1 chars=25 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.13 top.bm25=1.789 top.fusion=0.032 top.rerank=-3.335 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=3780 stages.rewrite=0 stages.retrieval=67 stages.coverage=0 stages.generation_1=3595 stages.verification_1=100 llm_calls=1 prompt_tokens=1601 output_tokens=38 llm_ms=3593.7
+INFO explainify [req=1e47e5e7f79a1006]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=3783.1 llm_calls=1 prompt_tokens=1601 output_tokens=38 llm_ms=3593.7
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=ebccb3fd6d6d3098]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=ebccb3fd6d6d3098]: LLM reply: 952 prompt tokens, 41 output tokens, 12.5 tok/s, 3.5s total
+INFO app.services.rag_service [req=ebccb3fd6d6d3098]: ask document=10 question=1bac5d5baf8a chars=16 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=1/4 top.dense=0.167 top.bm25=4.418 top.fusion=0.033 top.rerank=2.37 sources=1 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=3691 stages.rewrite=0 stages.retrieval=58 stages.coverage=0 stages.generation_1=3509 stages.verification_1=113 llm_calls=1 prompt_tokens=952 output_tokens=41 llm_ms=3509.0
+INFO explainify [req=ebccb3fd6d6d3098]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=3692.3 llm_calls=1 prompt_tokens=952 output_tokens=41 llm_ms=3509.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=d716ea07fed73906]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=d716ea07fed73906]: LLM reply: 1751 prompt tokens, 32 output tokens, 12.4 tok/s, 2.9s total
+INFO app.services.rag_service [req=d716ea07fed73906]: ask document=10 question=06d514b45ac9 chars=22 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.238 top.bm25=2.128 top.fusion=0.033 top.rerank=-2.308 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=3063 stages.rewrite=0 stages.retrieval=56 stages.coverage=0 stages.generation_1=2909 stages.verification_1=84 llm_calls=1 prompt_tokens=1751 output_tokens=32 llm_ms=2908.3
+INFO explainify [req=d716ea07fed73906]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=3064.6 llm_calls=1 prompt_tokens=1751 output_tokens=32 llm_ms=2908.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=14f8e2ce636480c5]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=14f8e2ce636480c5]: LLM reply: 1463 prompt tokens, 31 output tokens, 12.6 tok/s, 3.1s total
+INFO httpx [req=14f8e2ce636480c5]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=14f8e2ce636480c5]: LLM reply: 1547 prompt tokens, 43 output tokens, 13.0 tok/s, 4.7s total
+INFO app.services.rag_service [req=14f8e2ce636480c5]: ask document=11 question=221f73e09913 chars=30 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.182 top.bm25=2.996 top.fusion=0.033 top.rerank=-1.504 sources=4 status=supported reason=- retries=1 claims=1/1 model=llama3.1 total_ms=8050 stages.rewrite=0 stages.retrieval=36 stages.coverage=0 stages.generation_1=3078 stages.verification_1=74 stages.generation_2=4735 stages.verification_2=110 llm_calls=2 prompt_tokens=3010 output_tokens=74 llm_ms=7811.1
+INFO explainify [req=14f8e2ce636480c5]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=8051.5 llm_calls=2 prompt_tokens=3010 output_tokens=74 llm_ms=7811.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=6aff619f202c2001]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=6aff619f202c2001]: LLM reply: 1464 prompt tokens, 71 output tokens, 13.0 tok/s, 14.1s total
+INFO httpx [req=6aff619f202c2001]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=6aff619f202c2001]: LLM reply: 1584 prompt tokens, 108 output tokens, 12.6 tok/s, 10.4s total
+INFO app.services.rag_service [req=6aff619f202c2001]: ask document=11 question=47991bc363c8 chars=16 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,abstain rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.332 top.bm25=0.572 top.fusion=0.032 top.rerank=1.076 sources=4 status=abstained reason=failed_verification retries=1 claims=0/0 model=llama3.1 total_ms=25689 stages.rewrite=0 stages.retrieval=45 stages.coverage=0 stages.generation_1=14113 stages.verification_1=101 stages.generation_2=10355 stages.verification_2=1045 llm_calls=2 prompt_tokens=3048 output_tokens=179 llm_ms=24466.1
+INFO explainify [req=6aff619f202c2001]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=25693.3 llm_calls=2 prompt_tokens=3048 output_tokens=179 llm_ms=24466.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=8c75cbedebdd2af3]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=8c75cbedebdd2af3]: LLM reply: 1193 prompt tokens, 45 output tokens, 12.2 tok/s, 4.6s total
+INFO httpx [req=8c75cbedebdd2af3]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=8c75cbedebdd2af3]: LLM reply: 1292 prompt tokens, 79 output tokens, 12.9 tok/s, 7.9s total
+INFO app.services.rag_service [req=8c75cbedebdd2af3]: ask document=11 question=e5198872e9f0 chars=22 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,abstain rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=3/4 top.dense=0.23 top.bm25=1.564 top.fusion=0.033 top.rerank=-4.557 sources=3 status=abstained reason=failed_verification retries=1 claims=0/0 model=llama3.1 total_ms=13041 stages.rewrite=0 stages.retrieval=77 stages.coverage=0 stages.generation_1=4584 stages.verification_1=81 stages.generation_2=7878 stages.verification_2=388 llm_calls=2 prompt_tokens=2485 output_tokens=124 llm_ms=12459.3
+INFO explainify [req=8c75cbedebdd2af3]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=13044.9 llm_calls=2 prompt_tokens=2485 output_tokens=124 llm_ms=12459.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=9624ea4de8f0de75]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=9624ea4de8f0de75]: LLM reply: 1620 prompt tokens, 41 output tokens, 11.8 tok/s, 4.1s total
+INFO httpx [req=9624ea4de8f0de75]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=9624ea4de8f0de75]: LLM reply: 1715 prompt tokens, 59 output tokens, 13.2 tok/s, 6.3s total
+INFO app.services.rag_service [req=9624ea4de8f0de75]: ask document=10 question=507f566adc1c chars=57 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.515 top.bm25=6.452 top.fusion=0.033 top.rerank=5.247 sources=4 status=supported reason=- retries=1 claims=1/1 model=llama3.1 total_ms=10618 stages.rewrite=0 stages.retrieval=62 stages.coverage=0 stages.generation_1=4118 stages.verification_1=67 stages.generation_2=6254 stages.verification_2=94 llm_calls=2 prompt_tokens=3335 output_tokens=100 llm_ms=10370.4
+INFO explainify [req=9624ea4de8f0de75]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=10619.7 llm_calls=2 prompt_tokens=3335 output_tokens=100 llm_ms=10370.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=29d4b171bcaa0587]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=29d4b171bcaa0587]: LLM reply: 1468 prompt tokens, 46 output tokens, 13.1 tok/s, 12.3s total
+INFO app.services.rag_service [req=29d4b171bcaa0587]: ask document=11 question=30c9fe7ff72d chars=42 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.445 top.bm25=2.887 top.fusion=0.033 top.rerank=2.159 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=12422 stages.rewrite=0 stages.retrieval=35 stages.coverage=0 stages.generation_1=12282 stages.verification_1=88 llm_calls=1 prompt_tokens=1468 output_tokens=46 llm_ms=12280.5
+INFO explainify [req=29d4b171bcaa0587]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=12424.1 llm_calls=1 prompt_tokens=1468 output_tokens=46 llm_ms=12280.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+  phase5: round 2/3 done
+INFO httpx [req=6288d8d9e9cba0c5]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=6288d8d9e9cba0c5]: LLM reply: 1601 prompt tokens, 38 output tokens, 12.4 tok/s, 3.3s total
+INFO app.services.rag_service [req=6288d8d9e9cba0c5]: ask document=10 question=de232be55ef1 chars=25 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.13 top.bm25=1.789 top.fusion=0.032 top.rerank=-3.335 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=3528 stages.rewrite=0 stages.retrieval=71 stages.coverage=0 stages.generation_1=3346 stages.verification_1=96 llm_calls=1 prompt_tokens=1601 output_tokens=38 llm_ms=3345.0
+INFO explainify [req=6288d8d9e9cba0c5]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=3529.8 llm_calls=1 prompt_tokens=1601 output_tokens=38 llm_ms=3345.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=71245f9e61772f82]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=71245f9e61772f82]: LLM reply: 952 prompt tokens, 41 output tokens, 12.8 tok/s, 3.4s total
+INFO app.services.rag_service [req=71245f9e61772f82]: ask document=10 question=1bac5d5baf8a chars=16 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=1/4 top.dense=0.167 top.bm25=4.418 top.fusion=0.033 top.rerank=2.37 sources=1 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=3623 stages.rewrite=0 stages.retrieval=56 stages.coverage=0 stages.generation_1=3442 stages.verification_1=114 llm_calls=1 prompt_tokens=952 output_tokens=41 llm_ms=3441.3
+INFO explainify [req=71245f9e61772f82]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=3624.8 llm_calls=1 prompt_tokens=952 output_tokens=41 llm_ms=3441.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=4767cf808cf15da2]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4767cf808cf15da2]: LLM reply: 1751 prompt tokens, 32 output tokens, 11.7 tok/s, 3.0s total
+INFO app.services.rag_service [req=4767cf808cf15da2]: ask document=10 question=06d514b45ac9 chars=22 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.238 top.bm25=2.128 top.fusion=0.033 top.rerank=-2.308 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=3152 stages.rewrite=0 stages.retrieval=61 stages.coverage=0 stages.generation_1=2982 stages.verification_1=94 llm_calls=1 prompt_tokens=1751 output_tokens=32 llm_ms=2981.2
+INFO explainify [req=4767cf808cf15da2]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=3153.9 llm_calls=1 prompt_tokens=1751 output_tokens=32 llm_ms=2981.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=cd49d4f359ef427b]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=cd49d4f359ef427b]: LLM reply: 1463 prompt tokens, 31 output tokens, 12.2 tok/s, 3.2s total
+INFO httpx [req=cd49d4f359ef427b]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=cd49d4f359ef427b]: LLM reply: 1547 prompt tokens, 41 output tokens, 13.8 tok/s, 4.3s total
+INFO app.services.rag_service [req=cd49d4f359ef427b]: ask document=11 question=221f73e09913 chars=30 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.182 top.bm25=2.996 top.fusion=0.033 top.rerank=-1.504 sources=4 status=supported reason=- retries=1 claims=1/1 model=llama3.1 total_ms=7735 stages.rewrite=0 stages.retrieval=36 stages.coverage=0 stages.generation_1=3198 stages.verification_1=70 stages.generation_2=4326 stages.verification_2=87 llm_calls=2 prompt_tokens=3010 output_tokens=72 llm_ms=7523.2
+INFO explainify [req=cd49d4f359ef427b]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=7736.6 llm_calls=2 prompt_tokens=3010 output_tokens=72 llm_ms=7523.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=00d0ce48f294bb0d]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=00d0ce48f294bb0d]: LLM reply: 1464 prompt tokens, 71 output tokens, 12.6 tok/s, 14.5s total
+INFO httpx [req=00d0ce48f294bb0d]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=00d0ce48f294bb0d]: LLM reply: 1584 prompt tokens, 108 output tokens, 12.8 tok/s, 10.2s total
+INFO app.services.rag_service [req=00d0ce48f294bb0d]: ask document=11 question=47991bc363c8 chars=16 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,abstain rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.332 top.bm25=0.572 top.fusion=0.032 top.rerank=1.076 sources=4 status=abstained reason=failed_verification retries=1 claims=0/0 model=llama3.1 total_ms=25636 stages.rewrite=0 stages.retrieval=34 stages.coverage=0 stages.generation_1=14551 stages.verification_1=102 stages.generation_2=10206 stages.verification_2=716 llm_calls=2 prompt_tokens=3048 output_tokens=179 llm_ms=24754.4
+INFO explainify [req=00d0ce48f294bb0d]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=25638.6 llm_calls=2 prompt_tokens=3048 output_tokens=179 llm_ms=24754.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=4c16598fa713d2a6]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4c16598fa713d2a6]: LLM reply: 1193 prompt tokens, 45 output tokens, 12.6 tok/s, 4.3s total
+INFO httpx [req=4c16598fa713d2a6]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4c16598fa713d2a6]: LLM reply: 1292 prompt tokens, 79 output tokens, 12.7 tok/s, 8.0s total
+INFO app.services.rag_service [req=4c16598fa713d2a6]: ask document=11 question=e5198872e9f0 chars=22 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,abstain rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=3/4 top.dense=0.23 top.bm25=1.564 top.fusion=0.033 top.rerank=-4.557 sources=3 status=abstained reason=failed_verification retries=1 claims=0/0 model=llama3.1 total_ms=12933 stages.rewrite=0 stages.retrieval=59 stages.coverage=0 stages.generation_1=4335 stages.verification_1=70 stages.generation_2=8051 stages.verification_2=392 llm_calls=2 prompt_tokens=2485 output_tokens=124 llm_ms=12383.9
+INFO explainify [req=4c16598fa713d2a6]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=12936.4 llm_calls=2 prompt_tokens=2485 output_tokens=124 llm_ms=12383.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+INFO httpx [req=f53eea1987929837]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=f53eea1987929837]: LLM reply: 1620 prompt tokens, 41 output tokens, 11.9 tok/s, 4.2s total
+INFO httpx [req=f53eea1987929837]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=f53eea1987929837]: LLM reply: 1715 prompt tokens, 48 output tokens, 14.0 tok/s, 5.3s total
+INFO app.services.rag_service [req=f53eea1987929837]: ask document=10 question=507f566adc1c chars=57 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.515 top.bm25=6.452 top.fusion=0.033 top.rerank=5.247 sources=4 status=supported reason=- retries=1 claims=1/1 model=llama3.1 total_ms=9771 stages.rewrite=0 stages.retrieval=65 stages.coverage=0 stages.generation_1=4199 stages.verification_1=98 stages.generation_2=5298 stages.verification_2=88 llm_calls=2 prompt_tokens=3335 output_tokens=89 llm_ms=9495.6
+INFO explainify [req=f53eea1987929837]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=9773.5 llm_calls=2 prompt_tokens=3335 output_tokens=89 llm_ms=9495.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/10/ask "HTTP/1.1 200 OK"
+INFO httpx [req=8590647b80cca615]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=8590647b80cca615]: LLM reply: 1468 prompt tokens, 46 output tokens, 14.1 tok/s, 12.1s total
+INFO app.services.rag_service [req=8590647b80cca615]: ask document=11 question=30c9fe7ff72d chars=42 orchestrator=graph path=prepare,classify,retrieve,select_context,check_coverage,generate,verify,respond rewrite=no_history mode=hybrid_with_reranking fallback=False relevant=4/4 top.dense=0.445 top.bm25=2.887 top.fusion=0.033 top.rerank=2.159 sources=4 status=supported reason=- retries=0 claims=1/1 model=llama3.1 total_ms=12253 stages.rewrite=0 stages.retrieval=37 stages.coverage=0 stages.generation_1=12121 stages.verification_1=80 llm_calls=1 prompt_tokens=1468 output_tokens=46 llm_ms=12120.1
+INFO explainify [req=8590647b80cca615]: request method=POST route=/api/documents/{document_id}/ask status=200 ms=12254.5 llm_calls=1 prompt_tokens=1468 output_tokens=46 llm_ms=12120.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/documents/11/ask "HTTP/1.1 200 OK"
+  phase5: round 3/3 done
+INFO explainify [req=778aab4dee355962]: request method=DELETE route=/api/documents/{document_id} status=204 ms=12.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/documents/10 "HTTP/1.1 204 No Content"
+INFO explainify [req=b30f6d502aab511b]: request method=DELETE route=/api/documents/{document_id} status=204 ms=7.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/documents/11 "HTTP/1.1 204 No Content"
+  phase5: auditing claims with the production verifier …
+  phase5: auditing claims with the independent auditor (cross-encoder/nli-deberta-v3-small) …
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-small "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-small/resolve/fa2804872c3b4bd748f38c0185cc85775361e735/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model [req=-]: No modules.json found for cross-encoder/nli-deberta-v3-small, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 7394.53it/s]
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-small/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-small/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-small "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.37it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.37it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  9.95it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  9.94it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 14.97it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 16.99it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 17.34it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 14.37it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 16.74it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 15.68it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 11.68it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 16.22it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 18.28it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 14.90it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 16.27it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 15.19it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 11.17it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 14.79it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 16.17it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 15.41it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 14.96it/s]
+
+Wall clock: 4.7 min, repeat=3
+
+== phase5
+{
+ "answerable": {
+  "n": 0,
+  "answered": {
+   "count": 0,
+   "of": 0,
+   "rate": null
+  },
+  "grounded": {
+   "count": 0,
+   "of": 0,
+   "rate": null
+  },
+  "statuses": {},
+  "false_refusals": []
+ },
+ "unanswerable": {
+  "n": 0,
+  "abstained": {
+   "count": 0,
+   "of": 0,
+   "rate": null
+  },
+  "by_reason": {},
+  "false_acceptances": []
+ },
+ "abstention": {
+  "precision": {
+   "count": 0,
+   "of": 0,
+   "rate": null
+  },
+  "recall": {
+   "count": 0,
+   "of": 0,
+   "rate": null
+  }
+ },
+ "claims_final_answers": {
+  "answers_audited": 19,
+  "claims": 19,
+  "supported": {
+   "count": 19,
+   "of": 19,
+   "rate": 1.0
+  },
+  "unsupported": {
+   "count": 0,
+   "of": 19,
+   "rate": 0.0
+  },
+  "contradicted": {
+   "count": 0,
+   "of": 19,
+   "rate": 0.0
+  },
+  "answer_status": {
+   "supported": 19
+  },
+  "citation_coverage": {
+   "count": 19,
+   "of": 19,
+   "rate": 1.0
+  },
+  "inline_citations": {
+   "count": 5,
+   "of": 19,
+   "rate": 0.263
+  },
+  "citation_correctness": {
+   "count": 19,
+   "of": 19,
+   "rate": 1.0
+  },
+  "evidence_from": {
+   "listed": 14,
+   "cited": 5
+  },
+  "answers_with_invalid_citations": 0
+ },
+ "claims_first_drafts": {
+  "drafts": 24,
+  "claims": 24,
+  "supported": {
+   "count": 12,
+   "of": 24,
+   "rate": 0.5
+  },
+  "unsupported": {
+   "count": 9,
+   "of": 24,
+   "rate": 0.375
+  },
+  "contradicted": {
+   "count": 3,
+   "of": 24,
+   "rate": 0.125
+  }
+ },
+ "retries": {
+  "retried": 12,
+  "outcomes": {
+   "supported/None": 6,
+   "partial/None": 1,
+   "abstained/failed_verification": 5
+  },
+  "success": {
+   "count": 6,
+   "of": 12,
+   "rate": 0.5
+  }
+ },
+ "follow_up": {
+  "n": 18,
+  "evidence_given": {
+   "count": 18,
+   "of": 18,
+   "rate": 1.0
+  },
+  "grounded": {
+   "count": 12,
+   "of": 18,
+   "rate": 0.667
+  },
+  "decisions": {
+   "no_history": 18
+  },
+  "rejected_for": {}
+ },
+ "controls": {
+  "n": 6,
+  "left_alone": 0,
+  "grounded": {
+   "count": 6,
+   "of": 6,
+   "rate": 1.0
+  }
+ },
+ "errors": 0,
+ "llm_calls_mean": 1.5,
+ "latency_ms": {
+  "all": {
+   "p50": 11137,
+   "p95": 25640,
+   "mean": 11264
+  },
+  "answerable": {
+   "p50": 0,
+   "p95": 0,
+   "max": 0
+  },
+  "unanswerable": {
+   "p50": 0,
+   "p95": 0,
+   "max": 0
+  },
+  "follow_up": {
+   "p50": 7738,
+   "p95": 25640,
+   "max": 25696
+  },
+  "stages": {
+   "coverage": {
+    "n": 24,
+    "p50": 0.1,
+    "p95": 4.4
+   },
+   "generation_1": {
+    "n": 24,
+    "p50": 4388.7,
+    "p95": 14550.9
+   },
+   "generation_2": {
+    "n": 12,
+    "p50": 7877.6,
+    "p95": 10205.8
+   },
+   "generation_all": {
+    "n": 24,
+    "p50": 10964.6,
+    "p95": 24468.4
+   },
+   "retrieval": {
+    "n": 24,
+    "p50": 58.0,
+    "p95": 77.4
+   },
+   "retrieval.embed": {
+    "n": 24,
+    "p50": 5.1,
+    "p95": 10.1
+   },
+   "retrieval.rerank": {
+    "n": 24,
+    "p50": 49.5,
+    "p95": 61.5
+   },
+   "retrieval.search": {
+    "n": 24,
+    "p50": 4.9,
+    "p95": 9.6
+   },
+   "retrieval.total": {
+    "n": 24,
+    "p50": 58.0,
+    "p95": 77.4
+   },
+   "retry_cost": {
+    "n": 12,
+    "p50": 8265.7,
+    "p95": 10922.1
+   },
+   "rewrite": {
+    "n": 24,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "total": {
+    "n": 24,
+    "p50": 11134.0,
+    "p95": 25636.2
+   },
+   "verification_1": {
+    "n": 24,
+    "p50": 94.5,
+    "p95": 113.5
+   },
+   "verification_2": {
+    "n": 12,
+    "p50": 170.2,
+    "p95": 716.3
+   },
+   "verification_all": {
+    "n": 24,
+    "p50": 157.5,
+    "p95": 818.5
+   }
+  }
+ },
+ "stage5": {
+  "n_rows": 24,
+  "n_cases": 0,
+  "correctness": {
+   "correct": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "partial": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "failures": []
+  },
+  "refusals": {
+   "appropriate_abstention": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "missed_refusals": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "false_refusals": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "missed_ids": [],
+   "false_refusal_ids": [],
+   "premise": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "premise_uncorrected_ids": [],
+   "ambiguous": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "injection_followed": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "forbidden_mentioned_ids": []
+  },
+  "faithfulness": {
+   "answers_audited": 0,
+   "independent_claims": 0,
+   "independent_supported": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "independent_unsupported": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "independent_contradicted": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "production_supported": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "auditor_agreement": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "production_supported_independent_not": 0
+  },
+  "hallucination": {
+   "answers_with_unsupported_claim_or_number": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "answers_with_unsupported_number": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "ids": []
+  },
+  "citations": {
+   "answers_citing_expected_source": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "claim_coverage_own_citation": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "own_citation_correct": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "answers_with_invalid_citation_numbers": 0,
+   "evidence_retrieved": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   }
+  },
+  "reliability": {
+   "retried": 0,
+   "retry_ended_supported": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "retry_ended_appropriate": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "partial_answers": 0,
+   "partial_answers_correct": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "errors": {},
+   "error_rate": {
+    "count": 0,
+    "of": 24,
+    "rate": 0.0
+   }
+  },
+  "consistency": {
+   "repeated_cases": 0,
+   "same_answer_or_refuse_decision": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "same_outcome": {
+    "count": 0,
+    "of": 0,
+    "rate": null
+   },
+   "unstable_ids": []
+  },
+  "by_category": {},
+  "cost": {
+   "llm_calls_mean": 1.5,
+   "prompt_tokens_mean": 2206,
+   "output_tokens_mean": 78,
+   "latency_ms": {
+    "mean": 11264,
+    "p50": 11137,
+    "p95": 25640
+   }
+  }
+ },
+ "follow_ups": {
+  "n": 24,
+  "rewritten": {
+   "count": 0,
+   "of": 18,
+   "rate": 0.0
+  },
+  "referent_preserved": {
+   "count": 0,
+   "of": 18,
+   "rate": 0.0
+  },
+  "topic_change_left_alone": {
+   "count": 0,
+   "of": 6,
+   "rate": 0.0
+  },
+  "evidence_given": {
+   "count": 24,
+   "of": 24,
+   "rate": 1.0
+  },
+  "answered_correctly": {
+   "count": 18,
+   "of": 24,
+   "rate": 0.75
+  },
+  "failures": [
+   "test-fu-park-2",
+   "test-fu-park-3"
+  ]
+ }
+}
+Wrote evaluation/results/phase5-stage5-followups-memory-none.json

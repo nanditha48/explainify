@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { Explanation, Quiz } from '../models/explanation.model';
-import { HttpExplanationApi } from './http-explanation-api';
+import { ApiError, HttpExplanationApi } from './http-explanation-api';
 
 describe('HttpExplanationApi', () => {
   let api: HttpExplanationApi;
@@ -47,6 +47,18 @@ describe('HttpExplanationApi', () => {
       { status: 504, statusText: 'Gateway Timeout' },
     );
     await expect(result).rejects.toThrow('The local model took longer than 120 seconds.');
+  });
+
+  it('keeps the request id of a failed request, for finding it in the server log', async () => {
+    const result = firstValueFrom(api.explain({ topic: 'Black holes', style: 'simple' }));
+    http.expectOne('/api/explain').flush(
+      { error: { code: 'llm_unavailable', message: 'Ollama is not running.' } },
+      { status: 503, statusText: 'Service Unavailable', headers: { 'X-Request-ID': 'a1b2c3d4e5f60718' } },
+    );
+    const err = await result.catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).requestId).toBe('a1b2c3d4e5f60718');
+    expect((err as ApiError).message).toBe('Ollama is not running.');
   });
 
   it('explains when the backend cannot be reached at all', async () => {

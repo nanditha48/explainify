@@ -1,0 +1,58 @@
+{
+  "dimensions": {
+    "follow_up_resolution": {
+      "tests": 11,
+      "passed": 11,
+      "not_passed": {}
+    },
+    "reference_resolution": {
+      "tests": 7,
+      "passed": 7,
+      "not_passed": {}
+    },
+    "topic_change_isolation": {
+      "tests": 6,
+      "passed": 6,
+      "not_passed": {}
+    },
+    "history_correctness": {
+      "tests": 9,
+      "passed": 9,
+      "not_passed": {}
+    },
+    "session_isolation": {
+      "tests": 6,
+      "passed": 6,
+      "not_passed": {}
+    },
+    "preference_application": {
+      "tests": 6,
+      "passed": 6,
+      "not_passed": {}
+    },
+    "disabled_memory": {
+      "tests": 8,
+      "passed": 8,
+      "not_passed": {}
+    },
+    "deletion_and_clearing": {
+      "tests": 5,
+      "passed": 5,
+      "not_passed": {}
+    },
+    "cross_conversation_contamination": {
+      "tests": 5,
+      "passed": 5,
+      "not_passed": {}
+    },
+    "privacy": {
+      "tests": 8,
+      "passed": 8,
+      "not_passed": {}
+    }
+  },
+  "missing_tests": [],
+  "unmapped_tests": [],
+  "all_passed": true,
+  "tests_run": 70
+}

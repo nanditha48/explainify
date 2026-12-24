@@ -7,6 +7,7 @@ Run from backend/ (needs the database: docker compose up -d):
     python -m evaluation.retrieval_eval --rerank-candidates 5      # cheaper reranking
     python -m evaluation.retrieval_eval --chunk-size 400 --overlap 60 --verbose
     python -m evaluation.retrieval_eval --json evaluation/results/phase4.json
+    python -m evaluation.retrieval_eval --split test --json …   # Stage 5: validation / locked test
 
 It ingests the two evaluation documents (evaluation/dataset.py) into the TEST database
 (EXPLAINIFY_EVAL_DATABASE_URL, default explainify_test), runs every query in every mode, scores the
@@ -38,7 +39,8 @@ from app.services.retrieval.reranker import CrossEncoderReranker
 from app.services.retrieval.retrieval_service import RetrievalService
 from app.services.retrieval.types import Method, RetrievalMode
 from evaluation.corpus import build_pdf
-from evaluation.dataset import DOCUMENTS, QUERIES, UNANSWERABLE, EvalQuery, normalise
+from evaluation import splits
+from evaluation.dataset import EvalQuery, normalise
 from evaluation.metrics import ndcg_at_k, precision_at_k, reciprocal_rank, recall_at_k
 
 KS = (1, 3, 5)
@@ -110,10 +112,11 @@ def evidence_map(q: EvalQuery, chunks: list[ChunkRow]) -> dict[int, set[int]]:
 # --- Running --------------------------------------------------------------------------------------
 
 
-async def ingest(repo: DocumentsRepository, embedder: EmbeddingService, settings: Settings) -> dict[str, tuple[int, list[ChunkRow]]]:
+async def ingest(repo: DocumentsRepository, embedder: EmbeddingService, settings: Settings,
+                 documents) -> dict[str, tuple[int, list[ChunkRow]]]:
     docs = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for d in DOCUMENTS:
+        for d in documents:
             pages = extract_pages(build_pdf(Path(tmp) / d.filename, d.pages, d.title))
             chunks = chunk_pages(pages, settings.chunk_size, settings.chunk_overlap)
             vectors = await asyncio.to_thread(embedder.embed_documents, [c.text for c in chunks])
@@ -135,6 +138,9 @@ async def timed(coro_factory, repeat: int):
 
 
 async def evaluate(args: argparse.Namespace) -> dict:
+    split = splits.get(args.split)
+    lock = splits.require_locked_test_set() if split.name == "test" else None
+    queries, unanswerable = split.answerable, [(c.question, c.document) for c in split.unanswerable]
     settings = Settings(
         chunk_size=args.chunk_size, chunk_overlap=args.overlap, rerank_candidates=args.rerank_candidates,
         candidates_per_method=args.candidates, rrf_k=args.rrf_k,
@@ -148,7 +154,7 @@ async def evaluate(args: argparse.Namespace) -> dict:
     embedder.load()
     reranker.load()
 
-    docs = await ingest(repo, embedder, settings)
+    docs = await ingest(repo, embedder, settings, split.documents)
     try:
         def service(**overrides) -> RetrievalService:
             return RetrievalService(repo, embedder, BM25IndexCache(), reranker, settings.model_copy(update=overrides))
@@ -171,7 +177,7 @@ async def evaluate(args: argparse.Namespace) -> dict:
         runs = []
         for label, svc, mode in configs:
             run = Run(label)
-            for q in QUERIES:
+            for q in queries:
                 doc_id, chunks = docs[q.document]
                 if svc is None:
                     ranking, ms = await timed(lambda: _keyword(q.query, chunks), args.repeat)
@@ -183,7 +189,7 @@ async def evaluate(args: argparse.Namespace) -> dict:
                 run.per_query.append(row)
             runs.append(run)
 
-        gate = await gate_analysis(rrf, docs, settings)
+        gate = await gate_analysis(rrf, docs, settings, queries, unanswerable)
     finally:
         for doc_id, _ in docs.values():
             await repo.delete(doc_id)
@@ -194,11 +200,12 @@ async def evaluate(args: argparse.Namespace) -> dict:
             "chunk_size", "chunk_overlap", "candidates_per_method", "rerank_candidates", "rrf_k",
             "min_similarity", "min_bm25_score", "min_rerank_score", "embedding_model", "reranker_model")},
         "chunks": {k: len(v[1]) for k, v in docs.items()},
-        "queries": len(QUERIES),
+        "split": split.describe(), "test_lock": lock,
+        "queries": len(queries), "query_ids": [getattr(q, "id", q.query) for q in queries],
         "runs": [{"label": r.label, **summary(r), "by_kind": by_kind(r), "per_query": r.per_query} for r in runs],
         "gate": gate,
     }
-    print_report(report, runs, args.verbose)
+    print_report(report, runs, args.verbose, queries)
     return report
 
 
@@ -220,7 +227,7 @@ def by_kind(run: Run) -> dict:
                 "MRR": round(run.mean("MRR", k), 3)} for k in kinds}
 
 
-async def gate_analysis(svc: RetrievalService, docs, settings: Settings) -> dict:
+async def gate_analysis(svc: RetrievalService, docs, settings: Settings, queries, unanswerable_questions) -> dict:
     """
     Would each mode call the LLM (≥1 of the top_k chunks passes its relevance threshold)?
     Answerable questions should pass, unanswerable ones shouldn't. Also records the top score of
@@ -229,7 +236,7 @@ async def gate_analysis(svc: RetrievalService, docs, settings: Settings) -> dict
     out = {}
     for mode in (RetrievalMode.BM25, RetrievalMode.DENSE, RetrievalMode.HYBRID, RetrievalMode.HYBRID_WITH_RERANKING):
         answerable, unanswerable = [], []
-        for q in QUERIES:
+        for q in queries:
             doc_id, chunks = docs[q.document]
             r = await svc.retrieve(doc_id, q.query, mode, settings.top_k)
             evidence = evidence_map(q, chunks)
@@ -239,7 +246,7 @@ async def gate_analysis(svc: RetrievalService, docs, settings: Settings) -> dict
                 "relevant_passes": any(ok and evidence.get(c.chunk_id) for c, ok in zip(r.candidates, r.relevant, strict=True)),
                 "top": _top(r, mode),
             })
-        for question, key in UNANSWERABLE:
+        for question, key in unanswerable_questions:
             r = await svc.retrieve(docs[key][0], question, mode, settings.top_k)
             unanswerable.append({"question": question, "passes": any(r.relevant), "top": _top(r, mode)})
         out[mode.value] = {
@@ -262,9 +269,9 @@ def _top(result, mode: RetrievalMode) -> float | None:
     return round(max(values), 3) if values else None
 
 
-def print_report(report: dict, runs: list[Run], verbose: bool) -> None:
+def print_report(report: dict, runs: list[Run], verbose: bool, queries) -> None:
     s = report["settings"]
-    print(f"\n{report['queries']} queries over 2 documents ({report['chunks']} chunks), chunk size "
+    print(f"\nsplit {report['split']['split']}: {report['queries']} queries over 2 documents ({report['chunks']} chunks), chunk size "
           f"{s['chunk_size']}/{s['chunk_overlap']}, candidates/method {s['candidates_per_method']}, "
           f"rerank candidates {s['rerank_candidates']}, RRF k={s['rrf_k']}\n")
     head = f"{'method':<20}" + "".join(f"{h:>7}" for h in ["P@1", "P@3", "P@5", "R@1", "R@3", "R@5", "MRR", "nDCG@5"])
@@ -292,7 +299,7 @@ def print_report(report: dict, runs: list[Run], verbose: bool) -> None:
     if verbose:
         print("\nTop-1 relevant? (✓/✗) per query:")
         print(" " * 62 + "".join(f"{r.label[:9]:>10}" for r in runs))
-        for i, q in enumerate(QUERIES):
+        for i, q in enumerate(queries):
             marks = "".join(f"{'✓' if r.per_query[i]['top1_relevant'] else '✗':>10}" for r in runs)
             print(f"  [{q.kind[:5]:<5}] {q.query[:52]:<52}{marks}")
 
@@ -308,6 +315,8 @@ def main() -> None:
     parser.add_argument("--repeat", type=int, default=3, help="runs per query for the latency median")
     parser.add_argument("--json", type=Path, help="also write the full report as JSON")
     parser.add_argument("--verbose", action="store_true", help="per-query top-1 table")
+    parser.add_argument("--split", choices=splits.SPLITS, default="dev",
+                        help="dev (default, the Phase 4 set), validation, or the locked test set")
     args = parser.parse_args()
     report = asyncio.run(evaluate(args))
     if args.json:

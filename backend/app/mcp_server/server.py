@@ -33,6 +33,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from app.core.config import get_settings
 from app.core.errors import AppError, validation_message
+from app.core.observability import RequestScope, configure_logging, emit
 from app.mcp_server import tools
 from app.schemas.documents import QUESTION_MAX_LENGTH, QUESTION_MIN_LENGTH
 from app.schemas.explanation import TOPIC_MAX_LENGTH, TOPIC_MIN_LENGTH, Explanation
@@ -212,30 +213,32 @@ async def _run(
     result. The only place errors are mapped, so every tool reports them the same way."""
     services: AppServices = ctx.request_context.lifespan_context
     limit = services.settings.mcp_tool_timeout_seconds
-    started = time.perf_counter()
-    outcome = "ok"
-    try:
-        async with asyncio.timeout(limit):
-            result = await call(services)
-        return _success(result)
-    except ValidationError as exc:
-        outcome = "invalid_request"
-        return _failure(outcome, validation_message(exc.errors()))
-    except AppError as exc:  # LLM, document, database and model errors: messages written for users
-        outcome = exc.code
-        return _failure(exc.code, exc.message)
-    except TimeoutError:
-        outcome = "tool_timeout"
-        return _failure(
-            outcome, f"Explainify didn't finish within {limit:g} seconds. Try again, or ask something simpler."
-        )
-    except Exception:
-        outcome = "internal_error"
-        logger.exception("MCP tool %s failed unexpectedly", tool)
-        return _failure(outcome, "Something went wrong in Explainify. Please try again.")
-    finally:
-        extra = f" question={fingerprint}" if fingerprint else ""
-        logger.info("MCP tool=%s outcome=%s ms=%.0f%s", tool, outcome, (time.perf_counter() - started) * 1000, extra)
+    with RequestScope() as scope:  # its own request id and LLM counters, like an HTTP request
+        started = time.perf_counter()
+        outcome = "ok"
+        try:
+            async with asyncio.timeout(limit):
+                result = await call(services)
+            return _success(result)
+        except ValidationError as exc:
+            outcome = "invalid_request"
+            return _failure(outcome, validation_message(exc.errors()))
+        except AppError as exc:  # LLM, document, database and model errors: messages written for users
+            outcome = exc.code
+            return _failure(exc.code, exc.message)
+        except TimeoutError:
+            outcome = "tool_timeout"
+            return _failure(
+                outcome, f"Explainify didn't finish within {limit:g} seconds. Try again, or ask something simpler."
+            )
+        except Exception:
+            outcome = "internal_error"
+            logger.exception("MCP tool %s failed unexpectedly", tool)
+            return _failure(outcome, "Something went wrong in Explainify. Please try again.")
+        finally:
+            emit(logger, "mcp_tool", label="MCP", tool=tool, outcome=outcome,
+                 ms=round((time.perf_counter() - started) * 1000), question=fingerprint,
+                 **scope.stats.summary())
 
 
 def _success(result: BaseModel) -> CallToolResult:
@@ -267,8 +270,8 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     # stdout is the protocol channel over stdio: every log line, warning and progress bar must go
-    # to stderr. basicConfig's default stream is stderr; make it explicit.
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s", stream=sys.stderr)
+    # to stderr.
+    configure_logging(settings.log_format, stream=sys.stderr)
 
     server = build_server()
     if args.transport == "stdio":

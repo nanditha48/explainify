@@ -243,6 +243,14 @@ class MemoryTrace(ApiModel):
     saved: bool = Field(description="Whether this turn was stored.")
 
 
+class LlmUsage(ApiModel):
+    """As reported by Ollama for each call (prompt_eval_count, eval_count)."""
+    calls: int
+    prompt_tokens: int
+    output_tokens: int
+    ms: float
+
+
 class AnswerTrace(ApiModel):
     original_question: str
     orchestrator: str = Field(default="graph", description="graph (LangGraph) | sequential (Stage 1 reference)")
@@ -259,6 +267,9 @@ class AnswerTrace(ApiModel):
         "no_cited_support | too_little_left")
     timings_ms: dict[str, float] = Field(default_factory=dict)
     memory: MemoryTrace | None = Field(default=None, description="Only when asked within a conversation.")
+    # Phase 5, Stage 5
+    request_id: str | None = Field(default=None, description="The X-Request-ID of this request: find it in the log.")
+    llm: LlmUsage | None = Field(default=None, description="LLM calls made for this answer, with token counts.")
 
 
 class AskResponse(ApiModel):

@@ -15,9 +15,11 @@ is one LLM call and no retry loop to orchestrate.
 """
 
 import logging
+import time
 
 from app.core.config import Settings
 from app.core.errors import AppError, DatabaseUnavailableError, MemoryDisabledError, SessionNotFoundError
+from app.core.observability import current_stats, emit
 from app.db.memory_repo import ConversationRow, SessionRow
 from app.schemas.explanation import ExplainRequest, Explanation, ExplanationStyle
 from app.schemas.memory import ConversationRef, FollowUpInfo
@@ -53,6 +55,7 @@ async def explain_with_memory(
     llm: OllamaClient, request: ExplainRequest, memory: MemoryService, settings: Settings,
     session_token: str | None,
 ) -> Explanation:
+    started = time.perf_counter()
     conversation: ConversationRow | None = None
     if request.conversation_id is not None:
         # A conversation is checked strictly: its owner must be the session that sent it.
@@ -84,7 +87,25 @@ async def explain_with_memory(
     if conversation is not None:
         explanation.follow_up = FollowUpInfo(original=request.topic, intent=follow.intent, based_on=follow.based_on)
         explanation.conversation = await _save(memory, conversation, request.topic, follow, explanation)
+    style_source = ("request" if requested is not None else "saved" if saved_style_used
+                    else "follow_up" if follow.intent else "default")
+    _log_explain(explanation, follow, conversation, profile is not None, style_source,
+                 (time.perf_counter() - started) * 1000)
     return explanation
+
+
+def _log_explain(explanation: Explanation, follow: FollowUp, conversation: ConversationRow | None,
+                 has_profile: bool, style_source: str, ms: float) -> None:
+    """One `explain` event: what memory decided, never the topic or the text."""
+    stats = current_stats()
+    emit(logger, "explain",
+         style=explanation.style.value, style_source=style_source,
+         intent=(follow.intent or "new") if conversation is not None else None,
+         profile=has_profile, personalised=explanation.personalised,
+         conversation=fingerprint(conversation.id) if conversation is not None else None,
+         turns=explanation.conversation.turns if explanation.conversation else None,
+         saved=explanation.conversation.saved if explanation.conversation else None,
+         ms=round(ms), **(stats.summary() if stats else {}))
 
 
 async def _profile_or_none(memory: MemoryService, session: SessionRow | None) -> LearnerProfile | None:

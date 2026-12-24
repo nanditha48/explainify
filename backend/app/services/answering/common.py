@@ -13,6 +13,7 @@ from collections.abc import Sequence
 
 from app.core.config import Settings
 from app.core.errors import DatabaseUnavailableError, DocumentNotFoundError, DocumentNotReadyError
+from app.core.observability import current_request_id, current_stats, emit
 from app.db.documents_repo import DocumentRow, DocumentsRepository
 from app.db.memory_repo import ConversationRow
 from app.prompts.rag_prompts import NOT_ENOUGH_INFORMATION, build_rag_prompt, unmark
@@ -26,6 +27,7 @@ from app.schemas.documents import (
     CoverageTrace,
     DocumentStatus,
     HistoryTurn,
+    LlmUsage,
     MemoryTrace,
     RagAnswerDraft,
     RetrievalRanks,
@@ -88,14 +90,6 @@ async def save_turn(memory: MemoryService, conversation: ConversationRow, questi
         count = 0
     ref = ConversationRef(id=conversation.id, turns=count, saved=count > 0)
     return ref, round((time.perf_counter() - started) * 1000, 2)
-
-
-def _memory_log(memory_turns: int | None, response: AskResponse) -> str:
-    """The conversation part of the answer log line: a fingerprint, never the id."""
-    if memory_turns is None or response.conversation is None:
-        return ""
-    ref = response.conversation
-    return f" conversation={fingerprint(ref.id)} memory_turns={memory_turns} saved={ref.saved}"
 
 
 def scores_of(candidate: Candidate) -> RetrievalScores:
@@ -302,21 +296,52 @@ def build_trace(*, question: str, rewrite: Rewrite, query: str, requested: Retri
         timings_ms=timings,
         memory=MemoryTrace(turns_loaded=memory_turns, saved=bool(response.conversation and response.conversation.saved))
         if memory_turns is not None else None,
+        request_id=current_request_id(),
+        llm=_llm_usage(),
     )
 
 
+def _value(member: object) -> str:
+    """An enum's value ('hybrid'), not its repr ('RetrievalMode.HYBRID'), for a log field."""
+    return str(getattr(member, "value", member))
+
+
+def _llm_usage() -> LlmUsage | None:
+    stats = current_stats()
+    if stats is None:
+        return None
+    s = stats.summary()
+    return LlmUsage(calls=s["llm_calls"], prompt_tokens=s["prompt_tokens"], output_tokens=s["output_tokens"],
+                    ms=s["llm_ms"])
+
+
 def log_answer(settings: Settings, document_id: int, question: str, rewrite: Rewrite, result: RetrievalResult,
-               response: AskResponse, total_ms: float, memory_turns: int | None = None) -> None:
-    """One line per question. The question itself is logged only as a fingerprint and length,
-    unless EXPLAINIFY_LOG_QUESTION_TEXT is on (local debugging)."""
+               response: AskResponse, total_ms: float, memory_turns: int | None = None,
+               timings: dict[str, float] | None = None, steps: Sequence[StepTrace] = ()) -> None:
+    """One structured `ask` event per question (Stage 5): the path and timings, what retrieval
+    found, what verification decided, whether memory was used, and the LLM's token counts. The
+    question is a fingerprint and a length, unless EXPLAINIFY_LOG_QUESTION_TEXT is on (local
+    debugging); chunk ids and scores are numbers; no passage or answer text."""
     v = response.verification
-    logger.info(
-        "ask document=%d question=%s chars=%d rewrite=%s mode=%s relevant=%d/%d status=%s reason=%s "
-        "retries=%d total_ms=%.0f%s",
-        document_id, question_fingerprint(question), len(question), rewrite.decision, result.mode,
-        sum(result.relevant), len(result.candidates), v.status if v else "-", (v.reason if v else None) or "-",
-        v.retries if v else 0, total_ms,
-        _memory_log(memory_turns, response),
+    top = result.candidates[0] if result.candidates else None
+    stats = current_stats()
+    conversation = response.conversation
+    emit(
+        logger, "ask",
+        document=document_id, question=question_fingerprint(question), chars=len(question),
+        orchestrator=settings.answer_orchestrator, path=[s.node for s in steps] or None,
+        rewrite=_value(rewrite.decision), mode=_value(result.mode), fallback=bool(result.fallback),
+        relevant=f"{sum(result.relevant)}/{len(result.candidates)}",
+        top={k: round(val, 3) for k, val in top.scores.items()} if top else None,
+        sources=len(response.sources),
+        status=_value(v.status) if v else "-", reason=(_value(v.reason) if v and v.reason else "-"),
+        retries=v.retries if v else 0,
+        claims=f"{v.claims_supported}/{v.claims_checked}" if v else None,
+        model=response.model or "-",
+        total_ms=round(total_ms), stages={k: round(val) for k, val in (timings or {}).items() if k != "total"},
+        **(stats.summary() if stats else {}),
+        **({"conversation": fingerprint(conversation.id), "memory_turns": memory_turns,
+            "memory_saved": conversation.saved} if memory_turns is not None and conversation else {}),
     )
     if settings.log_question_text:
         logger.info("ask question=%s text=%r", question_fingerprint(question), question)

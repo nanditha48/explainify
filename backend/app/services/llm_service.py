@@ -21,6 +21,7 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 from app.core.errors import AppError
+from app.core.observability import record_llm_call
 
 logger = logging.getLogger(__name__)
 
@@ -103,6 +104,7 @@ class OllamaClient:
         num_ctx: int = 4096,
         max_tokens: int = 2048,
         max_retries: int = 1,
+        seed: int | None = None,
     ):
         # The AsyncClient is created once at startup and shared, so TCP connections are reused.
         self._http = http
@@ -112,6 +114,7 @@ class OllamaClient:
         self._num_ctx = num_ctx
         self._max_tokens = max_tokens
         self._max_retries = max_retries
+        self._seed = seed
 
     async def list_models(self) -> list[str]:
         try:
@@ -164,6 +167,7 @@ class OllamaClient:
                 **asdict(prompt.options),
                 "num_ctx": self._num_ctx,
                 "num_predict": self._max_tokens,
+                **({"seed": self._seed} if self._seed is not None else {}),
             },
         }
 
@@ -226,3 +230,5 @@ def _log_metrics(data: dict, wall_seconds: float) -> None:
         "LLM reply: %d prompt tokens, %d output tokens, %.1f tok/s, %.1fs total",
         data.get("prompt_eval_count") or 0, tokens, rate, wall_seconds,
     )
+    # Stage 5: counted per request (observability.RequestStats), for the request event and traces.
+    record_llm_call(str(data.get("model") or "-"), data.get("prompt_eval_count") or 0, tokens, wall_seconds * 1000)

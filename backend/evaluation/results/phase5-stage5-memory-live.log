@@ -1,0 +1,676 @@
+INFO httpx [req=-]: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO explainify [req=-]: Ollama is reachable and model 'llama3.1' is available.
+INFO app.db.database [req=-]: Database ready.
+INFO explainify [req=705232216bccdabb]: request method=POST route=/api/memory/session status=201 ms=19.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/session "HTTP/1.1 201 Created"
+INFO explainify [req=3af302aaa6b7a1b3]: request method=PUT route=/api/memory/settings status=200 ms=6.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: PUT http://testserver/api/memory/settings "HTTP/1.1 200 OK"
+INFO explainify [req=f5c2956f647dc78f]: request method=POST route=/api/conversations status=201 ms=7.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model [req=-]: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 20501.77it/s]
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/resolve/a150876415327c80daeff35ca6f68f5ed8cf5c24/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model [req=-]: No modules.json found for cross-encoder/nli-deberta-v3-xsmall, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 17734.90it/s]
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING huggingface_hub.utils._http [req=-]: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO sentence_transformers.base.model [req=-]: No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 21516.61it/s]
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2 [req=-]: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO app.services.embedding_service [req=-]: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder [req=-]: Verification cross-encoder/nli-deberta-v3-xsmall loaded.
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2 [req=-]: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder [req=-]: Reranking cross-encoder/ms-marco-MiniLM-L-6-v2 loaded.
+INFO httpx [req=92e7ba52b0ee5b74]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=92e7ba52b0ee5b74]: LLM reply: 409 prompt tokens, 344 output tokens, 12.1 tok/s, 35.0s total
+INFO explainify [req=92e7ba52b0ee5b74]: memory explain conversation=bdab1428f331 intent=new turns=1
+INFO explainify [req=92e7ba52b0ee5b74]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=bdab1428f331 turns=1 saved=True ms=35042 llm_calls=1 prompt_tokens=409 output_tokens=344 llm_ms=35008.5
+INFO explainify [req=92e7ba52b0ee5b74]: request method=POST route=/api/explain status=200 ms=35046.5 llm_calls=1 prompt_tokens=409 output_tokens=344 llm_ms=35008.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=842b8575d2c7f566]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=842b8575d2c7f566]: LLM reply: 259 prompt tokens, 15 output tokens, 16.5 tok/s, 2.3s total
+INFO httpx [req=842b8575d2c7f566]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=842b8575d2c7f566]: LLM reply: 413 prompt tokens, 358 output tokens, 12.1 tok/s, 32.7s total
+INFO explainify [req=842b8575d2c7f566]: memory explain conversation=bdab1428f331 intent=reference turns=2
+INFO explainify [req=842b8575d2c7f566]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=bdab1428f331 turns=2 saved=True ms=35028 llm_calls=2 prompt_tokens=672 output_tokens=373 llm_ms=34975.9
+INFO explainify [req=842b8575d2c7f566]: request method=POST route=/api/explain status=200 ms=35033.7 llm_calls=2 prompt_tokens=672 output_tokens=373 llm_ms=34975.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=2f0f0104b534945e]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=13.6 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/bd82bc68-94e1-4b56-bd83-a9dbbc18d4d2 "HTTP/1.1 204 No Content"
+INFO explainify [req=9d3ce991e6c21a11]: request method=POST route=/api/conversations status=201 ms=17.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=0c46994e38301a30]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=0c46994e38301a30]: LLM reply: 410 prompt tokens, 417 output tokens, 11.9 tok/s, 37.8s total
+INFO explainify [req=0c46994e38301a30]: memory explain conversation=1c65e4b6853b intent=new turns=1
+INFO explainify [req=0c46994e38301a30]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=1c65e4b6853b turns=1 saved=True ms=37854 llm_calls=1 prompt_tokens=410 output_tokens=417 llm_ms=37829.4
+INFO explainify [req=0c46994e38301a30]: request method=POST route=/api/explain status=200 ms=37857.4 llm_calls=1 prompt_tokens=410 output_tokens=417 llm_ms=37829.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=3cf2c6c1bbeb0461]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=3cf2c6c1bbeb0461]: LLM reply: 267 prompt tokens, 14 output tokens, 17.5 tok/s, 2.1s total
+INFO httpx [req=3cf2c6c1bbeb0461]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=3cf2c6c1bbeb0461]: LLM reply: 412 prompt tokens, 390 output tokens, 12.6 tok/s, 33.7s total
+INFO explainify [req=3cf2c6c1bbeb0461]: memory explain conversation=1c65e4b6853b intent=reference turns=2
+INFO explainify [req=3cf2c6c1bbeb0461]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=1c65e4b6853b turns=2 saved=True ms=35865 llm_calls=2 prompt_tokens=679 output_tokens=404 llm_ms=35842.6
+INFO explainify [req=3cf2c6c1bbeb0461]: request method=POST route=/api/explain status=200 ms=35868.8 llm_calls=2 prompt_tokens=679 output_tokens=404 llm_ms=35842.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=b9fb66cb32d2201f]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=9.5 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/ec4fd58a-3a39-4f30-b1b3-70c9f0981a75 "HTTP/1.1 204 No Content"
+INFO explainify [req=5c6faaff775e2775]: request method=POST route=/api/conversations status=201 ms=9.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=16fd3434f9cacdad]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=16fd3434f9cacdad]: LLM reply: 409 prompt tokens, 428 output tokens, 12.4 tok/s, 37.4s total
+INFO explainify [req=16fd3434f9cacdad]: memory explain conversation=68fb22962994 intent=new turns=1
+INFO explainify [req=16fd3434f9cacdad]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=68fb22962994 turns=1 saved=True ms=37457 llm_calls=1 prompt_tokens=409 output_tokens=428 llm_ms=37434.5
+INFO explainify [req=16fd3434f9cacdad]: request method=POST route=/api/explain status=200 ms=37460.5 llm_calls=1 prompt_tokens=409 output_tokens=428 llm_ms=37434.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=a147bd732bcdb791]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=a147bd732bcdb791]: LLM reply: 287 prompt tokens, 14 output tokens, 17.0 tok/s, 2.2s total
+INFO httpx [req=a147bd732bcdb791]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=a147bd732bcdb791]: LLM reply: 412 prompt tokens, 404 output tokens, 11.1 tok/s, 41.2s total
+INFO explainify [req=a147bd732bcdb791]: memory explain conversation=68fb22962994 intent=reference turns=2
+INFO explainify [req=a147bd732bcdb791]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=68fb22962994 turns=2 saved=True ms=43496 llm_calls=2 prompt_tokens=699 output_tokens=418 llm_ms=43459.7
+INFO explainify [req=a147bd732bcdb791]: request method=POST route=/api/explain status=200 ms=43501.7 llm_calls=2 prompt_tokens=699 output_tokens=418 llm_ms=43459.7
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=d46295e0822a219d]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=10.6 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/446d1f7d-95c0-4340-8d9f-b2d32be65bba "HTTP/1.1 204 No Content"
+INFO explainify [req=a72fd64e4d8dddcd]: request method=POST route=/api/conversations status=201 ms=14.3 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=634b09f86039f1c7]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=634b09f86039f1c7]: LLM reply: 409 prompt tokens, 434 output tokens, 12.1 tok/s, 38.9s total
+INFO explainify [req=634b09f86039f1c7]: memory explain conversation=eb1fbf0cd5a9 intent=new turns=1
+INFO explainify [req=634b09f86039f1c7]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=eb1fbf0cd5a9 turns=1 saved=True ms=38888 llm_calls=1 prompt_tokens=409 output_tokens=434 llm_ms=38865.8
+INFO explainify [req=634b09f86039f1c7]: request method=POST route=/api/explain status=200 ms=38891.2 llm_calls=1 prompt_tokens=409 output_tokens=434 llm_ms=38865.8
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=05c103de63bfa8eb]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=05c103de63bfa8eb]: LLM reply: 275 prompt tokens, 15 output tokens, 17.8 tok/s, 2.3s total
+INFO httpx [req=05c103de63bfa8eb]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=05c103de63bfa8eb]: LLM reply: 413 prompt tokens, 432 output tokens, 11.3 tok/s, 43.0s total
+INFO explainify [req=05c103de63bfa8eb]: memory explain conversation=eb1fbf0cd5a9 intent=reference turns=2
+INFO explainify [req=05c103de63bfa8eb]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=eb1fbf0cd5a9 turns=2 saved=True ms=45327 llm_calls=2 prompt_tokens=688 output_tokens=447 llm_ms=45289.6
+INFO explainify [req=05c103de63bfa8eb]: request method=POST route=/api/explain status=200 ms=45332.2 llm_calls=2 prompt_tokens=688 output_tokens=447 llm_ms=45289.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=f47dd771925f1647]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=15.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/49b74d08-5f44-4ef5-99ff-f604767f3158 "HTTP/1.1 204 No Content"
+INFO explainify [req=c4cbb9c92d7483a0]: request method=POST route=/api/conversations status=201 ms=11.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=672cfe776ed36044]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=672cfe776ed36044]: LLM reply: 409 prompt tokens, 381 output tokens, 10.9 tok/s, 37.8s total
+INFO explainify [req=672cfe776ed36044]: memory explain conversation=ef63e4d1c34a intent=new turns=1
+INFO explainify [req=672cfe776ed36044]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=ef63e4d1c34a turns=1 saved=True ms=37869 llm_calls=1 prompt_tokens=409 output_tokens=381 llm_ms=37840.1
+INFO explainify [req=672cfe776ed36044]: request method=POST route=/api/explain status=200 ms=37872.1 llm_calls=1 prompt_tokens=409 output_tokens=381 llm_ms=37840.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=dc581e40a8a173d9]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=dc581e40a8a173d9]: LLM reply: 264 prompt tokens, 16 output tokens, 17.4 tok/s, 2.4s total
+INFO httpx [req=dc581e40a8a173d9]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=dc581e40a8a173d9]: LLM reply: 414 prompt tokens, 369 output tokens, 12.1 tok/s, 35.2s total
+INFO explainify [req=dc581e40a8a173d9]: memory explain conversation=ef63e4d1c34a intent=reference turns=2
+INFO explainify [req=dc581e40a8a173d9]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=ef63e4d1c34a turns=2 saved=True ms=37643 llm_calls=2 prompt_tokens=678 output_tokens=385 llm_ms=37612.9
+INFO explainify [req=dc581e40a8a173d9]: request method=POST route=/api/explain status=200 ms=37647.3 llm_calls=2 prompt_tokens=678 output_tokens=385 llm_ms=37612.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=e5cbdfdf90bd6833]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=9.5 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/f8d8423d-a142-47d0-9c10-ada8efff6b95 "HTTP/1.1 204 No Content"
+INFO explainify [req=45e828834c768cf4]: request method=POST route=/api/conversations status=201 ms=10.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=2e6d0116c57ffc6a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=2e6d0116c57ffc6a]: LLM reply: 409 prompt tokens, 381 output tokens, 12.1 tok/s, 34.4s total
+INFO explainify [req=2e6d0116c57ffc6a]: memory explain conversation=882140ffb70e intent=new turns=1
+INFO explainify [req=2e6d0116c57ffc6a]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=882140ffb70e turns=1 saved=True ms=34420 llm_calls=1 prompt_tokens=409 output_tokens=381 llm_ms=34399.0
+INFO explainify [req=2e6d0116c57ffc6a]: request method=POST route=/api/explain status=200 ms=34421.5 llm_calls=1 prompt_tokens=409 output_tokens=381 llm_ms=34399.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=2cc8f38c1e620983]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=2cc8f38c1e620983]: LLM reply: 265 prompt tokens, 13 output tokens, 18.1 tok/s, 2.2s total
+INFO httpx [req=2cc8f38c1e620983]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=2cc8f38c1e620983]: LLM reply: 413 prompt tokens, 525 output tokens, 11.0 tok/s, 50.5s total
+INFO explainify [req=2cc8f38c1e620983]: memory explain conversation=882140ffb70e intent=reference turns=2
+INFO explainify [req=2cc8f38c1e620983]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=882140ffb70e turns=2 saved=True ms=52730 llm_calls=2 prompt_tokens=678 output_tokens=538 llm_ms=52700.7
+INFO explainify [req=2cc8f38c1e620983]: request method=POST route=/api/explain status=200 ms=52734.3 llm_calls=2 prompt_tokens=678 output_tokens=538 llm_ms=52700.7
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=cc597563a1cf0270]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=14.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/9cf8222b-43ec-42aa-a63a-2355444058e9 "HTTP/1.1 204 No Content"
+INFO explainify [req=dfd5e950011cfeea]: request method=POST route=/api/conversations status=201 ms=10.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=d26832a4d06d6e40]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=d26832a4d06d6e40]: LLM reply: 410 prompt tokens, 360 output tokens, 10.3 tok/s, 37.9s total
+INFO explainify [req=d26832a4d06d6e40]: memory explain conversation=6644b3777604 intent=new turns=1
+INFO explainify [req=d26832a4d06d6e40]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=6644b3777604 turns=1 saved=True ms=37908 llm_calls=1 prompt_tokens=410 output_tokens=360 llm_ms=37879.5
+INFO explainify [req=d26832a4d06d6e40]: request method=POST route=/api/explain status=200 ms=37910.9 llm_calls=1 prompt_tokens=410 output_tokens=360 llm_ms=37879.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=2066146aaf0de80a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=2066146aaf0de80a]: LLM reply: 272 prompt tokens, 14 output tokens, 11.7 tok/s, 2.7s total
+INFO httpx [req=2066146aaf0de80a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=2066146aaf0de80a]: LLM reply: 412 prompt tokens, 392 output tokens, 10.7 tok/s, 39.7s total
+INFO explainify [req=2066146aaf0de80a]: memory explain conversation=6644b3777604 intent=reference turns=2
+INFO explainify [req=2066146aaf0de80a]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=6644b3777604 turns=2 saved=True ms=42449 llm_calls=2 prompt_tokens=684 output_tokens=406 llm_ms=42418.7
+INFO explainify [req=2066146aaf0de80a]: request method=POST route=/api/explain status=200 ms=42460.3 llm_calls=2 prompt_tokens=684 output_tokens=406 llm_ms=42418.7
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=28fe8d4a33f7c018]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=11.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/7e3780a1-f7e2-4884-af53-1493ea37c6f6 "HTTP/1.1 204 No Content"
+INFO explainify [req=96ef83eec6028ce9]: request method=POST route=/api/conversations status=201 ms=12.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=56b1e741a59599d2]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=56b1e741a59599d2]: LLM reply: 412 prompt tokens, 369 output tokens, 10.9 tok/s, 36.5s total
+INFO explainify [req=56b1e741a59599d2]: memory explain conversation=6ca03c2713a7 intent=new turns=1
+INFO explainify [req=56b1e741a59599d2]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=6ca03c2713a7 turns=1 saved=True ms=36492 llm_calls=1 prompt_tokens=412 output_tokens=369 llm_ms=36468.8
+INFO explainify [req=56b1e741a59599d2]: request method=POST route=/api/explain status=200 ms=36495.7 llm_calls=1 prompt_tokens=412 output_tokens=369 llm_ms=36468.8
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=1873ce6559621bba]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1873ce6559621bba]: LLM reply: 288 prompt tokens, 18 output tokens, 13.6 tok/s, 2.7s total
+INFO httpx [req=1873ce6559621bba]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1873ce6559621bba]: LLM reply: 416 prompt tokens, 406 output tokens, 11.6 tok/s, 37.7s total
+INFO explainify [req=1873ce6559621bba]: memory explain conversation=6ca03c2713a7 intent=reference turns=2
+INFO explainify [req=1873ce6559621bba]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=6ca03c2713a7 turns=2 saved=True ms=40500 llm_calls=2 prompt_tokens=704 output_tokens=424 llm_ms=40456.6
+INFO explainify [req=1873ce6559621bba]: request method=POST route=/api/explain status=200 ms=40505.5 llm_calls=2 prompt_tokens=704 output_tokens=424 llm_ms=40456.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=da70164ec6cfda8a]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=13.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/e4fc9e47-77f8-43d9-866b-74f97d7644bc "HTTP/1.1 204 No Content"
+INFO explainify [req=2151cdac207a3bbc]: request method=POST route=/api/conversations status=201 ms=12.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=d261eba9b02ecf9f]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=d261eba9b02ecf9f]: LLM reply: 408 prompt tokens, 359 output tokens, 11.9 tok/s, 32.7s total
+INFO explainify [req=d261eba9b02ecf9f]: memory explain conversation=30ceef628a21 intent=new turns=1
+INFO explainify [req=d261eba9b02ecf9f]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=30ceef628a21 turns=1 saved=True ms=32728 llm_calls=1 prompt_tokens=408 output_tokens=359 llm_ms=32696.3
+INFO explainify [req=d261eba9b02ecf9f]: request method=POST route=/api/explain status=200 ms=32731.0 llm_calls=1 prompt_tokens=408 output_tokens=359 llm_ms=32696.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=1b80a11c2d95c659]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1b80a11c2d95c659]: LLM reply: 265 prompt tokens, 16 output tokens, 14.4 tok/s, 2.3s total
+INFO httpx [req=1b80a11c2d95c659]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1b80a11c2d95c659]: LLM reply: 414 prompt tokens, 404 output tokens, 11.9 tok/s, 36.4s total
+INFO explainify [req=1b80a11c2d95c659]: memory explain conversation=30ceef628a21 intent=reference turns=2
+INFO explainify [req=1b80a11c2d95c659]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=30ceef628a21 turns=2 saved=True ms=38702 llm_calls=2 prompt_tokens=679 output_tokens=420 llm_ms=38664.2
+INFO explainify [req=1b80a11c2d95c659]: request method=POST route=/api/explain status=200 ms=38706.3 llm_calls=2 prompt_tokens=679 output_tokens=420 llm_ms=38664.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=7b097f25e9f0a4e5]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=10.3 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/008eca42-e20f-4f51-9176-a0ffadfc87e3 "HTTP/1.1 204 No Content"
+INFO explainify [req=52011e5c204abcc2]: request method=POST route=/api/conversations status=201 ms=13.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=09dec4a3d3684c18]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=09dec4a3d3684c18]: LLM reply: 409 prompt tokens, 312 output tokens, 12.1 tok/s, 28.3s total
+INFO explainify [req=09dec4a3d3684c18]: memory explain conversation=5fc396b905fe intent=new turns=1
+INFO explainify [req=09dec4a3d3684c18]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=5fc396b905fe turns=1 saved=True ms=28333 llm_calls=1 prompt_tokens=409 output_tokens=312 llm_ms=28304.1
+INFO explainify [req=09dec4a3d3684c18]: request method=POST route=/api/explain status=200 ms=28335.6 llm_calls=1 prompt_tokens=409 output_tokens=312 llm_ms=28304.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=52107c958b021b9a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=52107c958b021b9a]: LLM reply: 262 prompt tokens, 14 output tokens, 14.0 tok/s, 2.1s total
+INFO httpx [req=52107c958b021b9a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=52107c958b021b9a]: LLM reply: 412 prompt tokens, 384 output tokens, 11.5 tok/s, 35.9s total
+INFO explainify [req=52107c958b021b9a]: memory explain conversation=5fc396b905fe intent=reference turns=2
+INFO explainify [req=52107c958b021b9a]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=5fc396b905fe turns=2 saved=True ms=38032 llm_calls=2 prompt_tokens=674 output_tokens=398 llm_ms=37999.6
+INFO explainify [req=52107c958b021b9a]: request method=POST route=/api/explain status=200 ms=38038.3 llm_calls=2 prompt_tokens=674 output_tokens=398 llm_ms=37999.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=d44d6abb1c4ad06b]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=7.4 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/026dce7a-3b15-4f23-a99e-0049d3bd0d0c "HTTP/1.1 204 No Content"
+INFO explainify [req=6c3a8cef0b5f2b12]: request method=POST route=/api/conversations status=201 ms=6.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=1b6f5fa3ef80e0bb]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1b6f5fa3ef80e0bb]: LLM reply: 409 prompt tokens, 344 output tokens, 11.6 tok/s, 32.2s total
+INFO explainify [req=1b6f5fa3ef80e0bb]: memory explain conversation=ab25614a7d97 intent=new turns=1
+INFO explainify [req=1b6f5fa3ef80e0bb]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=ab25614a7d97 turns=1 saved=True ms=32244 llm_calls=1 prompt_tokens=409 output_tokens=344 llm_ms=32217.3
+INFO explainify [req=1b6f5fa3ef80e0bb]: request method=POST route=/api/explain status=200 ms=32246.8 llm_calls=1 prompt_tokens=409 output_tokens=344 llm_ms=32217.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=25ca2761a3a5f49a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=25ca2761a3a5f49a]: LLM reply: 408 prompt tokens, 358 output tokens, 11.7 tok/s, 33.2s total
+INFO explainify [req=25ca2761a3a5f49a]: memory explain conversation=ab25614a7d97 intent=new turns=2
+INFO explainify [req=25ca2761a3a5f49a]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=ab25614a7d97 turns=2 saved=True ms=33266 llm_calls=1 prompt_tokens=408 output_tokens=358 llm_ms=33239.3
+INFO explainify [req=25ca2761a3a5f49a]: request method=POST route=/api/explain status=200 ms=33271.1 llm_calls=1 prompt_tokens=408 output_tokens=358 llm_ms=33239.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=200a7cc805dcbc17]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=10.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/7f5fdbeb-b6fe-49e2-b2ea-549a3c790004 "HTTP/1.1 204 No Content"
+INFO explainify [req=eb743955a6f7f0cb]: request method=POST route=/api/conversations status=201 ms=12.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=9678b9cfd7fe54a2]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=9678b9cfd7fe54a2]: LLM reply: 410 prompt tokens, 417 output tokens, 11.5 tok/s, 36.5s total
+INFO explainify [req=9678b9cfd7fe54a2]: memory explain conversation=f10759b6f73e intent=new turns=1
+INFO explainify [req=9678b9cfd7fe54a2]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=f10759b6f73e turns=1 saved=True ms=36500 llm_calls=1 prompt_tokens=410 output_tokens=417 llm_ms=36475.0
+INFO explainify [req=9678b9cfd7fe54a2]: request method=POST route=/api/explain status=200 ms=36503.3 llm_calls=1 prompt_tokens=410 output_tokens=417 llm_ms=36475.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=7305de29c01697eb]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=7305de29c01697eb]: LLM reply: 411 prompt tokens, 362 output tokens, 11.3 tok/s, 34.5s total
+INFO explainify [req=7305de29c01697eb]: memory explain conversation=f10759b6f73e intent=new turns=2
+INFO explainify [req=7305de29c01697eb]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=f10759b6f73e turns=2 saved=True ms=34506 llm_calls=1 prompt_tokens=411 output_tokens=362 llm_ms=34480.1
+INFO explainify [req=7305de29c01697eb]: request method=POST route=/api/explain status=200 ms=34510.0 llm_calls=1 prompt_tokens=411 output_tokens=362 llm_ms=34480.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=87edc248625d6f73]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=9.3 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/b6e49272-e408-4014-a3c8-2004a1370f05 "HTTP/1.1 204 No Content"
+INFO explainify [req=4a06ba623eb7ac6a]: request method=POST route=/api/conversations status=201 ms=12.5 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=4f143734a36c2855]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4f143734a36c2855]: LLM reply: 409 prompt tokens, 399 output tokens, 11.4 tok/s, 35.2s total
+INFO explainify [req=4f143734a36c2855]: memory explain conversation=30f8a3565c0d intent=new turns=1
+INFO explainify [req=4f143734a36c2855]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=30f8a3565c0d turns=1 saved=True ms=35221 llm_calls=1 prompt_tokens=409 output_tokens=399 llm_ms=35191.1
+INFO explainify [req=4f143734a36c2855]: request method=POST route=/api/explain status=200 ms=35224.5 llm_calls=1 prompt_tokens=409 output_tokens=399 llm_ms=35191.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=d3eeb47bb89aa81c]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=d3eeb47bb89aa81c]: LLM reply: 410 prompt tokens, 368 output tokens, 11.4 tok/s, 35.5s total
+INFO explainify [req=d3eeb47bb89aa81c]: memory explain conversation=30f8a3565c0d intent=new turns=2
+INFO explainify [req=d3eeb47bb89aa81c]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=30f8a3565c0d turns=2 saved=True ms=35521 llm_calls=1 prompt_tokens=410 output_tokens=368 llm_ms=35492.3
+INFO explainify [req=d3eeb47bb89aa81c]: request method=POST route=/api/explain status=200 ms=35527.6 llm_calls=1 prompt_tokens=410 output_tokens=368 llm_ms=35492.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=4e5c5c8f4b9fb3b5]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=14.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/fc48f473-b701-408f-9b42-8a81be66afde "HTTP/1.1 204 No Content"
+INFO explainify [req=664bb859c0bf490c]: request method=POST route=/api/conversations status=201 ms=13.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=421d7e70c2fa5d5b]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=421d7e70c2fa5d5b]: LLM reply: 408 prompt tokens, 359 output tokens, 11.2 tok/s, 34.6s total
+INFO explainify [req=421d7e70c2fa5d5b]: memory explain conversation=b85730cd57f9 intent=new turns=1
+INFO explainify [req=421d7e70c2fa5d5b]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=b85730cd57f9 turns=1 saved=True ms=34590 llm_calls=1 prompt_tokens=408 output_tokens=359 llm_ms=34569.0
+INFO explainify [req=421d7e70c2fa5d5b]: request method=POST route=/api/explain status=200 ms=34597.4 llm_calls=1 prompt_tokens=408 output_tokens=359 llm_ms=34569.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=76fbad398577b014]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=76fbad398577b014]: LLM reply: 412 prompt tokens, 398 output tokens, 12.0 tok/s, 35.7s total
+INFO explainify [req=76fbad398577b014]: memory explain conversation=b85730cd57f9 intent=new turns=2
+INFO explainify [req=76fbad398577b014]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=b85730cd57f9 turns=2 saved=True ms=35733 llm_calls=1 prompt_tokens=412 output_tokens=398 llm_ms=35701.3
+INFO explainify [req=76fbad398577b014]: request method=POST route=/api/explain status=200 ms=35737.6 llm_calls=1 prompt_tokens=412 output_tokens=398 llm_ms=35701.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=35c3cda0a6577376]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=10.4 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/d23b91e4-eff8-42f2-87b2-216648e57d50 "HTTP/1.1 204 No Content"
+INFO explainify [req=0e05624de30f62a7]: request method=DELETE route=/api/memory status=204 ms=10.4 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/memory "HTTP/1.1 204 No Content"
+INFO explainify [req=58f3bebc90d1a352]: request method=POST route=/api/memory/session status=201 ms=10.5 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/session "HTTP/1.1 201 Created"
+INFO explainify [req=54e63e91902a0fc4]: request method=PUT route=/api/memory/settings status=200 ms=8.4 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: PUT http://testserver/api/memory/settings "HTTP/1.1 200 OK"
+INFO explainify [req=52e890302f7f85f4]: request method=POST route=/api/memory/preferences status=201 ms=13.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/preferences "HTTP/1.1 201 Created"
+INFO httpx [req=7d14d9f2121f7426]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=7d14d9f2121f7426]: LLM reply: 452 prompt tokens, 363 output tokens, 11.6 tok/s, 34.2s total
+INFO explainify [req=7d14d9f2121f7426]: explain style=simple style_source=request profile=True personalised=True ms=34235 llm_calls=1 prompt_tokens=452 output_tokens=363 llm_ms=34230.0
+INFO explainify [req=7d14d9f2121f7426]: request method=POST route=/api/explain status=200 ms=34238.6 llm_calls=1 prompt_tokens=452 output_tokens=363 llm_ms=34230.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=99a7cd83441dffee]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=99a7cd83441dffee]: LLM reply: 451 prompt tokens, 327 output tokens, 12.2 tok/s, 27.9s total
+INFO explainify [req=99a7cd83441dffee]: explain style=simple style_source=request profile=True personalised=True ms=27952 llm_calls=1 prompt_tokens=451 output_tokens=327 llm_ms=27935.5
+INFO explainify [req=99a7cd83441dffee]: request method=POST route=/api/explain status=200 ms=27962.1 llm_calls=1 prompt_tokens=451 output_tokens=327 llm_ms=27935.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=eeaf395c81fbd21a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=eeaf395c81fbd21a]: LLM reply: 452 prompt tokens, 429 output tokens, 11.7 tok/s, 39.7s total
+INFO explainify [req=eeaf395c81fbd21a]: explain style=simple style_source=request profile=True personalised=True ms=39764 llm_calls=1 prompt_tokens=452 output_tokens=429 llm_ms=39749.0
+INFO explainify [req=eeaf395c81fbd21a]: request method=POST route=/api/explain status=200 ms=39769.9 llm_calls=1 prompt_tokens=452 output_tokens=429 llm_ms=39749.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=61ac75dce7a0f54f]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=61ac75dce7a0f54f]: LLM reply: 455 prompt tokens, 432 output tokens, 11.9 tok/s, 39.7s total
+INFO explainify [req=61ac75dce7a0f54f]: explain style=simple style_source=request profile=True personalised=True ms=39744 llm_calls=1 prompt_tokens=455 output_tokens=432 llm_ms=39718.3
+INFO explainify [req=61ac75dce7a0f54f]: request method=POST route=/api/explain status=200 ms=39749.2 llm_calls=1 prompt_tokens=455 output_tokens=432 llm_ms=39718.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=683588253c554467]: request method=DELETE route=/api/memory status=204 ms=13.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/memory "HTTP/1.1 204 No Content"
+INFO explainify [req=5dc0715b54b4de69]: request method=POST route=/api/memory/session status=201 ms=5.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/session "HTTP/1.1 201 Created"
+INFO explainify [req=c198760b64255954]: request method=PUT route=/api/memory/settings status=200 ms=5.3 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: PUT http://testserver/api/memory/settings "HTTP/1.1 200 OK"
+INFO httpx [req=728bd1a7e767e97e]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=728bd1a7e767e97e]: LLM reply: 409 prompt tokens, 337 output tokens, 12.3 tok/s, 27.9s total
+INFO explainify [req=728bd1a7e767e97e]: explain style=simple style_source=request profile=True personalised=False ms=27887 llm_calls=1 prompt_tokens=409 output_tokens=337 llm_ms=27883.2
+INFO explainify [req=728bd1a7e767e97e]: request method=POST route=/api/explain status=200 ms=27889.4 llm_calls=1 prompt_tokens=409 output_tokens=337 llm_ms=27883.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=5fd9521023f18530]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=5fd9521023f18530]: LLM reply: 408 prompt tokens, 359 output tokens, 11.3 tok/s, 32.3s total
+INFO explainify [req=5fd9521023f18530]: explain style=simple style_source=request profile=True personalised=False ms=32357 llm_calls=1 prompt_tokens=408 output_tokens=359 llm_ms=32339.1
+INFO explainify [req=5fd9521023f18530]: request method=POST route=/api/explain status=200 ms=32366.7 llm_calls=1 prompt_tokens=408 output_tokens=359 llm_ms=32339.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=a1441c7fd2e0e894]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=a1441c7fd2e0e894]: LLM reply: 409 prompt tokens, 398 output tokens, 0.4 tok/s, 50.4s total
+INFO explainify [req=a1441c7fd2e0e894]: explain style=simple style_source=request profile=True personalised=False ms=50416 llm_calls=1 prompt_tokens=409 output_tokens=398 llm_ms=50395.9
+INFO explainify [req=a1441c7fd2e0e894]: request method=POST route=/api/explain status=200 ms=50425.7 llm_calls=1 prompt_tokens=409 output_tokens=398 llm_ms=50395.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=1099011f26e447d8]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1099011f26e447d8]: LLM reply: 412 prompt tokens, 385 output tokens, 0.4 tok/s, 45.9s total
+INFO explainify [req=1099011f26e447d8]: explain style=simple style_source=request profile=True personalised=False ms=45908 llm_calls=1 prompt_tokens=412 output_tokens=385 llm_ms=45884.5
+INFO explainify [req=1099011f26e447d8]: request method=POST route=/api/explain status=200 ms=45912.3 llm_calls=1 prompt_tokens=412 output_tokens=385 llm_ms=45884.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=8c89c68b2a2d095b]: request method=DELETE route=/api/memory status=204 ms=13.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/memory "HTTP/1.1 204 No Content"
+  round 1/2 done
+INFO explainify [req=380f7e8805a2aff8]: request method=POST route=/api/memory/session status=201 ms=10.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/session "HTTP/1.1 201 Created"
+INFO explainify [req=0ea01ffea75ddc95]: request method=PUT route=/api/memory/settings status=200 ms=7.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: PUT http://testserver/api/memory/settings "HTTP/1.1 200 OK"
+INFO explainify [req=0a405a4373afa9a2]: request method=POST route=/api/conversations status=201 ms=9.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=4f3c4e836d055b4c]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4f3c4e836d055b4c]: LLM reply: 409 prompt tokens, 391 output tokens, 0.4 tok/s, 49.6s total
+INFO explainify [req=4f3c4e836d055b4c]: memory explain conversation=23fbfcec8b67 intent=new turns=1
+INFO explainify [req=4f3c4e836d055b4c]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=23fbfcec8b67 turns=1 saved=True ms=49676 llm_calls=1 prompt_tokens=409 output_tokens=391 llm_ms=49598.2
+INFO explainify [req=4f3c4e836d055b4c]: request method=POST route=/api/explain status=200 ms=49679.4 llm_calls=1 prompt_tokens=409 output_tokens=391 llm_ms=49598.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=686df81559839113]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=686df81559839113]: LLM reply: 263 prompt tokens, 15 output tokens, 10.3 tok/s, 3.3s total
+INFO httpx [req=686df81559839113]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=686df81559839113]: LLM reply: 413 prompt tokens, 277 output tokens, 0.3 tok/s, 38.2s total
+INFO explainify [req=686df81559839113]: memory explain conversation=23fbfcec8b67 intent=reference turns=2
+INFO explainify [req=686df81559839113]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=23fbfcec8b67 turns=2 saved=True ms=41513 llm_calls=2 prompt_tokens=676 output_tokens=292 llm_ms=41470.9
+INFO explainify [req=686df81559839113]: request method=POST route=/api/explain status=200 ms=41519.7 llm_calls=2 prompt_tokens=676 output_tokens=292 llm_ms=41470.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=f20c5df1d3633e62]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=16.6 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/522dfeb8-ed78-4cc4-81b8-34683afc2f7f "HTTP/1.1 204 No Content"
+INFO explainify [req=8a1ac56b57b88d3f]: request method=POST route=/api/conversations status=201 ms=10.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=33904f5645d5f94d]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=33904f5645d5f94d]: LLM reply: 410 prompt tokens, 424 output tokens, 1.4 tok/s, 51.8s total
+INFO explainify [req=33904f5645d5f94d]: memory explain conversation=c81ce0ea7904 intent=new turns=1
+INFO explainify [req=33904f5645d5f94d]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=c81ce0ea7904 turns=1 saved=True ms=51817 llm_calls=1 prompt_tokens=410 output_tokens=424 llm_ms=51793.5
+INFO explainify [req=33904f5645d5f94d]: request method=POST route=/api/explain status=200 ms=51824.5 llm_calls=1 prompt_tokens=410 output_tokens=424 llm_ms=51793.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=b5f90c71d8d2751a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=b5f90c71d8d2751a]: LLM reply: 267 prompt tokens, 14 output tokens, 14.4 tok/s, 2.7s total
+INFO httpx [req=b5f90c71d8d2751a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=b5f90c71d8d2751a]: LLM reply: 412 prompt tokens, 384 output tokens, 1.3 tok/s, 45.3s total
+INFO explainify [req=b5f90c71d8d2751a]: memory explain conversation=c81ce0ea7904 intent=reference turns=2
+INFO explainify [req=b5f90c71d8d2751a]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=c81ce0ea7904 turns=2 saved=True ms=48023 llm_calls=2 prompt_tokens=679 output_tokens=398 llm_ms=47993.3
+INFO explainify [req=b5f90c71d8d2751a]: request method=POST route=/api/explain status=200 ms=48032.3 llm_calls=2 prompt_tokens=679 output_tokens=398 llm_ms=47993.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=5e949131d7a06094]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=14.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/b2103881-cb11-45bb-8f9f-943db85dfa49 "HTTP/1.1 204 No Content"
+INFO explainify [req=43fcb4363c3ba28b]: request method=POST route=/api/conversations status=201 ms=110.6 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=d7c1d61a5e3d8a11]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=d7c1d61a5e3d8a11]: LLM reply: 409 prompt tokens, 343 output tokens, 1.2 tok/s, 38.8s total
+INFO explainify [req=d7c1d61a5e3d8a11]: memory explain conversation=57216e943c57 intent=new turns=1
+INFO explainify [req=d7c1d61a5e3d8a11]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=57216e943c57 turns=1 saved=True ms=38794 llm_calls=1 prompt_tokens=409 output_tokens=343 llm_ms=38766.1
+INFO explainify [req=d7c1d61a5e3d8a11]: request method=POST route=/api/explain status=200 ms=38796.9 llm_calls=1 prompt_tokens=409 output_tokens=343 llm_ms=38766.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=ac62da79e6f677b8]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=ac62da79e6f677b8]: LLM reply: 275 prompt tokens, 27 output tokens, 13.0 tok/s, 3.8s total
+INFO httpx [req=ac62da79e6f677b8]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=ac62da79e6f677b8]: LLM reply: 412 prompt tokens, 395 output tokens, 1.3 tok/s, 49.0s total
+INFO explainify [req=ac62da79e6f677b8]: memory explain conversation=57216e943c57 intent=new turns=2
+INFO explainify [req=ac62da79e6f677b8]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=57216e943c57 turns=2 saved=True ms=52820 llm_calls=2 prompt_tokens=687 output_tokens=422 llm_ms=52777.6
+INFO explainify [req=ac62da79e6f677b8]: request method=POST route=/api/explain status=200 ms=52824.9 llm_calls=2 prompt_tokens=687 output_tokens=422 llm_ms=52777.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=1947e2de29007b19]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=17.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/1fdc7f5b-9542-4cc0-bb0e-c99d5e59e241 "HTTP/1.1 204 No Content"
+INFO explainify [req=7c1b48336534cf10]: request method=POST route=/api/conversations status=201 ms=15.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=0818cc26713062e3]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=0818cc26713062e3]: LLM reply: 409 prompt tokens, 439 output tokens, 1.4 tok/s, 56.5s total
+INFO explainify [req=0818cc26713062e3]: memory explain conversation=d7a1c5096763 intent=new turns=1
+INFO explainify [req=0818cc26713062e3]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=d7a1c5096763 turns=1 saved=True ms=56510 llm_calls=1 prompt_tokens=409 output_tokens=439 llm_ms=56477.4
+INFO explainify [req=0818cc26713062e3]: request method=POST route=/api/explain status=200 ms=56513.0 llm_calls=1 prompt_tokens=409 output_tokens=439 llm_ms=56477.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=83356d89f901bf90]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=83356d89f901bf90]: LLM reply: 282 prompt tokens, 15 output tokens, 14.7 tok/s, 2.9s total
+INFO httpx [req=83356d89f901bf90]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=83356d89f901bf90]: LLM reply: 413 prompt tokens, 484 output tokens, 0.5 tok/s, 58.5s total
+INFO explainify [req=83356d89f901bf90]: memory explain conversation=d7a1c5096763 intent=reference turns=2
+INFO explainify [req=83356d89f901bf90]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=d7a1c5096763 turns=2 saved=True ms=61442 llm_calls=2 prompt_tokens=695 output_tokens=499 llm_ms=61410.2
+INFO explainify [req=83356d89f901bf90]: request method=POST route=/api/explain status=200 ms=61450.0 llm_calls=2 prompt_tokens=695 output_tokens=499 llm_ms=61410.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=e2d8a45ed1b84376]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=10.6 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/a4ac44a9-e68f-4b69-bfb5-8d38916b98ff "HTTP/1.1 204 No Content"
+INFO explainify [req=f6629aa405e32cad]: request method=POST route=/api/conversations status=201 ms=15.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=9cc9bd311c9fc6d8]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=9cc9bd311c9fc6d8]: LLM reply: 409 prompt tokens, 399 output tokens, 0.5 tok/s, 39.4s total
+INFO explainify [req=9cc9bd311c9fc6d8]: memory explain conversation=15625d3448f8 intent=new turns=1
+INFO explainify [req=9cc9bd311c9fc6d8]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=15625d3448f8 turns=1 saved=True ms=39461 llm_calls=1 prompt_tokens=409 output_tokens=399 llm_ms=39435.2
+INFO explainify [req=9cc9bd311c9fc6d8]: request method=POST route=/api/explain status=200 ms=39463.7 llm_calls=1 prompt_tokens=409 output_tokens=399 llm_ms=39435.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=70409c28232e143d]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=70409c28232e143d]: LLM reply: 294 prompt tokens, 16 output tokens, 19.8 tok/s, 1.7s total
+INFO httpx [req=70409c28232e143d]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=70409c28232e143d]: LLM reply: 414 prompt tokens, 345 output tokens, 19.5 tok/s, 19.3s total
+INFO explainify [req=70409c28232e143d]: memory explain conversation=15625d3448f8 intent=reference turns=2
+INFO explainify [req=70409c28232e143d]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=15625d3448f8 turns=2 saved=True ms=21053 llm_calls=2 prompt_tokens=708 output_tokens=361 llm_ms=21026.9
+INFO explainify [req=70409c28232e143d]: request method=POST route=/api/explain status=200 ms=21056.1 llm_calls=2 prompt_tokens=708 output_tokens=361 llm_ms=21026.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=24b46135364f6ca3]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=9.5 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/1ce276cd-6fef-4426-ac58-56f2698d971f "HTTP/1.1 204 No Content"
+INFO explainify [req=4ea82810ae0e3539]: request method=POST route=/api/conversations status=201 ms=12.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=4851629f9b10a39a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=4851629f9b10a39a]: LLM reply: 409 prompt tokens, 491 output tokens, 19.6 tok/s, 26.4s total
+INFO explainify [req=4851629f9b10a39a]: memory explain conversation=71821b312bc1 intent=new turns=1
+INFO explainify [req=4851629f9b10a39a]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=71821b312bc1 turns=1 saved=True ms=26389 llm_calls=1 prompt_tokens=409 output_tokens=491 llm_ms=26369.4
+INFO explainify [req=4851629f9b10a39a]: request method=POST route=/api/explain status=200 ms=26402.0 llm_calls=1 prompt_tokens=409 output_tokens=491 llm_ms=26369.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=8c023ec206e6def7]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=8c023ec206e6def7]: LLM reply: 287 prompt tokens, 13 output tokens, 21.7 tok/s, 1.3s total
+INFO httpx [req=8c023ec206e6def7]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=8c023ec206e6def7]: LLM reply: 413 prompt tokens, 396 output tokens, 19.6 tok/s, 21.9s total
+INFO explainify [req=8c023ec206e6def7]: memory explain conversation=71821b312bc1 intent=reference turns=2
+INFO explainify [req=8c023ec206e6def7]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=71821b312bc1 turns=2 saved=True ms=23287 llm_calls=2 prompt_tokens=700 output_tokens=409 llm_ms=23253.6
+INFO explainify [req=8c023ec206e6def7]: request method=POST route=/api/explain status=200 ms=23294.7 llm_calls=2 prompt_tokens=700 output_tokens=409 llm_ms=23253.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=174c541ca6b79083]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=11.9 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/9c962db3-83e1-4283-8cec-784549d7c455 "HTTP/1.1 204 No Content"
+INFO explainify [req=98eb7543ab111bf5]: request method=POST route=/api/conversations status=201 ms=7.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=2c5839ece6e658d2]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=2c5839ece6e658d2]: LLM reply: 410 prompt tokens, 384 output tokens, 19.8 tok/s, 20.8s total
+INFO explainify [req=2c5839ece6e658d2]: memory explain conversation=51094c8ac168 intent=new turns=1
+INFO explainify [req=2c5839ece6e658d2]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=51094c8ac168 turns=1 saved=True ms=20879 llm_calls=1 prompt_tokens=410 output_tokens=384 llm_ms=20849.8
+INFO explainify [req=2c5839ece6e658d2]: request method=POST route=/api/explain status=200 ms=20882.8 llm_calls=1 prompt_tokens=410 output_tokens=384 llm_ms=20849.8
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=aaf9af3fccd05307]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=aaf9af3fccd05307]: LLM reply: 283 prompt tokens, 14 output tokens, 21.6 tok/s, 1.4s total
+INFO httpx [req=aaf9af3fccd05307]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=aaf9af3fccd05307]: LLM reply: 412 prompt tokens, 339 output tokens, 19.8 tok/s, 17.6s total
+INFO explainify [req=aaf9af3fccd05307]: memory explain conversation=51094c8ac168 intent=reference turns=2
+INFO explainify [req=aaf9af3fccd05307]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=51094c8ac168 turns=2 saved=True ms=19054 llm_calls=2 prompt_tokens=695 output_tokens=353 llm_ms=19011.6
+INFO explainify [req=aaf9af3fccd05307]: request method=POST route=/api/explain status=200 ms=19058.2 llm_calls=2 prompt_tokens=695 output_tokens=353 llm_ms=19011.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=0d7848f8595f72a3]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=15.3 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/8611027d-89a0-407c-86e5-75723d7bf7e9 "HTTP/1.1 204 No Content"
+INFO explainify [req=47738be8ff106665]: request method=POST route=/api/conversations status=201 ms=10.5 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=b27319e6587d3990]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=b27319e6587d3990]: LLM reply: 412 prompt tokens, 385 output tokens, 19.4 tok/s, 20.3s total
+INFO explainify [req=b27319e6587d3990]: memory explain conversation=2e9b6a34fd10 intent=new turns=1
+INFO explainify [req=b27319e6587d3990]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=2e9b6a34fd10 turns=1 saved=True ms=20345 llm_calls=1 prompt_tokens=412 output_tokens=385 llm_ms=20321.3
+INFO explainify [req=b27319e6587d3990]: request method=POST route=/api/explain status=200 ms=20347.1 llm_calls=1 prompt_tokens=412 output_tokens=385 llm_ms=20321.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=3b677750ccd01d7c]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=3b677750ccd01d7c]: LLM reply: 293 prompt tokens, 18 output tokens, 21.0 tok/s, 1.8s total
+INFO httpx [req=3b677750ccd01d7c]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=3b677750ccd01d7c]: LLM reply: 416 prompt tokens, 386 output tokens, 19.6 tok/s, 21.1s total
+INFO explainify [req=3b677750ccd01d7c]: memory explain conversation=2e9b6a34fd10 intent=reference turns=2
+INFO explainify [req=3b677750ccd01d7c]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=2e9b6a34fd10 turns=2 saved=True ms=22936 llm_calls=2 prompt_tokens=709 output_tokens=404 llm_ms=22898.9
+INFO explainify [req=3b677750ccd01d7c]: request method=POST route=/api/explain status=200 ms=22940.8 llm_calls=2 prompt_tokens=709 output_tokens=404 llm_ms=22898.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=1a202bb4bde7aab9]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=11.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/6102392c-ef6b-4e7b-bad0-050986bd0d72 "HTTP/1.1 204 No Content"
+INFO explainify [req=4d7fdb36e384f5f9]: request method=POST route=/api/conversations status=201 ms=12.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=89662c4098b3f6d3]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=89662c4098b3f6d3]: LLM reply: 408 prompt tokens, 411 output tokens, 19.5 tok/s, 21.7s total
+INFO explainify [req=89662c4098b3f6d3]: memory explain conversation=96f0c318297e intent=new turns=1
+INFO explainify [req=89662c4098b3f6d3]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=96f0c318297e turns=1 saved=True ms=21752 llm_calls=1 prompt_tokens=408 output_tokens=411 llm_ms=21726.4
+INFO explainify [req=89662c4098b3f6d3]: request method=POST route=/api/explain status=200 ms=21754.4 llm_calls=1 prompt_tokens=408 output_tokens=411 llm_ms=21726.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=864815b922b709d3]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=864815b922b709d3]: LLM reply: 283 prompt tokens, 18 output tokens, 21.4 tok/s, 1.6s total
+INFO httpx [req=864815b922b709d3]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=864815b922b709d3]: LLM reply: 414 prompt tokens, 374 output tokens, 19.5 tok/s, 20.8s total
+INFO explainify [req=864815b922b709d3]: memory explain conversation=96f0c318297e intent=new turns=2
+INFO explainify [req=864815b922b709d3]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=96f0c318297e turns=2 saved=True ms=22464 llm_calls=2 prompt_tokens=697 output_tokens=392 llm_ms=22423.0
+INFO explainify [req=864815b922b709d3]: request method=POST route=/api/explain status=200 ms=22469.3 llm_calls=2 prompt_tokens=697 output_tokens=392 llm_ms=22423.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=bdf093358cdbab33]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=10.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/65067fdf-8818-44d7-8750-81b32ab7ab2c "HTTP/1.1 204 No Content"
+INFO explainify [req=38e81c3e2cc3eeb8]: request method=POST route=/api/conversations status=201 ms=10.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=f501b46b72c1faa2]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=f501b46b72c1faa2]: LLM reply: 409 prompt tokens, 351 output tokens, 18.5 tok/s, 20.6s total
+INFO explainify [req=f501b46b72c1faa2]: memory explain conversation=46f18ba6f16d intent=new turns=1
+INFO explainify [req=f501b46b72c1faa2]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=46f18ba6f16d turns=1 saved=True ms=20608 llm_calls=1 prompt_tokens=409 output_tokens=351 llm_ms=20583.6
+INFO explainify [req=f501b46b72c1faa2]: request method=POST route=/api/explain status=200 ms=20610.9 llm_calls=1 prompt_tokens=409 output_tokens=351 llm_ms=20583.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=5cdff7ec2a2641dc]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=5cdff7ec2a2641dc]: LLM reply: 272 prompt tokens, 14 output tokens, 21.1 tok/s, 1.5s total
+INFO httpx [req=5cdff7ec2a2641dc]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=5cdff7ec2a2641dc]: LLM reply: 412 prompt tokens, 405 output tokens, 17.9 tok/s, 24.3s total
+INFO explainify [req=5cdff7ec2a2641dc]: memory explain conversation=46f18ba6f16d intent=reference turns=2
+INFO explainify [req=5cdff7ec2a2641dc]: explain style=simple style_source=follow_up intent=reference profile=True personalised=False conversation=46f18ba6f16d turns=2 saved=True ms=25823 llm_calls=2 prompt_tokens=684 output_tokens=419 llm_ms=25792.6
+INFO explainify [req=5cdff7ec2a2641dc]: request method=POST route=/api/explain status=200 ms=25826.3 llm_calls=2 prompt_tokens=684 output_tokens=419 llm_ms=25792.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=b30546d6c09827ca]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=14.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/56c5f116-2cc3-4ea6-ad3d-191ba1c86e46 "HTTP/1.1 204 No Content"
+INFO explainify [req=f34cec6ef95bd6df]: request method=POST route=/api/conversations status=201 ms=11.4 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=655f3bba7816f50e]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=655f3bba7816f50e]: LLM reply: 409 prompt tokens, 391 output tokens, 17.7 tok/s, 22.7s total
+INFO explainify [req=655f3bba7816f50e]: memory explain conversation=4cfc5ad807de intent=new turns=1
+INFO explainify [req=655f3bba7816f50e]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=4cfc5ad807de turns=1 saved=True ms=22729 llm_calls=1 prompt_tokens=409 output_tokens=391 llm_ms=22703.6
+INFO explainify [req=655f3bba7816f50e]: request method=POST route=/api/explain status=200 ms=22732.1 llm_calls=1 prompt_tokens=409 output_tokens=391 llm_ms=22703.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=a72d65f00688433f]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=a72d65f00688433f]: LLM reply: 408 prompt tokens, 380 output tokens, 16.1 tok/s, 25.4s total
+INFO explainify [req=a72d65f00688433f]: memory explain conversation=4cfc5ad807de intent=new turns=2
+INFO explainify [req=a72d65f00688433f]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=4cfc5ad807de turns=2 saved=True ms=25445 llm_calls=1 prompt_tokens=408 output_tokens=380 llm_ms=25422.0
+INFO explainify [req=a72d65f00688433f]: request method=POST route=/api/explain status=200 ms=25449.1 llm_calls=1 prompt_tokens=408 output_tokens=380 llm_ms=25422.0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=6dffcff6fbf05de3]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=9.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/8b234cc9-f283-484d-9da2-e5ea82e53ab2 "HTTP/1.1 204 No Content"
+INFO explainify [req=ec4232b33f40ba24]: request method=POST route=/api/conversations status=201 ms=12.0 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=89f3a61ff6dc6a97]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=89f3a61ff6dc6a97]: LLM reply: 410 prompt tokens, 424 output tokens, 16.8 tok/s, 25.8s total
+INFO explainify [req=89f3a61ff6dc6a97]: memory explain conversation=eaf2a79a8145 intent=new turns=1
+INFO explainify [req=89f3a61ff6dc6a97]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=eaf2a79a8145 turns=1 saved=True ms=25812 llm_calls=1 prompt_tokens=410 output_tokens=424 llm_ms=25791.7
+INFO explainify [req=89f3a61ff6dc6a97]: request method=POST route=/api/explain status=200 ms=25814.8 llm_calls=1 prompt_tokens=410 output_tokens=424 llm_ms=25791.7
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=fab38f15ee35b607]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=fab38f15ee35b607]: LLM reply: 411 prompt tokens, 371 output tokens, 17.2 tok/s, 23.8s total
+INFO explainify [req=fab38f15ee35b607]: memory explain conversation=eaf2a79a8145 intent=new turns=2
+INFO explainify [req=fab38f15ee35b607]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=eaf2a79a8145 turns=2 saved=True ms=23827 llm_calls=1 prompt_tokens=411 output_tokens=371 llm_ms=23790.1
+INFO explainify [req=fab38f15ee35b607]: request method=POST route=/api/explain status=200 ms=23837.3 llm_calls=1 prompt_tokens=411 output_tokens=371 llm_ms=23790.1
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=de85ba3e033fe2c6]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=8.2 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/05ba5e2b-883a-41d6-b281-1467681c76fa "HTTP/1.1 204 No Content"
+INFO explainify [req=7bab76254d7424ca]: request method=POST route=/api/conversations status=201 ms=7.5 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=39fb8bee90d54cb8]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=39fb8bee90d54cb8]: LLM reply: 409 prompt tokens, 343 output tokens, 17.2 tok/s, 21.9s total
+INFO explainify [req=39fb8bee90d54cb8]: memory explain conversation=0c3d359b36f3 intent=new turns=1
+INFO explainify [req=39fb8bee90d54cb8]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=0c3d359b36f3 turns=1 saved=True ms=21909 llm_calls=1 prompt_tokens=409 output_tokens=343 llm_ms=21885.9
+INFO explainify [req=39fb8bee90d54cb8]: request method=POST route=/api/explain status=200 ms=21911.5 llm_calls=1 prompt_tokens=409 output_tokens=343 llm_ms=21885.9
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=a88bd247d9ee7713]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=a88bd247d9ee7713]: LLM reply: 410 prompt tokens, 379 output tokens, 17.4 tok/s, 23.7s total
+INFO explainify [req=a88bd247d9ee7713]: memory explain conversation=0c3d359b36f3 intent=new turns=2
+INFO explainify [req=a88bd247d9ee7713]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=0c3d359b36f3 turns=2 saved=True ms=23722 llm_calls=1 prompt_tokens=410 output_tokens=379 llm_ms=23697.6
+INFO explainify [req=a88bd247d9ee7713]: request method=POST route=/api/explain status=200 ms=23726.1 llm_calls=1 prompt_tokens=410 output_tokens=379 llm_ms=23697.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=97c05d7b9caa7fee]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=8.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/dddec7b5-c777-4ef1-890b-fa9f97cea2f3 "HTTP/1.1 204 No Content"
+INFO explainify [req=a6473838e2ce3a1c]: request method=POST route=/api/conversations status=201 ms=10.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/conversations "HTTP/1.1 201 Created"
+INFO httpx [req=1902a0168f611d4a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=1902a0168f611d4a]: LLM reply: 408 prompt tokens, 411 output tokens, 16.9 tok/s, 24.6s total
+INFO explainify [req=1902a0168f611d4a]: memory explain conversation=46c6a6b5e061 intent=new turns=1
+INFO explainify [req=1902a0168f611d4a]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=46c6a6b5e061 turns=1 saved=True ms=24650 llm_calls=1 prompt_tokens=408 output_tokens=411 llm_ms=24621.5
+INFO explainify [req=1902a0168f611d4a]: request method=POST route=/api/explain status=200 ms=24653.7 llm_calls=1 prompt_tokens=408 output_tokens=411 llm_ms=24621.5
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=e0e05318ffc14d4e]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=e0e05318ffc14d4e]: LLM reply: 412 prompt tokens, 413 output tokens, 16.2 tok/s, 26.1s total
+INFO explainify [req=e0e05318ffc14d4e]: memory explain conversation=46c6a6b5e061 intent=new turns=2
+INFO explainify [req=e0e05318ffc14d4e]: explain style=simple style_source=default intent=new profile=True personalised=False conversation=46c6a6b5e061 turns=2 saved=True ms=26146 llm_calls=1 prompt_tokens=412 output_tokens=413 llm_ms=26118.3
+INFO explainify [req=e0e05318ffc14d4e]: request method=POST route=/api/explain status=200 ms=26153.8 llm_calls=1 prompt_tokens=412 output_tokens=413 llm_ms=26118.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=4e980278a4836339]: request method=DELETE route=/api/conversations/{conversation_id} status=204 ms=12.3 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/conversations/515c358f-6970-44f3-aae3-a835d2bdda49 "HTTP/1.1 204 No Content"
+INFO explainify [req=f675380231f06ffe]: request method=DELETE route=/api/memory status=204 ms=6.1 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/memory "HTTP/1.1 204 No Content"
+INFO explainify [req=e42c5d2811f74438]: request method=POST route=/api/memory/session status=201 ms=6.6 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/session "HTTP/1.1 201 Created"
+INFO explainify [req=c41e00bec10b82e0]: request method=PUT route=/api/memory/settings status=200 ms=8.9 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: PUT http://testserver/api/memory/settings "HTTP/1.1 200 OK"
+INFO explainify [req=0000d28338dabedc]: request method=POST route=/api/memory/preferences status=201 ms=8.7 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/preferences "HTTP/1.1 201 Created"
+INFO httpx [req=ecbbdeae630cfc0a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=ecbbdeae630cfc0a]: LLM reply: 452 prompt tokens, 322 output tokens, 17.1 tok/s, 19.6s total
+INFO explainify [req=ecbbdeae630cfc0a]: explain style=simple style_source=request profile=True personalised=True ms=19559 llm_calls=1 prompt_tokens=452 output_tokens=322 llm_ms=19551.4
+INFO explainify [req=ecbbdeae630cfc0a]: request method=POST route=/api/explain status=200 ms=19562.6 llm_calls=1 prompt_tokens=452 output_tokens=322 llm_ms=19551.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=7b5ef19a4136b883]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=7b5ef19a4136b883]: LLM reply: 451 prompt tokens, 435 output tokens, 16.4 tok/s, 27.3s total
+INFO explainify [req=7b5ef19a4136b883]: explain style=simple style_source=request profile=True personalised=True ms=27345 llm_calls=1 prompt_tokens=451 output_tokens=435 llm_ms=27324.2
+INFO explainify [req=7b5ef19a4136b883]: request method=POST route=/api/explain status=200 ms=27357.6 llm_calls=1 prompt_tokens=451 output_tokens=435 llm_ms=27324.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=9c5f39642cac8ed5]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=9c5f39642cac8ed5]: LLM reply: 452 prompt tokens, 382 output tokens, 16.8 tok/s, 23.7s total
+INFO explainify [req=9c5f39642cac8ed5]: explain style=simple style_source=request profile=True personalised=True ms=23741 llm_calls=1 prompt_tokens=452 output_tokens=382 llm_ms=23724.4
+INFO explainify [req=9c5f39642cac8ed5]: request method=POST route=/api/explain status=200 ms=23746.2 llm_calls=1 prompt_tokens=452 output_tokens=382 llm_ms=23724.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=7b435bddc85a975a]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=7b435bddc85a975a]: LLM reply: 455 prompt tokens, 420 output tokens, 15.3 tok/s, 28.2s total
+INFO explainify [req=7b435bddc85a975a]: explain style=simple style_source=request profile=True personalised=True ms=28210 llm_calls=1 prompt_tokens=455 output_tokens=420 llm_ms=28186.6
+INFO explainify [req=7b435bddc85a975a]: request method=POST route=/api/explain status=200 ms=28217.9 llm_calls=1 prompt_tokens=455 output_tokens=420 llm_ms=28186.6
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=6f8ce18065077a36]: request method=DELETE route=/api/memory status=204 ms=16.3 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/memory "HTTP/1.1 204 No Content"
+INFO explainify [req=397917536559fb0e]: request method=POST route=/api/memory/session status=201 ms=5.6 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/memory/session "HTTP/1.1 201 Created"
+INFO explainify [req=fe550003ab04cb66]: request method=PUT route=/api/memory/settings status=200 ms=8.8 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: PUT http://testserver/api/memory/settings "HTTP/1.1 200 OK"
+INFO httpx [req=32ed7adfaa5cc67d]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=32ed7adfaa5cc67d]: LLM reply: 409 prompt tokens, 366 output tokens, 16.8 tok/s, 22.3s total
+INFO explainify [req=32ed7adfaa5cc67d]: explain style=simple style_source=request profile=True personalised=False ms=22258 llm_calls=1 prompt_tokens=409 output_tokens=366 llm_ms=22252.2
+INFO explainify [req=32ed7adfaa5cc67d]: request method=POST route=/api/explain status=200 ms=22261.9 llm_calls=1 prompt_tokens=409 output_tokens=366 llm_ms=22252.2
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=aeffcef89da705b2]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=aeffcef89da705b2]: LLM reply: 408 prompt tokens, 385 output tokens, 16.8 tok/s, 23.4s total
+INFO explainify [req=aeffcef89da705b2]: explain style=simple style_source=request profile=True personalised=False ms=23384 llm_calls=1 prompt_tokens=408 output_tokens=385 llm_ms=23371.3
+INFO explainify [req=aeffcef89da705b2]: request method=POST route=/api/explain status=200 ms=23389.1 llm_calls=1 prompt_tokens=408 output_tokens=385 llm_ms=23371.3
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=6aedabf5be993dbf]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=6aedabf5be993dbf]: LLM reply: 409 prompt tokens, 372 output tokens, 16.1 tok/s, 23.6s total
+INFO explainify [req=6aedabf5be993dbf]: explain style=simple style_source=request profile=True personalised=False ms=23619 llm_calls=1 prompt_tokens=409 output_tokens=372 llm_ms=23605.7
+INFO explainify [req=6aedabf5be993dbf]: request method=POST route=/api/explain status=200 ms=23622.6 llm_calls=1 prompt_tokens=409 output_tokens=372 llm_ms=23605.7
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO httpx [req=08d67a1d01729958]: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service [req=08d67a1d01729958]: LLM reply: 412 prompt tokens, 385 output tokens, 16.5 tok/s, 23.8s total
+INFO explainify [req=08d67a1d01729958]: explain style=simple style_source=request profile=True personalised=False ms=23802 llm_calls=1 prompt_tokens=412 output_tokens=385 llm_ms=23790.4
+INFO explainify [req=08d67a1d01729958]: request method=POST route=/api/explain status=200 ms=23807.0 llm_calls=1 prompt_tokens=412 output_tokens=385 llm_ms=23790.4
+INFO httpx2 [req=-]: HTTP Request: POST http://testserver/api/explain "HTTP/1.1 200 OK"
+INFO explainify [req=5fcdd91406b2a9e6]: request method=DELETE route=/api/memory status=204 ms=21.9 llm_calls=0 prompt_tokens=0 output_tokens=0 llm_ms=0
+INFO httpx2 [req=-]: HTTP Request: DELETE http://testserver/api/memory "HTTP/1.1 204 No Content"
+  round 2/2 done
+INFO httpx [req=-]: HTTP Request: GET http://localhost:11434/api/version "HTTP/1.1 200 OK"
+INFO httpx [req=-]: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+{
+ "reference_resolved": {
+  "count": 17,
+  "of": 20,
+  "rate": 0.85
+ },
+ "topic_change_isolated": {
+  "count": 8,
+  "of": 8,
+  "rate": 1.0
+ },
+ "unresolved_ids": [
+  "ref-03",
+  "ref-09"
+ ],
+ "preference_uptake": {
+  "count": 6,
+  "of": 8,
+  "rate": 0.75
+ },
+ "control_base_rate": {
+  "count": 1,
+  "of": 8,
+  "rate": 0.125
+ },
+ "marked_personalised": {
+  "count": 8,
+  "of": 8,
+  "rate": 1.0
+ },
+ "errors": 0
+}
+Wrote evaluation/results/phase5-stage5-memory-live.json

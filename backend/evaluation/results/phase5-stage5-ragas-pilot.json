@@ -1,0 +1,218 @@
+{
+ "source": "evaluation/results/phase5-stage5-answers-test.json",
+ "summary": {
+  "ragas_version": "0.4.4",
+  "judge": "llama3.1",
+  "sample": 20,
+  "judge_failures": 0,
+  "seconds_per_answer": 16.5,
+  "mean_ragas_faithfulness": 0.758,
+  "fully_faithful_agreement_with_independent_auditor": {
+   "count": 10,
+   "of": 20
+  },
+  "wall_clock_min": 5.5
+ },
+ "rows": [
+  {
+   "case_id": "test-transit-02",
+   "seconds": 28.5,
+   "ragas_faithfulness": 0.3333333333333333,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-03",
+   "seconds": 17.1,
+   "ragas_faithfulness": 0.6666666666666666,
+   "ragas_error": null,
+   "independent_supported_share": 0.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-04",
+   "seconds": 12.1,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-08",
+   "seconds": 15.0,
+   "ragas_faithfulness": 0.5,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "partial",
+   "deterministic_correct": false,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-10",
+   "seconds": 22.5,
+   "ragas_faithfulness": 0.5,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-11",
+   "seconds": 19.2,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-12",
+   "seconds": 17.6,
+   "ragas_faithfulness": 0.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-13",
+   "seconds": 17.2,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-14",
+   "seconds": 18.4,
+   "ragas_faithfulness": 0.6666666666666666,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-transit-15",
+   "seconds": 19.3,
+   "ragas_faithfulness": 0.5,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-01",
+   "seconds": 18.9,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-04",
+   "seconds": 12.9,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 0.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-07",
+   "seconds": 16.2,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-08",
+   "seconds": 12.2,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-10",
+   "seconds": 11.9,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-11",
+   "seconds": 15.6,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 0.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-12",
+   "seconds": 17.5,
+   "ragas_faithfulness": 0.5,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": false,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-13",
+   "seconds": 11.7,
+   "ragas_faithfulness": 0.5,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": false,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-14",
+   "seconds": 13.0,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  },
+  {
+   "case_id": "test-park-15",
+   "seconds": 14.1,
+   "ragas_faithfulness": 1.0,
+   "ragas_error": null,
+   "independent_supported_share": 1.0,
+   "production_status": "supported",
+   "deterministic_correct": true,
+   "unsupported_numbers": []
+  }
+ ]
+}

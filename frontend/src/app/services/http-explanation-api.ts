@@ -39,11 +39,16 @@ export class ApiError extends Error {
     message: string,
     readonly status: number,
     readonly code?: string,
+    /** The backend's X-Request-ID for this request (Stage 5): finds its line in the server log. */
+    readonly requestId?: string,
   ) {
     super(message);
     this.name = 'ApiError';
   }
 }
+
+/** Sent back on every API response (backend/app/core/observability.py). */
+export const REQUEST_ID_HEADER = 'X-Request-ID';
 
 export function errorCode(err: unknown): string | undefined {
   return err instanceof ApiError ? err.code : undefined;
@@ -70,7 +75,9 @@ export function toUserError(err: unknown): Error {
     );
   }
   const body = (err.error as ApiErrorBody | null)?.error;
-  if (body?.message) return new ApiError(body.message, err.status, body.code);
+  if (body?.message) {
+    return new ApiError(body.message, err.status, body.code, err.headers?.get(REQUEST_ID_HEADER) ?? undefined);
+  }
   // A 5xx without our error body: typically the dev-server proxy answering for a backend that is
   // not running (it replies 500), or a crash the backend didn't handle.
   if (err.status >= 500) {

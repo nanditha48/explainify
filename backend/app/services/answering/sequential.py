@@ -99,7 +99,7 @@ async def answer_sequential(
                 memory, conversation, question, response)
         timings["total"] = round((time.perf_counter() - started_at) * 1000, 2)
         common.log_answer(settings, document.id, question, rewrite, result, response, timings["total"],
-                          memory_turns=memory_turns)
+                          memory_turns=memory_turns, timings=timings)
         if diagnostics:
             response.trace = common.build_trace(
                 question=question, rewrite=rewrite, query=query, requested=requested, result=result,

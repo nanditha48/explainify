@@ -447,7 +447,7 @@ async def answer_with_graph(
     response = state["response"]
     timings = {**state["timings"], "total": _ms(started)}
     common.log_answer(settings, document_id, question, state["rewrite"], state["retrieval"], response,  # type: ignore[arg-type]
-                      timings["total"], memory_turns=state["memory_turns"])
+                      timings["total"], memory_turns=state["memory_turns"], timings=timings, steps=state["steps"])
     if diagnostics:
         response.trace = common.build_trace(
             question=question, rewrite=state["rewrite"], query=state["query"],  # type: ignore[arg-type]

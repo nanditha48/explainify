@@ -43,6 +43,7 @@ def build_llm(http: httpx.AsyncClient, settings: Settings) -> OllamaClient:
         num_ctx=settings.llm_num_ctx,
         max_tokens=settings.llm_max_tokens,
         max_retries=settings.llm_max_retries,
+        seed=settings.llm_seed,
     )
 
 

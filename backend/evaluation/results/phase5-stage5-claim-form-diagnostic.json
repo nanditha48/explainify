@@ -1,0 +1,403 @@
+{
+ "answers": "evaluation/results/phase5-stage5-answers-test.json",
+ "configs": {
+  "phase4": {
+   "claims_by_form": {
+    "currency": 32,
+    "sentence": 106,
+    "fragment": 27
+   },
+   "auditor_rejected_by_form": {
+    "currency": 30,
+    "sentence": 29,
+    "fragment": 18
+   },
+   "auditor_rejected_in_correct_answers_by_form": {
+    "currency": 25,
+    "sentence": 24,
+    "fragment": 15
+   },
+   "currency_rejections_supported_once_written_out": 27
+  },
+  "phase5": {
+   "claims_by_form": {
+    "sentence": 100,
+    "currency": 1
+   },
+   "auditor_rejected_by_form": {
+    "sentence": 9,
+    "currency": 1
+   },
+   "auditor_rejected_in_correct_answers_by_form": {
+    "sentence": 9,
+    "currency": 1
+   },
+   "currency_rejections_supported_once_written_out": 0
+  }
+ },
+ "phase5_false_refusals": {
+  "n": 39,
+  "phase4_answer_correct": 34,
+  "phase4_correct_answer_rejected_by_production_verifier": 34,
+  "forms_of_those_rejected_answers": {
+   "currency": 13,
+   "fragment": 12,
+   "sentence": 11
+  },
+  "cases": [
+   {
+    "case_id": "test-transit-01",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-05",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-06",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-07",
+    "run": 0,
+    "phase4_correct": false,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-09",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-16",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency",
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-17",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-18",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-23",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-02",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-03",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-05",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-06",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-09",
+    "run": 0,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-01",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-05",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-07",
+    "run": 1,
+    "phase4_correct": false,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-09",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-16",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-17",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-18",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-23",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-02",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-03",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-06",
+    "run": 1,
+    "phase4_correct": false,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-09",
+    "run": 1,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-01",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-05",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-07",
+    "run": 2,
+    "phase4_correct": false,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-09",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-16",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency",
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-17",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-18",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-transit-23",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-02",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-03",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-05",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "sentence"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-06",
+    "run": 2,
+    "phase4_correct": false,
+    "phase4_claim_forms": [
+     "currency"
+    ],
+    "phase4_production_rejected": true
+   },
+   {
+    "case_id": "test-park-09",
+    "run": 2,
+    "phase4_correct": true,
+    "phase4_claim_forms": [
+     "fragment"
+    ],
+    "phase4_production_rejected": true
+   }
+  ]
+ }
+}

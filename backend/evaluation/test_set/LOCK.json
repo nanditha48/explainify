@@ -1,0 +1,20 @@
+{
+  "split": "test",
+  "sha256": "a8429a8864b5252d794e0971244c3eb526c41b0fc676e86dc3e327c8a46689e7",
+  "locked_on": "2026-12-24",
+  "reason": "initial lock: written and integrity-checked, before any model run on it (Stage 5)",
+  "documents": 2,
+  "cases": 56,
+  "by_category": {
+    "paraphrase": 8,
+    "exact": 15,
+    "similar_terms": 8,
+    "multi_hop": 5,
+    "ambiguous": 4,
+    "adversarial": 7,
+    "near_miss": 6,
+    "unanswerable": 3
+  },
+  "follow_ups": 8,
+  "claims": 40
+}

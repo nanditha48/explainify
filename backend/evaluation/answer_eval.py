@@ -18,12 +18,24 @@ footing. The audit uses the same NLI model the pipeline uses, so it measures wha
 would say, not ground truth; the per-question `grounded` check (an evidence phrase in a cited
 source) is the model-independent measure.
 
-Questions (all DEVELOPMENT data; the independent locked test set is separate):
-  * answerable    evaluation/dataset.py QUERIES (43)
-  * unanswerable  dataset.UNANSWERABLE (8)
-  * follow-ups    evaluation/followup_set.py (10 follow-ups + 2 standalone controls)
+Questions come from a split (evaluation/splits.py): dev (default; the Stage 1–4 development set),
+validation, or the LOCKED test set (refused if its content no longer matches its lock).
 
-    python -m evaluation.answer_eval [--configs phase4 phase5] [--repeat 3] [--json PATH]
+    python -m evaluation.answer_eval [--split dev|validation|test] [--configs phase4 phase5]
+                                     [--repeat 3] [--followups history|none|conversation]
+                                     [--seed 1000] [--no-independent] [--json PATH]
+
+Stage 5 additions, all recorded in the JSON:
+  * every case is scored deterministically (evaluation/cases.py: key facts, refusals, expected
+    citation, numbers in no passage) and, for answered ones, by an INDEPENDENT auditor
+    (evaluation/answer_metrics.py: a different NLI model, fixed rule)
+  * round n runs with Ollama seed SEED + n (--seed; recorded), so a run can be repeated exactly on
+    the same machine and model, while repeats still differ from each other
+  * follow-ups are asked with the earlier turn sent by the client (history, Stage 1), with no
+    earlier turn (none: memory off), or inside a server-side conversation (conversation, Stage 4:
+    the earlier question is asked live in the conversation first, then the follow-up)
+  * token counts per request (trace.llm), and CPU time and peak RSS of this process (which runs
+    the app in-process: retrieval, reranker, verifier) and of the Ollama processes
 
 `--repeat N` runs N identical rounds (LLM output varies between runs). The JSON holds every row,
 a summary per round and a summary over all rounds. Uses the TEST database
@@ -41,9 +53,11 @@ import time
 from collections import Counter
 from pathlib import Path
 
+from evaluation import splits
+from evaluation.cases import has
+from evaluation.cases import score as score_case
 from evaluation.corpus import build_pdf
-from evaluation.dataset import DOCUMENTS, QUERIES, UNANSWERABLE, normalise
-from evaluation.followup_set import CHAINS
+from evaluation.dataset import normalise
 from evaluation.retrieval_eval import DEFAULT_DB
 
 _PHASE5 = {"EXPLAINIFY_VERIFICATION_ENABLED": "true", "EXPLAINIFY_COVERAGE_CHECK_ENABLED": "true",
@@ -61,8 +75,12 @@ SETTINGS_RECORDED = (
     "model", "embedding_model", "reranker_model", "retrieval_mode", "top_k", "verification_enabled", "verifier_model",
     "verify_entailment_threshold", "verify_contradiction_threshold", "verifier_premise_window",
     "verifier_title_prefix", "verify_max_retries", "verify_partial_min_fraction", "coverage_check_enabled",
-    "rewrite_enabled", "rewrite_history_turns", "answer_orchestrator",
+    "rewrite_enabled", "rewrite_history_turns", "answer_orchestrator", "chunk_size", "chunk_overlap",
+    "llm_num_ctx", "llm_max_tokens", "memory_enabled",
 )
+GROUP = {"answer": "answerable", "refuse": "unanswerable", "answer_or_clarify": "ambiguous",
+         "refuse_or_correct": "premise"}
+FOLLOWUP_MODES = ("history", "none", "conversation")
 
 
 # --- Per-question checks ------------------------------------------------------------------------
@@ -82,6 +100,15 @@ def evidence_given(body: dict, evidence: tuple[str, ...]) -> bool:
     return any(any(p in normalise(s["excerpt"]) for p in phrases) for s in body.get("sources", []))
 
 
+def mentions(text: str, terms) -> bool:
+    """Does the text name one of the terms? Compared as stems, by prefix, so "night buses" names
+    "night bus" and "R-14" names "r-14" (BM25's tokenizer: lowercase, Snowball stems, codes split)."""
+    from app.services.retrieval.tokenizer import tokenize
+
+    words = tokenize(text)
+    return any(all(any(w.startswith(t) for w in words) for t in tokenize(term)) for term in terms)
+
+
 def llm_calls(body: dict) -> int:
     trace = body.get("trace") or {}
     rewrite = trace.get("rewrite") or {}
@@ -99,7 +126,57 @@ def pct(values: list[float], q: float) -> float:
 # --- Running a configuration --------------------------------------------------------------------
 
 
-def run_config(name: str, repeat: int) -> dict:
+class Resources:
+    """CPU seconds and peak RSS of this process and of Ollama's processes, sampled per request."""
+
+    def __init__(self):
+        import psutil
+        self.psutil = psutil
+        self.me = psutil.Process()
+        self.peak_rss = 0
+        self.cpu0, self.ollama0 = self._cpu(self.me), self._ollama_cpu()
+
+    def _cpu(self, p) -> float:
+        t = p.cpu_times()
+        return t.user + t.system
+
+    def _ollama(self):
+        for p in self.psutil.process_iter(["name"]):
+            name = (p.info["name"] or "").lower()
+            if "ollama" in name or "llama-server" in name:  # the server and its model runner
+                yield p
+
+    def _ollama_cpu(self) -> float:
+        total = 0.0
+        for p in self._ollama():
+            try:
+                total += self._cpu(p)
+            except self.psutil.Error:
+                pass
+        return total
+
+    def sample(self) -> None:
+        self.peak_rss = max(self.peak_rss, self.me.memory_info().rss)
+
+    def result(self) -> dict:
+        ollama_rss = 0
+        for p in self._ollama():
+            try:
+                ollama_rss += p.memory_info().rss
+            except self.psutil.Error:
+                pass
+        return {"process_cpu_s": round(self._cpu(self.me) - self.cpu0, 1),
+                "ollama_cpu_s": round(self._ollama_cpu() - self.ollama0, 1),
+                "process_peak_rss_mb": round(self.peak_rss / 2**20), "ollama_rss_mb_end": round(ollama_rss / 2**20)}
+
+
+def run_config(name: str, repeat: int, split_name: str = "dev", followups: str = "history",
+               seed: int | None = None, independent: bool = True, limit: int | None = None,
+               only_followups: bool = False) -> dict:
+    split = splits.get(split_name)
+    cases, follow_ups = split.cases[:limit], split.follow_ups[:limit]  # limit: smoke runs only
+    if only_followups:
+        cases = []
     for key, value in CONFIGS[name].items():
         os.environ[key] = value
     from fastapi.testclient import TestClient
@@ -110,56 +187,99 @@ def run_config(name: str, repeat: int) -> dict:
 
     settings = get_settings()
     rows: list[dict] = []
+    resources = Resources()
     with TestClient(create_app()) as client:
         docs = {}
-        for d in DOCUMENTS:
+        for d in split.documents:
             pdf = build_pdf(Path(tempfile.mkdtemp()) / d.filename, d.pages, d.title)
             r = client.post("/api/documents/upload", files={"file": (d.filename, pdf.read_bytes(), "application/pdf")})
             docs[d.key] = r.json()["id"]
             assert client.get(f"/api/documents/{docs[d.key]}").json()["status"] == "ready"
-        titles = {d.key: d.title for d in DOCUMENTS}
+        titles = {d.key: d.title for d in split.documents}
 
-        def ask(document: str, question: str, history=()) -> tuple[dict, float]:
+        def ask(document: str, question: str, history=(), conversation: str | None = None) -> tuple[dict, float]:
             start = time.perf_counter()
-            r = client.post(f"/api/documents/{docs[document]}/ask",
-                            json={"question": question, "history": list(history), "diagnostics": True})
+            body = {"question": question, "history": list(history), "diagnostics": True}
+            if conversation:
+                body = {"question": question, "conversationId": conversation, "diagnostics": True}
+            r = client.post(f"/api/documents/{docs[document]}/ask", json=body)
             elapsed = (time.perf_counter() - start) * 1000
+            resources.sample()
             if r.status_code != 200:
                 return {"error": r.json(), "supported": None, "sources": []}, elapsed
             return r.json(), elapsed
 
         try:
             for run in range(repeat):
-                for q in QUERIES:
-                    body, ms = ask(q.document, q.query)
-                    rows.append(_row("answerable", q.query, q.kind, q.document, body, ms, run,
-                                     answered=body.get("supported") is True, grounded=grounded(body, q.evidence)))
-                for question, document in UNANSWERABLE:
-                    body, ms = ask(document, question)
-                    rows.append(_row("unanswerable", question, "unanswerable", document, body, ms, run,
-                                     abstained=body.get("supported") is False))
-                for c in CHAINS:
-                    history = [{"question": c.question, "answer": c.answer}]
-                    body, ms = ask(c.document, c.follow_up, history)
+                if seed is not None:  # the cached Settings object every request's LLM client reads
+                    settings.llm_seed = seed + run
+                for c in cases:
+                    body, ms = ask(c.document, c.question)
+                    rows.append(_row(GROUP[c.expect], c.question, c.category, c.document, body, ms, run,
+                                     case_id=c.id, expect=c.expect, forbidden=bool(c.forbidden),
+                                     answered=body.get("supported") is True, abstained=body.get("supported") is False,
+                                     grounded=grounded(body, c.evidence) if c.evidence else None,
+                                     score=score_case(c, body)))
+                for c in follow_ups:
+                    history, earlier = [], None
+                    if followups == "history":
+                        history = [{"question": c.question, "answer": c.answer}]
+                    conversation = None
+                    if followups == "conversation":
+                        conversation = client.post("/api/conversations", json={
+                            "kind": "document", "documentId": docs[c.document]}).json()["id"]
+                        earlier, _ = ask(c.document, c.question, conversation=conversation)
+                    body, ms = ask(c.document, c.follow_up, history, conversation=conversation)
                     rewrite = (body.get("trace") or {}).get("rewrite") or {}
+                    answer = (body.get("answer") or "") if body.get("supported") else ""
+                    found = [has(answer, f) for f in c.facts] if c.facts else None
                     rows.append(_row("follow_up", c.follow_up, "follow_up" if c.should_rewrite else "control",
-                                     c.document, body, ms, run, answered=body.get("supported") is True,
+                                     c.document, body, ms, run, case_id=c.id, answered=body.get("supported") is True,
                                      evidence_given=evidence_given(body, c.evidence),
                                      grounded=grounded(body, c.evidence), rewrite=rewrite.get("decision"),
                                      rejected_for=rewrite.get("rejectedFor"),
                                      rewritten=body.get("rewrittenQuestion"), should_rewrite=c.should_rewrite,
-                                     history=history))
+                                     history=history, followup_mode=followups, expect_terms=list(c.expect_terms),
+                                     referent_preserved=(rewrite.get("decision") == "rewritten" and bool(c.expect_terms)
+                                                         and mentions(body.get("rewrittenQuestion") or "",
+                                                                      c.expect_terms)),
+                                     facts_found=sum(found) if found is not None else None,
+                                     facts_correct=all(found) if found else None,
+                                     earlier_supported=(earlier or {}).get("supported")))
+                    if conversation:
+                        client.delete(f"/api/conversations/{conversation}")
                 print(f"  {name}: round {run + 1}/{repeat} done", flush=True)
         finally:
             for doc_id in docs.values():
                 client.delete(f"/api/documents/{doc_id}")
 
+        used = resources.result()  # before the audits: the cost of answering only
         print(f"  {name}: auditing claims with the production verifier …", flush=True)
         audit(client.app.state.nli, settings, rows, titles)
+    from evaluation.answer_metrics import AUDITOR_MODEL, AUDITOR_RULE, IndependentAuditor, independent_audit
+    if independent:
+        print(f"  {name}: auditing claims with the independent auditor ({AUDITOR_MODEL}) …", flush=True)
+        independent_audit(IndependentAuditor(), rows)
 
-    rounds = [summarise([r for r in rows if r["run"] == n]) for n in range(repeat)]
     return {"config": name, "settings": {k: getattr(settings, k) for k in SETTINGS_RECORDED},
-            "rows": rows, "rounds": rounds, "summary": summarise(rows)}
+            "seeds": [seed + n for n in range(repeat)] if seed is not None else None,
+            "followup_mode": followups, "resources": used, "repeat": repeat,
+            "independent_auditor": {"model": AUDITOR_MODEL, "rule": AUDITOR_RULE} if independent else None,
+            "rows": rows}
+
+
+def add_summaries(result: dict) -> dict:
+    """Metrics are pure functions of the saved rows, so they can be (re)computed from a saved
+    run (--resummarise) without asking the model again."""
+    from evaluation.answer_metrics import follow_up_summary, summarise_stage5
+
+    def full(rs):
+        return {**summarise(rs), "stage5": summarise_stage5(rs), "follow_ups": follow_up_summary(rs)}
+
+    rows = result["rows"]
+    result["rounds"] = [full([r for r in rows if r["run"] == n]) for n in sorted({r["run"] for r in rows})]
+    result["summary"] = full(rows)
+    return result
 
 
 def _row(group, question, kind, document, body, ms, run, **fields) -> dict:
@@ -320,22 +440,63 @@ def _git() -> dict:
             "uncommitted_changes": bool(run("git", "status", "--porcelain"))}
 
 
+def _environment() -> dict:
+    import platform
+
+    import httpx
+    import psutil
+    info = {"python": platform.python_version(), "platform": platform.platform(),
+            "cpus": psutil.cpu_count(), "ram_gb": round(psutil.virtual_memory().total / 2**30)}
+    try:
+        info["ollama_version"] = httpx.get("http://localhost:11434/api/version", timeout=5).json().get("version")
+        tags = httpx.get("http://localhost:11434/api/tags", timeout=5).json()["models"]
+        info["ollama_models"] = {m["name"]: m.get("digest", "")[:12] for m in tags}
+    except Exception:  # recorded as missing, never fatal: the run itself reports Ollama errors
+        info["ollama_version"] = None
+    return info
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--configs", nargs="+", default=DEFAULT_CONFIGS, choices=list(CONFIGS))
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--split", choices=splits.SPLITS, default="dev")
+    parser.add_argument("--followups", choices=FOLLOWUP_MODES, default="history")
+    parser.add_argument("--seed", type=int, default=None, help="Ollama seed of round 1 (round n: seed + n - 1)")
+    parser.add_argument("--no-independent", action="store_true", help="skip the independent auditor")
+    parser.add_argument("--limit", type=int, help="first N cases and follow-ups only (a smoke run, not a result)")
+    parser.add_argument("--only-followups", action="store_true", help="ask the follow-ups only (memory comparison)")
+    parser.add_argument("--resummarise", type=Path, metavar="JSON",
+                        help="recompute every metric from a saved run's rows (no model calls), in place")
     args = parser.parse_args()
+    if args.resummarise:
+        saved = json.loads(args.resummarise.read_text())
+        for result in saved["results"]:
+            add_summaries(result)
+        saved["resummarised"] = datetime.datetime.now().isoformat(timespec="seconds")
+        args.resummarise.write_text(json.dumps(saved, indent=1, default=str))
+        print(f"Recomputed the summaries in {args.resummarise}")
+        return
+    split = splits.get(args.split)
+    lock = splits.require_locked_test_set() if split.name == "test" else None
     os.environ["EXPLAINIFY_DATABASE_URL"] = os.environ.get("EXPLAINIFY_EVAL_DATABASE_URL", DEFAULT_DB)
     os.environ["EXPLAINIFY_UPLOAD_DIR"] = tempfile.mkdtemp()
 
     started = time.perf_counter()
     report = {"started": datetime.datetime.now().isoformat(timespec="seconds"), "repeat": args.repeat,
-              "data": "development (not the locked test set)", "git": _git(), "results": []}
+              "data": split.purpose, "split": split.describe(), "test_lock": lock, "git": _git(),
+              "followup_mode": args.followups, "seed": args.seed, "limit": args.limit,
+              "only_followups": args.only_followups, "environment": _environment(), "results": []}
     for name in args.configs:
         print(f"Running {name} …", flush=True)
-        report["results"].append(run_config(name, args.repeat))
-        if args.json:  # after every configuration, so a later failure loses nothing finished
+        result = run_config(name, args.repeat, args.split, args.followups, args.seed, not args.no_independent,
+                            args.limit, args.only_followups)
+        report["results"].append(result)
+        if args.json:  # raw rows first, so neither a later failure nor a metric bug loses the run
+            args.json.write_text(json.dumps(report, indent=1, default=str))
+        add_summaries(result)
+        if args.json:
             args.json.write_text(json.dumps(report, indent=1, default=str))
     report["wall_clock_min"] = round((time.perf_counter() - started) / 60, 1)
     print(f"\nWall clock: {report['wall_clock_min']} min, repeat={args.repeat}\n")

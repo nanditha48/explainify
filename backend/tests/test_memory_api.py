@@ -230,6 +230,21 @@ def test_follow_ups_in_a_conversation(client):
     assert stored["turns"][0]["answer"] == VALID_EXPLANATION["summary"]
 
 
+def test_two_conversations_in_one_session_do_not_share_turns(client):
+    """Stage 5: no cross-conversation contamination, even within one session."""
+    headers = new_session(client)
+    first, second = start(client, headers), start(client, headers)
+    explain(client, "Photosynthesis", headers, first)
+    explain(client, "Volcanoes", headers, second)
+    simpler = explain(client, "Make it simpler", headers, second).json()
+    assert simpler["topic"] == "Volcanoes" and "Photosynthesis" not in last_prompt(client)
+    # Each conversation has only one topic, so neither can go back to the other's.
+    r = explain(client, "What about the previous concept?", headers, second)
+    assert r.status_code == 422 and r.json()["error"]["code"] == "nothing_to_follow_up"
+    assert [t["question"] for t in client.get(f"/api/conversations/{first}", headers=headers).json()["turns"]] == [
+        "Photosynthesis"]
+
+
 def test_a_follow_up_with_nothing_to_follow(client):
     conversation = start(client)
     r = explain(client, "Make it simpler", conversation=conversation)

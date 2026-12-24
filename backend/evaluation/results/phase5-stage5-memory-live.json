@@ -1,0 +1,522 @@
+{
+ "started": "2026-12-24T20:28:29",
+ "git": {
+  "commit": "3baed88",
+  "uncommitted_changes": true
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "cpus": 10,
+  "ram_gb": 16,
+  "ollama_version": "0.32.5",
+  "ollama_models": {
+   "llama3.1:latest": "46e0c10c039e"
+  }
+ },
+ "data_sha256": "b38e53559e7e432f246af8d266956579e733ad0df7d2db39ddf81c3816b33ecd",
+ "repeat": 2,
+ "seeds": [
+  2000,
+  2001
+ ],
+ "model": "llama3.1",
+ "rewrite_enabled": true,
+ "summary": {
+  "reference_resolved": {
+   "count": 17,
+   "of": 20,
+   "rate": 0.85
+  },
+  "topic_change_isolated": {
+   "count": 8,
+   "of": 8,
+   "rate": 1.0
+  },
+  "unresolved_ids": [
+   "ref-03",
+   "ref-09"
+  ],
+  "preference_uptake": {
+   "count": 6,
+   "of": 8,
+   "rate": 0.75
+  },
+  "control_base_rate": {
+   "count": 1,
+   "of": 8,
+   "rate": 0.125
+  },
+  "marked_personalised": {
+   "count": 8,
+   "of": 8,
+   "rate": 1.0
+  },
+  "errors": 0
+ },
+ "references": [
+  {
+   "id": "ref-01",
+   "run": 0,
+   "ms": 35039,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "Why does photosynthesis need sunlight?",
+   "based_on": [
+    "Photosynthesis"
+   ]
+  },
+  {
+   "id": "ref-02",
+   "run": 0,
+   "ms": 35873,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "How do volcanoes form?",
+   "based_on": [
+    "Volcanoes"
+   ]
+  },
+  {
+   "id": "ref-03",
+   "run": 0,
+   "ms": 43507,
+   "error": null,
+   "resolved": false,
+   "isolated": null,
+   "topic": "nothing, not even light",
+   "based_on": [
+    "Black holes"
+   ]
+  },
+  {
+   "id": "ref-04",
+   "run": 0,
+   "ms": 45337,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "Why did The French Revolution start?",
+   "based_on": [
+    "The French Revolution"
+   ]
+  },
+  {
+   "id": "ref-05",
+   "run": 0,
+   "ms": 37652,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "How long does vaccines' protection last?",
+   "based_on": [
+    "Vaccines"
+   ]
+  },
+  {
+   "id": "ref-06",
+   "run": 0,
+   "ms": 52739,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "What about compound interest's formula?",
+   "based_on": [
+    "Compound interest"
+   ]
+  },
+  {
+   "id": "ref-07",
+   "run": 0,
+   "ms": 42470,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "How do neural networks learn?",
+   "based_on": [
+    "Neural networks"
+   ]
+  },
+  {
+   "id": "ref-08",
+   "run": 0,
+   "ms": 40511,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "What happens when plate tectonics collide?",
+   "based_on": [
+    "Plate tectonics"
+   ]
+  },
+  {
+   "id": "ref-09",
+   "run": 0,
+   "ms": 38711,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "Why is inflation bad for savers?",
+   "based_on": [
+    "Inflation"
+   ]
+  },
+  {
+   "id": "ref-10",
+   "run": 0,
+   "ms": 38043,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "What drives the water cycle?",
+   "based_on": [
+    "The water cycle"
+   ]
+  },
+  {
+   "id": "chg-01",
+   "run": 0,
+   "ms": 33276,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "Gravity",
+   "based_on": []
+  },
+  {
+   "id": "chg-02",
+   "run": 0,
+   "ms": 34515,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "How do magnets work?",
+   "based_on": []
+  },
+  {
+   "id": "chg-03",
+   "run": 0,
+   "ms": 35533,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "What is DNA?",
+   "based_on": []
+  },
+  {
+   "id": "chg-04",
+   "run": 0,
+   "ms": 35743,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "Explain the water cycle",
+   "based_on": []
+  },
+  {
+   "id": "ref-01",
+   "run": 1,
+   "ms": 41525,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "Why does photosynthesis need sunlight?",
+   "based_on": [
+    "Photosynthesis"
+   ]
+  },
+  {
+   "id": "ref-02",
+   "run": 1,
+   "ms": 48041,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "How do volcanoes form?",
+   "based_on": [
+    "Volcanoes"
+   ]
+  },
+  {
+   "id": "ref-03",
+   "run": 1,
+   "ms": 52830,
+   "error": null,
+   "resolved": false,
+   "isolated": null,
+   "topic": "Can anything escape from them?",
+   "based_on": []
+  },
+  {
+   "id": "ref-04",
+   "run": 1,
+   "ms": 61455,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "Why did the French Revolution start?",
+   "based_on": [
+    "The French Revolution"
+   ]
+  },
+  {
+   "id": "ref-05",
+   "run": 1,
+   "ms": 21059,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "How long does vaccines' protection last?",
+   "based_on": [
+    "Vaccines"
+   ]
+  },
+  {
+   "id": "ref-06",
+   "run": 1,
+   "ms": 23301,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "What about the compound interest formula?",
+   "based_on": [
+    "Compound interest"
+   ]
+  },
+  {
+   "id": "ref-07",
+   "run": 1,
+   "ms": 19064,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "How do neural networks learn?",
+   "based_on": [
+    "Neural networks"
+   ]
+  },
+  {
+   "id": "ref-08",
+   "run": 1,
+   "ms": 22945,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "What happens when the plates interact with each other?",
+   "based_on": [
+    "Plate tectonics"
+   ]
+  },
+  {
+   "id": "ref-09",
+   "run": 1,
+   "ms": 22476,
+   "error": null,
+   "resolved": false,
+   "isolated": null,
+   "topic": "Why is it bad for savers?",
+   "based_on": []
+  },
+  {
+   "id": "ref-10",
+   "run": 1,
+   "ms": 25830,
+   "error": null,
+   "resolved": true,
+   "isolated": null,
+   "topic": "What drives the water cycle?",
+   "based_on": [
+    "The water cycle"
+   ]
+  },
+  {
+   "id": "chg-01",
+   "run": 1,
+   "ms": 25455,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "Gravity",
+   "based_on": []
+  },
+  {
+   "id": "chg-02",
+   "run": 1,
+   "ms": 23846,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "How do magnets work?",
+   "based_on": []
+  },
+  {
+   "id": "chg-03",
+   "run": 1,
+   "ms": 23731,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "What is DNA?",
+   "based_on": []
+  },
+  {
+   "id": "chg-04",
+   "run": 1,
+   "ms": 26160,
+   "error": null,
+   "resolved": null,
+   "isolated": true,
+   "topic": "Explain the water cycle",
+   "based_on": []
+  }
+ ],
+ "preferences": [
+  {
+   "topic": "Photosynthesis",
+   "run": 0,
+   "with_preference": true,
+   "ms": 34243,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": true
+  },
+  {
+   "topic": "Gravity",
+   "run": 0,
+   "with_preference": true,
+   "ms": 27969,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": true
+  },
+  {
+   "topic": "Electric circuits",
+   "run": 0,
+   "with_preference": true,
+   "ms": 39776,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": true
+  },
+  {
+   "topic": "Plate tectonics",
+   "run": 0,
+   "with_preference": true,
+   "ms": 39757,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Photosynthesis",
+   "run": 0,
+   "with_preference": false,
+   "ms": 27893,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Gravity",
+   "run": 0,
+   "with_preference": false,
+   "ms": 32373,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": true
+  },
+  {
+   "topic": "Electric circuits",
+   "run": 0,
+   "with_preference": false,
+   "ms": 50431,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Plate tectonics",
+   "run": 0,
+   "with_preference": false,
+   "ms": 45924,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Photosynthesis",
+   "run": 1,
+   "with_preference": true,
+   "ms": 19567,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": true
+  },
+  {
+   "topic": "Gravity",
+   "run": 1,
+   "with_preference": true,
+   "ms": 27367,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Electric circuits",
+   "run": 1,
+   "with_preference": true,
+   "ms": 23752,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": true
+  },
+  {
+   "topic": "Plate tectonics",
+   "run": 1,
+   "with_preference": true,
+   "ms": 28223,
+   "error": null,
+   "personalised": true,
+   "mentions_cooking": true
+  },
+  {
+   "topic": "Photosynthesis",
+   "run": 1,
+   "with_preference": false,
+   "ms": 22266,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Gravity",
+   "run": 1,
+   "with_preference": false,
+   "ms": 23394,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Electric circuits",
+   "run": 1,
+   "with_preference": false,
+   "ms": 23628,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": false
+  },
+  {
+   "topic": "Plate tectonics",
+   "run": 1,
+   "with_preference": false,
+   "ms": 23812,
+   "error": null,
+   "personalised": false,
+   "mentions_cooking": false
+  }
+ ],
+ "wall_clock_min": 40.3
+}

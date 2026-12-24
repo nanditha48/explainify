@@ -1,0 +1,79 @@
+{
+  "split": {
+    "split": "dev",
+    "sha256": "bea03370c677de4978c53b3a9eaf27dd033bab6ed0c602cdf0e030a8f86d56ed",
+    "documents": 2,
+    "cases": 51,
+    "by_category": {
+      "paraphrase": 22,
+      "multi_hop": 3,
+      "exact": 15,
+      "mixed": 3,
+      "unanswerable": 8
+    },
+    "follow_ups": 12,
+    "claims": 119
+  },
+  "test_lock": null,
+  "verifier_model": "cross-encoder/nli-deberta-v3-xsmall",
+  "production": {
+    "n": 119,
+    "entailment_threshold": 0.88,
+    "contradiction_threshold": 0.97,
+    "precision_supported": 0.98,
+    "recall_supported": 0.833,
+    "accepted": 51,
+    "contradictions_labelled_contradicted": 22,
+    "contradictions": 30,
+    "false_accepts": [
+      "The guest network has its own 5 GHz-only band."
+    ]
+  },
+  "production_by_document": {
+    "science": {
+      "n": 53,
+      "entailment_threshold": 0.88,
+      "contradiction_threshold": 0.97,
+      "precision_supported": 1.0,
+      "recall_supported": 0.724,
+      "accepted": 21,
+      "contradictions_labelled_contradicted": 6,
+      "contradictions": 12,
+      "false_accepts": []
+    },
+    "router": {
+      "n": 66,
+      "entailment_threshold": 0.88,
+      "contradiction_threshold": 0.97,
+      "precision_supported": 0.967,
+      "recall_supported": 0.935,
+      "accepted": 30,
+      "contradictions_labelled_contradicted": 16,
+      "contradictions": 18,
+      "false_accepts": [
+        "The guest network has its own 5 GHz-only band."
+      ]
+    }
+  },
+  "independent_auditor": {
+    "model": "cross-encoder/nli-deberta-v3-small",
+    "window": 2,
+    "n": 119,
+    "binary_accuracy": 0.933,
+    "precision_supported": 0.981,
+    "recall_supported": 0.883,
+    "three_way_accuracy": 0.824,
+    "contradictions_caught": 27,
+    "contradictions": 30,
+    "confusion": {
+      "supported->supported": 53,
+      "supported->unsupported": 4,
+      "supported->contradicted": 3,
+      "unsupported->unsupported": 18,
+      "unsupported->contradicted": 11,
+      "contradicted->unsupported": 2,
+      "contradicted->contradicted": 27,
+      "contradicted->supported": 1
+    }
+  }
+}

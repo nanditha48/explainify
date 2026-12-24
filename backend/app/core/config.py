@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     llm_num_ctx: int = 4096
     # Upper bound on generated tokens, so a rambling model can't run forever.
     llm_max_tokens: int = 2048
+    # Stage 5: a fixed sampling seed, for reproducible evaluation runs. None (the default) sends no
+    # seed, as before. With a seed, the same prompt on the same model and machine gives the same
+    # reply; it is not a guarantee across Ollama versions or hardware.
+    llm_seed: int | None = None
 
     # --- Documents & RAG (Phase 3) -------------------------------------------------------------
     # PostgreSQL with pgvector (see docker-compose.yml). Local-only development credentials.
@@ -119,6 +123,8 @@ class Settings(BaseSettings):
     rewrite_history_turns: int = Field(default=3, ge=1, le=3)
     # Raw question text stays out of logs unless this is on (local debugging only).
     log_question_text: bool = False
+    # Phase 5, Stage 5: text (key=value, for people) or json (one object per line, for tools).
+    log_format: Literal["text", "json"] = "text"
 
     # --- Memory (Phase 5, Stage 4) -------------------------------------------------------------
     # Off = no conversations, no learner memory: every request is answered on its own, as before.

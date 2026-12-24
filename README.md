@@ -10,7 +10,7 @@ about it**, and get answers grounded in the document, with the pages they came f
 It is also a hands-on AI Engineering learning project (LLMs → embeddings → RAG → reranking → agents →
 MCP → evaluation → fine-tuning), built **entirely with free, local, open-source tools**.
 
-> **Current status: Phase 5, Stage 4 (memory and personalisation).** Explanations and quizzes come from an
+> **Current status: Phase 5, Stage 5 (evaluation and observability).** Explanations and quizzes come from an
 > open-source LLM running on your machine through Ollama. Uploaded PDFs are searched with **hybrid
 > retrieval** (BM25 + local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and
 > **reranked by a local cross-encoder**. Every answer sentence is then **checked against the passage it
@@ -21,6 +21,11 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 > **Model Context Protocol tools** (`python -m app.mcp_server`). Conversations remember their recent
 > turns, so "Make it simpler" or "Compare the two" just work, and a learner can opt in to **saved
 > preferences** (style, how they like to learn, what they find hard) that they can see and delete.
+> Every request gets an id (`X-Request-ID`) and one structured, privacy-safe log event (no user
+> text), and the whole pipeline is measured on a **locked test set** with reproducible, seeded runs.
+> That measurement found a known open issue: on new documents the answer verifier refuses about a third
+> of answerable questions, mostly correct answers worded tersely or with "£"
+> ([details](docs/phase5-stage5-evaluation-observability.md)).
 > No cloud, no API keys, no cost.
 >
 > **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,
@@ -30,7 +35,10 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 > [docs/phase5-stage2-langgraph.md](docs/phase5-stage2-langgraph.md) (the answer workflow as a graph:
 > state, nodes, edges, routing), [docs/phase5-stage3-mcp.md](docs/phase5-stage3-mcp.md) (the MCP
 > server: tools, schemas, transports, errors) and [docs/phase5-stage4-memory.md](docs/phase5-stage4-memory.md)
-> (short- and long-term memory, follow-ups, privacy), each with the measured results.
+> (short- and long-term memory, follow-ups, privacy) and
+> [docs/phase5-stage5-evaluation-observability.md](docs/phase5-stage5-evaluation-observability.md)
+> (dev / validation / locked test splits, metric definitions, an independent NLI auditor, request ids and
+> structured logs), each with the measured results.
 
 ## Architecture
 
@@ -222,6 +230,9 @@ All backend settings are environment variables (or `backend/.env`), prefixed `EX
 | `EXPLAINIFY_LLM_MAX_RETRIES` | `1` | Extra attempts after malformed output |
 | `EXPLAINIFY_LLM_NUM_CTX` | `4096` | Context window (tokens) |
 | `EXPLAINIFY_LLM_MAX_TOKENS` | `2048` | Output cap (tokens) |
+| `EXPLAINIFY_LLM_SEED` | unset | Fixed sampling seed (evaluation runs); unset = no seed sent, as before |
+| `EXPLAINIFY_LOG_FORMAT` | `text` | `text` (key=value) or `json` (one object per line); events hold no user text |
+| `EXPLAINIFY_LOG_QUESTION_TEXT` | `false` | Log the raw question text too (local debugging only) |
 | `EXPLAINIFY_CORS_ORIGINS` | `["http://localhost:4200"]` | Origins allowed to call the API directly |
 | `EXPLAINIFY_DATABASE_URL` | `postgresql://explainify:explainify@localhost:5433/explainify` | PostgreSQL + pgvector |
 | `EXPLAINIFY_EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embeds chunks **and** questions |
@@ -442,11 +453,21 @@ found and OCR isn't supported yet. They are never silently treated as processed.
 In the browser, `HttpExplanationApi.toUserError()` also covers the cases where no response arrives at
 all (backend not running). The results page shows a **Try again** button; the quiz card has its own.
 
+### Request ids and logs (Phase 5, Stage 5)
+
+Every API response carries an `X-Request-ID` header (the client's own, if it sends a well-formed one), and
+every log line of that request shows it. Each unit of work writes one structured event (`ask`, `explain`,
+`mcp_tool`, `request`, `error`) with ids as fingerprints, routes as templates, timings, retrieval and
+verification outcomes, and LLM calls and tokens, but **no user text**: no questions, topics, answers,
+preferences, document text or session tokens, and errors by code only. `EXPLAINIFY_LOG_FORMAT=json` writes
+one JSON object per line. With `diagnostics: true`, the trace also includes `requestId` and LLM token
+counts. Details: [docs/phase5-stage5-evaluation-observability.md](docs/phase5-stage5-evaluation-observability.md).
+
 ## Tests
 
 ```bash
 cd backend && source .venv/bin/activate
-pytest                 # 613 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
+pytest                 # 654 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
 pytest -m live         # 6 slow tests against your real Ollama + models (skip if it isn't running)
 
 # Experiments and evaluation (learning; not part of the app)
@@ -465,8 +486,19 @@ PYTHONPATH=. python experiments/07_mcp_overhead.py --live     # MCP protocol ove
 PYTHONPATH=. python -m experiments.08_memory_overhead         # memory: each DB operation, and what a conversation adds to /ask
 PYTHONPATH=. python -m experiments.08_memory_live --base http://127.0.0.1:8013   # live walkthrough (needs a running backend)
 
+# Stage 5: splits (dev / validation / LOCKED test), every dimension, reproducible runs
+# (full list and timings: docs/phase5-stage5-evaluation-observability.md, section 7)
+python -m evaluation.splits                   # splits, content hashes, lock status, overlap check
+python -m evaluation.retrieval_eval --split test --json out.json          # retrieval on the locked test set
+python -m evaluation.answer_eval --split test --configs phase4 phase5 --repeat 3 --seed 1000 --json out.json
+python -m evaluation.verifier_test_eval --split test     # verifier vs human labels at the calibrated thresholds
+python -m evaluation.memory_scorecard        # deterministic memory rules, per dimension
+python -m evaluation.memory_live_eval        # reference resolution + preference uptake with llama3.1
+python -m evaluation.claim_form_diagnostic --answers out.json   # why the NLI verifier rejects correct answers
+python -m evaluation.stage5_report           # Markdown report + redacted CSV from the saved results
+
 cd frontend
-npm test -- --watch=false   # 76 Vitest tests
+npm test -- --watch=false   # 77 Vitest tests
 npm run build               # production build into frontend/dist/
 ```
 
@@ -541,8 +573,8 @@ there).
 4. ✅ **Advanced retrieval**: BM25, hybrid search, RRF, cross-encoder reranking, retrieval evaluation
 5. **Advanced AI engineering** (in progress, [audit](docs/phase5-audit.md)): ✅ Stage 1 answer
    verification, abstention, follow-up rewriting, tracing · ✅ Stage 2 LangGraph orchestration ·
-   ✅ Stage 3 MCP server · ✅ Stage 4 memory and personalisation · 5 evaluation (RAGAS, locked test set) and
-   observability · 6 fine-tuning experiment (LoRA/QLoRA) · 7 security, integration and final validation
+   ✅ Stage 3 MCP server · ✅ Stage 4 memory and personalisation · ✅ Stage 5 evaluation (locked test set,
+   independent auditor, RAGAS pilot) and observability · 6 fine-tuning experiment (LoRA/QLoRA) · 7 security, integration and final validation
 
 ## Zero-cost policy
 

@@ -1,0 +1,77 @@
+
+split dev: 43 queries over 2 documents ({'science': 12, 'router': 11} chunks), chunk size 800/120, candidates/method 20, rerank candidates 20, RRF k=60.0
+
+method                  P@1    P@3    P@5    R@1    R@3    R@5    MRR nDCG@5  ms mean  ms p95
+keyword (Phase 3)      0.79   0.31   0.20   0.76   0.86   0.92   0.84   0.84      0.1     0.2
+bm25                   0.79   0.33   0.22   0.76   0.92   1.00   0.86   0.89      0.1     0.2
+dense                  0.79   0.35   0.22   0.76   0.95   1.00   0.88   0.90      4.2     4.9
+hybrid (normalised)    0.81   0.36   0.22   0.78   1.00   1.00   0.90   0.93      4.5     5.4
+hybrid (RRF)           0.84   0.36   0.22   0.80   1.00   1.00   0.92   0.94      4.1     4.4
+hybrid + rerank        0.93   0.36   0.22   0.90   1.00   1.00   0.96   0.96     68.0    74.4
+
+By question type — R@3 / MRR (n):
+method                      exact (15)         mixed (3)     multi_hop (3)   paraphrase (22)
+keyword (Phase 3)         1.00 / 0.97      1.00 / 1.00      0.67 / 1.00      0.77 / 0.72
+bm25                      1.00 / 0.96      1.00 / 1.00      0.83 / 1.00      0.86 / 0.76
+dense                     0.87 / 0.74      1.00 / 1.00      1.00 / 1.00      1.00 / 0.93
+hybrid (normalised)       1.00 / 0.93      1.00 / 1.00      1.00 / 1.00      1.00 / 0.86
+hybrid (RRF)              1.00 / 0.87      1.00 / 1.00      1.00 / 1.00      1.00 / 0.93
+hybrid + rerank           1.00 / 1.00      1.00 / 1.00      1.00 / 1.00      1.00 / 0.93
+
+Relevance gate (top_k chunks; does anything pass the threshold?):
+  bm25                   answerable passed 0.72 (with a truly relevant chunk 0.67), unanswerable rejected 5/8
+                         lowest answerable top scores [0.929, 1.478, 1.772], highest unanswerable [7.542, 4.903, 3.363]
+  dense                  answerable passed 0.93 (with a truly relevant chunk 0.93), unanswerable rejected 4/8
+                         lowest answerable top scores [0.171, 0.219, 0.223], highest unanswerable [0.407, 0.397, 0.395]
+  hybrid                 answerable passed 1.00 (with a truly relevant chunk 1.00), unanswerable rejected 4/8
+                         lowest answerable top scores [0.171, 0.219, 0.223], highest unanswerable [0.407, 0.397, 0.395]
+  hybrid_with_reranking  answerable passed 1.00 (with a truly relevant chunk 1.00), unanswerable rejected 5/8
+                         lowest answerable top scores [-9.032, -9.027, -8.386], highest unanswerable [4.453, 1.726, -2.853]
+
+Top-1 relevant? (✓/✗) per query:
+                                                               keyword (      bm25     dense hybrid (n hybrid (R hybrid + 
+  [parap] How do plants turn sunshine into something they can          ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] Where does the air we breathe originally come from?          ✓         ✗         ✓         ✗         ✓         ✗
+  [parap] How does an injection prepare my body for an illness         ✓         ✗         ✓         ✗         ✓         ✓
+  [parap] Why do my savings grow faster the longer I leave the         ✗         ✗         ✓         ✗         ✓         ✓
+  [parap] How long until my money doubles?                             ✗         ✓         ✓         ✓         ✓         ✓
+  [parap] What happens to light that gets too close to a colla         ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] How can scientists find something that gives off no          ✗         ✗         ✓         ✓         ✗         ✓
+  [parap] Why does the ground suddenly shake in some regions?          ✓         ✗         ✓         ✗         ✗         ✗
+  [parap] What organ keeps the blood moving and how does it st         ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] Why does my weekly shopping cost more every year?            ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] Where does rain come from?                                   ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] Why do some germs survive the medicine meant to kill         ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] How does a computer model get better by correcting i         ✗         ✓         ✓         ✓         ✓         ✓
+  [parap] Why is our planet heating up?                                ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] Does a good night's rest help me remember what I stu         ✓         ✓         ✓         ✓         ✓         ✓
+  [multi] How do our bodies defend us against bacteria and vir         ✓         ✓         ✓         ✓         ✓         ✓
+  [multi] Which processes involve water moving through plants?         ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What is Sagittarius A*?                                      ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What does the sinoatrial node do?                            ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What are stomata?                                            ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] Where is the Pacific Ring of Fire?                           ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What does error E-271 mean?                                  ✗         ✓         ✗         ✗         ✗         ✓
+  [exact] How do I fix E-217?                                          ✓         ✓         ✗         ✓         ✗         ✓
+  [exact] What is error E-140?                                         ✓         ✓         ✗         ✓         ✗         ✓
+  [exact] E-512                                                        ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What is E-301?                                               ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What does lan.dhcp.pool_end change?                          ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What is system.update_window?                                ✓         ✓         ✗         ✓         ✗         ✓
+  [exact] What is the WPS-M button for?                                ✓         ✓         ✗         ✓         ✓         ✓
+  [exact] Which firmware version added WPA3?                           ✓         ✓         ✓         ✓         ✓         ✓
+  [exact] What is 192.168.50.1?                                        ✓         ✗         ✗         ✗         ✓         ✓
+  [exact] How many FR-200S satellites can I add?                       ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] How do I wipe the router back to how it came from th         ✓         ✓         ✗         ✓         ✓         ✗
+  [parap] Can I stop my kids going online late at night?               ✗         ✗         ✓         ✗         ✓         ✓
+  [parap] My router gets too hot and slows down, what should I         ✗         ✗         ✗         ✗         ✗         ✓
+  [parap] Will I lose my configuration if the electricity goes         ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] How can I keep visitors' phones away from my own lap         ✗         ✓         ✗         ✓         ✓         ✓
+  [parap] How do I make the lights on the box dimmer?                  ✓         ✓         ✓         ✓         ✓         ✓
+  [parap] Websites won't open although the internet seems conn         ✗         ✗         ✓         ✓         ✓         ✓
+  [mixed] Why do my devices drop from fast Wi-Fi to the slower         ✓         ✓         ✓         ✓         ✓         ✓
+  [mixed] Which setting stops video calls stuttering when some         ✓         ✓         ✓         ✓         ✓         ✓
+  [mixed] New phones can't get an IP address, which setting do         ✓         ✓         ✓         ✓         ✓         ✓
+  [multi] Which errors are about the 2.4 GHz and 5 GHz radios?         ✓         ✓         ✓         ✓         ✓         ✓
+
+Wrote evaluation/results/phase5-stage5-retrieval-dev.json
