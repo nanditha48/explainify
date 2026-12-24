@@ -101,6 +101,7 @@ def make_client(monkeypatch) -> Iterator:
     monkeypatch.setenv("EXPLAINIFY_DATABASE_URL", "postgresql://nobody:x@127.0.0.1:9/none")
     monkeypatch.setenv("EXPLAINIFY_EMBEDDING_WARMUP", "false")
     monkeypatch.setenv("EXPLAINIFY_RERANKER_WARMUP", "false")
+    monkeypatch.setenv("EXPLAINIFY_VERIFIER_WARMUP", "false")
     get_settings.cache_clear()
     from app.main import create_app
 
@@ -183,6 +184,45 @@ class FakeReranker:
         return np.array([len(q & set(tokenize(p))) - 5.0 for p in passages], dtype=np.float32)
 
 
+class FakeNli:
+    """
+    Stand-in for the NLI model (NliModel.probabilities). A claim is "entailed" when all its terms
+    (stopwords removed, stemmed) appear in the premise, "contradicted" when it contains a word
+    from `contradict`, otherwise "neutral". Set `fail` to simulate a model that can't be loaded.
+    Columns: entailment, neutral, contradiction.
+    """
+
+    model_name = "fake-nli"
+    loaded = True
+
+    def __init__(self, contradict: tuple[str, ...] = ("never",), fail: bool = False):
+        self.contradict = set(contradict)
+        self.fail = fail
+        self.calls: list[int] = []  # number of pairs per call
+
+    def load(self) -> None:
+        if self.fail:
+            from app.core.errors import VerifierError
+
+            raise VerifierError("The verification model couldn't be loaded.")
+
+    def probabilities(self, pairs: list[tuple[str, str]]) -> np.ndarray:
+        self.load()
+        self.calls.append(len(pairs))
+        from app.services.retrieval.tokenizer import tokenize
+
+        rows = []
+        for premise, claim in pairs:
+            words = set(re.findall(r"[a-z]+", claim.lower()))
+            if words & self.contradict:
+                rows.append([0.01, 0.01, 0.98])
+            elif set(tokenize(claim)) <= set(tokenize(premise)):
+                rows.append([0.95, 0.04, 0.01])
+            else:
+                rows.append([0.05, 0.90, 0.05])
+        return np.array(rows, dtype=np.float32).reshape(-1, 3)
+
+
 def _database_available() -> bool:
     try:
         psycopg.connect(TEST_DATABASE_URL, connect_timeout=2).close()
@@ -214,10 +254,11 @@ def documents_client(clean_test_db, monkeypatch, tmp_path) -> Iterator:
     monkeypatch.setenv("EXPLAINIFY_OLLAMA_URL", "http://127.0.0.1:9")
     monkeypatch.setenv("EXPLAINIFY_EMBEDDING_WARMUP", "false")
     monkeypatch.setenv("EXPLAINIFY_RERANKER_WARMUP", "false")
+    monkeypatch.setenv("EXPLAINIFY_VERIFIER_WARMUP", "false")
     monkeypatch.setenv("EXPLAINIFY_UPLOAD_DIR", str(tmp_path / "uploads"))
     monkeypatch.setenv("EXPLAINIFY_MAX_UPLOAD_MB", "1")
     get_settings.cache_clear()
-    from app.api.deps import get_embedder, get_reranker
+    from app.api.deps import build_verifier, get_embedder, get_reranker, get_verifier
     from app.main import create_app
 
     app = create_app()
@@ -226,6 +267,8 @@ def documents_client(clean_test_db, monkeypatch, tmp_path) -> Iterator:
     app.dependency_overrides[get_embedder] = lambda: FakeEmbedder()
     app.state.fake_reranker = FakeReranker()
     app.dependency_overrides[get_reranker] = lambda: app.state.fake_reranker
+    app.state.fake_nli = FakeNli()
+    app.dependency_overrides[get_verifier] = lambda: build_verifier(app.state.fake_nli, get_settings())
     with TestClient(app) as client:
         yield client
     get_settings.cache_clear()

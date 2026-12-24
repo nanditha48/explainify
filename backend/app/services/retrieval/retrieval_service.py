@@ -30,11 +30,11 @@ from app.core.config import Settings
 from app.core.errors import RerankerError
 from app.db.documents_repo import DocumentsRepository
 from app.services.embedding_service import EmbeddingService
-from app.services.retrieval.bm25_retriever import BM25IndexCache, BM25Retriever
+from app.services.retrieval.bm25_retriever import BM25Index, BM25IndexCache, BM25Retriever
 from app.services.retrieval.dense_retriever import DenseRetriever
 from app.services.retrieval.hybrid_retriever import HybridRetriever
 from app.services.retrieval.reranker import CrossEncoderReranker
-from app.services.retrieval.types import Candidate, Method, RetrievalMode, RetrievalResult
+from app.services.retrieval.types import Candidate, Method, RetrievalMode, RetrievalResult, stage
 
 logger = logging.getLogger(__name__)
 
@@ -84,6 +84,7 @@ class RetrievalService:
         timer = _Timer()
         fallback = None
         query_vector: np.ndarray | None = None
+        stages: dict[str, list[tuple[int, int, float]]] = {}
 
         with timer("total"):
             if mode != RetrievalMode.BM25:
@@ -93,18 +94,25 @@ class RetrievalService:
             with timer("search"):
                 if mode == RetrievalMode.DENSE:
                     candidates = await self.dense.retrieve(document_id, question, top_k, query_vector)
+                    stages[Method.DENSE] = stage(candidates, Method.DENSE)
                 elif mode == RetrievalMode.BM25:
                     candidates = await self.bm25.retrieve(document_id, question, top_k)
+                    stages[Method.BM25] = stage(candidates, Method.BM25)
                 else:
                     width = s.rerank_candidates if mode == RetrievalMode.HYBRID_WITH_RERANKING else top_k
-                    candidates = await self.hybrid.retrieve(
+                    found = await self.hybrid.search(
                         document_id, question, width, s.candidates_per_method, query_vector
                     )
+                    candidates = found.fused
+                    stages[Method.DENSE] = stage(found.dense, Method.DENSE)
+                    stages[Method.BM25] = stage(found.bm25, Method.BM25)
+                    stages[Method.FUSION] = stage(candidates, Method.FUSION)
 
             if mode == RetrievalMode.HYBRID_WITH_RERANKING:
                 with timer("rerank"):
                     try:
                         candidates = await self._rerank(question, candidates)
+                        stages[Method.RERANK] = stage(candidates, Method.RERANK)
                     except RerankerError as exc:
                         logger.warning("Reranking skipped: %s", exc.message)
                         fallback = f"{exc.message} Showing hybrid results without reranking."
@@ -117,7 +125,11 @@ class RetrievalService:
                     await self._fill_similarities(document_id, query_vector, candidates)
 
         relevant = [self.is_relevant(c, mode) for c in candidates]
-        return RetrievalResult(mode, candidates, relevant, fallback, timer.timings)
+        return RetrievalResult(mode, candidates, relevant, fallback, timer.timings, stages)
+
+    async def document_index(self, document_id: int) -> BM25Index:
+        """The document's cached BM25 index (its chunks and vocabulary), e.g. for coverage checks."""
+        return await self.bm25.index(document_id)
 
     async def _rerank(self, question: str, candidates: list[Candidate]) -> list[Candidate]:
         if not candidates:

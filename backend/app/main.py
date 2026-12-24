@@ -23,6 +23,7 @@ from app.db.database import Database
 from app.services.embedding_service import EmbeddingService
 from app.services.llm_service import LLMError
 from app.services.retrieval.bm25_retriever import BM25IndexCache
+from app.services.answering.verifier import NliModel
 from app.services.retrieval.reranker import CrossEncoderReranker
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -68,6 +69,10 @@ async def lifespan(app: FastAPI):
     app.state.reranker = CrossEncoderReranker(
         settings.reranker_model, batch_size=settings.reranker_batch_size, device=settings.reranker_device
     )
+    # Phase 5: the NLI model that verifies answers against their sources.
+    app.state.nli = NliModel(
+        settings.verifier_model, batch_size=settings.verifier_batch_size, device=settings.verifier_device
+    )
     try:
         await app.state.db.ensure_ready()
     except AppError as exc:
@@ -78,6 +83,8 @@ async def lifespan(app: FastAPI):
         warmups.append(asyncio.create_task(asyncio.to_thread(_warm_up, app.state.embedder)))
     if settings.reranker_warmup:
         warmups.append(asyncio.create_task(asyncio.to_thread(_warm_up, app.state.reranker)))
+    if settings.verification_enabled and settings.verifier_warmup:
+        warmups.append(asyncio.create_task(asyncio.to_thread(_warm_up, app.state.nli)))
 
     yield
     for task in warmups:
@@ -87,7 +94,7 @@ async def lifespan(app: FastAPI):
     await app.state.http.aclose()
 
 
-def _warm_up(model: EmbeddingService | CrossEncoderReranker) -> None:
+def _warm_up(model: EmbeddingService | CrossEncoderReranker | NliModel) -> None:
     try:
         model.load()
     except AppError as exc:
@@ -98,7 +105,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
         title="Explainify API",
-        version="0.4.0",
+        version="0.5.0",
         summary="Explanations, quizzes and document Q&A (RAG) with a local LLM (Ollama).",
         lifespan=lifespan,
     )

@@ -10,7 +10,7 @@ Nothing here is ever sent to the browser: the Angular app only knows the path `/
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.services.retrieval.types import RetrievalMode
@@ -88,6 +88,34 @@ class Settings(BaseSettings):
     context_max_chars: int = 4000
     # Two passages whose word sets overlap at least this much (Jaccard) count as duplicates.
     context_duplicate_threshold: float = 0.8
+
+    # --- Answer reliability (Phase 5, Stage 1) -------------------------------------------------
+    # Verification: every answer sentence is checked against the passages it cites with a local NLI
+    # model (entailment / neutral / contradiction) plus exact checks on numbers and codes.
+    verification_enabled: bool = True
+    verifier_model: str = "cross-encoder/nli-deberta-v3-xsmall"
+    verifier_device: str = "cpu"
+    verifier_batch_size: int = 32
+    verifier_warmup: bool = True
+    # Sentences per premise window (0 = whole passage) and whether the document title prefixes it.
+    verifier_premise_window: int = 3
+    verifier_title_prefix: bool = True
+    # Calibrated on the validation split: python -m evaluation.verifier_calibration
+    verify_entailment_threshold: float = 0.88
+    verify_contradiction_threshold: float = 0.97
+    # Regenerations after a failed verification. At most one: then the answer is "not enough information".
+    verify_max_retries: int = Field(default=1, ge=0, le=1)
+    # Abstain without calling the LLM when the question names something (a code, a product, a
+    # name) that appears nowhere in the document.
+    # A partial answer keeps only statements verified against the passage they cite, and only when
+    # at least this share of the checked statements survives (less is a fragment, not an answer).
+    verify_partial_min_fraction: float = Field(default=0.5, ge=0.0, le=1.0)
+    coverage_check_enabled: bool = True
+    # Follow-up questions are rewritten into standalone ones from the last few turns.
+    rewrite_enabled: bool = True
+    rewrite_history_turns: int = Field(default=3, ge=1, le=3)
+    # Raw question text stays out of logs unless this is on (local debugging only).
+    log_question_text: bool = False
 
     # --- HTTP ---------------------------------------------------------------------------------
     # Only needed if the frontend is served from another origin. In development the Angular

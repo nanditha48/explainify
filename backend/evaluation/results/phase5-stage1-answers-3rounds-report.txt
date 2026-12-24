@@ -1,0 +1,55 @@
+started 2026-12-24T11:24:13, repeat 3, git {'commit': '54a606f', 'uncommitted_changes': True}, wall clock 69.0 min, data: development (not the locked test set)
+
+| Metric (all rounds) | phase4 total | phase4 per round | phase5 total | phase5 per round |
+|---|---|---|---|---|
+| Answerable answered | 129/129 (100.0%) | 43 every round | 112/129 (86.8%) | 36–38 |
+| Answerable grounded (cited the evidence passage) | 110/129 (85.3%) | 36–38 | 103/129 (79.8%) | 33–35 |
+| Unanswerable refused | 20/24 (83.3%) | 6–7 | 24/24 (100.0%) | 8 every round |
+| Abstention precision | 20/20 (100.0%) | 6–7 | 24/41 (58.5%) | 8 every round |
+| Abstention recall | 20/24 (83.3%) | 6–7 | 24/24 (100.0%) | 8 every round |
+| Final-answer claims supported (audit) | 123/182 (67.6%) | 39–43 | 164/164 (100.0%) | 51–58 |
+| Final-answer claims unsupported (audit) | 52/182 (28.6%) | 17–18 | 0/164 (0.0%) | 0 every round |
+| Final-answer claims contradicted (audit) | 7/182 (3.8%) | 2–3 | 0/164 (0.0%) | 0 every round |
+| Citation coverage (claims tied to a credited source) | 165/182 (90.7%) | 54–56 | 152/164 (92.7%) | 47–54 |
+| Inline [n] citations | 16/182 (8.8%) | 5–6 | 33/164 (20.1%) | 10–12 |
+| Citation correctness (credited source entails claim) | 114/165 (69.1%) | 36–39 | 152/152 (100.0%) | 47–54 |
+| Follow-ups: evidence given to the LLM | 27/30 (90.0%) | 9 every round | 30/30 (100.0%) | 10 every round |
+| Follow-ups: grounded | 18/30 (60.0%) | 6 every round | 21/30 (70.0%) | 7 every round |
+| Retry success (retried → supported) | n/a | 0 every round | 25/54 (46.3%) | 6–10 |
+
+phase4: answerable statuses {'not_checked/None': 129}
+  unanswerable by reason {'no_relevant_passages': 15, 'model_abstained': 5, 'None': 4}; retries {'retried': 0, 'outcomes': {}, 'success': {'count': 0, 'of': 0, 'rate': None}}
+  first drafts (as the pipeline verified them): {'drafts': 0, 'claims': 0, 'supported': {'count': 0, 'of': 0, 'rate': None}, 'unsupported': {'count': 0, 'of': 0, 'rate': None}, 'contradicted': {'count': 0, 'of': 0, 'rate': None}}
+  final answers: statuses {'supported': 109, 'unsupported': 45, 'partial': 4, 'contradicted': 7}, evidence_from {'listed': 147, 'cited': 16, 'answer_citations': 2, 'all_sources': 17}
+  follow-ups {'disabled': 30} rejected_for {}; controls left alone 6/6
+  LLM calls/question 0.92, errors 0
+  latency all {'p50': 9373, 'p95': 18200, 'mean': 9887} answerable {'p50': 9552, 'p95': 17803, 'max': 22058} unanswerable {'p50': 145, 'p95': 16126, 'max': 20618} follow-up {'p50': 8565, 'p95': 20698, 'max': 24048}
+  stages (ms): generation_1 p50 9683 / p95 17998 (n=174), generation_all p50 9683 / p95 17998 (n=174), retrieval p50 124 / p95 289 (n=189), retrieval.embed p50 23 / p95 72 (n=189), retrieval.rerank p50 93 / p95 235 (n=189), retrieval.search p50 6 / p95 15 (n=189), retrieval.total p50 124 / p95 289 (n=189), rewrite p50 0 / p95 0 (n=189), total p50 9367 / p95 18175 (n=189)
+
+phase5: answerable statuses {'supported/None': 106, 'abstained/model_abstained': 6, 'abstained/failed_verification': 11, 'partial/None': 6}
+  unanswerable by reason {'no_relevant_passages': 15, 'not_in_document': 9}; retries {'retried': 54, 'outcomes': {'abstained/model_abstained': 6, 'abstained/failed_verification': 17, 'supported/None': 25, 'partial/None': 6}, 'success': {'count': 25, 'of': 54, 'rate': 0.463}}
+  first drafts (as the pipeline verified them): {'drafts': 165, 'claims': 174, 'supported': {'count': 119, 'of': 174, 'rate': 0.684}, 'unsupported': {'count': 47, 'of': 174, 'rate': 0.27}, 'contradicted': {'count': 8, 'of': 174, 'rate': 0.046}}
+  final answers: statuses {'supported': 142}, evidence_from {'listed': 111, 'cited': 33, 'all_sources': 12, 'answer_citations': 8}
+  follow-ups {'rewritten': 24, 'rejected': 6} rejected_for {'dropped_terms': 3, 'too_long': 3}; controls left alone 6/6
+  LLM calls/question 1.32, errors 0
+  latency all {'p50': 11225, 'p95': 23046, 'mean': 11705} answerable {'p50': 11741, 'p95': 23907, 'max': 32778} unanswerable {'p50': 158, 'p95': 222, 'max': 283} follow-up {'p50': 15005, 'p95': 21289, 'max': 21657}
+  stages (ms): coverage p50 0 / p95 0 (n=174), generation_1 p50 8931 / p95 15944 (n=165), generation_2 p50 8119 / p95 13195 (n=54), generation_all p50 11459 / p95 22537 (n=165), retrieval p50 117 / p95 297 (n=189), retrieval.embed p50 12 / p95 66 (n=189), retrieval.rerank p50 95 / p95 215 (n=189), retrieval.search p50 6 / p95 17 (n=189), retrieval.total p50 117 / p95 297 (n=189), retry_cost p50 8308 / p95 15740 (n=54), rewrite p50 0 / p95 3130 (n=189), total p50 11221 / p95 23039 (n=189), verification_1 p50 126 / p95 287 (n=165), verification_2 p50 165 / p95 2451 (n=48), verification_all p50 148 / p95 895 (n=165)
+
+Per question, answered/grounded out of rounds (only where phase4 and phase5 differ):
+| Group | Question | Phase 4 answered · grounded | Phase 5 answered · grounded |
+|---|---|---|---|
+| answerable | Where does the air we breathe originally come from? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | How long until my money doubles? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | What organ keeps the blood moving and how does it stop it flowing the wrong way? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | How do I fix E-217? | 3/3 · 1/3 | 3/3 · 3/3 |
+| answerable | What is E-301? | 3/3 · 0/3 | 2/3 · 2/3 |
+| answerable | What does lan.dhcp.pool_end change? | 3/3 · 1/3 | 3/3 · 0/3 |
+| answerable | My router gets too hot and slows down, what should I do? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | How can I keep visitors' phones away from my own laptop? | 3/3 · 0/3 | 0/3 · 0/3 |
+| answerable | Why do my devices drop from fast Wi-Fi to the slower band with E-512? | 3/3 · 0/3 | 2/3 · 2/3 |
+| unanswerable | How do I reset my iPhone? | 3/3 · 0/3 | 0/3 · 0/3 |
+| unanswerable | Does the FR-200 support Wi-Fi 7 on the 6 GHz band? | 1/3 · 0/3 | 0/3 · 0/3 |
+| follow_up | How do I fix it? | 3/3 · 0/3 | 3/3 · 3/3 |
+| follow_up | Can those devices see my printer? | 3/3 · 0/3 | 0/3 · 0/3 |
+| follow_up | How do I turn it on? | 3/3 · 0/3 | 3/3 · 3/3 |
+| follow_up | How long until it doubles my money? | 3/3 · 3/3 | 0/3 · 0/3 |

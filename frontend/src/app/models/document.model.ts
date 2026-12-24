@@ -97,6 +97,58 @@ export interface AskResponse {
   sources: SourceRef[];
   model: string | null;
   retrieval: RetrievalInfo | null;
+  /** The standalone question actually used, when a follow-up was rewritten. */
+  rewrittenQuestion?: string | null;
+  verification?: VerificationInfo | null;
+  /** Full step-by-step trace; only present when diagnostics were requested (the lab). */
+  trace?: AnswerTrace | null;
+}
+
+/** An earlier question and answer, sent with a follow-up so it can be understood on its own. */
+export interface HistoryTurn {
+  question: string;
+  answer: string;
+}
+
+/** How many earlier turns are sent with a question (the server accepts at most 3). */
+export const HISTORY_TURNS = 3;
+
+export type VerificationStatus =
+  'supported' | 'partial' | 'abstained' | 'unverified' | 'not_checked';
+
+export type AbstentionReason =
+  'no_relevant_passages' | 'not_in_document' | 'model_abstained' | 'failed_verification';
+
+/** Whether each statement of the answer was checked against the passages it cites. */
+export interface VerificationInfo {
+  status: VerificationStatus;
+  reason: AbstentionReason | null;
+  missingTerms: string[];
+  retries: number;
+  claimsChecked: number;
+  claimsSupported: number;
+  claimsRemoved: number;
+}
+
+/** The parts of the diagnostics trace the lab shows (the API returns more). */
+export interface AnswerTrace {
+  originalQuestion: string;
+  rewrite: {
+    decision: string;
+    rewritten: string | null;
+    /** Why a proposed rewrite was refused: new_terms | dropped_terms | too_long. */
+    rejectedFor?: string | null;
+    newTerms: string[];
+    droppedTerms?: string[];
+  };
+  /** Why a partly verified draft was refused instead of trimmed. */
+  partialRejected?: string | null;
+  attempts: {
+    attempt: number;
+    status: string;
+    claims: { text: string; verdict: string; entailment: number | null; fabricated: string[] }[];
+  }[];
+  timingsMs: Record<string, number>;
 }
 
 /** POST /documents/{id}/search: what each retrieval mode finds (no LLM). */

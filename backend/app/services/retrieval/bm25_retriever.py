@@ -31,7 +31,7 @@ import asyncio
 import math
 import threading
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 from rank_bm25 import BM25Okapi
@@ -55,6 +55,8 @@ class BM25Index:
 
     chunks: list[ChunkRow]
     model: LuceneBM25 | None  # None when the document has no chunks
+    # The document's terms for coverage checks (answering/coverage.py), built on first use.
+    coverage_terms: object | None = field(default=None, repr=False, compare=False)
 
     @classmethod
     def build(cls, chunks: list[ChunkRow], k1: float = 1.2, b: float = 0.75) -> "BM25Index":
@@ -117,6 +119,9 @@ class BM25Retriever:
     def __init__(self, repo: DocumentsRepository, cache: BM25IndexCache):
         self._repo, self._cache = repo, cache
 
+    async def index(self, document_id: int) -> BM25Index:
+        return await self._cache.get(self._repo, document_id)
+
     async def retrieve(self, document_id: int, question: str, top_k: int) -> list[Candidate]:
-        index = await self._cache.get(self._repo, document_id)
+        index = await self.index(document_id)
         return await asyncio.to_thread(index.search, question, top_k)

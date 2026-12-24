@@ -70,7 +70,7 @@ describe('DocumentsApi', () => {
   });
 
   it('sends the retrieval mode only when one is chosen, and searches all modes', async () => {
-    const ask = firstValueFrom(api.ask(7, 'What is E-271?', 'bm25'));
+    const ask = firstValueFrom(api.ask(7, 'What is E-271?', { mode: 'bm25' }));
     const req = http.expectOne('/api/documents/7/ask');
     expect(req.request.body).toEqual({ question: 'What is E-271?', retrievalMode: 'bm25' });
     req.flush({ answer: 'DNS.' });
@@ -91,6 +91,21 @@ describe('DocumentsApi', () => {
       { status: 409, statusText: 'Conflict' },
     );
     await expect(some).rejects.toThrow('still being processed');
+  });
+
+  it('sends history and diagnostics only when given', async () => {
+    const history = [{ question: 'What is E-271?', answer: 'A DNS error [1].' }];
+    const ask = firstValueFrom(api.ask(7, 'How do I fix it?', { history, diagnostics: true }));
+    const req = http.expectOne('/api/documents/7/ask');
+    expect(req.request.body).toEqual({ question: 'How do I fix it?', history, diagnostics: true });
+    req.flush({ answer: 'Set dns.fallback [1].' });
+    await ask;
+
+    const plain = firstValueFrom(api.ask(7, 'Hi there?', { history: [], diagnostics: false }));
+    const plainReq = http.expectOne('/api/documents/7/ask');
+    expect(plainReq.request.body).toEqual({ question: 'Hi there?' });
+    plainReq.flush({ answer: 'x' });
+    await plain;
   });
 
   it('explains when the database is down', async () => {

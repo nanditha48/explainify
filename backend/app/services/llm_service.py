@@ -141,7 +141,7 @@ class OllamaClient:
             except ValidationError as exc:
                 logger.warning(
                     "Attempt %d/%d: model output failed validation: %s",
-                    attempt, attempts, exc.errors(include_url=False)[:3],
+                    attempt, attempts, exc.errors(include_url=False, include_input=False)[:3],
                 )
             except LLMResponseError as exc:
                 logger.warning("Attempt %d/%d: %s", attempt, attempts, exc.message)

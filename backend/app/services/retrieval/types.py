@@ -50,3 +50,11 @@ class RetrievalResult:
     relevant: list[bool]  # one per candidate: did it pass the relevance threshold for this mode?
     fallback: str | None = None  # why a cheaper mode was used, e.g. the reranker failed to load
     timings_ms: dict[str, float] = field(default_factory=dict)
+    # Each method's own ranked list before it was fused or cut to top_k, for tracing:
+    # Method → [(chunk_id, rank, score)]. IDs and numbers only, never passage text.
+    stages: dict[str, list[tuple[int, int, float]]] = field(default_factory=dict)
+
+
+def stage(candidates: list["Candidate"], method: str) -> list[tuple[int, int, float]]:
+    return [(c.chunk_id, c.ranks[method], round(c.scores[method], 4))
+            for c in candidates if method in c.ranks and method in c.scores]

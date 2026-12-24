@@ -14,7 +14,7 @@ model's limited context window:
 The passages stay in rank order, and each keeps its page number, so citations still work.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from app.services.retrieval.tokenizer import tokenize
 from app.services.retrieval.types import Candidate
@@ -25,6 +25,8 @@ class ContextSelection:
     passages: list[Candidate]
     dropped_duplicates: int = 0
     dropped_for_budget: int = 0
+    # One per input candidate, for tracing: "selected" | "not_relevant" | "duplicate" | "budget".
+    decisions: list[str] = field(default_factory=list)
 
 
 def jaccard(a: set[str], b: set[str]) -> float:
@@ -43,15 +45,19 @@ def select_context(
     used = 0
     for candidate, ok in zip(candidates, relevant, strict=True):
         if not ok:
+            selection.decisions.append("not_relevant")
             continue
         terms = set(tokenize(candidate.content))
         if any(jaccard(terms, seen) >= duplicate_threshold for seen in kept_terms):
             selection.dropped_duplicates += 1
+            selection.decisions.append("duplicate")
             continue
         size = len(candidate.content)
         if selection.passages and used + size > max_chars:
             selection.dropped_for_budget += 1
+            selection.decisions.append("budget")
             continue
+        selection.decisions.append("selected")
         selection.passages.append(candidate)
         kept_terms.append(terms)
         used += size

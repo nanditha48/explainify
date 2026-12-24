@@ -16,7 +16,24 @@ import { AskResponse, retrievalModeLabel } from '../../models/document.model';
       } @else {
         <p class="badge no">Not covered by this document</p>
       }
+      @if (r.rewrittenQuestion) {
+        <p class="note">Answering: “{{ r.rewrittenQuestion }}”</p>
+      }
       <p class="prose">{{ r.answer }}</p>
+      @let v = r.verification;
+      @if (v?.status === 'partial') {
+        <p class="note warn" role="note">
+          Only part of the answer could be checked against your document, so the rest was left out.
+        </p>
+      } @else if (v?.status === 'unverified') {
+        <p class="note warn" role="note">
+          This answer couldn’t be double-checked against the document right now.
+        </p>
+      } @else if (missingTerms().length) {
+        <p class="note" role="note">
+          Your document doesn’t mention {{ quoteList(missingTerms()) }}.
+        </p>
+      }
 
       @if (r.generalKnowledge) {
         <aside class="general" aria-label="General knowledge, not from the document">
@@ -39,6 +56,20 @@ import { AskResponse, retrievalModeLabel } from '../../models/document.model';
         </p>
         @if (info.fallback) {
           <p class="diagnostics warn" role="note">{{ info.fallback }}</p>
+        }
+        @if (v) {
+          <p class="diagnostics">
+            Verification: {{ v.status }}{{ v.reason ? ' (' + v.reason + ')' : '' }}
+            @if (v.claimsChecked) {
+              · {{ v.claimsSupported }} of {{ v.claimsChecked }} statements supported
+            }
+            @if (v.retries) {
+              · {{ v.retries }} retry
+            }
+            @if (r.trace?.rewrite?.decision === 'rejected') {
+              · rewrite rejected ({{ rewriteRejection() }})
+            }
+          </p>
         }
       }
 
@@ -90,6 +121,14 @@ import { AskResponse, retrievalModeLabel } from '../../models/document.model';
     .prose {
       margin: 0;
       white-space: pre-line;
+    }
+    .note {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      &.warn {
+        color: var(--warning-ink);
+      }
     }
     .general {
       padding: var(--space-3) var(--space-4);
@@ -146,6 +185,26 @@ export class AnswerCard {
   readonly diagnostics = input(false);
 
   protected readonly modeLabel = retrievalModeLabel;
+
+  /** Terms the question named that the document never mentions (why it wasn't answered). */
+  protected readonly missingTerms = computed(() => {
+    const v = this.response().verification;
+    return v?.reason === 'not_in_document' ? v.missingTerms : [];
+  });
+
+  /** Why the follow-up wasn't rewritten, in the lab's words. */
+  protected readonly rewriteRejection = computed(() => {
+    const rw = this.response().trace?.rewrite;
+    if (!rw) return '';
+    if (rw.rejectedFor === 'dropped_terms')
+      return `would lose ${this.quoteList(rw.droppedTerms ?? [])}`;
+    if (rw.rejectedFor === 'too_long') return 'copied too much of the conversation';
+    return `new terms: ${rw.newTerms.join(', ')}`;
+  });
+
+  protected quoteList(terms: string[]): string {
+    return terms.map((t) => `“${t}”`).join(', ');
+  }
 
   protected readonly pagesLabel = computed(() => {
     const pages = this.response().pages;

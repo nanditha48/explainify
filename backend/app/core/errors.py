@@ -68,3 +68,10 @@ class RerankerError(AppError):
 
     status_code = 503
     code = "reranker_unavailable"
+
+
+class VerifierError(AppError):
+    """The NLI verification model couldn't be loaded or failed. Answers are then marked unverified."""
+
+    status_code = 503
+    code = "verifier_unavailable"

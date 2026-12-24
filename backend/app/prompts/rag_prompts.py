@@ -90,12 +90,30 @@ def format_sources(chunks: Sequence[Passage]) -> str:
     )
 
 
-def build_rag_prompt(filename: str, question: str, chunks: Sequence[Passage]) -> Prompt:
+RETRY_TEMPLATE = """
+
+<review>
+An automatic check compared your previous answer with the sources. These statements are NOT \
+stated by the source they cite:
+{problems}
+Write the answer again. Include only statements that a source states, each as a complete sentence \
+with its citation. Do not repeat the statements above unless a source states them. If the sources \
+do not answer the question, set "supported" to false.
+</review>"""
+
+
+def build_rag_prompt(
+    filename: str, question: str, chunks: Sequence[Passage], *, rejected_claims: Sequence[str] = ()
+) -> Prompt:
+    """`rejected_claims`: on a retry, the previous draft's statements that failed verification."""
     user = USER_TEMPLATE.format(
         filename=_fence_safe(filename).replace('"', "'"),
         sources=format_sources(chunks),
         question=_fence_safe(question),
     )
+    if rejected_claims:
+        problems = "\n".join(f'- "{_fence_safe(c)}"' for c in rejected_claims)
+        user += RETRY_TEMPLATE.format(problems=problems)
     # Low temperature: answers should stick to the source text, not be creative.
     return Prompt(system=SYSTEM_PROMPT, user=user, options=GenerationOptions(temperature=0.1, top_p=0.9))
 

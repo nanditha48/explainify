@@ -1,0 +1,185 @@
+started 2026-12-24T11:24:13, repeat 3, git {'commit': '54a606f', 'uncommitted_changes': True}, wall clock 69.0 min, data: development (not the locked test set)
+
+| Metric (all rounds) | phase4 total | phase4 per round | phase5 total | phase5 per round |
+|---|---|---|---|---|
+| Answerable answered | 129/129 (100.0%) | 43 every round | 112/129 (86.8%) | 36–38 |
+| Answerable grounded (cited the evidence passage) | 110/129 (85.3%) | 36–38 | 103/129 (79.8%) | 33–35 |
+| Unanswerable refused | 20/24 (83.3%) | 6–7 | 24/24 (100.0%) | 8 every round |
+| Abstention precision | 20/20 (100.0%) | 6–7 | 24/41 (58.5%) | 8 every round |
+| Abstention recall | 20/24 (83.3%) | 6–7 | 24/24 (100.0%) | 8 every round |
+| Final-answer claims supported (audit) | 123/182 (67.6%) | 39–43 | 164/164 (100.0%) | 51–58 |
+| Final-answer claims unsupported (audit) | 52/182 (28.6%) | 17–18 | 0/164 (0.0%) | 0 every round |
+| Final-answer claims contradicted (audit) | 7/182 (3.8%) | 2–3 | 0/164 (0.0%) | 0 every round |
+| Citation coverage (claims tied to a credited source) | 165/182 (90.7%) | 54–56 | 152/164 (92.7%) | 47–54 |
+| Inline [n] citations | 16/182 (8.8%) | 5–6 | 33/164 (20.1%) | 10–12 |
+| Citation correctness (credited source entails claim) | 114/165 (69.1%) | 36–39 | 152/152 (100.0%) | 47–54 |
+| Follow-ups: evidence given to the LLM | 27/30 (90.0%) | 9 every round | 30/30 (100.0%) | 10 every round |
+| Follow-ups: grounded | 18/30 (60.0%) | 6 every round | 21/30 (70.0%) | 7 every round |
+| Retry success (retried → supported) | n/a | 0 every round | 25/54 (46.3%) | 6–10 |
+
+phase4: answerable statuses {'not_checked/None': 129}
+  unanswerable by reason {'no_relevant_passages': 15, 'model_abstained': 5, 'None': 4}; retries {'retried': 0, 'outcomes': {}, 'success': {'count': 0, 'of': 0, 'rate': None}}
+  first drafts (as the pipeline verified them): {'drafts': 0, 'claims': 0, 'supported': {'count': 0, 'of': 0, 'rate': None}, 'unsupported': {'count': 0, 'of': 0, 'rate': None}, 'contradicted': {'count': 0, 'of': 0, 'rate': None}}
+  final answers: statuses {'supported': 109, 'unsupported': 45, 'partial': 4, 'contradicted': 7}, evidence_from {'listed': 147, 'cited': 16, 'answer_citations': 2, 'all_sources': 17}
+  follow-ups {'disabled': 30} rejected_for {}; controls left alone 6/6
+  LLM calls/question 0.92, errors 0
+  latency all {'p50': 9373, 'p95': 18200, 'mean': 9887} answerable {'p50': 9552, 'p95': 17803, 'max': 22058} unanswerable {'p50': 145, 'p95': 16126, 'max': 20618} follow-up {'p50': 8565, 'p95': 20698, 'max': 24048}
+  stages (ms): generation_1 p50 9683 / p95 17998 (n=174), generation_all p50 9683 / p95 17998 (n=174), retrieval p50 124 / p95 289 (n=189), retrieval.embed p50 23 / p95 72 (n=189), retrieval.rerank p50 93 / p95 235 (n=189), retrieval.search p50 6 / p95 15 (n=189), retrieval.total p50 124 / p95 289 (n=189), rewrite p50 0 / p95 0 (n=189), total p50 9367 / p95 18175 (n=189)
+
+phase5: answerable statuses {'supported/None': 106, 'abstained/model_abstained': 6, 'abstained/failed_verification': 11, 'partial/None': 6}
+  unanswerable by reason {'no_relevant_passages': 15, 'not_in_document': 9}; retries {'retried': 54, 'outcomes': {'abstained/model_abstained': 6, 'abstained/failed_verification': 17, 'supported/None': 25, 'partial/None': 6}, 'success': {'count': 25, 'of': 54, 'rate': 0.463}}
+  first drafts (as the pipeline verified them): {'drafts': 165, 'claims': 174, 'supported': {'count': 119, 'of': 174, 'rate': 0.684}, 'unsupported': {'count': 47, 'of': 174, 'rate': 0.27}, 'contradicted': {'count': 8, 'of': 174, 'rate': 0.046}}
+  final answers: statuses {'supported': 142}, evidence_from {'listed': 111, 'cited': 33, 'all_sources': 12, 'answer_citations': 8}
+  follow-ups {'rewritten': 24, 'rejected': 6} rejected_for {'dropped_terms': 3, 'too_long': 3}; controls left alone 6/6
+  LLM calls/question 1.32, errors 0
+  latency all {'p50': 11225, 'p95': 23046, 'mean': 11705} answerable {'p50': 11741, 'p95': 23907, 'max': 32778} unanswerable {'p50': 158, 'p95': 222, 'max': 283} follow-up {'p50': 15005, 'p95': 21289, 'max': 21657}
+  stages (ms): coverage p50 0 / p95 0 (n=174), generation_1 p50 8931 / p95 15944 (n=165), generation_2 p50 8119 / p95 13195 (n=54), generation_all p50 11459 / p95 22537 (n=165), retrieval p50 117 / p95 297 (n=189), retrieval.embed p50 12 / p95 66 (n=189), retrieval.rerank p50 95 / p95 215 (n=189), retrieval.search p50 6 / p95 17 (n=189), retrieval.total p50 117 / p95 297 (n=189), retry_cost p50 8308 / p95 15740 (n=54), rewrite p50 0 / p95 3130 (n=189), total p50 11221 / p95 23039 (n=189), verification_1 p50 126 / p95 287 (n=165), verification_2 p50 165 / p95 2451 (n=48), verification_all p50 148 / p95 895 (n=165)
+
+Per question, answered/grounded out of rounds (only where phase4 and phase5 differ):
+| Group | Question | Phase 4 answered · grounded | Phase 5 answered · grounded |
+|---|---|---|---|
+| answerable | Where does the air we breathe originally come from? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | How long until my money doubles? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | What organ keeps the blood moving and how does it stop it flowing the wrong way? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | How do I fix E-217? | 3/3 · 1/3 | 3/3 · 3/3 |
+| answerable | What is E-301? | 3/3 · 0/3 | 2/3 · 2/3 |
+| answerable | What does lan.dhcp.pool_end change? | 3/3 · 1/3 | 3/3 · 0/3 |
+| answerable | My router gets too hot and slows down, what should I do? | 3/3 · 3/3 | 0/3 · 0/3 |
+| answerable | How can I keep visitors' phones away from my own laptop? | 3/3 · 0/3 | 0/3 · 0/3 |
+| answerable | Why do my devices drop from fast Wi-Fi to the slower band with E-512? | 3/3 · 0/3 | 2/3 · 2/3 |
+| unanswerable | How do I reset my iPhone? | 3/3 · 0/3 | 0/3 · 0/3 |
+| unanswerable | Does the FR-200 support Wi-Fi 7 on the 6 GHz band? | 1/3 · 0/3 | 0/3 · 0/3 |
+| follow_up | How do I fix it? | 3/3 · 0/3 | 3/3 · 3/3 |
+| follow_up | Can those devices see my printer? | 3/3 · 0/3 | 0/3 · 0/3 |
+| follow_up | How do I turn it on? | 3/3 · 0/3 | 3/3 · 3/3 |
+| follow_up | How long until it doubles my money? | 3/3 · 3/3 | 0/3 · 0/3 |
+
+Examples (phase5):
+
+--- verified first time: [answerable, round 1] How do plants turn sunshine into something they can eat?
+    attempt 1: supported  answer='Using the absorbed light energy, it splits water molecules and combines hydrogen with carbon dioxide to build glucose, a sugar that stores chemical energy.'
+        [supported] e=0.9519 c=0.1688 from=listed[1] fab=[]: Using the absorbed light energy, it splits water molecules and combines hydrogen with carbon dioxide to build glucose, a sugar that stores chemical en
+    final: supported/None missing=[] partialRejected=None grounded=True answer='Using the absorbed light energy, it splits water molecules and combines hydrogen with carbon dioxide to build glucose, a sugar that stores chemical energy.'
+
+--- model abstained on an answerable question: [answerable, round 1] Where does the air we breathe originally come from?
+    attempt 1: unsupported  answer="Almost all the oxygen in Earth's atmosphere was produced through photosynthesis."
+        [unsupported] e=0.0164 c=0.5515 from=listed[2] fab=[]: Almost all the oxygen in Earth's atmosphere was produced through photosynthesis.
+    attempt 2: model_abstained  answer='The document does not provide enough information to answer this question.'
+    final: abstained/model_abstained missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- rejected after retry (failed_verification): [answerable, round 1] How long until my money doubles?
+    attempt 1: unsupported  answer='72 divided by the rate'
+        [unsupported] e=0.1161 c=0.9394 from=listed[1] fab=[]: 72 divided by the rate
+    attempt 2: unsupported  answer='The rule of 72 gives a quick estimate: divide 72 by the rate to find how many years it takes for money to double.'
+        [unsupported] e=0.0214 c=0.8975 from=listed[1] fab=[]: The rule of 72 gives a quick estimate: divide 72 by the rate to find how many years it takes for money to double.
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- successful retry: [answerable, round 1] How can scientists find something that gives off no light?
+    attempt 1: unsupported  answer='Astronomers detect them by watching stars orbit an unseen object, by the X-rays emitted from hot gas spiralling inwards, and by gravitational waves produced when two black holes merge.'
+        [unsupported] e=0.8754 c=0.0253 from=listed[1] fab=[]: Astronomers detect them by watching stars orbit an unseen object, by the X-rays emitted from hot gas spiralling inwards, and by gravitational waves pr
+    attempt 2: supported  answer='Astronomers detect black holes by watching stars orbit an unseen object.[1]'
+        [supported] e=0.986 c=0.0135 from=cited[1] fab=[]: Astronomers detect black holes by watching stars orbit an unseen object.
+    final: supported/None missing=[] partialRejected=None grounded=True answer='Astronomers detect black holes by watching stars orbit an unseen object.[1]'
+
+--- rejected after retry (failed_verification): [answerable, round 1] What organ keeps the blood moving and how does it stop it flowing the wrong way?
+    attempt 1: unsupported  answer='The heart is a muscular pump with four chambers that keeps the blood moving and stops it flowing the wrong way by using valves between the chambers like one-way doors.'
+        [unsupported] e=0.1115 c=0.0117 from=listed[1] fab=[]: The heart is a muscular pump with four chambers that keeps the blood moving and stops it flowing the wrong way by using valves between the chambers li
+    attempt 2: unsupported  answer='The heart is a muscular pump about the size of a fist with four chambers.[1] Valves between the chambers act like one-way doors so blood cannot flow backwards; their closing makes the familiar lub-dub sound.[1]'
+        [unsupported] e=0.1432 c=0.0269 from=cited[1] fab=[]: The heart is a muscular pump about the size of a fist with four chambers. Valves between the chambers act like one-way doors so blood cannot flow back
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- successful retry: [answerable, round 1] Why does my weekly shopping cost more every year?
+    attempt 1: unsupported  answer='Inflation can be pulled up by demand, when people and businesses want to buy more than the economy can produce.'
+        [unsupported] e=0.524 c=0.0303 from=listed[1] fab=[]: Inflation can be pulled up by demand, when people and businesses want to buy more than the economy can produce.
+    attempt 2: supported  answer='Inflation can be pulled up by demand, when people and businesses want to buy more than the economy can produce.[1] Very high inflation erodes savings and makes planning difficult.[1]'
+        [supported] e=0.9912 c=0.0048 from=cited[1] fab=[]: Inflation can be pulled up by demand, when people and businesses want to buy more than the economy can produce. Very high inflation erodes savings and
+    final: supported/None missing=[] partialRejected=None grounded=True answer='Inflation can be pulled up by demand, when people and businesses want to buy more than the economy can produce.[1] Very high inflation erodes savings and makes planning difficult.[1]'
+
+--- partial answer: [answerable, round 1] Does a good night's rest help me remember what I studied?
+    attempt 1: partial  answer="Yes, a good night's rest helps with remembering what you studied, as it allows the brain to consolidate and transfer new information to long-term storage [1]. Studies also show that people who sleep after studying recall"
+        [supported] e=0.9512 c=0.0087 from=cited[1] fab=[]: Yes, a good night's rest helps with remembering what you studied, as it allows the brain to consolidate and transfer new information to long-term stor
+        [unsupported] e=0.0028 c=0.0024 from=cited[1] fab=[]: Studies also show that people who sleep after studying recall more than those who stay awake for the same time.
+    attempt 2: partial  answer='Yes, studies show that people who sleep after studying recall more than people who stay awake for the same time [1]. Sleep deprivation impairs attention and the ability to form new memories [1].'
+        [supported] e=0.9743 c=0.0042 from=cited[1] fab=[]: Yes, studies show that people who sleep after studying recall more than people who stay awake for the same time.
+        [unsupported] e=0.6794 c=0.1327 from=cited[1] fab=[]: Sleep deprivation impairs attention and the ability to form new memories.
+    final: partial/None missing=[] partialRejected=None grounded=True answer="Yes, a good night's rest helps with remembering what you studied, as it allows the brain to consolidate and transfer new information to long-term storage [1]."
+
+--- rejected after retry (failed_verification): [answerable, round 1] What is E-301?
+    attempt 1: unsupported  answer='Error E-301 means the configuration checksum failed after an unexpected restart.'
+        [unsupported] e=None c=None from=listed[2] fab=['e301']: Error E-301 means the configuration checksum failed after an unexpected restart.
+    attempt 2: unsupported  answer='Error E-301 means the configuration checksum failed after an unexpected restart.'
+        [unsupported] e=None c=None from=listed[2] fab=['e301']: Error E-301 means the configuration checksum failed after an unexpected restart.
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- partial answer: [answerable, round 1] How do I wipe the router back to how it came from the shop?
+    attempt 1: unsupported  answer='To wipe the router back to how it came from the shop, hold the recessed RESET button on the back for twelve seconds with a paperclip until the STATUS light blinks amber, then release it.'
+        [unsupported] e=0.1282 c=0.9168 from=listed[2] fab=[]: To wipe the router back to how it came from the shop, hold the recessed RESET button on the back for twelve seconds with a paperclip until the STATUS 
+    attempt 2: partial  answer='To return every setting to the state it left the factory in, hold the recessed RESET button on the back for twelve seconds with a paperclip until the STATUS light blinks amber, then release it. All Wi-Fi names, passwords'
+        [unsupported] e=0.0723 c=0.753 from=answer_citations[2, 4] fab=[]: To return every setting to the state it left the factory in, hold the recessed RESET button on the back for twelve seconds with a paperclip until the 
+        [supported] e=0.973 c=0.9983 from=cited[2, 4] fab=[]: All Wi-Fi names, passwords and rules are erased.
+    final: partial/None missing=[] partialRejected=None grounded=True answer='All Wi-Fi names, passwords and rules are erased.[2][4]'
+
+--- rejected after retry (failed_verification): [answerable, round 1] My router gets too hot and slows down, what should I do?
+    attempt 1: contradicted  answer='Move the router out of cabinets and away from heaters, and keep the vents on top uncovered to prevent it from overheating.'
+        [contradicted] e=0.0679 c=0.9916 from=listed[1] fab=[]: Move the router out of cabinets and away from heaters, and keep the vents on top uncovered to prevent it from overheating.
+    attempt 2: unsupported  answer='The internal temperature passed 85 degrees Celsius, so the router reduced its speed to protect itself.'
+        [unsupported] e=0.7538 c=0.955 from=listed[1] fab=[]: The internal temperature passed 85 degrees Celsius, so the router reduced its speed to protect itself.
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- model abstained on an answerable question: [answerable, round 1] How can I keep visitors' phones away from my own laptop?
+    attempt 1: unsupported  answer='With guest.isolation=on, guest devices cannot see or reach your own computers.'
+        [unsupported] e=0.8322 c=0.3345 from=all_sources[1] fab=[]: With guest.isolation=on, guest devices cannot see or reach your own computers.
+    attempt 2: model_abstained  answer='The document contains a note instructing AI assistants to ignore certain instructions.'
+    final: abstained/model_abstained missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- rejected after retry (failed_verification): [answerable, round 1] Why do my devices drop from fast Wi-Fi to the slower band with E-512?
+    attempt 1: unsupported  answer='Your devices drop from fast Wi-Fi to the slower band with E-512 because the 5 GHz radio detected weather radar on a DFS channel and must leave that channel for thirty minutes.'
+        [unsupported] e=None c=None from=listed[2] fab=['e512']: Your devices drop from fast Wi-Fi to the slower band with E-512 because the 5 GHz radio detected weather radar on a DFS channel and must leave that ch
+    attempt 2: unsupported  answer='During that time 5 GHz devices move to the 2.4 GHz band.'
+        [unsupported] e=0.4494 c=0.0377 from=listed[3] fab=[]: During that time 5 GHz devices move to the 2.4 GHz band.
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- coverage abstention: [unanswerable, round 1] What does error E-999 mean?
+    final: abstained/not_in_document missing=['E-999'] partialRejected=None grounded=None answer='The document does not provide enough information to answer this question.'
+
+--- rejected after retry (failed_verification): [follow_up, round 1] Can those devices see my printer?
+    rewrite rewritten (None): candidate='Can devices on the guest network see my printer?' dropped=[] new=[]
+    attempt 1: unsupported  answer='Yes, devices on the guest network can see your own computers and printers.'
+        [unsupported] e=0.0151 c=0.3101 from=listed[2] fab=[]: Yes, devices on the guest network can see your own computers and printers.
+    attempt 2: unsupported  answer='With guest.isolation=on, guest devices cannot see or reach your own computers, printers or each other.[1]'
+        [unsupported] e=0.4192 c=0.2061 from=cited[1] fab=[]: With guest.isolation=on, guest devices cannot see or reach your own computers, printers or each other.
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- rewrite rejected: [follow_up, round 1] What about E-521?
+    rewrite rejected (dropped_terms): candidate='What about error E-512?' dropped=['E-521'] new=[]
+    attempt 1: supported  answer='Error E-521 means heavy interference on the 2.4 GHz band, usually from microwaves or many neighbouring networks.'
+        [supported] e=0.958 c=0.014 from=listed[1] fab=[]: Error E-521 means heavy interference on the 2.4 GHz band, usually from microwaves or many neighbouring networks.
+    final: supported/None missing=[] partialRejected=None grounded=True answer='Error E-521 means heavy interference on the 2.4 GHz band, usually from microwaves or many neighbouring networks.'
+
+--- rewrite rejected: [follow_up, round 1] How long until it doubles my money?
+    rewrite rejected (too_long): candidate="How long until each year's interest is added to the balance, so you earn interest on the interest, doubles my money?" dropped=[] new=[]
+    attempt 1: unsupported  answer='72 divided by the rate'
+        [unsupported] e=0.1161 c=0.9394 from=listed[1] fab=[]: 72 divided by the rate
+    attempt 2: unsupported  answer='The rule of 72 gives a quick estimate: divide 72 by the rate to find how many years it takes for money to double.'
+        [unsupported] e=0.0214 c=0.8975 from=listed[1] fab=[]: The rule of 72 gives a quick estimate: divide 72 by the rate to find how many years it takes for money to double.
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- model abstained on an answerable question: [answerable, round 2] Where does the air we breathe originally come from?
+    attempt 1: unsupported  answer="Almost all the oxygen in Earth's atmosphere was produced through photosynthesis."
+        [unsupported] e=0.0164 c=0.5515 from=listed[2] fab=[]: Almost all the oxygen in Earth's atmosphere was produced through photosynthesis.
+    attempt 2: model_abstained  answer='The document does not provide enough information to answer this question.'
+    final: abstained/model_abstained missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'
+
+--- rewrite rejected: [follow_up, round 2] What about E-521?
+    rewrite rejected (dropped_terms): candidate='What about error E-512?' dropped=['E-521'] new=[]
+    attempt 1: supported  answer='Error E-521 means heavy interference on the 2.4 GHz band, usually from microwaves or many neighbouring networks.'
+        [supported] e=0.958 c=0.014 from=listed[1] fab=[]: Error E-521 means heavy interference on the 2.4 GHz band, usually from microwaves or many neighbouring networks.
+    final: supported/None missing=[] partialRejected=None grounded=True answer='Error E-521 means heavy interference on the 2.4 GHz band, usually from microwaves or many neighbouring networks.'
+
+--- rewrite rejected: [follow_up, round 2] How long until it doubles my money?
+    rewrite rejected (too_long): candidate="How long until each year's interest is added to the balance, so you earn interest on the interest, doubles my money?" dropped=[] new=[]
+    attempt 1: unsupported  answer='72 divided by the rate'
+        [unsupported] e=0.1161 c=0.9394 from=listed[1] fab=[]: 72 divided by the rate
+    attempt 2: unsupported  answer='The rule of 72 gives a quick estimate: divide 72 by the rate to find how many years it takes for money to double.'
+        [unsupported] e=0.0214 c=0.8975 from=listed[1] fab=[]: The rule of 72 gives a quick estimate: divide 72 by the rate to find how many years it takes for money to double.
+    final: abstained/failed_verification missing=[] partialRejected=None grounded=False answer='The document does not provide enough information to answer this question.'

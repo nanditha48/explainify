@@ -10,15 +10,17 @@ about it**, and get answers grounded in the document, with the pages they came f
 It is also a hands-on AI Engineering learning project (LLMs → embeddings → RAG → reranking → agents →
 MCP → evaluation → fine-tuning), built **entirely with free, local, open-source tools**.
 
-> **Current status: Phase 4.** Explanations and quizzes come from an open-source LLM running on your
-> machine through Ollama. Uploaded PDFs are searched with **hybrid retrieval** (BM25 keyword search +
-> local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and the best passages
-> are **reranked by a local cross-encoder** before the LLM answers from them. No cloud, no API keys,
-> no cost.
+> **Current status: Phase 5, Stage 1 (answer reliability).** Explanations and quizzes come from an
+> open-source LLM running on your machine through Ollama. Uploaded PDFs are searched with **hybrid
+> retrieval** (BM25 + local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and
+> **reranked by a local cross-encoder**. Every answer sentence is then **checked against the passage it
+> cites by a local NLI model**, with one bounded retry; questions about things the document never
+> mentions are refused, and follow-up questions are rewritten from the conversation. No cloud, no API keys, no cost.
 >
 > **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,
-> RAG) and [docs/phase4-retrieval.md](docs/phase4-retrieval.md) (BM25, hybrid search, RRF,
-> reranking, retrieval evaluation), each with the measured results.
+> RAG), [docs/phase4-retrieval.md](docs/phase4-retrieval.md) (BM25, hybrid search, RRF,
+> reranking, retrieval evaluation) and [docs/phase5-stage1-reliability.md](docs/phase5-stage1-reliability.md)
+> (answer verification, abstention, follow-up rewriting, tracing), each with the measured results.
 
 ## Architecture
 
@@ -45,6 +47,7 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 | Documents (Phase 3) | Upload → extract → chunk → embed → store; retrieve → answer with sources | `backend/app/services/{pdf_service,chunking,embedding_service,document_service,rag_service}.py` |
 | Database (Phase 3) | PostgreSQL + pgvector schema, pool, parameterised SQL | `backend/app/db/` |
 | Retrieval (Phase 4) | BM25, dense, hybrid (RRF), cross-encoder reranking, relevance, context selection | `backend/app/services/retrieval/` |
+| Answer reliability (Phase 5.1) | Claim splitting, NLI verification, coverage check, follow-up rewriting | `backend/app/services/answering/{claims,verifier,coverage,rewriter}.py` |
 
 **Document Q&A (Phase 3)**
 
@@ -268,7 +271,7 @@ curl -s localhost:8000/api/quiz -H 'Content-Type: application/json' \
 | `POST /api/documents/upload` | multipart `file` (PDF). Validates, then processes in the background | **202** + document (`status: processing`) |
 | `GET /api/documents` | All documents, newest first | 200 |
 | `GET /api/documents/{id}` | One document; poll it until `status` is `ready` or `failed` | 200 |
-| `POST /api/documents/{id}/ask` | `{"question": "...", "retrievalMode"?: "..."}` → grounded answer with sources | 200 |
+| `POST /api/documents/{id}/ask` | `{"question": "...", "history"?: [{"question", "answer"}] (≤ 3), "retrievalMode"?: "...", "diagnostics"?: bool}` → verified answer with sources | 200 |
 | `POST /api/documents/{id}/search` | `{"question": "...", "modes"?: [...], "topK"?: n}` → what each retrieval mode finds, with scores and latency (no LLM) | 200 |
 | `DELETE /api/documents/{id}` | Deletes the document and all its chunks | 204 |
 
@@ -311,6 +314,28 @@ closed by default) lets you pick a mode and compare all four side by side.
 When nothing in the document is relevant, the answer is *"The document does not provide enough
 information to answer this question."* with `supported: false` (and no LLM call is made).
 
+**Phase 5 fields.** Every answer has `verification`:
+
+| `status` | Meaning |
+|---|---|
+| `supported` | Every statement was found in the passage it cites (NLI entailment + exact number/code check) |
+| `partial` | Unsupported statements were removed after a retry; what's shown is supported (`claimsRemoved`). Only when at least half the statements survive, each verified against a source the answer credits; otherwise `abstained` |
+| `abstained` | No answer; `reason` is `no_relevant_passages`, `not_in_document` (with `missingTerms`, e.g. `["iPhone"]`), `model_abstained` or `failed_verification` (after one retry) |
+| `unverified` | The NLI model couldn't load: the answer is shown, marked as not double-checked |
+| `not_checked` | Verification is turned off (`EXPLAINIFY_VERIFICATION_ENABLED=false`) |
+
+`rewrittenQuestion` is set when a follow-up ("How do I fix it?") was rewritten into a standalone
+question; `question` is always what the learner typed. With `"diagnostics": true` (the Retrieval lab
+sends it) the response also carries `trace`: the rewrite decision, each retrieval method's ranking
+before fusion, every candidate's scores and selection decision, each generation attempt with
+per-sentence verdicts and NLI probabilities, retries and timings.
+
+**Access control (known limitation).** Explainify has no accounts: every document is visible to
+anyone who can reach the backend, and any client can ask about any document id. That is acceptable
+only because it runs on `localhost` for one learner. Do not expose the backend on a network as is.
+Phase 5 Stage 4 adds anonymous sessions for *learning memory*, but documents stay shared by design
+(decision D6 in [docs/phase5-audit.md](docs/phase5-audit.md)).
+
 ### Error handling
 
 Every error has the same body, `{"error": {"code": "...", "message": "..."}}`, and the UI shows
@@ -332,6 +357,7 @@ Every error has the same body, `{"error": {"code": "...", "message": "..."}}`, a
 | 503 | `database_unavailable` | PostgreSQL isn't running (`docker compose up -d`) |
 | 503 | `embedding_unavailable` | The embedding model couldn't be loaded / downloaded |
 | — | (`retrieval.fallback`) | The reranker couldn't be loaded: the answer still comes, using hybrid order |
+| — | (`verification.status: unverified`) | The NLI verifier couldn't be loaded: the answer still comes, marked unverified |
 
 Scanned (image-only) PDFs are accepted but end with `status: "failed"` and a message saying no text was
 found and OCR isn't supported yet. They are never silently treated as processed.
@@ -343,8 +369,8 @@ all (backend not running). The results page shows a **Try again** button; the qu
 
 ```bash
 cd backend && source .venv/bin/activate
-pytest                 # 205 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
-pytest -m live         # 4 slow tests against your real Ollama + model (skip if it isn't running)
+pytest                 # 352 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
+pytest -m live         # 5 slow tests against your real Ollama + models (skip if it isn't running)
 
 # Experiments and evaluation (learning; not part of the app)
 python experiments/01_embeddings_basics.py   # embeddings + cosine similarity by hand
@@ -354,9 +380,12 @@ python -m experiments.04_rrf_and_reranking   # RRF worked example, bi- vs cross-
 python -m evaluation.retrieval_eval          # all retrieval modes: P@K, R@K, MRR, nDCG, latency
 python -m evaluation.retrieval_eval --chunk-size 400 --overlap 60 --rerank-candidates 10 --verbose
 python -m evaluation.near_miss_eval 6         # does the LLM refuse unanswerable near-miss questions? (needs Ollama)
+python -m evaluation.verifier_calibration     # NLI verifier: premise design (dev) + thresholds (validation)
+python -m evaluation.nli_model_comparison     # xsmall vs small NLI model on validation (downloads ~540 MB once)
+python -m evaluation.answer_eval --repeat 3 --json out.json   # Phase 4 vs Phase 5 answers, full traces (~1 h, needs Ollama)
 
 cd frontend
-npm test -- --watch=false   # 50 Vitest tests
+npm test -- --watch=false   # 55 Vitest tests
 npm run build               # production build into frontend/dist/
 ```
 
@@ -377,6 +406,8 @@ npm run build               # production build into frontend/dist/
 | "database stores vector(384) … model makes vector(768)" | You changed `EXPLAINIFY_EMBEDDING_MODEL`. Switch back, or `docker compose down -v` and re-upload |
 | Answers say "not enough information" for things you know are there | Open the Retrieval lab and click *Compare retrieval methods*: if no method finds the passage, rephrase; if one does, try that mode. Thresholds: `EXPLAINIFY_MIN_RERANK_SCORE`, `_MIN_SIMILARITY` |
 | "Retrieved with Hybrid" although reranking was requested | The cross-encoder couldn't load (first run offline?). See the backend log; it downloads ~90 MB once |
+| "couldn't be double-checked" under answers | The NLI verifier couldn't load (first run needs internet for ~280 MB). See the backend log |
+| A correct answer comes back as "not enough information" | Verification rejects true statements the small NLI model doesn't recognise (≈18% of true claims on validation data). Open the Retrieval lab to see per-sentence verdicts; see docs/phase5-stage1-reliability.md |
 | Slow on a laptop | Expected: ~20–30 s per explanation for an 8B model on an M-series Mac. Try `llama3.2:3b` |
 
 ## Offline demo mode
@@ -390,10 +421,11 @@ there).
 1. ✅ **Frontend MVP**
 2. ✅ **Local backend**: FastAPI + Ollama, structured JSON output, validation, timeouts
 3. ✅ **Embeddings + RAG**: PDF ingestion, chunking, Sentence Transformers, PostgreSQL + pgvector
-4. ✅ **Advanced retrieval**: BM25, hybrid search, RRF, cross-encoder reranking, retrieval evaluation. *This phase*
-5. LangGraph workflows + MCP
-6. Evaluation & observability: RAGAS, a custom eval set, tracing
-7. Fine-tuning experiments: LoRA/QLoRA
+4. ✅ **Advanced retrieval**: BM25, hybrid search, RRF, cross-encoder reranking, retrieval evaluation
+5. **Advanced AI engineering** (in progress, [audit](docs/phase5-audit.md)): ✅ Stage 1 answer
+   verification, abstention, follow-up rewriting, tracing · Stage 2 LangGraph orchestration ·
+   3 MCP server · 4 memory and personalisation · 5 evaluation (RAGAS, locked test set) and
+   observability · 6 fine-tuning experiment (LoRA/QLoRA) · 7 security, integration and final validation
 
 ## Zero-cost policy
 

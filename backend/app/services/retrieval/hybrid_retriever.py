@@ -14,6 +14,7 @@ fused score, so the comparison panel and the relevance check can still see the o
 """
 
 import asyncio
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -23,6 +24,13 @@ from app.services.retrieval.rrf import normalised_score_fusion, reciprocal_rank_
 from app.services.retrieval.types import Candidate, Method
 
 FUSION_STRATEGIES = ("rrf", "normalised")
+
+
+@dataclass
+class HybridSearch:
+    fused: list[Candidate]  # the fused ranking, cut to top_k
+    dense: list[Candidate]  # each method's own list, before fusion (kept for tracing)
+    bm25: list[Candidate]
 
 
 class HybridRetriever:
@@ -46,12 +54,18 @@ class HybridRetriever:
         self, document_id: int, question: str, top_k: int, candidates_per_method: int,
         query_vector: np.ndarray | None = None,
     ) -> list[Candidate]:
+        return (await self.search(document_id, question, top_k, candidates_per_method, query_vector)).fused
+
+    async def search(
+        self, document_id: int, question: str, top_k: int, candidates_per_method: int,
+        query_vector: np.ndarray | None = None,
+    ) -> HybridSearch:
         n = max(top_k, candidates_per_method)
         dense_hits, bm25_hits = await asyncio.gather(
             self._dense.retrieve(document_id, question, n, query_vector),
             self._bm25.retrieve(document_id, question, n),
         )
-        return self.fuse(dense_hits, bm25_hits)[:top_k]
+        return HybridSearch(self.fuse(dense_hits, bm25_hits)[:top_k], dense_hits, bm25_hits)
 
     def fuse(self, dense_hits: list[Candidate], bm25_hits: list[Candidate]) -> list[Candidate]:
         # Merge by chunk id: one Candidate per chunk, carrying the scores/ranks from both lists.

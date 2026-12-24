@@ -12,6 +12,7 @@ from app.core.config import Settings, get_settings
 from app.db.documents_repo import DocumentsRepository
 from app.services.embedding_service import EmbeddingService
 from app.services.llm_service import OllamaClient
+from app.services.answering.verifier import AnswerVerifier, NliModel
 from app.services.retrieval.bm25_retriever import BM25IndexCache
 from app.services.retrieval.reranker import CrossEncoderReranker
 from app.services.retrieval.retrieval_service import RetrievalService
@@ -79,3 +80,26 @@ def get_retrieval_service(
 
 Retrieval = Annotated[RetrievalService, Depends(get_retrieval_service)]
 BM25Cache = Annotated[BM25IndexCache, Depends(get_bm25_cache)]
+
+
+# --- Phase 5: answer verification -------------------------------------------------------------
+# The NLI model is loaded once (main.py); the verifier around it holds only the calibrated settings.
+
+
+def build_verifier(nli: NliModel, settings: Settings) -> AnswerVerifier | None:
+    if not settings.verification_enabled:
+        return None
+    return AnswerVerifier(
+        nli,
+        entailment_threshold=settings.verify_entailment_threshold,
+        contradiction_threshold=settings.verify_contradiction_threshold,
+        premise_window=settings.verifier_premise_window,
+        title_prefix=settings.verifier_title_prefix,
+    )
+
+
+def get_verifier(request: Request, settings: AppSettings) -> AnswerVerifier | None:
+    return build_verifier(request.app.state.nli, settings)
+
+
+Verifier = Annotated[AnswerVerifier | None, Depends(get_verifier)]

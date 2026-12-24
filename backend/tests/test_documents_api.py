@@ -182,3 +182,79 @@ def test_delete_evicts_the_bm25_index(documents_client, ready_doc):
     assert doc_id in cache
     assert documents_client.delete(f"/api/documents/{doc_id}").status_code == 204
     assert doc_id not in cache
+
+
+# --- Phase 5: verification, follow-ups, diagnostics ---------------------------------------------
+
+RESISTANCE = {"answer": "Resistant survivors multiply [1].", "cited_sources": [1], "supported": True}
+
+
+def test_ask_reports_verification_and_hides_the_trace_by_default(documents_client, ready_doc):
+    documents_client.app.state.fake_ollama = FakeOllama(chat_reply(RESISTANCE))
+    body = documents_client.post(f"/api/documents/{ready_doc['id']}/ask",
+                                 json={"question": "Why do bacteria survive antibiotics?"}).json()
+    assert body["verification"]["status"] == "supported" and body["verification"]["retries"] == 0
+    assert body["trace"] is None and body["rewrittenQuestion"] is None
+
+
+def test_diagnostics_returns_the_trace(documents_client, ready_doc):
+    documents_client.app.state.fake_ollama = FakeOllama(chat_reply(RESISTANCE))
+    body = documents_client.post(f"/api/documents/{ready_doc['id']}/ask", json={
+        "question": "Why do bacteria survive antibiotics?", "diagnostics": True}).json()
+    trace = body["trace"]
+    assert trace["originalQuestion"] == "Why do bacteria survive antibiotics?"
+    assert set(trace["retrieval"]["stages"]) == {"dense", "bm25", "fusion", "rerank"}  # server default mode
+    assert trace["attempts"][0]["claims"][0]["verdict"] == "supported"
+    assert trace["finalStatus"] == "supported"
+
+
+def test_follow_up_history_is_used_for_rewriting(documents_client, ready_doc):
+    documents_client.app.state.fake_ollama = FakeOllama(
+        chat_reply({"question": "Why do resistant bacteria survive antibiotics?"}), chat_reply(RESISTANCE))
+    body = documents_client.post(f"/api/documents/{ready_doc['id']}/ask", json={
+        "question": "Why do they survive?",
+        "history": [{"question": "What are resistant bacteria?", "answer": "Bacteria that survive antibiotics [1]."}],
+    }).json()
+    assert body["question"] == "Why do they survive?"
+    assert body["rewrittenQuestion"] == "Why do resistant bacteria survive antibiotics?"
+
+
+@pytest.mark.parametrize(
+    "history",
+    [
+        [{"question": "Earlier question?", "answer": ""}] * 4,  # more than 3 turns
+        [{"question": "", "answer": "x"}],  # empty question
+        [{"answer": "no question"}],
+        "not a list",
+    ],
+)
+def test_history_is_validated(documents_client, ready_doc, history):
+    r = documents_client.post(f"/api/documents/{ready_doc['id']}/ask",
+                              json={"question": "Why do they survive?", "history": history})
+    assert r.status_code == 422 and r.json()["error"]["code"] == "invalid_request"
+
+
+def test_long_history_answers_are_truncated_not_rejected(documents_client, ready_doc):
+    from app.schemas.documents import HISTORY_ANSWER_MAX_CHARS, AskRequest
+
+    request = AskRequest(question="Why?", history=[{"question": "What is it?", "answer": "word " * 2000}])
+    assert len(request.history[0].answer) == HISTORY_ANSWER_MAX_CHARS
+
+
+def test_unsupported_answer_is_retried_then_abstains_over_http(documents_client, ready_doc):
+    bad = {"answer": "Penicillin was found in 1928 [1].", "cited_sources": [1], "supported": True}
+    documents_client.app.state.fake_ollama = FakeOllama(chat_reply(bad), chat_reply(bad))
+    body = documents_client.post(f"/api/documents/{ready_doc['id']}/ask",
+                                 json={"question": "Why do bacteria survive antibiotics?"}).json()
+    assert body["supported"] is False and body["pages"] == []
+    assert body["verification"] == {"status": "abstained", "reason": "failed_verification", "missingTerms": [],
+                                    "retries": 1, "claimsChecked": 0, "claimsSupported": 0, "claimsRemoved": 0}
+    assert len(documents_client.app.state.fake_ollama.chat_requests) == 2
+
+
+def test_question_about_something_the_document_never_mentions(documents_client, ready_doc):
+    body = documents_client.post(f"/api/documents/{ready_doc['id']}/ask",
+                                 json={"question": "How do antibiotics affect an iPhone?"}).json()
+    assert body["verification"]["reason"] == "not_in_document"
+    assert body["verification"]["missingTerms"] == ["iPhone"]
+    assert documents_client.app.state.fake_ollama.chat_requests == []

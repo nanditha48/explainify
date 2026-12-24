@@ -5,7 +5,7 @@ lives in app/services.
 
 from fastapi import APIRouter, BackgroundTasks, File, Request, UploadFile, status
 
-from app.api.deps import LLM, AppSettings, BM25Cache, Embedder, Repo, Retrieval
+from app.api.deps import LLM, AppSettings, BM25Cache, Embedder, Repo, Retrieval, Verifier
 from app.core.errors import DocumentNotFoundError, FileTooLargeError
 from app.schemas.common import ErrorResponse
 from app.schemas.documents import AskRequest, AskResponse, DocumentOut, SearchRequest, SearchResponse
@@ -69,12 +69,16 @@ async def delete_document(document_id: int, repo: Repo, bm25_cache: BM25Cache) -
     "/{document_id}/ask", response_model=AskResponse, responses=_errors(404, 409, 422, 502, 503, 504)
 )
 async def ask_document(
-    document_id: int, body: AskRequest, repo: Repo, retrieval: Retrieval, llm: LLM, settings: AppSettings
+    document_id: int, body: AskRequest, repo: Repo, retrieval: Retrieval, llm: LLM, settings: AppSettings,
+    verifier: Verifier,
 ) -> AskResponse:
-    """Answer a question using only this document (retrieval-augmented generation)."""
+    """Answer a question using only this document: retrieval, generation, then verification of
+    every statement against its cited passages. `history` lets follow-ups be rewritten;
+    `diagnostics` adds the full trace (for the retrieval lab)."""
     return await answer_question(
         repo=repo, retrieval=retrieval, llm=llm, settings=settings,
         document_id=document_id, question=body.question, mode=body.retrieval_mode,
+        history=body.history, verifier=verifier, diagnostics=body.diagnostics,
     )
 
 

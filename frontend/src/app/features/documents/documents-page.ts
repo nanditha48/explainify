@@ -4,6 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 import {
   AskResponse,
   DocumentInfo,
+  HISTORY_TURNS,
+  HistoryTurn,
   MAX_UPLOAD_MB,
   RETRIEVAL_MODES,
   RetrievalMode,
@@ -217,9 +219,10 @@ export class DocumentsPage {
   }
 
   private runTurn(documentId: number, turn: Turn): void {
+    const history = this.historyBefore(documentId, turn.id);
     this.setTurn(documentId, turn);
     this.api
-      .ask(documentId, turn.question, turn.mode)
+      .ask(documentId, turn.question, { mode: turn.mode, history, diagnostics: this.labOpen() })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) =>
@@ -227,6 +230,15 @@ export class DocumentsPage {
         error: (err: Error) =>
           this.patchTurn(documentId, turn.id, { status: 'error', error: err.message }),
       });
+  }
+
+  /** The last few answered turns before this one, so the server can resolve "it", "what about …". */
+  private historyBefore(documentId: number, turnId: number): HistoryTurn[] {
+    const turns = this.turnsByDoc()[documentId] ?? [];
+    return turns
+      .filter((t) => t.id < turnId && t.status === 'done' && t.response)
+      .slice(-HISTORY_TURNS)
+      .map((t) => ({ question: t.question, answer: t.response!.answer }));
   }
 
   // --- Retrieval lab ---------------------------------------------------------------------------

@@ -48,11 +48,37 @@ def _clean_question(value: Any) -> Any:
     return question
 
 
+HISTORY_MAX_TURNS = 3
+HISTORY_ANSWER_MAX_CHARS = 1500
+
+
+class HistoryTurn(ApiModel):
+    """An earlier question and answer in the same conversation, sent by the client so follow-ups
+    can be rewritten. Untrusted: it is datamarked in the rewrite prompt, and the rewrite guard
+    rejects anything it would add that the conversation doesn't contain."""
+
+    question: str
+    answer: str = ""
+
+    _question = field_validator("question", mode="before")(_clean_question)
+
+    @field_validator("answer", mode="before")
+    @classmethod
+    def _trim_answer(cls, value: Any) -> Any:
+        # Long answers are cut rather than rejected: only their first part matters for references.
+        return " ".join(value.split())[:HISTORY_ANSWER_MAX_CHARS] if isinstance(value, str) else value
+
+
 class AskRequest(ApiModel):
     question: str
     retrieval_mode: RetrievalMode | None = Field(
         default=None, description="Override the server's default retrieval mode (for experiments)."
     )
+    history: list[HistoryTurn] = Field(
+        default_factory=list, max_length=HISTORY_MAX_TURNS,
+        description="Up to 3 earlier turns, oldest first, for rewriting follow-up questions.",
+    )
+    diagnostics: bool = Field(default=False, description="Include the full trace (developer tools).")
 
     _question = field_validator("question", mode="before")(_clean_question)
 
@@ -97,6 +123,118 @@ class RetrievalInfo(ApiModel):
     timings_ms: dict[str, float] = Field(default_factory=dict)
 
 
+class VerificationStatus(StrEnum):
+    SUPPORTED = "supported"  # every checked statement is stated by its sources
+    PARTIAL = "partial"  # unsupported statements were removed; what's shown is supported
+    ABSTAINED = "abstained"  # no answer: see `reason`
+    UNVERIFIED = "unverified"  # the verification model was unavailable: only exact checks ran
+    NOT_CHECKED = "not_checked"  # verification is turned off
+
+
+class AbstentionReason(StrEnum):
+    NO_RELEVANT_PASSAGES = "no_relevant_passages"  # retrieval found nothing related
+    NOT_IN_DOCUMENT = "not_in_document"  # the question names something the document never mentions
+    MODEL_ABSTAINED = "model_abstained"  # the LLM said the sources don't answer it
+    FAILED_VERIFICATION = "failed_verification"  # its answers weren't supported, even after a retry
+
+
+class VerificationInfo(ApiModel):
+    status: VerificationStatus
+    reason: AbstentionReason | None = None
+    missing_terms: list[str] = Field(default_factory=list, description="For not_in_document.")
+    retries: int = 0
+    claims_checked: int = 0
+    claims_supported: int = 0
+    claims_removed: int = Field(default=0, description="Unsupported statements dropped from a partial answer.")
+
+
+# --- Diagnostics trace (only when the request sets diagnostics=true) ---------------------------
+
+
+class StageHit(ApiModel):
+    chunk_id: int
+    rank: int
+    score: float
+
+
+class CandidateTrace(ApiModel):
+    chunk_id: int
+    chunk_index: int
+    page_number: int
+    relevant: bool
+    decision: str = Field(description="selected | not_relevant | duplicate | budget")
+    scores: RetrievalScores
+    ranks: RetrievalRanks
+
+
+class RetrievalTrace(ApiModel):
+    query: str = Field(description="The query retrieval actually used (rewritten, if it was).")
+    mode: RetrievalMode
+    requested_mode: RetrievalMode
+    fallback: str | None = None
+    stages: dict[str, list[StageHit]] = Field(
+        default_factory=dict, description="Each method's own ranking before fusion and cut-off."
+    )
+    candidates: list[CandidateTrace] = Field(default_factory=list)
+    timings_ms: dict[str, float] = Field(default_factory=dict)
+
+
+class RewriteTrace(ApiModel):
+    original: str
+    rewritten: str | None = None
+    decision: str
+    trigger: str | None = None
+    candidate: str | None = Field(default=None, description="The LLM's proposal, even if rejected.")
+    rejected_for: str | None = Field(default=None, description="new_terms | dropped_terms | too_long")
+    new_terms: list[str] = Field(default_factory=list, description="Words a rejected proposal added.")
+    dropped_terms: list[str] = Field(default_factory=list, description="Exact terms a rejected proposal lost.")
+    elapsed_ms: float = 0.0
+
+
+class CoverageTrace(ApiModel):
+    terms: list[str] = Field(default_factory=list)
+    missing: list[str] = Field(default_factory=list)
+
+
+class ClaimTrace(ApiModel):
+    text: str
+    citations: list[int]
+    evidence: list[int] = Field(description="Source numbers the claim was checked against.")
+    evidence_from: str
+    verdict: str
+    entailment: float | None = None
+    neutral: float | None = None
+    contradiction: float | None = None
+    fabricated: list[str] = Field(default_factory=list, description="Numbers/codes not in the evidence.")
+
+
+class AttemptTrace(ApiModel):
+    attempt: int
+    answer: str
+    model_supported: bool
+    cited_sources: list[int]
+    status: str = Field(description="Verification status of this draft, or model_abstained.")
+    claims: list[ClaimTrace] = Field(default_factory=list)
+    verifier_error: str | None = None
+    generation_ms: float = 0.0
+    verification_ms: float = 0.0
+
+
+class AnswerTrace(ApiModel):
+    original_question: str
+    rewrite: RewriteTrace
+    retrieval: RetrievalTrace
+    coverage: CoverageTrace | None = None
+    attempts: list[AttemptTrace] = Field(default_factory=list)
+    retries: int = 0
+    final_status: VerificationStatus
+    final_sources: list[int] = Field(default_factory=list, description="Chunk ids shown as sources.")
+    partial_rejected: str | None = Field(
+        default=None, description="Why a partly verified draft was refused instead of trimmed: "
+        "no_cited_support | too_little_left")
+    timings_ms: dict[str, float] = Field(default_factory=dict)
+
+
 class AskResponse(ApiModel):
     question: str
     answer: str
@@ -110,6 +248,11 @@ class AskResponse(ApiModel):
     sources: list[SourceRef]
     model: str | None = Field(default=None, description="None when no LLM call was needed.")
     retrieval: RetrievalInfo | None = None
+    rewritten_question: str | None = Field(
+        default=None, description="The standalone question used, when a follow-up was rewritten."
+    )
+    verification: VerificationInfo | None = None
+    trace: AnswerTrace | None = Field(default=None, description="Only when diagnostics were requested.")
 
 
 # --- Retrieval-only search (Phase 4: the comparison panel) --------------------------------------

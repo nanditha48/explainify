@@ -4,11 +4,18 @@ import { Observable, catchError, filter, map, throwError } from 'rxjs';
 import {
   AskResponse,
   DocumentInfo,
+  HistoryTurn,
   RetrievalMode,
   SearchResponse,
   UploadEvent,
 } from '../models/document.model';
 import { API_BASE, toUserError } from './http-explanation-api';
+
+export interface AskOptions {
+  mode?: RetrievalMode;
+  history?: HistoryTurn[];
+  diagnostics?: boolean;
+}
 
 /**
  * HTTP client for /api/documents. Every failure becomes an Error with a learner-friendly message,
@@ -51,9 +58,15 @@ export class DocumentsApi {
       .pipe(catchError((e) => throwError(() => toUserError(e))));
   }
 
-  /** Ask a question. `mode` overrides the server's retrieval mode (retrieval lab only). */
-  ask(documentId: number, question: string, mode?: RetrievalMode): Observable<AskResponse> {
-    const body = mode ? { question, retrievalMode: mode } : { question };
+  /**
+   * Ask a question. `history` (earlier turns, oldest first) lets the server rewrite follow-ups;
+   * `mode` and `diagnostics` are for the retrieval lab only.
+   */
+  ask(documentId: number, question: string, options: AskOptions = {}): Observable<AskResponse> {
+    const body: Record<string, unknown> = { question };
+    if (options.mode) body['retrievalMode'] = options.mode;
+    if (options.history?.length) body['history'] = options.history;
+    if (options.diagnostics) body['diagnostics'] = true;
     return this.http
       .post<AskResponse>(`${this.base}/${documentId}/ask`, body)
       .pipe(catchError((e) => throwError(() => toUserError(e))));

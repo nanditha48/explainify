@@ -116,10 +116,48 @@ def test_exact_codes_and_near_miss_questions_with_reranked_retrieval(live_rag_cl
     assert exact["supported"] is True and exact["pages"] == [3], exact
     assert "DNS" in exact["answer"] and "E-217" not in exact["answer"], exact
 
-    # A near miss: it shares many words with the error sections, so retrieval passes it on to the
-    # LLM, and the grounding rules must make the model say the document doesn't cover it.
-    # (Harder near misses, "Wi-Fi 7 on 6 GHz" and "reset my iPhone", are NOT reliably refused by
-    # llama3.1 8B; measured with evaluation/near_miss_eval.py and documented as a limitation.)
+    # A near miss: it shares many words with the error sections, so retrieval finds relevant
+    # passages. Since Phase 5 the coverage check stops it before the LLM: "E-999" isn't in the document.
     near_miss = ask("What does error E-999 mean?")
-    assert near_miss["retrieval"]["relevant"] > 0, near_miss  # it did reach the LLM
+    assert near_miss["retrieval"]["relevant"] > 0, near_miss  # retrieval alone would have passed it on
     assert near_miss["supported"] is False and near_miss["pages"] == [], near_miss
+    assert near_miss["verification"]["reason"] == "not_in_document", near_miss
+    assert near_miss["verification"]["missingTerms"] == ["E-999"], near_miss
+
+
+# --- Phase 5: verification, abstention and follow-ups with the real models ---------------------
+
+
+def test_verified_answers_near_miss_abstention_and_a_follow_up(live_rag_client, tmp_path):
+    from evaluation import router_manual
+    from evaluation.corpus import build_pdf
+
+    pdf = build_pdf(tmp_path / "router.pdf", router_manual.PAGES, router_manual.TITLE)
+    r = live_rag_client.post("/api/documents/upload", files={"file": ("router.pdf", pdf.read_bytes(), "application/pdf")})
+    doc_id = r.json()["id"]
+
+    def ask(question: str, history: list | None = None) -> dict:
+        response = live_rag_client.post(f"/api/documents/{doc_id}/ask",
+                                        json={"question": question, "history": history or [], "diagnostics": True})
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    # The two near misses llama3.1 answered anyway in Phase 4 (iPhone 0/6, Wi-Fi 7 3/6 refused).
+    for question, term in [("How do I reset my iPhone?", "iPhone"),
+                           ("Does the FR-200 support Wi-Fi 7 on the 6 GHz band?", "Wi-Fi 7")]:
+        body = ask(question)
+        assert body["supported"] is False and body["verification"]["missingTerms"] == [term], body
+        assert body["model"] is None  # decided without an LLM call
+
+    first = ask("What does error E-271 mean?")
+    assert first["supported"] is True, first
+    assert first["verification"]["status"] in ("supported", "partial"), first["trace"]["attempts"]
+    claims = [c for a in first["trace"]["attempts"] for c in a["claims"]]
+    assert claims and all(c["entailment"] is not None or c["fabricated"] for c in claims if c["verdict"] != "skipped")
+
+    follow = ask("How do I fix it?", [{"question": "What does error E-271 mean?", "answer": first["answer"]}])
+    rewrite = follow["trace"]["rewrite"]
+    assert rewrite["trigger"] == "pronoun" and rewrite["decision"] in ("rewritten", "rejected", "unchanged", "failed")
+    if rewrite["decision"] == "rewritten":
+        assert "E-271" in follow["rewrittenQuestion"], rewrite  # resolved "it" from the conversation
+    assert follow["question"] == "How do I fix it?"

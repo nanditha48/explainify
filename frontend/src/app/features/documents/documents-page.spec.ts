@@ -8,7 +8,7 @@ import {
   SearchResponse,
   UploadEvent,
 } from '../../models/document.model';
-import { DocumentsApi } from '../../services/documents-api';
+import { AskOptions, DocumentsApi } from '../../services/documents-api';
 import { DocumentsPage, LAB_STORAGE_KEY } from './documents-page';
 
 const doc = (over: Partial<DocumentInfo> = {}): DocumentInfo => ({
@@ -123,9 +123,11 @@ class FakeDocumentsApi {
   uploads: File[] = [];
   list = () => (this.listResult = new Subject<DocumentInfo[]>());
   upload = (f: File) => (this.uploads.push(f), (this.uploadResult = new Subject<UploadEvent>()));
-  ask = (id: number, q: string, mode?: RetrievalMode) => (
+  askedOptions: AskOptions[] = [];
+  ask = (id: number, q: string, options: AskOptions = {}) => (
     this.asked.push([id, q]),
-    this.askedModes.push(mode),
+    this.askedModes.push(options.mode),
+    this.askedOptions.push(options),
     (this.askResult = new Subject())
   );
   search = (id: number, q: string) => (
@@ -392,5 +394,139 @@ describe('DocumentsPage', () => {
     expect(compare().textContent).toContain('Try the comparison again');
     compare().click();
     expect(env.api.searched.length).toBe(2);
+  });
+
+  // --- Phase 5: follow-ups and verification --------------------------------------------------
+
+  it('sends earlier answered turns as history so follow-ups can be rewritten', async () => {
+    const env = await setup('1');
+    env.api.listResult.next([doc()]);
+    await env.stable();
+    await askOne(env, 'Why do germs survive?');
+    expect(env.api.askedOptions[0].history).toEqual([]);
+    expect(env.api.askedOptions[0].diagnostics).toBe(false); // lab closed: no trace requested
+    env.api.askResult.next(ANSWER);
+    await env.stable();
+
+    await askOne(env, 'How fast does that happen?');
+    expect(env.api.askedOptions[1].history).toEqual([
+      { question: 'Why do germs survive?', answer: 'Resistant survivors multiply [1].' },
+    ]);
+    env.api.askResult.next({
+      ...ANSWER,
+      question: 'How fast does that happen?',
+      rewrittenQuestion: 'How fast do resistant survivors multiply?',
+    });
+    await env.stable();
+    const cards = env.el.querySelectorAll('app-answer-card');
+    expect(cards[1].textContent).toContain(
+      'Answering: “How fast do resistant survivors multiply?”',
+    );
+  });
+
+  it('explains partial, unverified and not-in-document answers', async () => {
+    const env = await setup('1');
+    env.api.listResult.next([doc()]);
+    await env.stable();
+    const verification = {
+      status: 'partial' as const,
+      reason: null,
+      missingTerms: [],
+      retries: 1,
+      claimsChecked: 2,
+      claimsSupported: 1,
+      claimsRemoved: 1,
+    };
+    await askOne(env);
+    env.api.askResult.next({ ...ANSWER, verification });
+    await env.stable();
+    await askOne(env, 'Is it checked?');
+    env.api.askResult.next({ ...ANSWER, verification: { ...verification, status: 'unverified' } });
+    await env.stable();
+    await askOne(env, 'How do I reset my iPhone?');
+    env.api.askResult.next({
+      ...ANSWER,
+      supported: false,
+      answer: 'The document does not provide enough information to answer this question.',
+      verification: {
+        ...verification,
+        status: 'abstained',
+        reason: 'not_in_document',
+        missingTerms: ['iPhone'],
+      },
+    });
+    await env.stable();
+    const cards = [...env.el.querySelectorAll('app-answer-card')].map((c) => c.textContent!);
+    expect(cards[0]).toContain('Only part of the answer could be checked');
+    expect(cards[1]).toContain('couldn’t be double-checked');
+    expect(cards[2]).toContain('Your document doesn’t mention “iPhone”');
+    expect(cards[2]).not.toContain('Verification:'); // developer details stay in the lab
+  });
+
+  it('requests the trace and shows verification details when the lab is open', async () => {
+    const env = await setup('1');
+    env.api.listResult.next([doc()]);
+    await env.stable();
+    const lab = env.el.querySelector('details.lab') as HTMLDetailsElement;
+    lab.open = true;
+    lab.dispatchEvent(new Event('toggle'));
+    await env.stable();
+    await askOne(env);
+    expect(env.api.askedOptions[0].diagnostics).toBe(true);
+    env.api.askResult.next({
+      ...ANSWER,
+      verification: {
+        status: 'supported',
+        reason: null,
+        missingTerms: [],
+        retries: 1,
+        claimsChecked: 2,
+        claimsSupported: 2,
+        claimsRemoved: 0,
+      },
+    });
+    await env.stable();
+    const card = env.el.querySelector('app-answer-card')!.textContent!;
+    expect(card).toContain('Verification: supported');
+    expect(card).toContain('2 of 2 statements supported');
+    expect(card).toContain('1 retry');
+  });
+
+  it('says why a follow-up rewrite was rejected in the lab', async () => {
+    const env = await setup('1');
+    env.api.listResult.next([doc()]);
+    await env.stable();
+    const lab = env.el.querySelector('details.lab') as HTMLDetailsElement;
+    lab.open = true;
+    lab.dispatchEvent(new Event('toggle'));
+    await env.stable();
+    await askOne(env);
+    env.api.askResult.next({
+      ...ANSWER,
+      verification: {
+        status: 'supported',
+        reason: null,
+        missingTerms: [],
+        retries: 0,
+        claimsChecked: 1,
+        claimsSupported: 1,
+        claimsRemoved: 0,
+      },
+      trace: {
+        originalQuestion: 'What about E-521?',
+        rewrite: {
+          decision: 'rejected',
+          rewritten: null,
+          rejectedFor: 'dropped_terms',
+          newTerms: [],
+          droppedTerms: ['E-521'],
+        },
+        attempts: [],
+        timingsMs: {},
+      },
+    });
+    await env.stable();
+    const card = env.el.querySelector('app-answer-card')!.textContent!;
+    expect(card).toContain('rewrite rejected (would lose “E-521”)');
   });
 });
