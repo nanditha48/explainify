@@ -2,6 +2,10 @@
 Service tests for the Phase 5 /ask pipeline: rewrite → retrieve → coverage → generate → verify →
 retry (at most once) → answer, partial answer or abstention. Fakes for the database, embedder,
 reranker, LLM and NLI model; every exit path and the retry bound are covered.
+
+Stage 2: every test here runs twice, against the LangGraph orchestrator (the default) and the
+Stage 1 sequential one (the reference). Identical results on every path are the evidence that the
+graph changed control flow only.
 """
 
 import logging
@@ -21,6 +25,14 @@ from tests.conftest import FakeNli, FakeOllama, FakeReranker, chat_reply
 from tests.test_rag import CHUNKS, FakeRepo, document, retrieval_for
 
 pytestmark = pytest.mark.anyio
+ORCHESTRATOR = {"value": "graph"}
+
+
+@pytest.fixture(autouse=True, params=["graph", "sequential"])
+def orchestrator(request):
+    ORCHESTRATOR["value"] = request.param
+    yield request.param
+    ORCHESTRATOR["value"] = "graph"
 
 GOOD = {"answer": "Black holes trap light [1].", "cited_sources": [1], "supported": True}
 BAD = {"answer": "Black holes are purple [1].", "cited_sources": [1], "supported": True}
@@ -39,7 +51,7 @@ def make_verifier(nli=None) -> AnswerVerifier:
 async def ask(*replies, question="What traps light?", verifier="default", history=(), diagnostics=False,
               mode=RetrievalMode.DENSE, reranker=None, chunks=CHUNKS, **overrides):
     llm = FakeOllama(*[r if isinstance(r, type) else chat_reply(r) for r in replies])
-    settings = Settings(top_k=3, min_similarity=0.25, **overrides)
+    settings = Settings(top_k=3, min_similarity=0.25, **{"answer_orchestrator": ORCHESTRATOR["value"], **overrides})
     repo = FakeRepo(document(), chunks)
     response = await answer_question(
         repo=repo, retrieval=retrieval_for(repo, settings, reranker), llm=llm.client(), settings=settings,

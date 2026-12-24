@@ -220,8 +220,16 @@ class AttemptTrace(ApiModel):
     verification_ms: float = 0.0
 
 
+class StepTrace(ApiModel):
+    """One node the answer workflow ran, in order (the path through the graph)."""
+    node: str
+    ms: float
+
+
 class AnswerTrace(ApiModel):
     original_question: str
+    orchestrator: str = Field(default="graph", description="graph (LangGraph) | sequential (Stage 1 reference)")
+    steps: list[StepTrace] = Field(default_factory=list, description="Nodes run, in order (graph only).")
     rewrite: RewriteTrace
     retrieval: RetrievalTrace
     coverage: CoverageTrace | None = None

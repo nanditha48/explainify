@@ -110,6 +110,9 @@ class Settings(BaseSettings):
     # A partial answer keeps only statements verified against the passage they cite, and only when
     # at least this share of the checked statements survives (less is a fragment, not an answer).
     verify_partial_min_fraction: float = Field(default=0.5, ge=0.0, le=1.0)
+    # Phase 5, Stage 2: how /ask is orchestrated. graph = LangGraph (default); sequential = the
+    # Stage 1 straight-line version, kept as the reference the graph is tested and timed against.
+    answer_orchestrator: Literal["graph", "sequential"] = "graph"
     coverage_check_enabled: bool = True
     # Follow-up questions are rewritten into standalone ones from the last few turns.
     rewrite_enabled: bool = True

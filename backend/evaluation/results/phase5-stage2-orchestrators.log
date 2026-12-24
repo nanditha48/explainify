@@ -1,0 +1,1200 @@
+Running phase5 …
+INFO httpx: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO explainify: Ollama is reachable and model 'llama3.1' is available.
+INFO app.db.database: Database ready.
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10303.20it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/resolve/a150876415327c80daeff35ca6f68f5ed8cf5c24/modules.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/nli-deberta-v3-xsmall, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10403.36it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 9534.37it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+INFO app.services.embedding_service: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO app.services.document_service: Document 2 ready: 12/12 pages with text, 12 chunks.
+INFO httpx2: HTTP Request: GET http://testserver/api/documents/2 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Verification cross-encoder/nli-deberta-v3-xsmall loaded.
+INFO app.services.document_service: Document 3 ready: 6/6 pages with text, 11 chunks.
+INFO httpx2: HTTP Request: GET http://testserver/api/documents/3 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Reranking cross-encoder/ms-marco-MiniLM-L-6-v2 loaded.
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1450 prompt tokens, 53 output tokens, 10.3 tok/s, 13.8s total
+INFO app.services.rag_service: ask document=2 question=1f29d3b8e9b1 chars=56 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=14533
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1479 prompt tokens, 45 output tokens, 9.1 tok/s, 11.9s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1573 prompt tokens, 47 output tokens, 8.4 tok/s, 7.8s total
+INFO app.services.rag_service: ask document=2 question=f7ac0e2d6d30 chars=51 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=abstained reason=failed_verification retries=1 total_ms=20015
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 957 prompt tokens, 77 output tokens, 9.4 tok/s, 11.9s total
+INFO app.services.rag_service: ask document=2 question=c0da30ab4833 chars=68 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=12210
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1469 prompt tokens, 46 output tokens, 9.5 tok/s, 5.7s total
+INFO app.services.rag_service: ask document=2 question=540b1eac4d18 chars=60 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=5939
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 921 prompt tokens, 32 output tokens, 10.7 tok/s, 5.8s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1007 prompt tokens, 59 output tokens, 10.6 tok/s, 7.1s total
+INFO app.services.rag_service: ask document=2 question=d7dc1f9acc67 chars=32 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=abstained reason=failed_verification retries=1 total_ms=13269
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 928 prompt tokens, 44 output tokens, 10.8 tok/s, 6.7s total
+INFO app.services.rag_service: ask document=2 question=ecb9b6a5850e chars=62 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=6942
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 926 prompt tokens, 64 output tokens, 9.7 tok/s, 9.7s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1044 prompt tokens, 48 output tokens, 9.6 tok/s, 6.6s total
+INFO app.services.rag_service: ask document=2 question=28343d53e18f chars=58 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=16663
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1482 prompt tokens, 57 output tokens, 7.3 tok/s, 18.7s total
+INFO app.services.rag_service: ask document=2 question=839ad91253d0 chars=51 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=19125
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1251 prompt tokens, 58 output tokens, 7.2 tok/s, 16.5s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1363 prompt tokens, 77 output tokens, 8.1 tok/s, 11.6s total
+INFO app.services.rag_service: ask document=2 question=7b8557722df1 chars=80 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=abstained reason=failed_verification retries=1 total_ms=28758
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 910 prompt tokens, 49 output tokens, 7.4 tok/s, 7.8s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1013 prompt tokens, 69 output tokens, 9.8 tok/s, 8.8s total
+INFO app.services.rag_service: ask document=2 question=f13179130477 chars=49 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=17116
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1738 prompt tokens, 56 output tokens, 9.0 tok/s, 16.5s total
+INFO app.services.rag_service: ask document=2 question=53e896904efe chars=26 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=16712
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1219 prompt tokens, 40 output tokens, 10.8 tok/s, 6.7s total
+INFO app.services.rag_service: ask document=2 question=d9622598c508 chars=58 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=6975
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 904 prompt tokens, 75 output tokens, 9.2 tok/s, 9.1s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1032 prompt tokens, 100 output tokens, 9.9 tok/s, 12.1s total
+INFO app.services.rag_service: ask document=2 question=80c243aa7ddd chars=62 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=partial reason=- retries=1 total_ms=21730
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1741 prompt tokens, 85 output tokens, 7.4 tok/s, 12.5s total
+INFO app.services.rag_service: ask document=2 question=61891bb11f8b chars=29 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=12694
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 875 prompt tokens, 82 output tokens, 8.5 tok/s, 10.3s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 976 prompt tokens, 71 output tokens, 9.1 tok/s, 9.6s total
+INFO app.services.rag_service: ask document=2 question=4d414c2cb2ef chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=partial reason=- retries=1 total_ms=20389
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1217 prompt tokens, 88 output tokens, 10.1 tok/s, 11.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1337 prompt tokens, 72 output tokens, 10.4 tok/s, 8.9s total
+INFO app.services.rag_service: ask document=2 question=6161f1bb41e6 chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=1 total_ms=21115
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1185 prompt tokens, 49 output tokens, 10.2 tok/s, 7.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1287 prompt tokens, 77 output tokens, 9.7 tok/s, 10.0s total
+INFO app.services.rag_service: ask document=2 question=b79a389fb13b chars=52 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=abstained reason=failed_verification retries=1 total_ms=18369
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 923 prompt tokens, 39 output tokens, 11.0 tok/s, 6.4s total
+INFO app.services.rag_service: ask document=2 question=bb3b39874735 chars=23 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=6660
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 923 prompt tokens, 46 output tokens, 11.1 tok/s, 6.8s total
+INFO app.services.rag_service: ask document=2 question=c29c0641a320 chars=33 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=6962
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1207 prompt tokens, 42 output tokens, 11.5 tok/s, 10.1s total
+INFO app.services.rag_service: ask document=2 question=3001da4fabbe chars=17 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=10326
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 919 prompt tokens, 38 output tokens, 10.3 tok/s, 6.5s total
+INFO app.services.rag_service: ask document=2 question=50415aae0076 chars=34 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=6714
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1522 prompt tokens, 53 output tokens, 10.8 tok/s, 8.0s total
+INFO app.services.rag_service: ask document=3 question=38100690e5a8 chars=27 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=8250
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1522 prompt tokens, 80 output tokens, 10.3 tok/s, 9.0s total
+INFO app.services.rag_service: ask document=3 question=34c36fc3710b chars=19 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=9736
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1521 prompt tokens, 76 output tokens, 9.4 tok/s, 9.0s total
+INFO app.services.rag_service: ask document=3 question=102be482b91c chars=20 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=9381
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1517 prompt tokens, 52 output tokens, 10.1 tok/s, 6.1s total
+INFO app.services.rag_service: ask document=3 question=5467b5fc867d chars=5 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=6377
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1520 prompt tokens, 41 output tokens, 10.5 tok/s, 5.3s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1614 prompt tokens, 69 output tokens, 10.7 tok/s, 8.2s total
+INFO app.services.rag_service: ask document=3 question=d322bf0e3044 chars=14 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=1 total_ms=13807
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1079 prompt tokens, 43 output tokens, 10.1 tok/s, 7.4s total
+INFO app.services.rag_service: ask document=3 question=c00a4370cf40 chars=35 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=8430
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1299 prompt tokens, 57 output tokens, 9.9 tok/s, 14.8s total
+INFO app.services.rag_service: ask document=3 question=eac5b9c78883 chars=29 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=15098
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1492 prompt tokens, 41 output tokens, 10.2 tok/s, 14.9s total
+INFO app.services.rag_service: ask document=3 question=36bbf5a627b1 chars=29 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=15185
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1046 prompt tokens, 41 output tokens, 7.1 tok/s, 8.4s total
+INFO app.services.rag_service: ask document=3 question=e02bfe077259 chars=34 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=9043
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1410 prompt tokens, 40 output tokens, 10.3 tok/s, 5.1s total
+INFO app.services.rag_service: ask document=3 question=0f3245171777 chars=21 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=5462
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1235 prompt tokens, 38 output tokens, 9.9 tok/s, 7.0s total
+INFO app.services.rag_service: ask document=3 question=0fbb8b1c1214 chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=7277
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1473 prompt tokens, 78 output tokens, 9.2 tok/s, 9.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1594 prompt tokens, 90 output tokens, 9.7 tok/s, 11.5s total
+INFO app.services.rag_service: ask document=3 question=65b67a6b976f chars=59 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=partial reason=- retries=1 total_ms=24512
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 888 prompt tokens, 56 output tokens, 6.0 tok/s, 12.8s total
+INFO app.services.rag_service: ask document=3 question=54b8e1ada8ae chars=46 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=13435
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1687 prompt tokens, 51 output tokens, 8.2 tok/s, 7.7s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1792 prompt tokens, 50 output tokens, 9.6 tok/s, 7.2s total
+INFO app.services.rag_service: ask document=3 question=8dc23704beab chars=56 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=failed_verification retries=1 total_ms=15611
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1198 prompt tokens, 44 output tokens, 10.4 tok/s, 10.2s total
+INFO app.services.rag_service: ask document=3 question=700d1b26c8e4 chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=10479
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 908 prompt tokens, 43 output tokens, 10.6 tok/s, 7.1s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1005 prompt tokens, 36 output tokens, 11.2 tok/s, 4.9s total
+INFO app.services.rag_service: ask document=3 question=971552554f1d chars=56 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=abstained reason=model_abstained retries=1 total_ms=12298
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1211 prompt tokens, 48 output tokens, 10.3 tok/s, 5.5s total
+INFO app.services.rag_service: ask document=3 question=7bded43438d9 chars=43 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=5723
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1035 prompt tokens, 53 output tokens, 7.3 tok/s, 13.4s total
+INFO app.services.rag_service: ask document=3 question=ddf186110246 chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=13639
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1686 prompt tokens, 63 output tokens, 8.6 tok/s, 9.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1803 prompt tokens, 69 output tokens, 8.8 tok/s, 10.2s total
+INFO app.services.rag_service: ask document=3 question=bbccea2f6e9c chars=69 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=1 total_ms=19793
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 888 prompt tokens, 56 output tokens, 9.3 tok/s, 9.4s total
+INFO app.services.rag_service: ask document=3 question=b64c4168884f chars=66 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=9698
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 936 prompt tokens, 66 output tokens, 8.4 tok/s, 8.9s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1055 prompt tokens, 52 output tokens, 9.6 tok/s, 7.7s total
+INFO app.services.rag_service: ask document=3 question=080a32d3f46c chars=61 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=17094
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1355 prompt tokens, 60 output tokens, 8.3 tok/s, 14.8s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1457 prompt tokens, 121 output tokens, 8.9 tok/s, 15.8s total
+INFO app.services.rag_service: ask document=3 question=44415595325e chars=52 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=1 total_ms=34433
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=2 question=5b23829a7d58 chars=36 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=235
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=2 question=e80aa057f095 chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=140
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=2 question=1223d7f2ed58 chars=30 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=190
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=2 question=95f346770f0e chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=130
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=3 question=307f0cbd101b chars=27 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=not_in_document retries=0 total_ms=149
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=3 question=ad632adb5d68 chars=25 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=not_in_document retries=0 total_ms=159
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=3 question=45da522f8f02 chars=55 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=155
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=3 question=14e4782fdd63 chars=50 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=not_in_document retries=0 total_ms=153
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 269 prompt tokens, 17 output tokens, 8.3 tok/s, 2.8s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1523 prompt tokens, 54 output tokens, 9.4 tok/s, 17.8s total
+INFO app.services.rag_service: ask document=3 question=d13abb1b8be4 chars=16 rewrite=rewritten mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=20913
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 247 prompt tokens, 16 output tokens, 9.2 tok/s, 2.8s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1164 prompt tokens, 42 output tokens, 8.0 tok/s, 12.7s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1259 prompt tokens, 55 output tokens, 7.5 tok/s, 9.2s total
+INFO app.services.rag_service: ask document=3 question=7dba4f1fb344 chars=33 rewrite=rewritten mode=hybrid_with_reranking relevant=2/4 status=abstained reason=failed_verification retries=1 total_ms=25331
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 16 output tokens, 12.9 tok/s, 2.7s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 903 prompt tokens, 30 output tokens, 8.0 tok/s, 7.4s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 987 prompt tokens, 40 output tokens, 8.2 tok/s, 6.2s total
+INFO app.services.rag_service: ask document=3 question=166ae61fed4e chars=19 rewrite=rewritten mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=17193
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 16 output tokens, 13.3 tok/s, 2.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1375 prompt tokens, 37 output tokens, 9.9 tok/s, 4.7s total
+INFO app.services.rag_service: ask document=3 question=1640c93fcf25 chars=20 rewrite=rewritten mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=7693
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 15 output tokens, 13.0 tok/s, 2.7s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1520 prompt tokens, 52 output tokens, 7.7 tok/s, 17.4s total
+INFO app.services.rag_service: ask document=3 question=b0db722f9d61 chars=17 rewrite=rejected mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=20702
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 261 prompt tokens, 22 output tokens, 10.8 tok/s, 3.4s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1152 prompt tokens, 40 output tokens, 9.7 tok/s, 10.5s total
+INFO app.services.rag_service: ask document=3 question=85456abf3bc1 chars=25 rewrite=rewritten mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=14603
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 261 prompt tokens, 33 output tokens, 6.7 tok/s, 7.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 922 prompt tokens, 32 output tokens, 10.8 tok/s, 5.8s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1008 prompt tokens, 50 output tokens, 7.7 tok/s, 8.1s total
+INFO app.services.rag_service: ask document=2 question=fbd2f106b06f chars=35 rewrite=rejected mode=hybrid_with_reranking relevant=1/4 status=abstained reason=failed_verification retries=1 total_ms=21980
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 14 output tokens, 11.5 tok/s, 2.7s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1214 prompt tokens, 51 output tokens, 9.1 tok/s, 13.3s total
+INFO app.services.rag_service: ask document=2 question=385863eb563e chars=35 rewrite=rewritten mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=16261
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 264 prompt tokens, 13 output tokens, 12.2 tok/s, 2.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 922 prompt tokens, 65 output tokens, 8.7 tok/s, 10.5s total
+INFO app.services.rag_service: ask document=2 question=cef3d3fbb56d chars=29 rewrite=rewritten mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=13393
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 255 prompt tokens, 12 output tokens, 8.9 tok/s, 2.3s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 917 prompt tokens, 42 output tokens, 10.1 tok/s, 7.6s total
+INFO app.services.rag_service: ask document=2 question=be3af9ed62c6 chars=28 rewrite=rewritten mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=10233
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1522 prompt tokens, 54 output tokens, 8.4 tok/s, 7.5s total
+INFO app.services.rag_service: ask document=3 question=2274c5f65a01 chars=27 rewrite=not_needed mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=7813
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/3/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1214 prompt tokens, 78 output tokens, 7.7 tok/s, 14.0s total
+INFO app.services.rag_service: ask document=2 question=d3aad19c3773 chars=48 rewrite=not_needed mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=14376
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/2/ask "HTTP/1.1 200 OK"
+  phase5: round 1/1 done
+INFO httpx2: HTTP Request: DELETE http://testserver/api/documents/2 "HTTP/1.1 204 No Content"
+INFO httpx2: HTTP Request: DELETE http://testserver/api/documents/3 "HTTP/1.1 204 No Content"
+  phase5: auditing claims with the production verifier …
+Running phase5_sequential …
+INFO httpx: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO explainify: Ollama is reachable and model 'llama3.1' is available.
+INFO app.db.database: Database ready.
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2 "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO sentence_transformers.base.model: Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 18082.68it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/resolve/a150876415327c80daeff35ca6f68f5ed8cf5c24/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/nli-deberta-v3-xsmall, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 20777.63it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/modules.json "HTTP/1.1 404 Not Found"
+INFO sentence_transformers.base.model: No modules.json found for cross-encoder/ms-marco-MiniLM-L-6-v2, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 22668.41it/s]
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+INFO app.services.embedding_service: Embedding model sentence-transformers/all-MiniLM-L6-v2 loaded (384 dimensions).
+INFO app.services.document_service: Document 4 ready: 12/12 pages with text, 12 chunks.
+INFO httpx2: HTTP Request: GET http://testserver/api/documents/4 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/upload "HTTP/1.1 202 Accepted"
+INFO app.services.document_service: Document 5 ready: 6/6 pages with text, 11 chunks.
+INFO httpx2: HTTP Request: GET http://testserver/api/documents/5 "HTTP/1.1 200 OK"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-xsmall "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Verification cross-encoder/nli-deberta-v3-xsmall loaded.
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO app.services.cross_encoder: Reranking cross-encoder/ms-marco-MiniLM-L-6-v2 loaded.
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1450 prompt tokens, 53 output tokens, 8.2 tok/s, 18.0s total
+INFO app.services.rag_service: ask document=4 question=1f29d3b8e9b1 chars=56 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=19108
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1479 prompt tokens, 40 output tokens, 7.9 tok/s, 13.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1573 prompt tokens, 41 output tokens, 8.8 tok/s, 7.2s total
+INFO app.services.rag_service: ask document=4 question=f7ac0e2d6d30 chars=51 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=abstained reason=model_abstained retries=1 total_ms=20630
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 957 prompt tokens, 77 output tokens, 9.1 tok/s, 11.7s total
+INFO app.services.rag_service: ask document=4 question=c0da30ab4833 chars=68 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=12000
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1469 prompt tokens, 46 output tokens, 8.5 tok/s, 6.4s total
+INFO app.services.rag_service: ask document=4 question=540b1eac4d18 chars=60 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=6636
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 921 prompt tokens, 32 output tokens, 10.4 tok/s, 6.4s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1007 prompt tokens, 59 output tokens, 8.5 tok/s, 8.8s total
+INFO app.services.rag_service: ask document=4 question=d7dc1f9acc67 chars=32 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=abstained reason=failed_verification retries=1 total_ms=15624
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 928 prompt tokens, 44 output tokens, 9.4 tok/s, 7.9s total
+INFO app.services.rag_service: ask document=4 question=ecb9b6a5850e chars=62 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=8104
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 926 prompt tokens, 64 output tokens, 8.3 tok/s, 11.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1044 prompt tokens, 48 output tokens, 8.3 tok/s, 8.1s total
+INFO app.services.rag_service: ask document=4 question=28343d53e18f chars=58 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=19517
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1482 prompt tokens, 57 output tokens, 8.8 tok/s, 17.6s total
+INFO app.services.rag_service: ask document=4 question=839ad91253d0 chars=51 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=17986
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1251 prompt tokens, 58 output tokens, 8.0 tok/s, 15.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1363 prompt tokens, 77 output tokens, 8.9 tok/s, 10.8s total
+INFO app.services.rag_service: ask document=4 question=7b8557722df1 chars=80 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=abstained reason=failed_verification retries=1 total_ms=26346
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 910 prompt tokens, 51 output tokens, 8.6 tok/s, 7.1s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1015 prompt tokens, 54 output tokens, 8.8 tok/s, 8.3s total
+INFO app.services.rag_service: ask document=4 question=f13179130477 chars=49 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=abstained reason=failed_verification retries=1 total_ms=15752
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1738 prompt tokens, 56 output tokens, 10.5 tok/s, 14.7s total
+INFO app.services.rag_service: ask document=4 question=53e896904efe chars=26 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=14976
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1219 prompt tokens, 40 output tokens, 8.4 tok/s, 7.8s total
+INFO app.services.rag_service: ask document=4 question=d9622598c508 chars=58 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=8047
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 904 prompt tokens, 58 output tokens, 7.7 tok/s, 8.6s total
+INFO app.services.rag_service: ask document=4 question=80c243aa7ddd chars=62 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=8936
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1741 prompt tokens, 85 output tokens, 8.2 tok/s, 11.3s total
+INFO app.services.rag_service: ask document=4 question=61891bb11f8b chars=29 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=11492
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 875 prompt tokens, 82 output tokens, 8.3 tok/s, 11.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 976 prompt tokens, 71 output tokens, 8.4 tok/s, 10.5s total
+INFO app.services.rag_service: ask document=4 question=4d414c2cb2ef chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=partial reason=- retries=1 total_ms=21993
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1217 prompt tokens, 68 output tokens, 8.2 tok/s, 11.4s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1331 prompt tokens, 72 output tokens, 9.4 tok/s, 9.7s total
+INFO app.services.rag_service: ask document=4 question=6161f1bb41e6 chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=1 total_ms=22342
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1185 prompt tokens, 49 output tokens, 8.3 tok/s, 9.3s total
+INFO app.services.rag_service: ask document=4 question=b79a389fb13b chars=52 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=9541
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 923 prompt tokens, 39 output tokens, 8.0 tok/s, 8.1s total
+INFO app.services.rag_service: ask document=4 question=bb3b39874735 chars=23 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=8414
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 923 prompt tokens, 46 output tokens, 9.0 tok/s, 8.0s total
+INFO app.services.rag_service: ask document=4 question=c29c0641a320 chars=33 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=8270
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1207 prompt tokens, 47 output tokens, 7.4 tok/s, 13.5s total
+INFO app.services.rag_service: ask document=4 question=3001da4fabbe chars=17 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=13750
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 919 prompt tokens, 38 output tokens, 7.9 tok/s, 8.5s total
+INFO app.services.rag_service: ask document=4 question=50415aae0076 chars=34 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=8943
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1522 prompt tokens, 53 output tokens, 7.9 tok/s, 11.1s total
+INFO app.services.rag_service: ask document=5 question=38100690e5a8 chars=27 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=11413
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1522 prompt tokens, 74 output tokens, 7.4 tok/s, 11.3s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1649 prompt tokens, 70 output tokens, 8.5 tok/s, 11.3s total
+INFO app.services.rag_service: ask document=5 question=34c36fc3710b chars=19 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=failed_verification retries=1 total_ms=22663
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1521 prompt tokens, 76 output tokens, 7.5 tok/s, 11.1s total
+INFO app.services.rag_service: ask document=5 question=102be482b91c chars=20 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=11674
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1517 prompt tokens, 69 output tokens, 8.7 tok/s, 8.9s total
+INFO app.services.rag_service: ask document=5 question=5467b5fc867d chars=5 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=9395
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1520 prompt tokens, 40 output tokens, 9.8 tok/s, 5.3s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1614 prompt tokens, 45 output tokens, 9.5 tok/s, 6.6s total
+INFO app.services.rag_service: ask document=5 question=d322bf0e3044 chars=14 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=failed_verification retries=1 total_ms=12071
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1079 prompt tokens, 41 output tokens, 8.5 tok/s, 8.4s total
+INFO app.services.rag_service: ask document=5 question=c00a4370cf40 chars=35 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=9114
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1299 prompt tokens, 57 output tokens, 8.1 tok/s, 15.7s total
+INFO app.services.rag_service: ask document=5 question=eac5b9c78883 chars=29 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=15978
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1492 prompt tokens, 41 output tokens, 8.2 tok/s, 16.8s total
+INFO app.services.rag_service: ask document=5 question=36bbf5a627b1 chars=29 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=17147
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1046 prompt tokens, 44 output tokens, 8.4 tok/s, 8.8s total
+INFO app.services.rag_service: ask document=5 question=e02bfe077259 chars=34 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=9086
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1410 prompt tokens, 40 output tokens, 7.9 tok/s, 6.2s total
+INFO app.services.rag_service: ask document=5 question=0f3245171777 chars=21 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=6561
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1235 prompt tokens, 43 output tokens, 7.6 tok/s, 8.5s total
+INFO app.services.rag_service: ask document=5 question=0fbb8b1c1214 chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=8858
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1473 prompt tokens, 85 output tokens, 8.1 tok/s, 11.9s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1594 prompt tokens, 90 output tokens, 8.5 tok/s, 13.2s total
+INFO app.services.rag_service: ask document=5 question=65b67a6b976f chars=59 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=partial reason=- retries=1 total_ms=31072
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 888 prompt tokens, 56 output tokens, 8.4 tok/s, 9.8s total
+INFO app.services.rag_service: ask document=5 question=54b8e1ada8ae chars=46 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=10327
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1687 prompt tokens, 51 output tokens, 8.9 tok/s, 6.9s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1792 prompt tokens, 50 output tokens, 7.5 tok/s, 8.8s total
+INFO app.services.rag_service: ask document=5 question=8dc23704beab chars=56 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=failed_verification retries=1 total_ms=16166
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1198 prompt tokens, 44 output tokens, 8.5 tok/s, 12.8s total
+INFO app.services.rag_service: ask document=5 question=700d1b26c8e4 chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=13144
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 908 prompt tokens, 43 output tokens, 8.6 tok/s, 8.1s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1005 prompt tokens, 36 output tokens, 9.6 tok/s, 5.7s total
+INFO app.services.rag_service: ask document=5 question=971552554f1d chars=56 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=abstained reason=model_abstained retries=1 total_ms=14091
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1211 prompt tokens, 47 output tokens, 8.7 tok/s, 6.0s total
+INFO app.services.rag_service: ask document=5 question=7bded43438d9 chars=43 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=6258
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1035 prompt tokens, 53 output tokens, 9.7 tok/s, 12.3s total
+INFO app.services.rag_service: ask document=5 question=ddf186110246 chars=57 rewrite=no_history mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=12532
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1686 prompt tokens, 63 output tokens, 8.5 tok/s, 8.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1803 prompt tokens, 69 output tokens, 9.8 tok/s, 8.9s total
+INFO app.services.rag_service: ask document=5 question=bbccea2f6e9c chars=69 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=1 total_ms=17875
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 888 prompt tokens, 56 output tokens, 10.8 tok/s, 7.5s total
+INFO app.services.rag_service: ask document=5 question=b64c4168884f chars=66 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=7732
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 936 prompt tokens, 67 output tokens, 10.2 tok/s, 7.3s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1055 prompt tokens, 52 output tokens, 11.0 tok/s, 6.4s total
+INFO app.services.rag_service: ask document=5 question=080a32d3f46c chars=61 rewrite=no_history mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=14125
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1355 prompt tokens, 56 output tokens, 9.0 tok/s, 12.4s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1458 prompt tokens, 105 output tokens, 10.3 tok/s, 12.1s total
+INFO app.services.rag_service: ask document=5 question=44415595325e chars=52 rewrite=no_history mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=1 total_ms=25619
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=4 question=5b23829a7d58 chars=36 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=152
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=4 question=e80aa057f095 chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=110
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=4 question=1223d7f2ed58 chars=30 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=119
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=4 question=95f346770f0e chars=38 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=111
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=5 question=307f0cbd101b chars=27 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=not_in_document retries=0 total_ms=143
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=5 question=ad632adb5d68 chars=25 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=not_in_document retries=0 total_ms=149
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=5 question=45da522f8f02 chars=55 rewrite=no_history mode=hybrid_with_reranking relevant=0/4 status=abstained reason=no_relevant_passages retries=0 total_ms=141
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO app.services.rag_service: ask document=5 question=14e4782fdd63 chars=50 rewrite=no_history mode=hybrid_with_reranking relevant=4/4 status=abstained reason=not_in_document retries=0 total_ms=157
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 269 prompt tokens, 17 output tokens, 12.6 tok/s, 2.8s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1523 prompt tokens, 58 output tokens, 11.1 tok/s, 16.7s total
+INFO app.services.rag_service: ask document=5 question=d13abb1b8be4 chars=16 rewrite=rewritten mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=19717
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 247 prompt tokens, 16 output tokens, 12.4 tok/s, 2.2s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1164 prompt tokens, 42 output tokens, 10.7 tok/s, 9.2s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1259 prompt tokens, 55 output tokens, 10.7 tok/s, 6.9s total
+INFO app.services.rag_service: ask document=5 question=7dba4f1fb344 chars=33 rewrite=rewritten mode=hybrid_with_reranking relevant=2/4 status=abstained reason=failed_verification retries=1 total_ms=18615
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 16 output tokens, 13.4 tok/s, 2.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 903 prompt tokens, 31 output tokens, 12.5 tok/s, 5.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 987 prompt tokens, 40 output tokens, 10.1 tok/s, 5.7s total
+INFO app.services.rag_service: ask document=5 question=166ae61fed4e chars=19 rewrite=rewritten mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=1 total_ms=13615
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 16 output tokens, 13.2 tok/s, 2.5s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1375 prompt tokens, 37 output tokens, 10.2 tok/s, 4.5s total
+INFO app.services.rag_service: ask document=5 question=1640c93fcf25 chars=20 rewrite=rewritten mode=hybrid_with_reranking relevant=3/4 status=supported reason=- retries=0 total_ms=7207
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 15 output tokens, 13.4 tok/s, 2.5s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1520 prompt tokens, 52 output tokens, 10.1 tok/s, 13.7s total
+INFO app.services.rag_service: ask document=5 question=b0db722f9d61 chars=17 rewrite=rejected mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=16363
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 261 prompt tokens, 22 output tokens, 11.3 tok/s, 3.4s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1152 prompt tokens, 40 output tokens, 5.6 tok/s, 13.0s total
+INFO app.services.rag_service: ask document=5 question=85456abf3bc1 chars=25 rewrite=rewritten mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=17057
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 261 prompt tokens, 33 output tokens, 9.2 tok/s, 5.5s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 922 prompt tokens, 32 output tokens, 9.6 tok/s, 6.9s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1008 prompt tokens, 59 output tokens, 9.5 tok/s, 7.9s total
+INFO app.services.rag_service: ask document=4 question=fbd2f106b06f chars=35 rewrite=rejected mode=hybrid_with_reranking relevant=1/4 status=abstained reason=failed_verification retries=1 total_ms=21182
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 262 prompt tokens, 14 output tokens, 11.9 tok/s, 2.6s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1214 prompt tokens, 51 output tokens, 10.1 tok/s, 10.9s total
+INFO app.services.rag_service: ask document=4 question=385863eb563e chars=35 rewrite=rewritten mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=13806
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 264 prompt tokens, 13 output tokens, 8.7 tok/s, 3.0s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 922 prompt tokens, 65 output tokens, 9.2 tok/s, 10.2s total
+INFO app.services.rag_service: ask document=4 question=cef3d3fbb56d chars=29 rewrite=rewritten mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=13462
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 255 prompt tokens, 12 output tokens, 10.6 tok/s, 2.3s total
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 917 prompt tokens, 42 output tokens, 8.2 tok/s, 8.8s total
+INFO app.services.rag_service: ask document=4 question=be3af9ed62c6 chars=28 rewrite=rewritten mode=hybrid_with_reranking relevant=1/4 status=supported reason=- retries=0 total_ms=11325
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1522 prompt tokens, 54 output tokens, 8.3 tok/s, 7.7s total
+INFO app.services.rag_service: ask document=5 question=2274c5f65a01 chars=27 rewrite=not_needed mode=hybrid_with_reranking relevant=4/4 status=supported reason=- retries=0 total_ms=7961
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/5/ask "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+INFO app.services.llm_service: LLM reply: 1214 prompt tokens, 78 output tokens, 8.9 tok/s, 12.2s total
+INFO app.services.rag_service: ask document=4 question=d3aad19c3773 chars=48 rewrite=not_needed mode=hybrid_with_reranking relevant=2/4 status=supported reason=- retries=0 total_ms=12532
+INFO httpx2: HTTP Request: POST http://testserver/api/documents/4/ask "HTTP/1.1 200 OK"
+  phase5_sequential: round 1/1 done
+INFO httpx2: HTTP Request: DELETE http://testserver/api/documents/4 "HTTP/1.1 204 No Content"
+INFO httpx2: HTTP Request: DELETE http://testserver/api/documents/5 "HTTP/1.1 204 No Content"
+  phase5_sequential: auditing claims with the production verifier …
+
+Wall clock: 26.4 min, repeat=1
+
+== phase5
+{
+ "answerable": {
+  "n": 43,
+  "answered": {
+   "count": 37,
+   "of": 43,
+   "rate": 0.86
+  },
+  "grounded": {
+   "count": 34,
+   "of": 43,
+   "rate": 0.791
+  },
+  "statuses": {
+   "supported/None": 34,
+   "abstained/failed_verification": 5,
+   "partial/None": 3,
+   "abstained/model_abstained": 1
+  },
+  "false_refusals": [
+   "How can I keep visitors' phones away from my own laptop?",
+   "How long until my money doubles?",
+   "My router gets too hot and slows down, what should I do?",
+   "What organ keeps the blood moving and how does it stop it flowing the wrong way?",
+   "Where does the air we breathe originally come from?",
+   "Which processes involve water moving through plants?"
+  ]
+ },
+ "unanswerable": {
+  "n": 8,
+  "abstained": {
+   "count": 8,
+   "of": 8,
+   "rate": 1.0
+  },
+  "by_reason": {
+   "no_relevant_passages": 5,
+   "not_in_document": 3
+  },
+  "false_acceptances": []
+ },
+ "abstention": {
+  "precision": {
+   "count": 8,
+   "of": 14,
+   "rate": 0.571
+  },
+  "recall": {
+   "count": 8,
+   "of": 8,
+   "rate": 1.0
+  }
+ },
+ "claims_final_answers": {
+  "answers_audited": 47,
+  "claims": 54,
+  "supported": {
+   "count": 54,
+   "of": 54,
+   "rate": 1.0
+  },
+  "unsupported": {
+   "count": 0,
+   "of": 54,
+   "rate": 0.0
+  },
+  "contradicted": {
+   "count": 0,
+   "of": 54,
+   "rate": 0.0
+  },
+  "answer_status": {
+   "supported": 47
+  },
+  "citation_coverage": {
+   "count": 50,
+   "of": 54,
+   "rate": 0.926
+  },
+  "inline_citations": {
+   "count": 12,
+   "of": 54,
+   "rate": 0.222
+  },
+  "citation_correctness": {
+   "count": 50,
+   "of": 50,
+   "rate": 1.0
+  },
+  "evidence_from": {
+   "listed": 36,
+   "cited": 12,
+   "all_sources": 4,
+   "answer_citations": 2
+  },
+  "answers_with_invalid_citations": 0
+ },
+ "claims_first_drafts": {
+  "drafts": 55,
+  "claims": 59,
+  "supported": {
+   "count": 40,
+   "of": 59,
+   "rate": 0.678
+  },
+  "unsupported": {
+   "count": 16,
+   "of": 59,
+   "rate": 0.271
+  },
+  "contradicted": {
+   "count": 3,
+   "of": 59,
+   "rate": 0.051
+  }
+ },
+ "retries": {
+  "retried": 19,
+  "outcomes": {
+   "abstained/failed_verification": 7,
+   "supported/None": 8,
+   "partial/None": 3,
+   "abstained/model_abstained": 1
+  },
+  "success": {
+   "count": 8,
+   "of": 19,
+   "rate": 0.421
+  }
+ },
+ "follow_up": {
+  "n": 10,
+  "evidence_given": {
+   "count": 10,
+   "of": 10,
+   "rate": 1.0
+  },
+  "grounded": {
+   "count": 7,
+   "of": 10,
+   "rate": 0.7
+  },
+  "decisions": {
+   "rewritten": 8,
+   "rejected": 2
+  },
+  "rejected_for": {
+   "dropped_terms": 1,
+   "too_long": 1
+  }
+ },
+ "controls": {
+  "n": 2,
+  "left_alone": 2,
+  "grounded": {
+   "count": 2,
+   "of": 2,
+   "rate": 1.0
+  }
+ },
+ "errors": 0,
+ "llm_calls_mean": 1.33,
+ "latency_ms": {
+  "all": {
+   "p50": 12697,
+   "p95": 24531,
+   "mean": 12384
+  },
+  "answerable": {
+   "p50": 13273,
+   "p95": 24531,
+   "max": 34452
+  },
+  "unanswerable": {
+   "p50": 158,
+   "p95": 241,
+   "max": 241
+  },
+  "follow_up": {
+   "p50": 16265,
+   "p95": 25339,
+   "max": 25339
+  },
+  "stages": {
+   "coverage": {
+    "n": 58,
+    "p50": 0.1,
+    "p95": 0.2
+   },
+   "generation_1": {
+    "n": 55,
+    "p50": 9023.5,
+    "p95": 16475.0
+   },
+   "generation_2": {
+    "n": 19,
+    "p50": 8762.3,
+    "p95": 12110.8
+   },
+   "generation_all": {
+    "n": 55,
+    "p50": 12890.3,
+    "p95": 21190.4
+   },
+   "retrieval": {
+    "n": 63,
+    "p50": 114.7,
+    "p95": 373.3
+   },
+   "retrieval.embed": {
+    "n": 63,
+    "p50": 12.0,
+    "p95": 115.3
+   },
+   "retrieval.rerank": {
+    "n": 63,
+    "p50": 93.7,
+    "p95": 232.4
+   },
+   "retrieval.search": {
+    "n": 63,
+    "p50": 6.7,
+    "p95": 19.4
+   },
+   "retrieval.total": {
+    "n": 63,
+    "p50": 114.7,
+    "p95": 373.3
+   },
+   "retry_cost": {
+    "n": 19,
+    "p50": 8866.8,
+    "p95": 14540.0
+   },
+   "rewrite": {
+    "n": 63,
+    "p50": 0.0,
+    "p95": 2806.0
+   },
+   "total": {
+    "n": 63,
+    "p50": 12693.8,
+    "p95": 24512.5
+   },
+   "verification_1": {
+    "n": 55,
+    "p50": 136.9,
+    "p95": 408.6
+   },
+   "verification_2": {
+    "n": 18,
+    "p50": 164.6,
+    "p95": 3079.3
+   },
+   "verification_all": {
+    "n": 55,
+    "p50": 175.6,
+    "p95": 569.0
+   }
+  }
+ }
+}
+== phase5_sequential
+{
+ "answerable": {
+  "n": 43,
+  "answered": {
+   "count": 35,
+   "of": 43,
+   "rate": 0.814
+  },
+  "grounded": {
+   "count": 32,
+   "of": 43,
+   "rate": 0.744
+  },
+  "statuses": {
+   "supported/None": 33,
+   "abstained/model_abstained": 2,
+   "abstained/failed_verification": 6,
+   "partial/None": 2
+  },
+  "false_refusals": [
+   "How can I keep visitors' phones away from my own laptop?",
+   "How do I fix E-217?",
+   "How long until my money doubles?",
+   "My router gets too hot and slows down, what should I do?",
+   "What is E-301?",
+   "What organ keeps the blood moving and how does it stop it flowing the wrong way?",
+   "Where does the air we breathe originally come from?",
+   "Why does my weekly shopping cost more every year?"
+  ]
+ },
+ "unanswerable": {
+  "n": 8,
+  "abstained": {
+   "count": 8,
+   "of": 8,
+   "rate": 1.0
+  },
+  "by_reason": {
+   "no_relevant_passages": 5,
+   "not_in_document": 3
+  },
+  "false_acceptances": []
+ },
+ "abstention": {
+  "precision": {
+   "count": 8,
+   "of": 16,
+   "rate": 0.5
+  },
+  "recall": {
+   "count": 8,
+   "of": 8,
+   "rate": 1.0
+  }
+ },
+ "claims_final_answers": {
+  "answers_audited": 45,
+  "claims": 51,
+  "supported": {
+   "count": 51,
+   "of": 51,
+   "rate": 1.0
+  },
+  "unsupported": {
+   "count": 0,
+   "of": 51,
+   "rate": 0.0
+  },
+  "contradicted": {
+   "count": 0,
+   "of": 51,
+   "rate": 0.0
+  },
+  "answer_status": {
+   "supported": 45
+  },
+  "citation_coverage": {
+   "count": 47,
+   "of": 51,
+   "rate": 0.922
+  },
+  "inline_citations": {
+   "count": 9,
+   "of": 51,
+   "rate": 0.176
+  },
+  "citation_correctness": {
+   "count": 47,
+   "of": 47,
+   "rate": 1.0
+  },
+  "evidence_from": {
+   "listed": 37,
+   "cited": 9,
+   "all_sources": 4,
+   "answer_citations": 1
+  },
+  "answers_with_invalid_citations": 0
+ },
+ "claims_first_drafts": {
+  "drafts": 55,
+  "claims": 59,
+  "supported": {
+   "count": 41,
+   "of": 59,
+   "rate": 0.695
+  },
+  "unsupported": {
+   "count": 15,
+   "of": 59,
+   "rate": 0.254
+  },
+  "contradicted": {
+   "count": 3,
+   "of": 59,
+   "rate": 0.051
+  }
+ },
+ "retries": {
+  "retried": 18,
+  "outcomes": {
+   "abstained/model_abstained": 2,
+   "abstained/failed_verification": 8,
+   "supported/None": 6,
+   "partial/None": 2
+  },
+  "success": {
+   "count": 6,
+   "of": 18,
+   "rate": 0.333
+  }
+ },
+ "follow_up": {
+  "n": 10,
+  "evidence_given": {
+   "count": 10,
+   "of": 10,
+   "rate": 1.0
+  },
+  "grounded": {
+   "count": 7,
+   "of": 10,
+   "rate": 0.7
+  },
+  "decisions": {
+   "rewritten": 8,
+   "rejected": 2
+  },
+  "rejected_for": {
+   "dropped_terms": 1,
+   "too_long": 1
+  }
+ },
+ "controls": {
+  "n": 2,
+  "left_alone": 2,
+  "grounded": {
+   "count": 2,
+   "of": 2,
+   "rate": 1.0
+  }
+ },
+ "errors": 0,
+ "llm_calls_mean": 1.32,
+ "latency_ms": {
+  "all": {
+   "p50": 12080,
+   "p95": 22678,
+   "mean": 12312
+  },
+  "answerable": {
+   "p50": 12536,
+   "p95": 25627,
+   "max": 31084
+  },
+  "unanswerable": {
+   "p50": 145,
+   "p95": 160,
+   "max": 160
+  },
+  "follow_up": {
+   "p50": 13811,
+   "p95": 21193,
+   "max": 21193
+  },
+  "stages": {
+   "coverage": {
+    "n": 58,
+    "p50": 0.1,
+    "p95": 0.5
+   },
+   "generation_1": {
+    "n": 55,
+    "p50": 9291.8,
+    "p95": 16717.1
+   },
+   "generation_2": {
+    "n": 18,
+    "p50": 8276.5,
+    "p95": 12097.2
+   },
+   "generation_all": {
+    "n": 55,
+    "p50": 12243.5,
+    "p95": 22522.3
+   },
+   "retrieval": {
+    "n": 63,
+    "p50": 124.7,
+    "p95": 236.5
+   },
+   "retrieval.embed": {
+    "n": 63,
+    "p50": 11.9,
+    "p95": 43.7
+   },
+   "retrieval.rerank": {
+    "n": 63,
+    "p50": 100.0,
+    "p95": 193.9
+   },
+   "retrieval.search": {
+    "n": 63,
+    "p50": 6.1,
+    "p95": 13.3
+   },
+   "retrieval.total": {
+    "n": 63,
+    "p50": 124.7,
+    "p95": 236.5
+   },
+   "retry_cost": {
+    "n": 18,
+    "p50": 8377.2,
+    "p95": 13127.7
+   },
+   "rewrite": {
+    "n": 63,
+    "p50": 0.0,
+    "p95": 2812.6
+   },
+   "total": {
+    "n": 63,
+    "p50": 12071.4,
+    "p95": 22663.3
+   },
+   "verification_1": {
+    "n": 55,
+    "p50": 134.7,
+    "p95": 521.9
+   },
+   "verification_2": {
+    "n": 16,
+    "p50": 143.2,
+    "p95": 1030.5
+   },
+   "verification_all": {
+    "n": 55,
+    "p50": 165.3,
+    "p95": 538.5
+   }
+  }
+ }
+}
+Wrote evaluation/results/phase5-stage2-orchestrators.json

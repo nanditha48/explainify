@@ -10,17 +10,21 @@ about it**, and get answers grounded in the document, with the pages they came f
 It is also a hands-on AI Engineering learning project (LLMs → embeddings → RAG → reranking → agents →
 MCP → evaluation → fine-tuning), built **entirely with free, local, open-source tools**.
 
-> **Current status: Phase 5, Stage 1 (answer reliability).** Explanations and quizzes come from an
+> **Current status: Phase 5, Stage 2 (LangGraph orchestration).** Explanations and quizzes come from an
 > open-source LLM running on your machine through Ollama. Uploaded PDFs are searched with **hybrid
 > retrieval** (BM25 + local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and
 > **reranked by a local cross-encoder**. Every answer sentence is then **checked against the passage it
 > cites by a local NLI model**, with one bounded retry; questions about things the document never
-> mentions are refused, and follow-up questions are rewritten from the conversation. No cloud, no API keys, no cost.
+> mentions are refused, and follow-up questions are rewritten from the conversation. The document
+> question-answering workflow runs as a **LangGraph state graph** with typed state, conditional routing
+> and a bounded retry cycle. No cloud, no API keys, no cost.
 >
 > **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,
 > RAG), [docs/phase4-retrieval.md](docs/phase4-retrieval.md) (BM25, hybrid search, RRF,
-> reranking, retrieval evaluation) and [docs/phase5-stage1-reliability.md](docs/phase5-stage1-reliability.md)
-> (answer verification, abstention, follow-up rewriting, tracing), each with the measured results.
+> reranking, retrieval evaluation), [docs/phase5-stage1-reliability.md](docs/phase5-stage1-reliability.md)
+> (answer verification, abstention, follow-up rewriting, tracing) and
+> [docs/phase5-stage2-langgraph.md](docs/phase5-stage2-langgraph.md) (the answer workflow as a graph:
+> state, nodes, edges, routing), each with the measured results.
 
 ## Architecture
 
@@ -48,6 +52,7 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 | Database (Phase 3) | PostgreSQL + pgvector schema, pool, parameterised SQL | `backend/app/db/` |
 | Retrieval (Phase 4) | BM25, dense, hybrid (RRF), cross-encoder reranking, relevance, context selection | `backend/app/services/retrieval/` |
 | Answer reliability (Phase 5.1) | Claim splitting, NLI verification, coverage check, follow-up rewriting | `backend/app/services/answering/{claims,verifier,coverage,rewriter}.py` |
+| Answer workflow (Phase 5.2) | LangGraph state graph orchestrating /ask: typed state, nodes, routers, bounded retry, step trace | `backend/app/services/answering/{graph,common,sequential}.py` |
 
 **Document Q&A (Phase 3)**
 
@@ -62,6 +67,23 @@ Ask:     question ─┬─► BM25 over the document's chunks (in-memory index)
                    ─► drop near-duplicates, fit the size budget ─► numbered, datamarked <source> blocks
                    ─► Ollama (structured JSON: answer, cited_sources, supported, general_knowledge)
                    ─► answer + pages + excerpts (+ how they were retrieved)
+```
+
+Since Phase 5 the Ask flow also rewrites follow-ups, refuses questions about things the document
+never mentions, and verifies every sentence (one bounded retry). Since Stage 2 it runs as a
+LangGraph graph; the path each request takes is in its trace:
+
+```
+prepare → classify ─┬─► rewrite ─┐
+                    └────────────┴─► retrieve → select_context ─┬─► abstain
+                                                                ├─► check_coverage ─┬─► abstain
+                                                                │                   └─► generate
+                                                                └─► generate
+generate ─┬─► verify ─┬─► respond                (supported)
+          │           ├─► generate               (one retry, at most)
+          │           └─► respond | abstain      (out of attempts: partial kept, or nothing verified)
+          ├─► respond                            (no verifier; or model refused on the retry)
+          └─► abstain                            (model: the sources don't answer it)
 ```
 
 The retrieval mode is configurable (`dense`, `bm25`, `hybrid`, `hybrid_with_reranking`); see
@@ -195,6 +217,7 @@ All backend settings are environment variables (or `backend/.env`), prefixed `EX
 | `EXPLAINIFY_RERANK_CANDIDATES` | `20` | How many fused candidates the cross-encoder re-scores |
 | `EXPLAINIFY_CONTEXT_MAX_CHARS` | `4000` | Max source text sent to the LLM |
 | `EXPLAINIFY_MAX_UPLOAD_MB` / `_MAX_PDF_PAGES` | `20` / `500` | Upload limits |
+| `EXPLAINIFY_ANSWER_ORCHESTRATOR` | `graph` | `graph` (LangGraph) or `sequential` (the Stage 1 reference, same results) |
 
 **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`: 22M parameters, **384 dimensions**,
 reads up to 256 tokens (~1,100 characters), runs on CPU. Changing the model means re-creating the
@@ -369,7 +392,7 @@ all (backend not running). The results page shows a **Try again** button; the qu
 
 ```bash
 cd backend && source .venv/bin/activate
-pytest                 # 352 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
+pytest                 # 444 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
 pytest -m live         # 5 slow tests against your real Ollama + models (skip if it isn't running)
 
 # Experiments and evaluation (learning; not part of the app)
@@ -423,7 +446,7 @@ there).
 3. ✅ **Embeddings + RAG**: PDF ingestion, chunking, Sentence Transformers, PostgreSQL + pgvector
 4. ✅ **Advanced retrieval**: BM25, hybrid search, RRF, cross-encoder reranking, retrieval evaluation
 5. **Advanced AI engineering** (in progress, [audit](docs/phase5-audit.md)): ✅ Stage 1 answer
-   verification, abstention, follow-up rewriting, tracing · Stage 2 LangGraph orchestration ·
+   verification, abstention, follow-up rewriting, tracing · ✅ Stage 2 LangGraph orchestration ·
    3 MCP server · 4 memory and personalisation · 5 evaluation (RAGAS, locked test set) and
    observability · 6 fine-tuning experiment (LoRA/QLoRA) · 7 security, integration and final validation
 

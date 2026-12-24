@@ -1,0 +1,138 @@
+[
+ {
+  "setting": "(unset: default)",
+  "pid": 25015,
+  "answer": {
+   "http": 200,
+   "orchestrator": "graph",
+   "steps": [
+    "prepare",
+    "classify",
+    "retrieve",
+    "select_context",
+    "check_coverage",
+    "generate",
+    "verify",
+    "respond"
+   ],
+   "status": "supported",
+   "reason": null,
+   "cited_pages": [
+    3
+   ]
+  },
+  "abstain": {
+   "http": 200,
+   "orchestrator": "graph",
+   "steps": [
+    "prepare",
+    "classify",
+    "retrieve",
+    "select_context",
+    "check_coverage",
+    "abstain"
+   ],
+   "status": "abstained",
+   "reason": "not_in_document",
+   "cited_pages": []
+  }
+ },
+ {
+  "setting": "graph",
+  "pid": 25032,
+  "answer": {
+   "http": 200,
+   "orchestrator": "graph",
+   "steps": [
+    "prepare",
+    "classify",
+    "retrieve",
+    "select_context",
+    "check_coverage",
+    "generate",
+    "verify",
+    "respond"
+   ],
+   "status": "supported",
+   "reason": null,
+   "cited_pages": [
+    3
+   ]
+  },
+  "abstain": {
+   "http": 200,
+   "orchestrator": "graph",
+   "steps": [
+    "prepare",
+    "classify",
+    "retrieve",
+    "select_context",
+    "check_coverage",
+    "abstain"
+   ],
+   "status": "abstained",
+   "reason": "not_in_document",
+   "cited_pages": []
+  }
+ },
+ {
+  "setting": "sequential",
+  "pid": 25048,
+  "answer": {
+   "http": 200,
+   "orchestrator": "sequential",
+   "steps": [],
+   "status": "supported",
+   "reason": null,
+   "cited_pages": [
+    3
+   ]
+  },
+  "abstain": {
+   "http": 200,
+   "orchestrator": "sequential",
+   "steps": [],
+   "status": "abstained",
+   "reason": "not_in_document",
+   "cited_pages": []
+  }
+ },
+ {
+  "setting": "graph",
+  "pid": 25068,
+  "answer": {
+   "http": 200,
+   "orchestrator": "graph",
+   "steps": [
+    "prepare",
+    "classify",
+    "retrieve",
+    "select_context",
+    "check_coverage",
+    "generate",
+    "verify",
+    "respond"
+   ],
+   "status": "supported",
+   "reason": null,
+   "cited_pages": [
+    3
+   ]
+  },
+  "abstain": {
+   "http": 200,
+   "orchestrator": "graph",
+   "steps": [
+    "prepare",
+    "classify",
+    "retrieve",
+    "select_context",
+    "check_coverage",
+    "abstain"
+   ],
+   "status": "abstained",
+   "reason": "not_in_document",
+   "cited_pages": []
+  }
+ }
+]

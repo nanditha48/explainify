@@ -133,6 +133,10 @@ export interface VerificationInfo {
 /** The parts of the diagnostics trace the lab shows (the API returns more). */
 export interface AnswerTrace {
   originalQuestion: string;
+  /** graph (LangGraph, the default) | sequential (the Stage 1 reference orchestrator). */
+  orchestrator?: string;
+  /** The workflow nodes that ran, in order, with their duration (graph only). */
+  steps?: { node: string; ms: number }[];
   rewrite: {
     decision: string;
     rewritten: string | null;

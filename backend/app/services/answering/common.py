@@ -1,0 +1,278 @@
+"""
+Pieces of the /ask pipeline shared by both orchestrators (graph.py: LangGraph, the default;
+sequential.py: the Stage 1 straight-line version, kept as the reference). They differ only in
+control flow: every decision about content (which sources are cited, when a partial answer may be
+shown, what the trace and logs contain) lives here, once.
+"""
+
+import asyncio
+import hashlib
+import logging
+import time
+from collections.abc import Sequence
+
+from app.core.config import Settings
+from app.core.errors import DocumentNotFoundError, DocumentNotReadyError
+from app.db.documents_repo import DocumentRow, DocumentsRepository
+from app.prompts.rag_prompts import NOT_ENOUGH_INFORMATION, build_rag_prompt, unmark
+from app.schemas.documents import (
+    AbstentionReason,
+    AnswerTrace,
+    AskResponse,
+    AttemptTrace,
+    CandidateTrace,
+    ClaimTrace,
+    CoverageTrace,
+    DocumentStatus,
+    RagAnswerDraft,
+    RetrievalRanks,
+    RetrievalScores,
+    RetrievalTrace,
+    RewriteTrace,
+    SourceRef,
+    StageHit,
+    StepTrace,
+    VerificationInfo,
+    VerificationStatus,
+)
+from app.services.answering.claims import cited_numbers, rebuild
+from app.services.answering.coverage import Coverage, DocumentTerms
+from app.services.answering.rewriter import Rewrite
+from app.services.answering.verifier import AnswerStatus, AnswerVerifier, ClaimCheck, Verdict, Verification
+from app.services.llm_service import OllamaClient
+from app.services.retrieval.context import ContextSelection
+from app.services.retrieval.retrieval_service import RetrievalService
+from app.services.retrieval.types import Candidate, RetrievalMode, RetrievalResult
+
+logger = logging.getLogger("app.services.rag_service")  # one logger name for /ask, whichever orchestrator
+
+
+async def get_ready_document(repo: DocumentsRepository, document_id: int) -> DocumentRow:
+    document = await repo.get(document_id)
+    if document is None:
+        raise DocumentNotFoundError("That document doesn't exist (it may have been deleted).")
+    if document.status == DocumentStatus.PROCESSING:
+        raise DocumentNotReadyError("This document is still being processed. Try again in a moment.")
+    if document.status == DocumentStatus.FAILED:
+        raise DocumentNotReadyError(f"This document couldn't be processed: {document.error}")
+    return document
+
+
+def scores_of(candidate: Candidate) -> RetrievalScores:
+    return RetrievalScores(**{k: round(v, 4) for k, v in candidate.scores.items()})
+
+
+def question_fingerprint(question: str) -> str:
+    """A short, stable hash that lets logs correlate requests without storing what was asked."""
+    return hashlib.sha256(question.encode()).hexdigest()[:12]
+
+
+async def document_terms(retrieval: RetrievalService, document: DocumentRow) -> DocumentTerms:
+    """The document's vocabulary for coverage checks, built once per cached BM25 index."""
+    index = await retrieval.document_index(document.id)
+    if index.coverage_terms is None:
+        texts = [document.title or "", document.filename, *(c.content for c in index.chunks)]
+        index.coverage_terms = await asyncio.to_thread(DocumentTerms.build, texts)
+    return index.coverage_terms  # type: ignore[return-value]
+
+
+def max_attempts(settings: Settings, has_verifier: bool) -> int:
+    """1 generation, plus at most `verify_max_retries` (≤ 1, enforced by Settings) when verifying."""
+    return 1 + (settings.verify_max_retries if has_verifier else 0)
+
+
+# --- Generation and verification (one attempt) --------------------------------------------------
+
+ACCEPTED = (AnswerStatus.SUPPORTED, AnswerStatus.UNVERIFIED)  # no retry: verified, or can't be checked
+
+
+async def generate_draft(llm: OllamaClient, document: DocumentRow, query: str, passages: list[Candidate],
+                         rejected_claims: Sequence[str]) -> tuple[RagAnswerDraft, float]:
+    started = time.perf_counter()
+    draft = await llm.generate_structured(
+        build_rag_prompt(document.filename, query, passages, rejected_claims=rejected_claims), RagAnswerDraft
+    )
+    return draft, round((time.perf_counter() - started) * 1000, 2)
+
+
+async def verify_draft(verifier: AnswerVerifier, draft: RagAnswerDraft, passages: list[Candidate],
+                       title: str) -> Verification:
+    return await asyncio.to_thread(verifier.verify, unmark(draft.answer), [p.content for p in passages],
+                                   document_title=title, listed_sources=draft.cited_sources)
+
+
+def unverified_attempt(attempt: int, draft: RagAnswerDraft, generation_ms: float, status: str) -> AttemptTrace:
+    """An attempt that wasn't verified: the model abstained, or no verifier is configured."""
+    return AttemptTrace(attempt=attempt, answer=unmark(draft.answer), model_supported=draft.supported,
+                        cited_sources=draft.cited_sources, status=status, generation_ms=generation_ms)
+
+
+def better(verification: Verification, best: tuple[RagAnswerDraft, Verification | None] | None) -> bool:
+    """Is this draft the one to keep? Accepted drafts always; partial ones if they verify more."""
+    if verification.status in ACCEPTED:
+        return True
+    return verification.status == AnswerStatus.PARTIAL and (
+        best is None or supported_count(verification) > supported_count(best[1])
+    )
+
+
+# --- Response fields ----------------------------------------------------------------------------
+
+
+def abstention_fields(reason: AbstentionReason, *, coverage: Coverage | None, model: str | None = None,
+                      general: str | None = None, sources: list[SourceRef] | None = None,
+                      retries: int = 0) -> dict:
+    missing = coverage.missing if coverage and reason == AbstentionReason.NOT_IN_DOCUMENT else []
+    return dict(
+        answer=NOT_ENOUGH_INFORMATION, supported=False, general_knowledge=general, pages=[],
+        sources=sources or [], model=model,
+        verification=VerificationInfo(status=VerificationStatus.ABSTAINED, reason=reason,
+                                      missing_terms=missing, retries=retries),
+    )
+
+
+def answer_fields(draft: RagAnswerDraft, verification: Verification | None, passages: list[Candidate],
+                  settings: Settings, model: str, retries: int) -> tuple[dict | None, str | None]:
+    """
+    The response for the draft finally used: (fields, None), or (None, why) when it is partial and
+    the partial rule refuses it (the caller then abstains with failed_verification).
+    """
+    answer = unmark(draft.answer)
+    status = VerificationStatus.NOT_CHECKED
+    removed = 0
+    kept: list[ClaimCheck] = []
+    if verification is not None:
+        status = VerificationStatus(verification.status) if verification.status in ACCEPTED \
+            else VerificationStatus.PARTIAL
+        if status == VerificationStatus.PARTIAL:
+            kept, rejected = partial_claims(verification, settings.verify_partial_min_fraction)
+            if rejected:
+                return None, rejected
+            removed = len(verification.checks) - len(kept) - sum(
+                c.verdict == Verdict.SKIPPED for c in verification.checks)
+            answer = rebuild([c.claim for c in kept])
+
+    # A partial answer cites only the sources its kept sentences were verified against; a full
+    # answer also counts the model's cited_sources list (it often lists sources without an [n]).
+    cited = cited_numbers(answer)
+    if status == VerificationStatus.PARTIAL:
+        cited |= {n for c in kept for n in c.evidence}
+    else:
+        cited |= set(draft.cited_sources)
+    cited = {n for n in cited if 1 <= n <= len(passages)}
+    sources = sources_for(passages, cited)
+    basis = [s for s in sources if s.cited] or sources  # uncited but supported: all were used
+    checks = verification.checks if verification else []
+    return dict(
+        answer=answer, supported=True, general_knowledge=general_knowledge(draft),
+        pages=sorted({s.page_number for s in basis}), sources=sources, model=model,
+        verification=VerificationInfo(
+            status=status, retries=retries,
+            claims_checked=sum(c.verdict != Verdict.SKIPPED for c in checks),
+            claims_supported=sum(c.verdict == Verdict.SUPPORTED for c in checks),
+            claims_removed=removed,
+        ),
+    ), None
+
+
+def supported_count(verification: Verification | None) -> int:
+    return len(verification.claims(Verdict.SUPPORTED)) if verification else 0
+
+
+def partial_claims(verification: Verification, min_fraction: float) -> tuple[list[ClaimCheck], str | None]:
+    """
+    The statements a partial answer may keep, or why it can't be given at all.
+
+    Kept: statements the NLI model found entailed by a source the answer itself credits (the
+    statement's own [n], the answer's other [n], or the sources the model listed as used). A
+    statement checked against EVERY source (the answer credited none) is not kept: nothing ties
+    it to the source it will be shown with.
+    Refused: when less than `min_fraction` of the checked statements survive, what's left is a
+    fragment (an introduction and one step of five), not an answer to the question.
+    """
+    checked = [c for c in verification.checks if c.verdict != Verdict.SKIPPED]
+    kept = [c for c in checked if c.verdict == Verdict.SUPPORTED and c.evidence_from != "all_sources"]
+    if not kept:
+        return [], "no_cited_support"
+    if len(kept) < min_fraction * len(checked):
+        return [], "too_little_left"
+    return kept, None
+
+
+def sources_for(passages: list[Candidate], cited: set[int]) -> list[SourceRef]:
+    return [
+        SourceRef(
+            source_number=n, chunk_id=c.chunk_id, chunk_index=c.chunk_index, page_number=c.page_number,
+            excerpt=c.content, similarity=None if c.similarity is None else round(c.similarity, 4),
+            cited=n in cited, scores=scores_of(c),
+        )
+        for n, c in enumerate(passages, start=1)
+    ]
+
+
+def general_knowledge(draft: RagAnswerDraft) -> str | None:
+    return unmark(draft.general_knowledge) if draft.general_knowledge else None
+
+
+def attempt_trace(attempt: int, answer: str, draft: RagAnswerDraft, v: Verification,
+                  generation_ms: float) -> AttemptTrace:
+    return AttemptTrace(
+        attempt=attempt, answer=answer, model_supported=draft.supported, cited_sources=draft.cited_sources,
+        status=v.status, verifier_error=v.model_error, generation_ms=generation_ms,
+        verification_ms=v.elapsed_ms,
+        claims=[
+            ClaimTrace(text=c.claim.text, citations=c.claim.citations, evidence=c.evidence,
+                       evidence_from=c.evidence_from, verdict=c.verdict, entailment=c.entailment,
+                       neutral=c.neutral, contradiction=c.contradiction, fabricated=c.fabricated)
+            for c in v.checks
+        ],
+    )
+
+
+def build_trace(*, question: str, rewrite: Rewrite, query: str, requested: RetrievalMode, result: RetrievalResult,
+                context: ContextSelection, coverage: Coverage | None, attempts: Sequence[AttemptTrace],
+                timings: dict[str, float], partial_rejected: str | None, response: AskResponse,
+                orchestrator: str, steps: Sequence[StepTrace] = ()) -> AnswerTrace:
+    return AnswerTrace(
+        original_question=question,
+        orchestrator=orchestrator,
+        steps=list(steps),
+        rewrite=RewriteTrace(original=question, rewritten=rewrite.rewritten, decision=rewrite.decision,
+                             trigger=rewrite.trigger, candidate=rewrite.candidate,
+                             rejected_for=rewrite.rejected_for, new_terms=rewrite.new_terms,
+                             dropped_terms=rewrite.dropped_terms, elapsed_ms=rewrite.elapsed_ms),
+        retrieval=RetrievalTrace(
+            query=query, mode=result.mode, requested_mode=requested, fallback=result.fallback,
+            stages={m: [StageHit(chunk_id=i, rank=r, score=sc) for i, r, sc in hits]
+                    for m, hits in result.stages.items()},
+            candidates=[
+                CandidateTrace(chunk_id=c.chunk_id, chunk_index=c.chunk_index, page_number=c.page_number,
+                               relevant=ok, decision=d, scores=scores_of(c), ranks=RetrievalRanks(**c.ranks))
+                for c, ok, d in zip(result.candidates, result.relevant, context.decisions, strict=True)
+            ],
+            timings_ms=result.timings_ms,
+        ),
+        coverage=CoverageTrace(terms=coverage.terms, missing=coverage.missing) if coverage else None,
+        attempts=list(attempts),
+        retries=max(len(attempts) - 1, 0),
+        final_status=response.verification.status if response.verification else VerificationStatus.NOT_CHECKED,
+        final_sources=[s.chunk_id for s in response.sources],
+        partial_rejected=partial_rejected,
+        timings_ms=timings,
+    )
+
+
+def log_answer(settings: Settings, document_id: int, question: str, rewrite: Rewrite, result: RetrievalResult,
+               response: AskResponse, total_ms: float) -> None:
+    """One line per question. The question itself is logged only as a fingerprint and length,
+    unless EXPLAINIFY_LOG_QUESTION_TEXT is on (local debugging)."""
+    v = response.verification
+    logger.info(
+        "ask document=%d question=%s chars=%d rewrite=%s mode=%s relevant=%d/%d status=%s reason=%s "
+        "retries=%d total_ms=%.0f",
+        document_id, question_fingerprint(question), len(question), rewrite.decision, result.mode,
+        sum(result.relevant), len(result.candidates), v.status if v else "-", (v.reason if v else None) or "-",
+        v.retries if v else 0, total_ms,
+    )
+    if settings.log_question_text:
+        logger.info("ask question=%s text=%r", question_fingerprint(question), question)

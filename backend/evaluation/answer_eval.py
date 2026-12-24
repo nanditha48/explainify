@@ -4,6 +4,8 @@ real Ollama, real NLI model), under two configurations:
 
     phase4   Phase 4 behaviour: no verification, no coverage check, no follow-up rewriting
     phase5   Stage 1 defaults: coverage check + verification with one bounded retry + rewriting
+    phase5_sequential   phase5 on the Stage 1 straight-line orchestrator (Stage 2 comparison;
+             phase4 and phase5 run on the LangGraph orchestrator, the default since Stage 2)
 
 Every response is kept WHOLE (answer, sources with excerpts, verification, and the diagnostics
 trace: rewrite decision, retrieval stages, context decisions, every attempt's claims with NLI
@@ -44,18 +46,22 @@ from evaluation.dataset import DOCUMENTS, QUERIES, UNANSWERABLE, normalise
 from evaluation.followup_set import CHAINS
 from evaluation.retrieval_eval import DEFAULT_DB
 
+_PHASE5 = {"EXPLAINIFY_VERIFICATION_ENABLED": "true", "EXPLAINIFY_COVERAGE_CHECK_ENABLED": "true",
+           "EXPLAINIFY_REWRITE_ENABLED": "true"}
 CONFIGS = {
     "phase4": {"EXPLAINIFY_VERIFICATION_ENABLED": "false", "EXPLAINIFY_COVERAGE_CHECK_ENABLED": "false",
-               "EXPLAINIFY_REWRITE_ENABLED": "false"},
-    "phase5": {"EXPLAINIFY_VERIFICATION_ENABLED": "true", "EXPLAINIFY_COVERAGE_CHECK_ENABLED": "true",
-               "EXPLAINIFY_REWRITE_ENABLED": "true"},
+               "EXPLAINIFY_REWRITE_ENABLED": "false", "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph"},
+    "phase5": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph"},
+    # Stage 2 comparison: identical settings, the Stage 1 straight-line orchestrator.
+    "phase5_sequential": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "sequential"},
 }
+DEFAULT_CONFIGS = ["phase4", "phase5"]
 ANSWERED_GROUPS = ("answerable", "follow_up")
 SETTINGS_RECORDED = (
     "model", "embedding_model", "reranker_model", "retrieval_mode", "top_k", "verification_enabled", "verifier_model",
     "verify_entailment_threshold", "verify_contradiction_threshold", "verifier_premise_window",
     "verifier_title_prefix", "verify_max_retries", "verify_partial_min_fraction", "coverage_check_enabled",
-    "rewrite_enabled", "rewrite_history_turns",
+    "rewrite_enabled", "rewrite_history_turns", "answer_orchestrator",
 )
 
 
@@ -316,7 +322,7 @@ def _git() -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--configs", nargs="+", default=list(CONFIGS), choices=list(CONFIGS))
+    parser.add_argument("--configs", nargs="+", default=DEFAULT_CONFIGS, choices=list(CONFIGS))
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

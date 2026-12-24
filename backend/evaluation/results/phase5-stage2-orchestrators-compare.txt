@@ -1,0 +1,13 @@
+started 2026-12-24T12:45:54, repeat 1, git {'commit': 'b152f25', 'uncommitted_changes': True}, wall clock 26.4 min, data: development (not the locked test set)
+
+
+== phase5 vs phase5_sequential
+phase5             total p50 12697 / p95 24531 ms · LLM calls/question 1.33 · overhead (total − stage work) p50 26.06 / p95 44.25 ms (n=63)
+    coverage 0/0, generation_1 9024/16475, retrieval 115/373, retrieval.rerank 94/232, retry_cost 8867/14540, rewrite 0/2806, total 12694/24512, verification_1 137/409
+    graph: Σ node time vs total, p50 gap 14.01 ms
+phase5_sequential  total p50 12080 / p95 22678 ms · LLM calls/question 1.32 · overhead (total − stage work) p50 11.81 / p95 21.24 ms (n=63)
+    coverage 0/0, generation_1 9292/16717, retrieval 125/236, retrieval.rerank 100/194, retry_cost 8377/13128, rewrite 0/2813, total 12071/22663, verification_1 135/522
+
+Requests where every LLM output was identical in both runs: 47/63; of those, identical outcome (answer, sources, scores, verdicts, retries, abstention): 47/47
+Requests where the LLM wrote something different (sampling, temperature 0.1): 16
+Same final status overall (any LLM output): 58/63

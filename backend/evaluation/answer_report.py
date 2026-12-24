@@ -140,16 +140,101 @@ def examples(results: list[dict]) -> None:
             show("rewrite rejected", r, 4)
 
 
+def _outcome(row: dict) -> dict:
+    """Everything the orchestrator decides, for one request (what must match when inputs match)."""
+    body = row["response"]
+    trace = body.get("trace") or {}
+    v = body.get("verification") or {}
+    return {
+        "answer": body.get("answer"), "supported": body.get("supported"), "pages": body.get("pages"),
+        "status": v.get("status"), "reason": v.get("reason"), "retries": v.get("retries"),
+        "claims": (v.get("claimsChecked"), v.get("claimsSupported"), v.get("claimsRemoved")),
+        "missing": v.get("missingTerms"),
+        # chunkIndex, not chunkId: each configuration uploads the documents again, so ids differ.
+        "sources": [(s["chunkIndex"], s["pageNumber"], s["cited"], s["excerpt"], s["scores"])
+                    for s in body.get("sources", [])],
+        "verdicts": [[(c["verdict"], c["entailment"], c["evidenceFrom"], c["evidence"]) for c in a.get("claims") or []]
+                     for a in trace.get("attempts") or []],
+        "rewrite": (trace.get("rewrite") or {}).get("decision"),
+        "partial_rejected": trace.get("partialRejected"),
+    }
+
+
+def _llm_outputs(row: dict) -> tuple:
+    trace = row["response"].get("trace") or {}
+    return ((trace.get("rewrite") or {}).get("candidate"),
+            tuple(a.get("answer") for a in trace.get("attempts") or []),
+            tuple(tuple(a.get("citedSources") or []) for a in trace.get("attempts") or []))
+
+
+def _overhead(row: dict) -> float | None:
+    """Request time not spent in any measured stage: orchestration, response building, tracing."""
+    t = (row["response"].get("trace") or {}).get("timingsMs") or {}
+    if "total" not in t:
+        return None
+    work = sum(v for k, v in t.items() if k in ("rewrite", "retrieval", "coverage")
+               or k.startswith(("generation_", "verification_")))
+    return t["total"] - work
+
+
+def compare(results: list[dict], a: str, b: str) -> None:
+    by = {r["config"]: r for r in results}
+    ra, rb = by[a], by[b]
+    print(f"\n== {a} vs {b}")
+    for res in (ra, rb):
+        s = res["summary"]
+        lat, stages = s["latency_ms"], s["latency_ms"]["stages"]
+        over = sorted(o for o in map(_overhead, res["rows"]) if o is not None)
+        from evaluation.answer_eval import pct
+        print(f"{res['config']:18} total p50 {lat['all']['p50']} / p95 {lat['all']['p95']} ms · LLM calls/question "
+              f"{s['llm_calls_mean']} · overhead (total − stage work) p50 {pct(over, 0.5):.2f} / p95 "
+              f"{pct(over, 0.95):.2f} ms (n={len(over)})")
+        print("    " + ", ".join(f"{k} {v['p50']:.0f}/{v['p95']:.0f}" for k, v in stages.items()
+                                 if k in ("rewrite", "retrieval", "retrieval.rerank", "coverage", "generation_1",
+                                          "verification_1", "retry_cost", "total")))
+        if res["config"] == "phase5" or res["settings"].get("answer_orchestrator") == "graph":
+            node_sums = [sum(st["ms"] for st in (r["response"].get("trace") or {}).get("steps", []))
+                         for r in res["rows"]]
+            print(f"    graph: Σ node time vs total, p50 gap "
+                  f"{pct(sorted(r['response']['trace']['timingsMs']['total'] - n for r, n in zip(res['rows'], node_sums)), 0.5):.2f} ms")
+    pa = {(r["group"], r["question"], r["run"]): r for r in ra["rows"]}
+    same_inputs = same_outcome = differ_inputs = differ_outcome_same_inputs = 0
+    mismatches = []
+    for key, x in pa.items():
+        y = next(r for r in rb["rows"] if (r["group"], r["question"], r["run"]) == key)
+        if _llm_outputs(x) == _llm_outputs(y):
+            same_inputs += 1
+            if _outcome(x) == _outcome(y):
+                same_outcome += 1
+            else:
+                differ_outcome_same_inputs += 1
+                mismatches.append(key)
+        else:
+            differ_inputs += 1
+    print(f"\nRequests where every LLM output was identical in both runs: {same_inputs}/{len(pa)}; of those, "
+          f"identical outcome (answer, sources, scores, verdicts, retries, abstention): {same_outcome}/{same_inputs}")
+    print(f"Requests where the LLM wrote something different (sampling, temperature 0.1): {differ_inputs}")
+    for key in mismatches:
+        print("   OUTCOME MISMATCH with identical LLM outputs:", key)
+    agree = sum(_outcome(x)["status"] == _outcome(next(r for r in rb["rows"] if (r["group"], r["question"], r["run"]) == k))["status"]
+                for k, x in pa.items())
+    print(f"Same final status overall (any LLM output): {agree}/{len(pa)}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("path", type=Path)
     parser.add_argument("--examples", action="store_true")
+    parser.add_argument("--compare", nargs=2, metavar=("A", "B"), help="orchestration parity and cost, config A vs B")
     args = parser.parse_args()
     report = json.loads(args.path.read_text())
     results = report["results"] if isinstance(report, dict) else report
     if isinstance(report, dict):
         print(f"started {report['started']}, repeat {report['repeat']}, git {report['git']}, "
               f"wall clock {report.get('wall_clock_min')} min, data: {report['data']}\n")
+    if args.compare:
+        compare(results, *args.compare)
+        return
     summary_table(results)
     per_question(results)
     if args.examples:

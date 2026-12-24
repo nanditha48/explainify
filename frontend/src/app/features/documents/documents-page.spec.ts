@@ -523,10 +523,20 @@ describe('DocumentsPage', () => {
         },
         attempts: [],
         timingsMs: {},
+        orchestrator: 'graph',
+        steps: [
+          { node: 'prepare', ms: 1 },
+          { node: 'generate', ms: 900 },
+          { node: 'verify', ms: 80 },
+          { node: 'generate', ms: 850 },
+          { node: 'verify', ms: 70 },
+          { node: 'respond', ms: 1 },
+        ],
       },
     });
     await env.stable();
     const card = env.el.querySelector('app-answer-card')!.textContent!;
     expect(card).toContain('rewrite rejected (would lose “E-521”)');
+    expect(card).toContain('Workflow: prepare → generate → verify → generate → verify → respond');
   });
 });

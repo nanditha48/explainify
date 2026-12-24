@@ -17,3 +17,6 @@ pgvector==0.5.1                 # numpy <-> pgvector `vector` type adapter for p
 # Phase 4: advanced retrieval (the cross-encoder reranker runs on sentence-transformers above)
 rank-bm25==0.2.2                # BM25 scoring (Okapi BM25; we subclass it for Lucene-style IDF)
 snowballstemmer==3.2.1          # English stemming for BM25 ("vaccines" → "vaccin"), pure Python
+
+# Phase 5, Stage 2: workflow orchestration (MIT; runs in-process, no server or account needed)
+langgraph==1.3.6

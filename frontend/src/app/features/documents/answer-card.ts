@@ -71,6 +71,9 @@ import { AskResponse, retrievalModeLabel } from '../../models/document.model';
             }
           </p>
         }
+        @if (workflowPath()) {
+          <p class="diagnostics">Workflow: {{ workflowPath() }}</p>
+        }
       }
 
       @if (r.sources.length) {
@@ -190,6 +193,12 @@ export class AnswerCard {
   protected readonly missingTerms = computed(() => {
     const v = this.response().verification;
     return v?.reason === 'not_in_document' ? v.missingTerms : [];
+  });
+
+  /** The path the answer took through the workflow graph, e.g. "generate → verify → generate → …". */
+  protected readonly workflowPath = computed(() => {
+    const steps = this.response().trace?.steps ?? [];
+    return steps.map((s) => s.node.replace('_', ' ')).join(' → ');
   });
 
   /** Why the follow-up wasn't rewritten, in the lab's words. */

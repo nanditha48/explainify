@@ -178,16 +178,25 @@ def build_rewrite_prompt(question: str, history: Sequence[Turn]) -> Prompt:
     return Prompt(REWRITE_SYSTEM, user, GenerationOptions(temperature=0.0, top_p=0.9))
 
 
-async def rewrite_question(
-    llm: OllamaClient, question: str, history: Sequence[Turn], *, enabled: bool = True
-) -> Rewrite:
+def skip_rewrite(question: str, history: Sequence[Turn], *, enabled: bool = True) -> Rewrite | None:
+    """The no-LLM outcomes: rewriting off, nothing to resolve against, or a standalone question.
+    None means the question looks like a follow-up and an LLM rewrite should be tried."""
     if not enabled:
         return Rewrite(question, "disabled")
     if not history:
         return Rewrite(question, "no_history")
-    trigger = needs_rewrite(question, history)
-    if trigger is None:
+    if needs_rewrite(question, history) is None:
         return Rewrite(question, "not_needed")
+    return None
+
+
+async def rewrite_question(
+    llm: OllamaClient, question: str, history: Sequence[Turn], *, enabled: bool = True
+) -> Rewrite:
+    skipped = skip_rewrite(question, history, enabled=enabled)
+    if skipped is not None:
+        return skipped
+    trigger = needs_rewrite(question, history)
 
     started = time.perf_counter()
 
