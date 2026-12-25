@@ -121,18 +121,20 @@ ACCEPTED = (AnswerStatus.SUPPORTED, AnswerStatus.UNVERIFIED)  # no retry: verifi
 
 
 async def generate_draft(llm: OllamaClient, document: DocumentRow, query: str, passages: list[Candidate],
-                         rejected_claims: Sequence[str]) -> tuple[RagAnswerDraft, float]:
+                         rejected_claims: Sequence[str], prompt_version: str = "v1") -> tuple[RagAnswerDraft, float]:
     started = time.perf_counter()
     draft = await llm.generate_structured(
-        build_rag_prompt(document.filename, query, passages, rejected_claims=rejected_claims), RagAnswerDraft
+        build_rag_prompt(document.filename, query, passages, rejected_claims=rejected_claims,
+                         version=prompt_version), RagAnswerDraft
     )
     return draft, round((time.perf_counter() - started) * 1000, 2)
 
 
 async def verify_draft(verifier: AnswerVerifier, draft: RagAnswerDraft, passages: list[Candidate],
-                       title: str) -> Verification:
+                       title: str, question: str = "") -> Verification:
+    """`question`: the query the draft answers (used by the verifier only to expand fragments)."""
     return await asyncio.to_thread(verifier.verify, unmark(draft.answer), [p.content for p in passages],
-                                   document_title=title, listed_sources=draft.cited_sources)
+                                   document_title=title, listed_sources=draft.cited_sources, question=question)
 
 
 def unverified_attempt(attempt: int, draft: RagAnswerDraft, generation_ms: float, status: str) -> AttemptTrace:

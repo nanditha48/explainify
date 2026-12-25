@@ -127,7 +127,8 @@ async def answer_sequential(
     rejected: list[str] = []
     best: tuple[RagAnswerDraft, Verification | None] | None = None
     for attempt in range(1, common.max_attempts(settings, verifier is not None) + 1):
-        draft, generation_ms = await common.generate_draft(llm, document, query, passages, rejected)
+        draft, generation_ms = await common.generate_draft(llm, document, query, passages, rejected,
+                                                           settings.answer_prompt_version)
         timings[f"generation_{attempt}"] = generation_ms
 
         if not draft.supported:
@@ -144,7 +145,7 @@ async def answer_sequential(
             best = (draft, None)
             break
 
-        verification = await common.verify_draft(verifier, draft, passages, title)
+        verification = await common.verify_draft(verifier, draft, passages, title, query)
         timings[f"verification_{attempt}"] = verification.elapsed_ms
         attempts.append(common.attempt_trace(attempt, unmark(draft.answer), draft, verification, generation_ms))
         if common.better(verification, best):

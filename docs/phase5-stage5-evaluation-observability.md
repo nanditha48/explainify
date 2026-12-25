@@ -52,9 +52,9 @@ question and it corrected every false premise. But it refused 34% of questions i
 where Phase 4 answered 90% of them correctly. Phase 4's 90% isn't a verdict on safety: Phase 4 has no
 verifier, and on this test set nearly every question has an answer in the document.
 
-**Why it refuses: the verifier rejects correct answers because of how they are worded.** Phase 5 keeps no
-drafts it rejected (by design), so `evaluation/claim_form_diagnostic.py` compares each Phase 5 false refusal
-with Phase 4's answer to the same case and run:
+**Why it refuses: the verifier rejects correct answers because of how they are worded.**
+`evaluation/claim_form_diagnostic.py` compares each Phase 5 false refusal with Phase 4's answer to the same
+case and run:
 
 * For 34 of the 39 false refusals, Phase 4's answer was correct, and the production verifier rejected **all
   34** of those correct answers.
@@ -68,6 +68,12 @@ with Phase 4's answer to the same case and run:
   The calibration claims were all written as full sentences in the documents' own words, so this is
   distribution shift that the calibration couldn't see.
 * The thresholds (0.88 / 0.97) were **not** changed. See "Unresolved" below.
+* *Erratum (added during the verifier remediation):* an earlier version of this section said Phase 5
+  keeps no rejected drafts. That was wrong. The response's diagnostics trace keeps every attempt's
+  draft (`trace.attempts[].answer`) and the full text of its passages. The diagnostic's Phase 4
+  comparison is still valid, but it was not the only evidence available. The remediation
+  re-verifies the recorded drafts directly, on dev and validation data only
+  (docs/phase5-verifier-remediation.md).
 
 **The faithfulness numbers are less trustworthy than they look.** The independent auditor shares the same
 blind spot. Of Phase 4's 77 rejected claims, 64 were in answers the key-fact check scores correct. So

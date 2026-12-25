@@ -243,7 +243,8 @@ async def generate(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
     ctx = runtime.context
     attempt = len(state["attempts"]) + 1
     draft, generation_ms = await common.generate_draft(ctx.llm, state["document"], state["query"],
-                                                       state["passages"], state["rejected_claims"])
+                                                       state["passages"], state["rejected_claims"],
+                                                       ctx.settings.answer_prompt_version)
     update: dict = {"draft": draft, "timings": {**state["timings"], f"generation_{attempt}": generation_ms}}
     if not draft.supported:
         # The model says the sources don't answer it; a retry wouldn't make them answer it.
@@ -263,7 +264,8 @@ async def verify(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
     """Every sentence against the sources it credits: NLI model + exact number/code checks."""
     ctx = runtime.context
     draft, attempt = state["draft"], len(state["attempts"]) + 1
-    verification = await common.verify_draft(ctx.verifier, draft, state["passages"], state["title"])  # type: ignore[arg-type]
+    verification = await common.verify_draft(ctx.verifier, draft, state["passages"], state["title"],  # type: ignore[arg-type]
+                                             state["query"])
     attempts = [*state["attempts"], common.attempt_trace(attempt, unmark(draft.answer), draft, verification,
                                                          state["timings"][f"generation_{attempt}"])]
     best = (draft, verification) if common.better(verification, state["best"]) else state["best"]

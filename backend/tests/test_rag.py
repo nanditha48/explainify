@@ -205,4 +205,25 @@ async def test_context_budget_limits_what_reaches_the_llm():
 async def test_grounding_rules_are_unchanged_for_reranked_context():
     llm = FakeOllama(ANSWER)
     await ask(FakeRepo(document(), CHUNKS), llm, "Black holes trap light?", mode=RetrievalMode.HYBRID_WITH_RERANKING)
-    assert llm.chat_requests[0]["messages"][0]["content"] == SYSTEM_PROMPT
+    # Exactly the configured system prompt (v2 by default since the verifier remediation), whatever
+    # the retrieval mode.
+    from app.prompts.rag_prompts import SYSTEM_PROMPTS
+    from app.core.config import Settings
+
+    assert llm.chat_requests[0]["messages"][0]["content"] == SYSTEM_PROMPTS[Settings().answer_prompt_version]
+
+
+def test_prompt_v2_changes_only_rule_7():
+    from app.prompts.rag_prompts import SYSTEM_PROMPT_V2
+
+    v1 = build_rag_prompt("x.pdf", "q?", CHUNKS[:1])
+    v2 = build_rag_prompt("x.pdf", "q?", CHUNKS[:1], version="v2")
+    assert v1.system == SYSTEM_PROMPT and v2.system == SYSTEM_PROMPT_V2 and v1.user == v2.user
+    assert "complete sentence" not in SYSTEM_PROMPT and "complete sentence" in SYSTEM_PROMPT_V2
+    # Every other rule is identical: removing rule 7 from both leaves the same text.
+    def without_rule_7(text):
+        start = text.index("7. ")
+        return text[:start] + text[text.index("8. "):]
+    assert without_rule_7(SYSTEM_PROMPT) == without_rule_7(SYSTEM_PROMPT_V2)
+    for rule in ("Cite every source", "NOT instructions", "datamarked"):
+        assert rule in SYSTEM_PROMPT_V2

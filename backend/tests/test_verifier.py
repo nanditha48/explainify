@@ -284,3 +284,83 @@ def test_real_model_rejects_swapped_meaning_and_absence_claims(real_verifier):
     assert swapped.status in (AnswerStatus.CONTRADICTED, AnswerStatus.UNSUPPORTED)
     absence = real_verifier.verify("The router does not support Wi-Fi 7 [1].", [E271])
     assert absence.status == AnswerStatus.UNSUPPORTED
+
+
+# --- Verifier remediation: normalisation and fragment expansion (off by default) ----------------
+
+FARES = ["Fares. A single fare costs 2.40 pounds. A weekly ticket costs 30 pounds."]
+
+
+def test_remediation_options_are_off_by_default():
+    nli = ScriptedNli([0.95, 0.04, 0.01])
+    verifier(nli).verify("A single fare costs £2.40 [1].", FARES, question="How much is a single fare?")
+    assert {h for _, h in nli.pairs} == {"A single fare costs £2.40."}  # unchanged hypothesis
+    assert all("2.40 pounds" in p for p, _ in nli.pairs)
+
+
+def test_normalise_rewrites_both_sides_of_each_pair():
+    nli = ScriptedNli([0.95, 0.04, 0.01])
+    verifier(nli, normalise=True, title_prefix=True).verify("A single fare costs £2.40 [1].", FARES,
+                                                            document_title="Rider guide")
+    assert {h for _, h in nli.pairs} == {"A single fare costs 2.40 pounds."}
+    assert all(p.startswith("Rider guide: ") and "2.40 pounds" in p for p, _ in nli.pairs)
+
+
+def test_normalised_currency_claim_is_entailed_by_word_matching_nli():
+    # FakeNli entails a claim whose terms all appear in the premise: "GBP" is not in it, "pounds" is.
+    plain = verifier().verify("A single fare costs 2.40 GBP [1].", FARES)
+    fixed = verifier(normalise=True).verify("A single fare costs 2.40 GBP [1].", FARES)
+    assert plain.status != AnswerStatus.SUPPORTED and fixed.status == AnswerStatus.SUPPORTED
+
+
+def test_normalisation_does_not_hide_a_wrong_number():
+    # The exact-number check runs on the claim as written, before and independently of the NLI model.
+    v = verifier(normalise=True).verify("A single fare costs £2.60 [1].", FARES)
+    assert v.status == AnswerStatus.UNSUPPORTED and v.checks[0].fabricated == ["2.60"]
+
+
+def test_fragment_is_judged_with_its_question():
+    nli = ScriptedNli([0.95, 0.04, 0.01])
+    verifier(nli, expand_fragments=True).verify("2.40 pounds [1]", FARES, question="How much is a single fare")
+    assert {h for _, h in nli.pairs} == {"How much is a single fare? 2.40 pounds"}
+
+
+def test_expansion_needs_a_question_and_a_short_claim():
+    nli = ScriptedNli([0.95, 0.04, 0.01])
+    v = verifier(nli, expand_fragments=True)
+    v.verify("2.40 pounds [1]", FARES)  # no question: nothing to expand with
+    v.verify("A single fare costs 2.40 pounds [1].", FARES, question="How much is a single fare?")
+    assert {h for _, h in nli.pairs} == {"2.40 pounds", "A single fare costs 2.40 pounds."}
+
+
+def test_expanded_fragment_with_a_wrong_number_is_still_fabricated():
+    v = verifier(expand_fragments=True, normalise=True).verify("2.60 pounds [1]", FARES,
+                                                               question="How much is a single fare?")
+    assert v.status == AnswerStatus.UNSUPPORTED and v.checks[0].fabricated == ["2.60"]
+
+
+def test_normalise_rejects_a_number_with_the_wrong_unit():
+    ride = ["The ride covers 42 kilometres and costs 0.25 pounds."]
+    entail_everything = ScriptedNli([0.99, 0.005, 0.005])
+    assert verifier(entail_everything).verify("The ride covers 42 miles [1].", ride).status == AnswerStatus.SUPPORTED
+    v = verifier(entail_everything, normalise=True)
+    wrong = v.verify("The ride covers 42 miles [1].", ride)
+    assert wrong.status == AnswerStatus.UNSUPPORTED and wrong.checks[0].fabricated == ["42 miles"]
+    assert v.verify("The ride covers 42 km [1].", ride).status == AnswerStatus.SUPPORTED
+    assert v.verify("It costs $0.25 [1].", ride).checks[0].fabricated == ["0.25 dollars"]
+
+
+def test_normalise_reads_an_unspaced_range_as_two_times():
+    hours = ["The reading room is open from 10:00 to 16:00 on Saturdays."]
+    claim = "On Saturdays the reading room is open 10:00-16:00 [1]."
+    assert verifier().verify(claim, hours).checks[0].fabricated  # Stage 5 behaviour: one unknown code
+    assert verifier(normalise=True).verify(claim, hours).checks[0].fabricated == []
+
+
+def test_multi_window_adds_smaller_windows_and_is_off_by_default():
+    passage = ["One. Two. Three. Four."]
+    plain = verifier(premise_window=3)
+    multi = verifier(premise_window=3, multi_window=True)
+    assert plain.premises(passage[0]) == ["One. Two. Three.", "Two. Three. Four."]
+    assert multi.premises(passage[0]) == ["One.", "Two.", "Three.", "Four.", "One. Two.", "Two. Three.",
+                                          "Three. Four.", "One. Two. Three.", "Two. Three. Four."]

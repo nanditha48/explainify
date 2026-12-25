@@ -25,7 +25,10 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 > text), and the whole pipeline is measured on a **locked test set** with reproducible, seeded runs.
 > That measurement found a known open issue: on new documents the answer verifier refuses about a third
 > of answerable questions, mostly correct answers worded tersely or with "£"
-> ([details](docs/phase5-stage5-evaluation-observability.md)).
+> ([details](docs/phase5-stage5-evaluation-observability.md)). A focused remediation (normalised
+> currencies and units, a prompt for complete sentences, a stricter rewriter) gave a modest measured gain
+> on development data. The issue is **not** yet shown to be fixed on the locked test set
+> ([remediation report](docs/phase5-verifier-remediation.md)).
 > No cloud, no API keys, no cost.
 >
 > **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,
@@ -38,7 +41,9 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 > (short- and long-term memory, follow-ups, privacy) and
 > [docs/phase5-stage5-evaluation-observability.md](docs/phase5-stage5-evaluation-observability.md)
 > (dev / validation / locked test splits, metric definitions, an independent NLI auditor, request ids and
-> structured logs), each with the measured results.
+> structured logs), each with the measured results, and
+> [docs/phase5-verifier-remediation.md](docs/phase5-verifier-remediation.md) (why the verifier refused
+> correct answers, what changed, before/after on development data).
 
 ## Architecture
 
@@ -231,6 +236,10 @@ All backend settings are environment variables (or `backend/.env`), prefixed `EX
 | `EXPLAINIFY_LLM_NUM_CTX` | `4096` | Context window (tokens) |
 | `EXPLAINIFY_LLM_MAX_TOKENS` | `2048` | Output cap (tokens) |
 | `EXPLAINIFY_LLM_SEED` | unset | Fixed sampling seed (evaluation runs); unset = no seed sent, as before |
+| `EXPLAINIFY_ANSWER_PROMPT_VERSION` | `v2` | Answer prompt: `v2` asks for complete sentences in the document's own words and units; `v1` = Stages 1–5 |
+| `EXPLAINIFY_VERIFIER_NORMALISE` | `true` | Normalise currencies, units and ranges before NLI, and reject a number given the wrong unit |
+| `EXPLAINIFY_VERIFIER_EXPAND_FRAGMENTS` | `false` | Judge a ≤4-word answer together with its question |
+| `EXPLAINIFY_VERIFIER_MULTI_WINDOW` | `false` | Experimental: also score 1- and 2-sentence premise windows (see the remediation report) |
 | `EXPLAINIFY_LOG_FORMAT` | `text` | `text` (key=value) or `json` (one object per line); events hold no user text |
 | `EXPLAINIFY_LOG_QUESTION_TEXT` | `false` | Log the raw question text too (local debugging only) |
 | `EXPLAINIFY_CORS_ORIGINS` | `["http://localhost:4200"]` | Origins allowed to call the API directly |
@@ -467,7 +476,7 @@ counts. Details: [docs/phase5-stage5-evaluation-observability.md](docs/phase5-st
 
 ```bash
 cd backend && source .venv/bin/activate
-pytest                 # 654 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
+pytest                 # 743 tests: Ollama simulated; real embedding model, reranker + pgvector test DB
 pytest -m live         # 6 slow tests against your real Ollama + models (skip if it isn't running)
 
 # Experiments and evaluation (learning; not part of the app)
@@ -496,6 +505,11 @@ python -m evaluation.memory_scorecard        # deterministic memory rules, per d
 python -m evaluation.memory_live_eval        # reference resolution + preference uptake with llama3.1
 python -m evaluation.claim_form_diagnostic --answers out.json   # why the NLI verifier rejects correct answers
 python -m evaluation.stage5_report           # Markdown report + redacted CSV from the saved results
+
+# Verifier remediation: dev / validation only (docs/phase5-verifier-remediation.md, section 9)
+python -m evaluation.verifier_remediation_eval challenge     # dev challenge set, per category, per variant
+python -m evaluation.verifier_remediation_eval reverify --answers out.json   # re-verify a run's recorded drafts
+python -m evaluation.gate_diagnostic         # can any relevance threshold separate unanswerable questions?
 
 cd frontend
 npm test -- --watch=false   # 77 Vitest tests

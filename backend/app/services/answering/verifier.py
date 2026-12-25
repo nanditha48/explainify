@@ -44,9 +44,32 @@ from app.services.answering.claims import (
     split_claims,
     strip_citations,
 )
+from app.services.answering.normalise import mismatched_quantities, normalise_surface
 from app.services.cross_encoder import LazyCrossEncoder
 
 ENTAILMENT, NEUTRAL, CONTRADICTION = "entailment", "neutral", "contradiction"
+
+# Fragment expansion (verifier remediation). A terse answer ("21 days") states nothing on its own:
+# NLI has no subject or predicate to compare with the passage, so it scores near zero even when it
+# is exactly right. Joined with the question it answers, it becomes a checkable statement. This is
+# a fixed template, no LLM call; chosen on the DEV challenge set (evaluation/verifier_challenge_set.py).
+FRAGMENT_MAX_WORDS = 4
+FRAGMENT_TEMPLATE = "{question} {fragment}"
+
+
+def is_fragment(text: str, max_words: int = FRAGMENT_MAX_WORDS) -> bool:
+    return len(text.split()) <= max_words
+
+
+def expand_fragment(fragment: str, question: str, template: str = FRAGMENT_TEMPLATE) -> str:
+    """'21 days' + 'How long can books be borrowed for?' → 'How long can books be borrowed for? 21 days'.
+    Only the hypothesis the NLI model sees changes; the exact-number check uses the fragment."""
+    question = " ".join(question.split())
+    if not question:
+        return fragment
+    if not question.endswith(("?", ".", "!")):
+        question += "?"
+    return template.format(question=question, fragment=fragment.strip())
 
 
 class NliModel(LazyCrossEncoder):
@@ -133,11 +156,29 @@ class AnswerVerifier:
     title_prefix: prepend the document title to each premise, so a claim naming the product
     ("The FR-200 …") isn't judged unsupported only because the chunk says "the router".
     Both choices were made on the DEV split of evaluation/verification_set.py.
+    normalise: rewrite currencies, units, ranges and thousands separators into one canonical form on
+    both sides of each NLI pair (normalise.py), so "£2.40" and "2.40 pounds" look alike to the model;
+    and reject a claim that gives a number a different unit or currency than its evidence does
+    ("42 miles" for "42 kilometres"), which the NLI model barely notices.
+    expand_fragments: judge a claim of at most FRAGMENT_MAX_WORDS words together with the question it
+    answers (needs `question` in verify()). Both are off by default; see the verifier remediation
+    report (docs/phase5-verifier-remediation.md) for what each was measured to do.
     """
 
     def __init__(self, nli: NliModel | None, *, entailment_threshold: float, contradiction_threshold: float,
-                 premise_window: int = 2, title_prefix: bool = True, max_premise_chars: int = 2400):
+                 premise_window: int = 2, title_prefix: bool = True, max_premise_chars: int = 2400,
+                 normalise: bool = False, expand_fragments: bool = False,
+                 fragment_template: str = FRAGMENT_TEMPLATE, fragment_max_words: int = FRAGMENT_MAX_WORDS,
+                 multi_window: bool = False):
         self._nli = nli
+        self.normalise = normalise
+        self.expand_fragments = expand_fragments
+        self.fragment_template = fragment_template
+        self.fragment_max_words = fragment_max_words
+        # EXPERIMENTAL (not in the approved remediation; off unless set): also score every smaller
+        # window (1 … premise_window sentences) and keep the best, so a one-sentence fact isn't
+        # diluted by the unrelated sentences around it (measured: 0.96 alone, 0.27 in its window).
+        self.multi_window = multi_window
         self.entailment_threshold = entailment_threshold
         self.contradiction_threshold = contradiction_threshold
         self.premise_window = premise_window
@@ -145,13 +186,14 @@ class AnswerVerifier:
         self._max_premise_chars = max_premise_chars  # ~600 tokens; the model truncates at 512
 
     def verify(self, answer: str, sources: list[str], *, document_title: str = "",
-               listed_sources: Sequence[int] = ()) -> Verification:
+               listed_sources: Sequence[int] = (), question: str = "") -> Verification:
         """
         `sources[i]` is the text of source number i+1. `document_title` (title or file name) also
         counts as evidence for names and codes. `listed_sources`: the source numbers the model said
         it used (its cited_sources), the evidence for sentences when the answer has no inline [n]
-        (llama3.1 often lists sources without writing [n]). Blocking (runs the model): call it in a
-        thread.
+        (llama3.1 often lists sources without writing [n]). `question`: the question the answer
+        responds to (used only to expand fragments, when enabled). Blocking (runs the model): call it
+        in a thread.
         """
         started = time.perf_counter()
         claims = split_claims(answer)
@@ -171,7 +213,13 @@ class AnswerVerifier:
                 check.verdict = Verdict.SKIPPED
                 continue
             premise = "\n".join([document_title, *(sources[n - 1] for n in check.evidence)])
-            check.fabricated = fabricated_codes(check.claim.text, premise)
+            # With normalisation on, the exact check also compares canonical forms: "10:00-16:00"
+            # is the range "10:00 to 16:00", not one unknown code.
+            check.fabricated = fabricated_codes(self._surface(check.claim.text), self._surface(premise))
+            if self.normalise and not check.fabricated:
+                # With normalisation on, a number must also keep its unit or currency: "42 miles"
+                # for "42 kilometres" is as wrong as a missing number (normalise.py).
+                check.fabricated = mismatched_quantities(check.claim.text, premise)
             if check.fabricated:
                 check.verdict = Verdict.UNSUPPORTED
             else:
@@ -180,7 +228,7 @@ class AnswerVerifier:
         model_error = None
         if to_score and self._nli is not None:
             try:
-                self._score(to_score, sources, document_title)
+                self._score(to_score, sources, document_title, question)
             except VerifierError as exc:
                 model_error = exc.message
         elif to_score:
@@ -208,25 +256,38 @@ class AnswerVerifier:
             pieces = [passage]
         else:
             sentences = [s for line in passage.splitlines() for s in sentence_split(line) if s.strip()]
-            w = self.premise_window
-            pieces = [passage] if len(sentences) <= w else [
-                " ".join(sentences[i:i + w]) for i in range(len(sentences) - w + 1)
-            ]
+            sizes = range(1, self.premise_window + 1) if self.multi_window else [self.premise_window]
+            pieces = []
+            for w in sizes:
+                for piece in ([passage] if len(sentences) <= w else [
+                        " ".join(sentences[i:i + w]) for i in range(len(sentences) - w + 1)]):
+                    if piece not in pieces:
+                        pieces.append(piece)
         prefix = f"{title.strip()}: " if self.title_prefix and title.strip() else ""
-        return [(prefix + piece)[: self._max_premise_chars] for piece in pieces]
+        return [self._surface(prefix + piece)[: self._max_premise_chars] for piece in pieces]
 
-    def _score(self, checks: list[ClaimCheck], sources: list[str], title: str) -> None:
+    def _surface(self, text: str) -> str:
+        return normalise_surface(text) if self.normalise else text
+
+    def hypothesis(self, claim: str, question: str = "") -> str:
+        """What the NLI model is asked to find entailed: the claim, expanded and normalised if enabled."""
+        if self.expand_fragments and question.strip() and is_fragment(claim, self.fragment_max_words):
+            claim = expand_fragment(claim, question, self.fragment_template)
+        return self._surface(claim)
+
+    def _score(self, checks: list[ClaimCheck], sources: list[str], title: str, question: str = "") -> None:
         pairs: list[tuple[str, str]] = []
         owners: list[tuple[int, bool]] = []  # (which check, premise comes from a single passage?)
         for i, check in enumerate(checks):
+            hypothesis = self.hypothesis(check.claim.text, question)
             for n in check.evidence:
                 for premise in self.premises(sources[n - 1], title):
-                    pairs.append((premise, check.claim.text))
+                    pairs.append((premise, hypothesis))
                     owners.append((i, True))
             if len(check.evidence) > 1:  # claims that combine facts from several sources
                 joined = "\n".join(sources[n - 1] for n in check.evidence)
                 prefix = f"{title.strip()}: " if self.title_prefix and title.strip() else ""
-                pairs.append(((prefix + joined)[: self._max_premise_chars], check.claim.text))
+                pairs.append((self._surface(prefix + joined)[: self._max_premise_chars], hypothesis))
                 owners.append((i, False))
         probs = self._nli.probabilities(pairs)  # type: ignore[union-attr]
         for i, check in enumerate(checks):

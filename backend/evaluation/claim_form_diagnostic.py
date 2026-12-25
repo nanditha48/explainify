@@ -9,9 +9,9 @@ how much of that is explained by the *form* of the claim rather than its content
 
 For currency claims it re-judges the claim with the amount written out ("2.40 pounds"), using the
 same auditor and the production verifier at its locked thresholds. It also links each Phase 5 false
-refusal to the production verifier's verdicts on the Phase 4 answer to the same case and run (Phase 5
-does not keep rejected drafts, by design, so the drafts that were refused cannot be inspected
-directly; Phase 4's answers to the same questions are the closest evidence).
+refusal to the production verifier's verdicts on the Phase 4 answer to the same case and run.
+(Correction: the original note here said Phase 5 keeps no rejected drafts. It does, in
+trace.attempts. The Phase 4 comparison stands as a second, independent line of evidence.)
 
 This is a diagnostic, not tuning: nothing here changes a threshold, a prompt or the verifier, and
 its output is reported as an explanation with its own caveats. Usage (from backend/):

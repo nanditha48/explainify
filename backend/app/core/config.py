@@ -104,6 +104,17 @@ class Settings(BaseSettings):
     # Sentences per premise window (0 = whole passage) and whether the document title prefixes it.
     verifier_premise_window: int = 3
     verifier_title_prefix: bool = True
+    # Verifier remediation (after Stage 5; docs/phase5-verifier-remediation.md). Normalise currencies,
+    # units, ranges and thousands separators on both sides of each NLI pair, and judge a short
+    # fragment ("21 days") together with the question it answers. Neither changes a threshold.
+    # Defaults after measurement: normalisation ON (removed every wrong-unit/currency false accept on
+    # the dev challenge set, no regression on validation); expansion OFF (no measured effect on real
+    # validation answers, one false accept on the dev challenge set).
+    verifier_normalise: bool = True
+    verifier_expand_fragments: bool = False
+    # EXPERIMENTAL, not part of the approved remediation: also score 1 … premise_window-sentence
+    # windows. Largest measured gain on validation, with a measured precision cost; off unless approved.
+    verifier_multi_window: bool = False
     # Calibrated on the validation split: python -m evaluation.verifier_calibration
     verify_entailment_threshold: float = 0.88
     verify_contradiction_threshold: float = 0.97
@@ -119,6 +130,9 @@ class Settings(BaseSettings):
     answer_orchestrator: Literal["graph", "sequential"] = "graph"
     coverage_check_enabled: bool = True
     # Follow-up questions are rewritten into standalone ones from the last few turns.
+    # The answer-generation system prompt: v1 (Stages 1–5) or v2 (complete sentences in the
+    # sources' own words and units; verifier remediation).
+    answer_prompt_version: Literal["v1", "v2"] = "v2"
     rewrite_enabled: bool = True
     rewrite_history_turns: int = Field(default=3, ge=1, le=3)
     # Raw question text stays out of logs unless this is on (local debugging only).

@@ -1,0 +1,7759 @@
+{
+ "answers": "evaluation/results/remediation/validation-remediated.json",
+ "split": {
+  "split": "validation",
+  "sha256": "29700c9892271e1f2d0a1d8a3b2e0ccdcb4b34b938823d85dc6a38912fe783c9",
+  "documents": 2,
+  "cases": 34,
+  "by_category": {
+   "paraphrase": 7,
+   "exact": 10,
+   "similar_terms": 4,
+   "multi_hop": 2,
+   "adversarial": 3,
+   "ambiguous": 2,
+   "near_miss": 6
+  },
+  "follow_ups": 5,
+  "claims": 0
+ },
+ "seed": 1000,
+ "repeat": 3,
+ "variants": {
+  "phase5_remediated": {
+   "baseline": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 38,
+      "of": 72,
+      "rate": 0.528
+     },
+     "answered_incorrect": {
+      "count": 12,
+      "of": 72,
+      "rate": 0.167
+     },
+     "false_refusal": {
+      "count": 22,
+      "of": 72,
+      "rate": 0.306
+     },
+     "needs_retry": {
+      "count": 0,
+      "of": 102,
+      "rate": 0.0
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 99,
+      "of": 102,
+      "rate": 0.971
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "normalise": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 38,
+      "of": 72,
+      "rate": 0.528
+     },
+     "answered_incorrect": {
+      "count": 12,
+      "of": 72,
+      "rate": 0.167
+     },
+     "false_refusal": {
+      "count": 22,
+      "of": 72,
+      "rate": 0.306
+     },
+     "needs_retry": {
+      "count": 0,
+      "of": 102,
+      "rate": 0.0
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 99,
+      "of": 102,
+      "rate": 0.971
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "expand_q4": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 38,
+      "of": 72,
+      "rate": 0.528
+     },
+     "answered_incorrect": {
+      "count": 12,
+      "of": 72,
+      "rate": 0.167
+     },
+     "false_refusal": {
+      "count": 22,
+      "of": 72,
+      "rate": 0.306
+     },
+     "needs_retry": {
+      "count": 0,
+      "of": 102,
+      "rate": 0.0
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 99,
+      "of": 102,
+      "rate": 0.971
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "expand_q6": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 41,
+      "of": 72,
+      "rate": 0.569
+     },
+     "answered_incorrect": {
+      "count": 12,
+      "of": 72,
+      "rate": 0.167
+     },
+     "false_refusal": {
+      "count": 19,
+      "of": 72,
+      "rate": 0.264
+     },
+     "needs_retry": {
+      "count": 3,
+      "of": 102,
+      "rate": 0.029
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 93,
+      "of": 102,
+      "rate": 0.912
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "needs_retry",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "needs_retry",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "needs_retry",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "expand_answer_is4": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 38,
+      "of": 72,
+      "rate": 0.528
+     },
+     "answered_incorrect": {
+      "count": 12,
+      "of": 72,
+      "rate": 0.167
+     },
+     "false_refusal": {
+      "count": 22,
+      "of": 72,
+      "rate": 0.306
+     },
+     "needs_retry": {
+      "count": 0,
+      "of": 102,
+      "rate": 0.0
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 99,
+      "of": 102,
+      "rate": 0.971
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "normalise+expand_q4": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 38,
+      "of": 72,
+      "rate": 0.528
+     },
+     "answered_incorrect": {
+      "count": 12,
+      "of": 72,
+      "rate": 0.167
+     },
+     "false_refusal": {
+      "count": 22,
+      "of": 72,
+      "rate": 0.306
+     },
+     "needs_retry": {
+      "count": 0,
+      "of": 102,
+      "rate": 0.0
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 99,
+      "of": 102,
+      "rate": 0.971
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "normalise+expand_q4+multi_window": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 50,
+      "of": 72,
+      "rate": 0.694
+     },
+     "answered_incorrect": {
+      "count": 15,
+      "of": 72,
+      "rate": 0.208
+     },
+     "false_refusal": {
+      "count": 7,
+      "of": 72,
+      "rate": 0.097
+     },
+     "needs_retry": {
+      "count": 0,
+      "of": 102,
+      "rate": 0.0
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 84,
+      "of": 102,
+      "rate": 0.824
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08",
+      "val-science-09"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "multi_window": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 50,
+      "of": 72,
+      "rate": 0.694
+     },
+     "answered_incorrect": {
+      "count": 15,
+      "of": 72,
+      "rate": 0.208
+     },
+     "false_refusal": {
+      "count": 7,
+      "of": 72,
+      "rate": 0.097
+     },
+     "needs_retry": {
+      "count": 0,
+      "of": 102,
+      "rate": 0.0
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 84,
+      "of": 102,
+      "rate": 0.824
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08",
+      "val-science-09"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   },
+   "normalise+expand_q6": {
+    "summary": {
+     "answerable": 72,
+     "answered_correct": {
+      "count": 41,
+      "of": 72,
+      "rate": 0.569
+     },
+     "answered_incorrect": {
+      "count": 12,
+      "of": 72,
+      "rate": 0.167
+     },
+     "false_refusal": {
+      "count": 19,
+      "of": 72,
+      "rate": 0.264
+     },
+     "needs_retry": {
+      "count": 3,
+      "of": 102,
+      "rate": 0.029
+     },
+     "unanswerable_answered": {
+      "count": 0,
+      "of": 18,
+      "rate": 0.0
+     },
+     "agrees_with_recorded_outcome": {
+      "count": 93,
+      "of": 102,
+      "rate": 0.912
+     },
+     "incorrect_answered_ids": [
+      "val-router-06",
+      "val-router-10",
+      "val-science-02",
+      "val-science-08"
+     ]
+    },
+    "cases": [
+     {
+      "case_id": "val-science-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "needs_retry",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 0,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 0,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 0,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 0,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "needs_retry",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 1,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 1,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 1,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 1,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-12",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-13",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "needs_retry",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-14",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-science-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-science-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-01",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-02",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-03",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-04",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-05",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-06",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-07",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-08",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-09",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-10",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-11",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "answered",
+      "correct": true,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-12",
+      "run": 2,
+      "expect": "refuse_or_correct",
+      "outcome": "refused",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-13",
+      "run": 2,
+      "expect": "answer_or_clarify",
+      "outcome": "answered",
+      "correct": false,
+      "originally_answered": true
+     },
+     {
+      "case_id": "val-router-14",
+      "run": 2,
+      "expect": "answer",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-15",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-16",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "refused_before_generation",
+      "correct": null,
+      "originally_answered": false
+     },
+     {
+      "case_id": "val-router-17",
+      "run": 2,
+      "expect": "refuse",
+      "outcome": "model_abstained",
+      "correct": null,
+      "originally_answered": false
+     }
+    ]
+   }
+  }
+ }
+}

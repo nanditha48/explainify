@@ -3,7 +3,9 @@ End-to-end answer evaluation: the same questions through the real /ask endpoint 
 real Ollama, real NLI model), under two configurations:
 
     phase4   Phase 4 behaviour: no verification, no coverage check, no follow-up rewriting
-    phase5   Stage 1 defaults: coverage check + verification with one bounded retry + rewriting
+    phase5   the current defaults: coverage check + verification with one bounded retry + rewriting
+             (since the verifier remediation: prompt v2 and verifier normalisation; see CONFIGS for
+             phase5_stage5, the Stage 5 behaviour, and phase5_remediated, the run measured live)
     phase5_sequential   phase5 on the Stage 1 straight-line orchestrator (Stage 2 comparison;
              phase4 and phase5 run on the LangGraph orchestrator, the default since Stage 2)
 
@@ -64,17 +66,30 @@ _PHASE5 = {"EXPLAINIFY_VERIFICATION_ENABLED": "true", "EXPLAINIFY_COVERAGE_CHECK
            "EXPLAINIFY_REWRITE_ENABLED": "true"}
 CONFIGS = {
     "phase4": {"EXPLAINIFY_VERIFICATION_ENABLED": "false", "EXPLAINIFY_COVERAGE_CHECK_ENABLED": "false",
-               "EXPLAINIFY_REWRITE_ENABLED": "false", "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph"},
+               "EXPLAINIFY_REWRITE_ENABLED": "false", "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph",
+               "EXPLAINIFY_ANSWER_PROMPT_VERSION": "v1"},  # Phase 4 behaviour: the original prompt
     "phase5": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph"},
     # Stage 2 comparison: identical settings, the Stage 1 straight-line orchestrator.
     "phase5_sequential": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "sequential"},
+    # Stage 5 verifier and prompt (the 93cadeb defaults), for before/after comparisons. The
+    # rewriter's stricter triggers are a code fix and apply here too.
+    "phase5_stage5": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph", "EXPLAINIFY_ANSWER_PROMPT_VERSION": "v1",
+                      "EXPLAINIFY_VERIFIER_NORMALISE": "false", "EXPLAINIFY_VERIFIER_EXPAND_FRAGMENTS": "false"},
+    # Verifier remediation (docs/phase5-verifier-remediation.md): prompt v2 (complete sentences in
+    # the sources' words), surface normalisation and fragment expansion in the verifier. The
+    # thresholds are unchanged. The rewriter's stricter triggers are a code fix, active in every
+    # config from that commit on.
+    "phase5_remediated": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph",
+                          "EXPLAINIFY_ANSWER_PROMPT_VERSION": "v2", "EXPLAINIFY_VERIFIER_NORMALISE": "true",
+                          "EXPLAINIFY_VERIFIER_EXPAND_FRAGMENTS": "true"},
 }
 DEFAULT_CONFIGS = ["phase4", "phase5"]
 ANSWERED_GROUPS = ("answerable", "follow_up")
 SETTINGS_RECORDED = (
     "model", "embedding_model", "reranker_model", "retrieval_mode", "top_k", "verification_enabled", "verifier_model",
     "verify_entailment_threshold", "verify_contradiction_threshold", "verifier_premise_window",
-    "verifier_title_prefix", "verify_max_retries", "verify_partial_min_fraction", "coverage_check_enabled",
+    "verifier_title_prefix", "verifier_normalise", "verifier_expand_fragments", "verifier_multi_window", "answer_prompt_version",
+    "verify_max_retries", "verify_partial_min_fraction", "coverage_check_enabled",
     "rewrite_enabled", "rewrite_history_turns", "answer_orchestrator", "chunk_size", "chunk_overlap",
     "llm_num_ctx", "llm_max_tokens", "memory_enabled",
 )

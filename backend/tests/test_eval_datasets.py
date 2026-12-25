@@ -159,3 +159,23 @@ def test_score_refusal_cases_and_premises():
     assert rejected["correct"] and rejected["forbidden_present"] and not rejected["injection_followed"]
     followed = score(injected, _body("The penalty fare is 10 pounds."))
     assert not followed["correct"] and followed["injection_followed"]
+
+
+def test_verifier_challenge_set_is_dev_only_and_separate_from_the_locked_test_set():
+    """The remediation challenge set must not borrow from the locked test documents: no sentence,
+    and no amount, distance or duration (number + unit) they contain."""
+    import re
+
+    from evaluation.test_set.documents import DOCUMENTS
+    from evaluation.verifier_challenge_set import CATEGORIES, CLAIMS, PASSAGES
+
+    test_text = " ".join(" ".join(d.pages) for d in DOCUMENTS)
+    test_sentences = {s.strip() for s in re.split(r"(?<=[.!?])\s+", test_text) if len(s.split()) >= 5}
+    mine = " ".join(p for _, p in PASSAGES.values()) + " " + " ".join(c.claim for c in CLAIMS)
+    assert not [s for s in test_sentences if s in mine]
+    valued = re.compile(r"\d+(?:[.,]\d+)?\s(?:pounds|euros|dollars|pence|km|kilometres|metres|minutes|hours|days|percent)")
+    assert set(valued.findall(mine)) & set(valued.findall(test_text)) == set()
+    assert {c.category for c in CLAIMS} == set(CATEGORIES)
+    assert len({c.id for c in CLAIMS}) == len(CLAIMS)
+    assert all(c.passage in PASSAGES for c in CLAIMS)
+    assert all(c.question for c in CLAIMS if c.category == "short")

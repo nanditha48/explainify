@@ -56,6 +56,9 @@ def build_verifier(nli: NliModel, settings: Settings) -> AnswerVerifier | None:
         contradiction_threshold=settings.verify_contradiction_threshold,
         premise_window=settings.verifier_premise_window,
         title_prefix=settings.verifier_title_prefix,
+        normalise=settings.verifier_normalise,
+        expand_fragments=settings.verifier_expand_fragments,
+        multi_window=settings.verifier_multi_window,
     )
 
 

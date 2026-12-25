@@ -62,6 +62,14 @@ _ELLIPTICAL = re.compile(
     r"^(how (many|much)|which ones?)\s+(can|could|do|does|did|should|will|would|is|are|was|were|may|"
     r"might|must|of)\b"
 )
+# Quantifier words the elliptical check discounts: "How many can I add?" has one term left (add),
+# "How much is the late fee for DVDs?" has several, so it names its own subject.
+_QUANTIFIER_STEMS = frozenset(tokenize("many much one ones"))
+# Auxiliaries after a relative "that": "a book THAT IS late" (relative) vs "change THAT window".
+_AUXILIARIES = frozenset("is are was were has have had can could will would does do did must should may might".split())
+_EXISTENTIAL_VERBS = frozenset("is are was were".split())
+# A dummy "it": "How long does it take to renew a book?", "Is it possible to pay online?"
+_DUMMY_IT = re.compile(r"\bit(?:'s)?\s+(?:[a-z]+\s+){0,2}to\s+[a-z]")
 # Resolving a reference takes a few words ("it" → "eco mode", "that window" → "the window between
 # 03:00 and 04:00": +5). More than this is pasting in the previous answer.
 MAX_ADDED_WORDS = 8
@@ -106,20 +114,54 @@ class Rewrite:
 
 
 def needs_rewrite(question: str, history: Sequence[Turn]) -> str | None:
-    """Why this question seems to depend on the conversation, or None if it seems standalone."""
+    """Why this question seems to depend on the conversation, or None if it seems standalone.
+
+    A self-contained question must stay as asked even when there is history: rewriting it can only
+    drag in the previous topic (measured in Stage 5: a complete "How much is …?" question was
+    rewritten and then refused). So each trigger fires only on a real dependence:
+      * pronoun: a pronoun that refers to something, not existential "there" ("Is there a fee for
+        X?"), relative "that" ("a book that is late") or dummy "it" ("How long does it take to X?");
+      * follow-up opener: "What about …", "And …";
+      * elliptical: a quantifier with nothing after it ("How many can I add?"), not "How much is the
+        late fee for DVDs?", which names its subject;
+      * too short to stand alone ("Why?").
+    """
     if not history:
         return None
     lower = " ".join(question.lower().split())
     words = re.findall(r"[a-z']+", lower)
-    if any(w in _PRONOUNS for w in words):
+    terms = tokenize(question)
+    if _refers_back(words, lower, len(terms)):
         return "pronoun"
     if lower.startswith(_FOLLOW_UP_OPENERS):
         return "follow_up_opener"
-    if _ELLIPTICAL.match(lower):
+    if _ELLIPTICAL.match(lower) and len([t for t in terms if t not in _QUANTIFIER_STEMS]) <= 1:
         return "elliptical"
-    if len(tokenize(question)) < MIN_STANDALONE_TERMS:
+    if len(terms) < MIN_STANDALONE_TERMS:
         return "too_short"
     return None
+
+
+def _is_content(word: str) -> bool:
+    return bool(tokenize(word))
+
+
+def _refers_back(words: list[str], lower: str, n_terms: int) -> bool:
+    """Does any pronoun in the question refer to something outside it?"""
+    for i, word in enumerate(words):
+        if word not in _PRONOUNS:
+            continue
+        before = words[i - 1] if i > 0 else ""
+        after = words[i + 1] if i + 1 < len(words) else ""
+        if word == "there" and (before in _EXISTENTIAL_VERBS or after in _EXISTENTIAL_VERBS) \
+                and n_terms >= MIN_STANDALONE_TERMS:
+            continue  # "Is there a late fee for DVDs?" (but "Are there any?" is a follow-up)
+        if word == "that" and _is_content(before) and after in _AUXILIARIES:
+            continue  # "a book that is late"
+        if word in ("it", "it's") and _DUMMY_IT.search(lower) and n_terms >= 3:
+            continue  # "How long does it take to renew a book online?"
+        return True
+    return False
 
 
 def unsupported_terms(candidate: str, question: str, history: Sequence[Turn]) -> list[str]:

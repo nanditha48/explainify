@@ -1,0 +1,1413 @@
+{
+ "dev": {
+  "split": "dev",
+  "data_sha256": "bea03370c677de4978c53b3a9eaf27dd033bab6ed0c602cdf0e030a8f86d56ed",
+  "signals": {
+   "hybrid_with_reranking": {
+    "setting": "min_rerank_score",
+    "current": -10.0,
+    "answerable": 43,
+    "unanswerable": 8,
+    "current_rejects": 5,
+    "lowest_answerable_top_score": -9.032,
+    "unanswerable_top_scores": {
+     "unanswerable": [
+      -10.841,
+      -10.931,
+      -10.878,
+      -10.646,
+      4.453,
+      -2.853,
+      -11.065,
+      1.726
+     ]
+    },
+    "unanswerable_above_lowest_answerable": 3,
+    "best_without_refusing_answerable": 5,
+    "table": [
+     {
+      "threshold": -11.065,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": -10.931,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": -10.878,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": -10.841,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": -10.646,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": -10.0,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -9.032,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -9.027,
+      "answerable_kept": 42,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -8.386,
+      "answerable_kept": 41,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -7.881,
+      "answerable_kept": 40,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -6.636,
+      "answerable_kept": 39,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -5.649,
+      "answerable_kept": 38,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -4.341,
+      "answerable_kept": 37,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -4.076,
+      "answerable_kept": 36,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -3.801,
+      "answerable_kept": 35,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -3.735,
+      "answerable_kept": 34,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -3.377,
+      "answerable_kept": 33,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -3.359,
+      "answerable_kept": 32,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -3.037,
+      "answerable_kept": 31,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -2.853,
+      "answerable_kept": 30,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": -2.636,
+      "answerable_kept": 30,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": -1.726,
+      "answerable_kept": 29,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": -0.924,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": -0.908,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": -0.831,
+      "answerable_kept": 26,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": -0.528,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": -0.32,
+      "answerable_kept": 24,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": -0.271,
+      "answerable_kept": 23,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.156,
+      "answerable_kept": 22,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.277,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.658,
+      "answerable_kept": 20,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.825,
+      "answerable_kept": 19,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.904,
+      "answerable_kept": 18,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.988,
+      "answerable_kept": 17,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 1.191,
+      "answerable_kept": 16,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 1.282,
+      "answerable_kept": 15,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 1.726,
+      "answerable_kept": 14,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 2.042,
+      "answerable_kept": 14,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 2.71,
+      "answerable_kept": 13,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 3.27,
+      "answerable_kept": 12,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 3.281,
+      "answerable_kept": 11,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 3.903,
+      "answerable_kept": 10,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 4.453,
+      "answerable_kept": 9,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 4.844,
+      "answerable_kept": 9,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 5.485,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 5.689,
+      "answerable_kept": 7,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 5.963,
+      "answerable_kept": 6,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 6.012,
+      "answerable_kept": 5,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 6.353,
+      "answerable_kept": 4,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 7.008,
+      "answerable_kept": 3,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 7.751,
+      "answerable_kept": 2,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 8.609,
+      "answerable_kept": 1,
+      "unanswerable_rejected": 8
+     }
+    ]
+   },
+   "bm25": {
+    "setting": "min_bm25_score",
+    "current": 3.0,
+    "answerable": 43,
+    "unanswerable": 5,
+    "current_rejects": 2,
+    "lowest_answerable_top_score": 0.929,
+    "unanswerable_top_scores": {
+     "unanswerable": [
+      3.363,
+      4.903,
+      2.555,
+      1.117,
+      7.542
+     ]
+    },
+    "unanswerable_above_lowest_answerable": 5,
+    "best_without_refusing_answerable": 0,
+    "table": [
+     {
+      "threshold": 0.929,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": 1.117,
+      "answerable_kept": 42,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": 1.478,
+      "answerable_kept": 42,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 1.772,
+      "answerable_kept": 41,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.066,
+      "answerable_kept": 40,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.1,
+      "answerable_kept": 39,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.123,
+      "answerable_kept": 38,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.158,
+      "answerable_kept": 37,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.195,
+      "answerable_kept": 36,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.234,
+      "answerable_kept": 35,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.555,
+      "answerable_kept": 33,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.59,
+      "answerable_kept": 33,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 2.655,
+      "answerable_kept": 32,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 3.0,
+      "answerable_kept": 31,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 3.363,
+      "answerable_kept": 31,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 3.591,
+      "answerable_kept": 31,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 3.623,
+      "answerable_kept": 30,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 3.699,
+      "answerable_kept": 29,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.132,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.214,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.246,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.264,
+      "answerable_kept": 24,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.573,
+      "answerable_kept": 23,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.768,
+      "answerable_kept": 22,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.903,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 4.99,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 5.102,
+      "answerable_kept": 20,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 5.39,
+      "answerable_kept": 19,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 5.544,
+      "answerable_kept": 18,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 5.652,
+      "answerable_kept": 17,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 5.94,
+      "answerable_kept": 16,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 6.028,
+      "answerable_kept": 15,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 6.265,
+      "answerable_kept": 14,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 6.411,
+      "answerable_kept": 13,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 6.748,
+      "answerable_kept": 12,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 6.756,
+      "answerable_kept": 11,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 6.89,
+      "answerable_kept": 10,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 7.235,
+      "answerable_kept": 9,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 7.542,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 7.605,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 7.771,
+      "answerable_kept": 7,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 8.49,
+      "answerable_kept": 6,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 8.569,
+      "answerable_kept": 5,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 9.867,
+      "answerable_kept": 4,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 9.896,
+      "answerable_kept": 3,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 10.111,
+      "answerable_kept": 2,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 10.234,
+      "answerable_kept": 1,
+      "unanswerable_rejected": 5
+     }
+    ]
+   },
+   "dense": {
+    "setting": "min_similarity",
+    "current": 0.25,
+    "answerable": 43,
+    "unanswerable": 8,
+    "current_rejects": 4,
+    "lowest_answerable_top_score": 0.171,
+    "unanswerable_top_scores": {
+     "unanswerable": [
+      0.084,
+      0.105,
+      0.147,
+      0.347,
+      0.407,
+      0.397,
+      0.233,
+      0.395
+     ]
+    },
+    "unanswerable_above_lowest_answerable": 5,
+    "best_without_refusing_answerable": 3,
+    "table": [
+     {
+      "threshold": 0.084,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": 0.105,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 0.147,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 0.171,
+      "answerable_kept": 43,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 0.219,
+      "answerable_kept": 42,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 0.223,
+      "answerable_kept": 41,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 0.233,
+      "answerable_kept": 40,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 0.25,
+      "answerable_kept": 40,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.297,
+      "answerable_kept": 40,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.309,
+      "answerable_kept": 39,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.318,
+      "answerable_kept": 38,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.319,
+      "answerable_kept": 37,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.34,
+      "answerable_kept": 36,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.343,
+      "answerable_kept": 35,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.346,
+      "answerable_kept": 34,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.347,
+      "answerable_kept": 33,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.348,
+      "answerable_kept": 33,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.352,
+      "answerable_kept": 32,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.368,
+      "answerable_kept": 31,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.369,
+      "answerable_kept": 30,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.371,
+      "answerable_kept": 29,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.391,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.395,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.397,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.398,
+      "answerable_kept": 26,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 0.407,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 7
+     },
+     {
+      "threshold": 0.411,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.419,
+      "answerable_kept": 23,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.427,
+      "answerable_kept": 22,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.441,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.445,
+      "answerable_kept": 20,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.455,
+      "answerable_kept": 19,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.459,
+      "answerable_kept": 18,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.464,
+      "answerable_kept": 17,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.473,
+      "answerable_kept": 16,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.481,
+      "answerable_kept": 15,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.482,
+      "answerable_kept": 14,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.49,
+      "answerable_kept": 13,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.493,
+      "answerable_kept": 12,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.508,
+      "answerable_kept": 11,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.518,
+      "answerable_kept": 10,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.528,
+      "answerable_kept": 9,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.559,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.572,
+      "answerable_kept": 7,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.582,
+      "answerable_kept": 6,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.59,
+      "answerable_kept": 5,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.591,
+      "answerable_kept": 4,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.598,
+      "answerable_kept": 3,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.619,
+      "answerable_kept": 2,
+      "unanswerable_rejected": 8
+     },
+     {
+      "threshold": 0.66,
+      "answerable_kept": 1,
+      "unanswerable_rejected": 8
+     }
+    ]
+   }
+  }
+ },
+ "validation": {
+  "split": "validation",
+  "data_sha256": "29700c9892271e1f2d0a1d8a3b2e0ccdcb4b34b938823d85dc6a38912fe783c9",
+  "signals": {
+   "hybrid_with_reranking": {
+    "setting": "min_rerank_score",
+    "current": -10.0,
+    "answerable": 28,
+    "unanswerable": 6,
+    "current_rejects": 2,
+    "lowest_answerable_top_score": -6.616,
+    "unanswerable_top_scores": {
+     "near_miss": [
+      -9.23,
+      -10.992,
+      -10.62,
+      0.047,
+      4.999,
+      -1.81
+     ]
+    },
+    "unanswerable_above_lowest_answerable": 3,
+    "best_without_refusing_answerable": 3,
+    "table": [
+     {
+      "threshold": -10.992,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": -10.62,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": -10.0,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": -9.23,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": -6.616,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": -6.202,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": -3.078,
+      "answerable_kept": 26,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": -2.0,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": -1.81,
+      "answerable_kept": 24,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": -0.122,
+      "answerable_kept": 24,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": -0.087,
+      "answerable_kept": 23,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": -0.047,
+      "answerable_kept": 22,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.047,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.81,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 1.468,
+      "answerable_kept": 20,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 2.471,
+      "answerable_kept": 19,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 3.315,
+      "answerable_kept": 18,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 3.624,
+      "answerable_kept": 17,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 3.772,
+      "answerable_kept": 16,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 4.401,
+      "answerable_kept": 15,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 4.472,
+      "answerable_kept": 14,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 4.965,
+      "answerable_kept": 13,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 4.999,
+      "answerable_kept": 12,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 5.256,
+      "answerable_kept": 12,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 5.284,
+      "answerable_kept": 11,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 5.838,
+      "answerable_kept": 10,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 5.922,
+      "answerable_kept": 9,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 6.356,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 6.495,
+      "answerable_kept": 7,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 6.914,
+      "answerable_kept": 6,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 7.656,
+      "answerable_kept": 5,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 7.888,
+      "answerable_kept": 4,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 8.197,
+      "answerable_kept": 3,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 8.81,
+      "answerable_kept": 2,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 9.003,
+      "answerable_kept": 1,
+      "unanswerable_rejected": 6
+     }
+    ]
+   },
+   "bm25": {
+    "setting": "min_bm25_score",
+    "current": 3.0,
+    "answerable": 28,
+    "unanswerable": 5,
+    "current_rejects": 2,
+    "lowest_answerable_top_score": 2.652,
+    "unanswerable_top_scores": {
+     "near_miss": [
+      5.956,
+      2.26,
+      2.733,
+      3.143,
+      6.239
+     ]
+    },
+    "unanswerable_above_lowest_answerable": 4,
+    "best_without_refusing_answerable": 1,
+    "table": [
+     {
+      "threshold": 2.26,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": 2.652,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 2.733,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 3.0,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 3.143,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 3.484,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 3.705,
+      "answerable_kept": 26,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 5.156,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 5.304,
+      "answerable_kept": 24,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 5.604,
+      "answerable_kept": 23,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 5.792,
+      "answerable_kept": 22,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 5.956,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 6.239,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 6.438,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 6.527,
+      "answerable_kept": 20,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 7.23,
+      "answerable_kept": 19,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 7.428,
+      "answerable_kept": 18,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 7.649,
+      "answerable_kept": 17,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 8.041,
+      "answerable_kept": 16,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 8.533,
+      "answerable_kept": 15,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 9.539,
+      "answerable_kept": 14,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 9.561,
+      "answerable_kept": 13,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 9.821,
+      "answerable_kept": 12,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 9.84,
+      "answerable_kept": 11,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 10.07,
+      "answerable_kept": 10,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 10.157,
+      "answerable_kept": 9,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 10.298,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 11.028,
+      "answerable_kept": 7,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 13.074,
+      "answerable_kept": 6,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 14.737,
+      "answerable_kept": 5,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 16.99,
+      "answerable_kept": 4,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 17.137,
+      "answerable_kept": 3,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 17.819,
+      "answerable_kept": 2,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 19.243,
+      "answerable_kept": 1,
+      "unanswerable_rejected": 5
+     }
+    ]
+   },
+   "dense": {
+    "setting": "min_similarity",
+    "current": 0.25,
+    "answerable": 28,
+    "unanswerable": 6,
+    "current_rejects": 0,
+    "lowest_answerable_top_score": 0.282,
+    "unanswerable_top_scores": {
+     "near_miss": [
+      0.29,
+      0.31,
+      0.285,
+      0.349,
+      0.539,
+      0.277
+     ]
+    },
+    "unanswerable_above_lowest_answerable": 5,
+    "best_without_refusing_answerable": 1,
+    "table": [
+     {
+      "threshold": 0.25,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": 0.277,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 0
+     },
+     {
+      "threshold": 0.282,
+      "answerable_kept": 28,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 0.285,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 1
+     },
+     {
+      "threshold": 0.29,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 2
+     },
+     {
+      "threshold": 0.298,
+      "answerable_kept": 27,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 0.3,
+      "answerable_kept": 26,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 0.31,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 3
+     },
+     {
+      "threshold": 0.349,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 4
+     },
+     {
+      "threshold": 0.356,
+      "answerable_kept": 25,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.362,
+      "answerable_kept": 24,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.398,
+      "answerable_kept": 23,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.416,
+      "answerable_kept": 22,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.43,
+      "answerable_kept": 21,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.439,
+      "answerable_kept": 20,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.442,
+      "answerable_kept": 19,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.445,
+      "answerable_kept": 18,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.461,
+      "answerable_kept": 17,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.465,
+      "answerable_kept": 16,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.466,
+      "answerable_kept": 15,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.483,
+      "answerable_kept": 14,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.494,
+      "answerable_kept": 13,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.503,
+      "answerable_kept": 12,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.516,
+      "answerable_kept": 11,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.517,
+      "answerable_kept": 10,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.532,
+      "answerable_kept": 9,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.539,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 5
+     },
+     {
+      "threshold": 0.576,
+      "answerable_kept": 8,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.588,
+      "answerable_kept": 7,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.597,
+      "answerable_kept": 6,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.615,
+      "answerable_kept": 5,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.636,
+      "answerable_kept": 4,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.658,
+      "answerable_kept": 3,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.67,
+      "answerable_kept": 2,
+      "unanswerable_rejected": 6
+     },
+     {
+      "threshold": 0.699,
+      "answerable_kept": 1,
+      "unanswerable_rejected": 6
+     }
+    ]
+   }
+  }
+ }
+}
