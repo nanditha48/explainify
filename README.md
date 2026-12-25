@@ -27,8 +27,10 @@ MCP → evaluation → fine-tuning), built **entirely with free, local, open-sou
 > of answerable questions, mostly correct answers worded tersely or with "£"
 > ([details](docs/phase5-stage5-evaluation-observability.md)). A focused remediation (normalised
 > currencies and units, a prompt for complete sentences, a stricter rewriter) gave a modest measured gain
-> on development data. The issue is **not** yet shown to be fixed on the locked test set
-> ([remediation report](docs/phase5-verifier-remediation.md)).
+> on development data. One frozen locked-test run then measured answerable accuracy at 57% → 68% and false
+> refusals at 34% → 25%, with new regressions: one missed refusal, and weaker handling of ambiguous
+> questions. So the problem is reduced, not solved ([remediation report](docs/phase5-verifier-remediation.md),
+> [locked-test confirmation](docs/phase5-locked-test-confirmation.md)).
 > No cloud, no API keys, no cost.
 >
 > **Learning guides:** [docs/phase3-rag.md](docs/phase3-rag.md) (embeddings, chunking, pgvector,

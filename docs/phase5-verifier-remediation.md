@@ -18,6 +18,8 @@ split.
 
 Every number here comes from a file in that folder.
 
+> **Locked-test confirmation (run once, after this report, configuration frozen at `acfeed4`):** answerable accuracy 57.0% → 67.5%, false refusals 34.2% → 25.4%. New problems: 3/27 missed refusals, and ambiguous questions handled 9/12 → 3/12. See [phase5-locked-test-confirmation.md](phase5-locked-test-confirmation.md).
+
 ## 1. Results in brief
 
 | Validation, 3 seeds (1000–1002), 72 answerable requests | Baseline `93cadeb` | Remediated (live run) |
