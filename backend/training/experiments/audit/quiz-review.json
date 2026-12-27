@@ -1,0 +1,180 @@
+{
+  "reviewer": "assistant (author of the pipeline; not independent). General knowledge, no external sources.",
+  "validation": {
+    "scope": "All 17 kept validation quizzes (78 questions), every question read with its source explanation.",
+    "questions": 78,
+    "wrong_or_contestable_key": {
+      "count": 13,
+      "items": [
+        {
+          "q": "quiz-validation-000#q1",
+          "note": "'To see things far away clearly' is also stated in the source: two defensible options."
+        },
+        {
+          "q": "quiz-validation-000#q4",
+          "note": "Source mentions both special glasses and cameras: several defensible options."
+        },
+        {
+          "q": "quiz-validation-002#q0",
+          "note": "Osmosis is diffusion of water, so 'Diffusion' is as defensible as 'Passive transport'."
+        },
+        {
+          "q": "quiz-validation-003#q0",
+          "note": "Key 'over 100 times per minute' is false (resting 60-100); copied from an error in the kept source explanation."
+        },
+        {
+          "q": "quiz-validation-003#q1",
+          "note": "'Vasodilation slows the heart rate' is false; copied from the source's story."
+        },
+        {
+          "q": "quiz-validation-006#q1",
+          "note": "Key says copyleft uses a 'permissive license'; copyleft is the opposite of permissive. Source error copied."
+        },
+        {
+          "q": "quiz-validation-008#q0",
+          "note": "Key says the top number is how many parts the whole is divided into: numerator and denominator swapped. The kept source explanation ex-validation-008-gossip contains the same error; NLI rationale support = 1.0."
+        },
+        {
+          "q": "quiz-validation-011#q3",
+          "note": "'Spread among many people' and 'transferred to someone else' are both true of insurance."
+        },
+        {
+          "q": "quiz-validation-013#q2",
+          "note": "Key 'a big war' as the main reason for the Wall; the political division of East and West (a distractor) is the better answer."
+        },
+        {
+          "q": "quiz-validation-014#q1",
+          "note": "Key 'so we can help people who get hurt'; the rationale and source say 'to know how strong they are and where they hit'."
+        },
+        {
+          "q": "quiz-validation-015#q4",
+          "note": "'Early solar system' vs 'outer solar system': both defensible from the source."
+        },
+        {
+          "q": "quiz-validation-016#q1",
+          "note": "PID vs 'Feedback control': PID is feedback control; also most thermostats use on/off control (source claim)."
+        },
+        {
+          "q": "quiz-validation-018#q0",
+          "note": "Key 'a small piece of metal'; the source and rationale say semiconductor."
+        }
+      ]
+    },
+    "tests_story_or_analogy_not_concept": [
+      "quiz-validation-000#q2",
+      "quiz-validation-003#q3",
+      "quiz-validation-003#q4",
+      "quiz-validation-009#q2",
+      "quiz-validation-014#q4",
+      "quiz-validation-018#q3"
+    ],
+    "circular_or_trivial": [
+      "quiz-validation-010#q2 (key restates the question)",
+      "quiz-validation-017#q4 (key restates the question)",
+      "quiz-validation-005#q4"
+    ],
+    "duplicate_within_quiz_missed_by_validator": [
+      "quiz-validation-013#q1 and #q4 (same question, same key text; Jaccard below 0.8)"
+    ],
+    "difficulty": "Requested difficulty is not reflected: 'hard' quizzes (000, 008, 014) are among the easiest and weakest.",
+    "good": [
+      "quiz-validation-001",
+      "quiz-validation-010 (apart from q2)",
+      "quiz-validation-012",
+      "quiz-validation-015 (apart from q4)",
+      "quiz-validation-017"
+    ],
+    "root_cause": "Quizzes are written from kept teacher explanations; errors in those explanations become answer keys. The NLI rationale filter checks that a rationale is supported by the source explanation, not that it is true, so it rewards copying the error."
+  },
+  "train_sample": {
+    "scope": "Seeded sample (random.seed(6)) of 12 kept train quizzes, 60 questions, read with their source explanations.",
+    "quizzes": [
+      "quiz-train-078",
+      "quiz-train-011",
+      "quiz-train-066",
+      "quiz-train-034",
+      "quiz-train-004",
+      "quiz-train-000",
+      "quiz-train-019",
+      "quiz-train-089",
+      "quiz-train-080",
+      "quiz-train-064",
+      "quiz-train-099",
+      "quiz-train-048"
+    ],
+    "clearly_wrong_key": [
+      "quiz-train-034#q1 (says storage is faster than RAM; rationale says the opposite)",
+      "quiz-train-004#q1 (vapour rises to 'the land surface')",
+      "quiz-train-080#q0 and #q1 (microwave 'resonance' and 'non-thermal' misconceptions copied from the source)",
+      "quiz-train-064#q0 (story nonsense: 'Continental Drift yields to Convection')"
+    ],
+    "contestable_or_several_defensible": [
+      "quiz-train-078#q0",
+      "quiz-train-011#q4",
+      "quiz-train-066#q4 (hurricanes/typhoons/cyclones are the same phenomenon)",
+      "quiz-train-034#q2",
+      "quiz-train-019#q4 (kidneys also produce hormones)",
+      "quiz-train-089#q2 (circular)",
+      "quiz-train-089#q4",
+      "quiz-train-080#q3",
+      "quiz-train-064#q2 (volcanoes also form at collisions)",
+      "quiz-train-048#q2"
+    ],
+    "counts": {
+      "questions": 60,
+      "clearly_wrong": 5,
+      "contestable": 10,
+      "ok": 45
+    },
+    "good": [
+      "quiz-train-000",
+      "quiz-train-099",
+      "quiz-train-019 (apart from q4)",
+      "quiz-train-078 (mostly)"
+    ]
+  },
+  "train_flag_review": {
+    "scope": "All 46 train questions flagged rationale_points_to_other_option, read individually.",
+    "wrong_key": [
+      "quiz-train-004#q1",
+      "quiz-train-029#q2",
+      "quiz-train-033#q1",
+      "quiz-train-034#q1",
+      "quiz-train-042#q2",
+      "quiz-train-043#q2",
+      "quiz-train-049#q4",
+      "quiz-train-060#q6",
+      "quiz-train-082#q2",
+      "quiz-train-084#q1",
+      "quiz-train-091#q1",
+      "quiz-train-092#q6"
+    ],
+    "contestable": [
+      "quiz-train-008#q2",
+      "quiz-train-014#q2",
+      "quiz-train-014#q3",
+      "quiz-train-022#q4",
+      "quiz-train-023#q2",
+      "quiz-train-034#q2",
+      "quiz-train-038#q3",
+      "quiz-train-043#q6",
+      "quiz-train-060#q5",
+      "quiz-train-092#q0"
+    ],
+    "story_only": [
+      "quiz-train-064#q5",
+      "quiz-train-093#q4"
+    ],
+    "ok": 22,
+    "flag_precision": "24 of 46 (52%) wrong, contestable or story-only; 12 of 46 (26%) wrong key."
+  },
+  "language_drift": {
+    "note": "No validator checks language. Two kept bollywood explanations are partly in Hinglish (ex-train-014-bollywood, ex-train-043-bollywood) and one quiz built from ex-train-014-bollywood is almost entirely Hinglish (quiz-train-014). The production Bollywood style does not ask for Hindi.",
+    "ids": [
+      "ex-train-014-bollywood",
+      "ex-train-043-bollywood",
+      "quiz-train-014"
+    ]
+  },
+  "validator_recall_on_validation": "Deterministic flags caught 6 of the 13 manually found validation issues and none of the errors copied from a wrong source explanation (by construction they compare a quiz only with its source). 22 validation questions flagged in total, so 6/22 = 27% precision."
+}

@@ -1,0 +1,39 @@
+{
+  "reviewer": "assistant (author of the data pipeline; not independent). Judgements from general knowledge, no external sources checked.",
+  "sample": "training/experiments/audit/review-sample.json (seeded stratified sample of kept train explanations, 27 items)",
+  "verdict_scale": {
+    "ok": "accurate, on-style, usable as a training target",
+    "minor": "usable, but with a weak analogy/example or an imprecise phrase",
+    "misleading": "no single false fact, but would teach a wrong idea",
+    "factual_error": "contains at least one false or unsupported specific claim"
+  },
+  "items": [
+    {"id": "ex-train-088-simple", "verdict": "ok", "note": "Clear and accurate."},
+    {"id": "ex-train-011-simple", "verdict": "factual_error", "note": "Calls uranium's 4.5-billion-year half-life 'relatively short' and says after ~9 billion years 'all the uranium' has decayed (it would be one quarter left)."},
+    {"id": "ex-train-066-simple", "verdict": "minor", "note": "Says Katrina made landfall with Category 5 winds; it was Category 3 at landfall."},
+    {"id": "ex-train-035-simple", "verdict": "minor", "note": "Translation analogy does not fit destructive interference."},
+    {"id": "ex-train-010-eli5", "verdict": "ok", "note": "Shallow but correct for ELI5."},
+    {"id": "ex-train-003-eli5", "verdict": "misleading", "note": "Entropy described as what 'makes things hard to understand' and 'helps us learn'; the cooking profile is used only in the title."},
+    {"id": "ex-train-038-eli5", "verdict": "ok", "note": "Fine."},
+    {"id": "ex-train-091-eli5", "verdict": "ok", "note": "Fine."},
+    {"id": "ex-train-061-bollywood", "verdict": "factual_error", "note": "Lorenzo de' Medici framed oddly, Galileo placed in the core Renaissance, the Church as 'a dark force led by the Pope' is a distortion."},
+    {"id": "ex-train-051-bollywood", "verdict": "factual_error", "note": "'In 2019, RBI raised the repo rate by 0.25%': RBI cut rates through 2019. This is an invented specific fact, which the production prompt forbids."},
+    {"id": "ex-train-002-bollywood", "verdict": "misleading", "note": "The electric field cast as a villain opposing magnetism; a follow-up implies magnets can be 'turned off'."},
+    {"id": "ex-train-045-bollywood", "verdict": "misleading", "note": "Inflation as a 'natural consequence of growth', with taxes/wages as minions; questionable framing."},
+    {"id": "ex-train-083-gossip", "verdict": "ok", "note": "Fine."},
+    {"id": "ex-train-028-gossip", "verdict": "ok", "note": "Fine."},
+    {"id": "ex-train-075-gossip", "verdict": "minor", "note": "Analogy says haiku lines have 'rhythm and rhyme'; haiku do not rhyme. Syllable counts and example are correct."},
+    {"id": "ex-train-089-gossip", "verdict": "misleading", "note": "Analogy (water the plant at the same time every day) and example ('regular intervals') describe fixed intervals, the opposite of the expanding intervals that define spaced repetition."},
+    {"id": "ex-train-088-technical", "verdict": "factual_error", "note": "Says Fleming designed an experiment and 'isolated the active compound, penicillin'; isolation and purification were Florey and Chain's work (1939-40)."},
+    {"id": "ex-train-026-technical", "verdict": "ok", "note": "Accurate and well pitched."},
+    {"id": "ex-train-035-technical", "verdict": "misleading", "note": "Presents an ad hoc equation y[n] = x[n] - H(z)*e[n] as the mathematical representation; the analogy compares the system to itself; stage musicians use in-ear monitors rather than ANC headphones."},
+    {"id": "ex-train-041-technical", "verdict": "ok", "note": "Accurate."},
+    {"id": "ex-train-093-bollywood", "verdict": "minor", "note": "Ambiguous topic: the snake sense appears only in the summary and one takeaway ('not slithery or venomous' is nonsense). It passes the ambiguity check superficially."},
+    {"id": "ex-train-094-eli5", "verdict": "factual_error", "note": "'It's also a chemical symbol for a metal' (mercury is a metal; its symbol is Hg); 'spins very fast' conflates rotation with orbit (Mercury rotates slowly)."},
+    {"id": "ex-train-094-bollywood", "verdict": "factual_error", "note": "'In a galaxy far, far away'; orbital speed given as 47,400 km/h (it is ~47.4 km/s, ~170,000 km/h); the metal sense is dismissed, not explained."},
+    {"id": "ex-train-095-gossip", "verdict": "minor", "note": "Ambiguity acknowledged only via a coffee joke; the island sense is missing. Otherwise accurate."},
+    {"id": "ex-train-097-gossip", "verdict": "ok", "note": "Acknowledges the bird sense in the title; accurate."},
+    {"id": "ex-train-cmp0-gossip", "verdict": "factual_error", "note": "Claims film editors use 'the rule of three' as the counterpart of haiku syllables (unsupported), and cites the Psycho shower scene as restraint; it is famous for rapid cutting."},
+    {"id": "ex-train-cmp1-simple", "verdict": "misleading", "note": "'If you eat too much sugar, your kidneys will work harder to filter out the excess glucose': kidneys reabsorb glucose; spill-over happens only above the renal threshold. The comparison names almost no shared mechanism."}
+  ]
+}

@@ -82,6 +82,10 @@ CONFIGS = {
     "phase5_remediated": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph",
                           "EXPLAINIFY_ANSWER_PROMPT_VERSION": "v2", "EXPLAINIFY_VERIFIER_NORMALISE": "true",
                           "EXPLAINIFY_VERIFIER_EXPAND_FRAGMENTS": "true"},
+    # Stage 6 (fine-tuning): the production pipeline with ONLY the answer verifier off, so a model's own
+    # answers are scored without the verifier's gate (relevance gate, rewriter and prompt v2 unchanged).
+    "phase5_no_verifier": {**_PHASE5, "EXPLAINIFY_ANSWER_ORCHESTRATOR": "graph",
+                           "EXPLAINIFY_VERIFICATION_ENABLED": "false"},
 }
 DEFAULT_CONFIGS = ["phase4", "phase5"]
 ANSWERED_GROUPS = ("answerable", "follow_up")
@@ -494,7 +498,7 @@ def main() -> None:
         print(f"Recomputed the summaries in {args.resummarise}")
         return
     split = splits.get(args.split)
-    lock = splits.require_locked_test_set() if split.name == "test" else None
+    lock = splits.require_lock(split.name)
     os.environ["EXPLAINIFY_DATABASE_URL"] = os.environ.get("EXPLAINIFY_EVAL_DATABASE_URL", DEFAULT_DB)
     os.environ["EXPLAINIFY_UPLOAD_DIR"] = tempfile.mkdtemp()
 

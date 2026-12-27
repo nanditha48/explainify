@@ -1,0 +1,89 @@
+lora-r16-bf16: 292 unique train examples, 460 draws per epoch (weights {'explain': 1, 'quiz': 1, 'rag': 3}), 64 validation, model training/models/llama32-1b-explainify
+validation loss per task before training: {'explain': 1.2535, 'quiz': 0.6559, 'rag': 1.3788}
+iter 0.0: VAL loss 1.1290 (63.4s)
+iter 20.0: train loss 1.2785, lr 2.59e-05, 57 tok/s, peak 8.17 GB
+iter 40.0: train loss 0.6729, lr 1.01e-04, 57 tok/s, peak 8.17 GB
+iter 60.0: train loss 0.5421, lr 1.50e-04, 78 tok/s, peak 8.17 GB
+iter 80.0: train loss 0.5122, lr 2.00e-04, 56 tok/s, peak 8.17 GB
+iter 99.0: VAL loss 0.9202 (76.6s)
+iter 100.0: train loss 0.5234, lr 2.00e-04, 65 tok/s, peak 8.17 GB
+iter 120.0: train loss 0.4649, lr 2.00e-04, 61 tok/s, peak 8.17 GB
+iter 140.0: train loss 0.4822, lr 1.99e-04, 59 tok/s, peak 8.17 GB
+iter 160.0: train loss 0.4376, lr 1.98e-04, 64 tok/s, peak 8.17 GB
+iter 180.0: train loss 0.2219, lr 1.98e-04, 38 tok/s, peak 8.17 GB
+iter 199.0: VAL loss 0.9263 (87.1s)
+iter 200.0: train loss 0.4500, lr 1.96e-04, 85 tok/s, peak 8.17 GB
+iter 220.0: train loss 0.4594, lr 1.95e-04, 56 tok/s, peak 8.17 GB
+iter 240.0: train loss 0.4357, lr 1.93e-04, 59 tok/s, peak 8.17 GB
+iter 260.0: train loss 0.2816, lr 1.92e-04, 30 tok/s, peak 8.17 GB
+iter 280.0: train loss 0.5243, lr 1.90e-04, 63 tok/s, peak 8.17 GB
+iter 299.0: VAL loss 0.9378 (87.7s)
+iter 300.0: train loss 0.3438, lr 1.88e-04, 46 tok/s, peak 8.17 GB
+iter 320.0: train loss 0.3737, lr 1.86e-04, 54 tok/s, peak 8.17 GB
+iter 340.0: train loss 0.4712, lr 1.84e-04, 74 tok/s, peak 8.22 GB
+iter 360.0: train loss 0.4895, lr 1.81e-04, 66 tok/s, peak 8.22 GB
+iter 380.0: train loss 0.3954, lr 1.78e-04, 42 tok/s, peak 8.22 GB
+iter 399.0: VAL loss 0.9122 (85.9s)
+iter 400.0: train loss 0.2495, lr 1.75e-04, 37 tok/s, peak 8.22 GB
+iter 420.0: train loss 0.5159, lr 1.72e-04, 71 tok/s, peak 8.22 GB
+iter 440.0: train loss 0.4633, lr 1.69e-04, 78 tok/s, peak 8.22 GB
+iter 460.0: train loss 0.4554, lr 1.66e-04, 68 tok/s, peak 8.22 GB
+iter 480.0: train loss 0.2077, lr 1.62e-04, 64 tok/s, peak 8.22 GB
+iter 499.0: VAL loss 0.8927 (58.4s)
+iter 500.0: train loss 0.2985, lr 1.59e-04, 99 tok/s, peak 8.22 GB
+iter 520.0: train loss 0.1085, lr 1.55e-04, 33 tok/s, peak 8.22 GB
+iter 540.0: train loss 0.3617, lr 1.51e-04, 76 tok/s, peak 8.22 GB
+iter 560.0: train loss 0.2483, lr 1.47e-04, 59 tok/s, peak 8.22 GB
+iter 580.0: train loss 0.1613, lr 1.44e-04, 45 tok/s, peak 8.22 GB
+iter 599.0: VAL loss 0.9092 (73.4s)
+iter 600.0: train loss 0.2131, lr 1.39e-04, 73 tok/s, peak 8.22 GB
+iter 620.0: train loss 0.2552, lr 1.36e-04, 62 tok/s, peak 8.22 GB
+iter 640.0: train loss 0.2722, lr 1.31e-04, 77 tok/s, peak 8.22 GB
+iter 660.0: train loss 0.2703, lr 1.27e-04, 66 tok/s, peak 8.22 GB
+iter 680.0: train loss 0.3071, lr 1.22e-04, 73 tok/s, peak 8.22 GB
+iter 699.0: VAL loss 0.9059 (77.1s)
+iter 700.0: train loss 0.2274, lr 1.19e-04, 66 tok/s, peak 8.22 GB
+iter 720.0: train loss 0.1962, lr 1.13e-04, 53 tok/s, peak 8.22 GB
+iter 740.0: train loss 0.2299, lr 1.10e-04, 67 tok/s, peak 8.22 GB
+iter 760.0: train loss 0.2619, lr 1.05e-04, 70 tok/s, peak 8.22 GB
+iter 780.0: train loss 0.2638, lr 1.01e-04, 81 tok/s, peak 8.22 GB
+iter 799.0: VAL loss 0.9009 (78.8s)
+iter 800.0: train loss 0.2187, lr 9.63e-05, 49 tok/s, peak 8.22 GB
+iter 820.0: train loss 0.1592, lr 9.29e-05, 56 tok/s, peak 8.22 GB
+iter 840.0: train loss 0.1962, lr 8.78e-05, 62 tok/s, peak 8.22 GB
+iter 860.0: train loss 0.2046, lr 8.45e-05, 70 tok/s, peak 8.22 GB
+iter 880.0: train loss 0.3030, lr 7.96e-05, 79 tok/s, peak 8.22 GB
+iter 899.0: VAL loss 0.9087 (78.6s)
+iter 900.0: train loss 0.1253, lr 7.64e-05, 39 tok/s, peak 8.22 GB
+iter 920.0: train loss 0.2412, lr 7.16e-05, 53 tok/s, peak 8.22 GB
+iter 940.0: train loss 0.0946, lr 6.85e-05, 41 tok/s, peak 8.22 GB
+iter 960.0: train loss 0.0772, lr 6.40e-05, 50 tok/s, peak 8.22 GB
+iter 980.0: train loss 0.1511, lr 6.11e-05, 77 tok/s, peak 8.22 GB
+iter 999.0: VAL loss 0.9517 (79.5s)
+iter 1000.0: train loss 0.1107, lr 5.68e-05, 68 tok/s, peak 8.22 GB
+iter 1020.0: train loss 0.0765, lr 5.41e-05, 41 tok/s, peak 8.22 GB
+iter 1040.0: train loss 0.0603, lr 5.01e-05, 33 tok/s, peak 8.22 GB
+iter 1060.0: train loss 0.1809, lr 4.76e-05, 90 tok/s, peak 8.22 GB
+iter 1080.0: train loss 0.1339, lr 4.40e-05, 88 tok/s, peak 8.22 GB
+iter 1099.0: VAL loss 1.0051 (93.5s)
+iter 1100.0: train loss 0.1498, lr 4.17e-05, 57 tok/s, peak 8.22 GB
+iter 1120.0: train loss 0.1242, lr 3.84e-05, 54 tok/s, peak 8.22 GB
+iter 1140.0: train loss 0.0756, lr 3.64e-05, 38 tok/s, peak 8.22 GB
+iter 1160.0: train loss 0.0887, lr 3.35e-05, 65 tok/s, peak 8.22 GB
+iter 1180.0: train loss 0.1114, lr 3.18e-05, 36 tok/s, peak 8.22 GB
+iter 1199.0: VAL loss 0.9766 (58.0s)
+iter 1200.0: train loss 0.1062, lr 2.93e-05, 87 tok/s, peak 8.22 GB
+iter 1220.0: train loss 0.1104, lr 2.79e-05, 94 tok/s, peak 8.22 GB
+iter 1240.0: train loss 0.1405, lr 2.59e-05, 75 tok/s, peak 8.22 GB
+iter 1260.0: train loss 0.1287, lr 2.47e-05, 71 tok/s, peak 8.22 GB
+iter 1280.0: train loss 0.0931, lr 2.32e-05, 58 tok/s, peak 8.22 GB
+iter 1299.0: VAL loss 0.9938 (76.7s)
+iter 1300.0: train loss 0.1343, lr 2.24e-05, 66 tok/s, peak 8.22 GB
+iter 1320.0: train loss 0.0878, lr 2.13e-05, 43 tok/s, peak 8.22 GB
+iter 1340.0: train loss 0.0677, lr 2.08e-05, 51 tok/s, peak 8.22 GB
+iter 1360.0: train loss 0.1560, lr 2.03e-05, 73 tok/s, peak 8.22 GB
+iter 1375.0: VAL loss 0.9950 (82.0s)
+iter 1376.0: train loss 0.1263, lr 2.01e-05, 54 tok/s, peak 8.22 GB
+final weights (micro-batch 1376): VAL loss 0.9957
+validation loss per task with the selected checkpoint: {'explain': 1.0448, 'quiz': 0.4912, 'rag': 0.0815}
+{"parameters": {"total_after_lora": 1235814400, "trainable": 11272192, "trainable_percent": 0.912}, "wall_seconds": 5666.7, "peak_memory_gb": 8.221, "selected_checkpoint": {"iteration": 500, "val_loss": 0.8926807045936584, "file": "0000500_adapters.safetensors"}, "initial_val_loss": 1.128969669342041, "val_loss_by_task": {"before": {"explain": 1.2535, "quiz": 0.6559, "rag": 1.3788}, "selected": {"explain": 1.0448, "quiz": 0.4912, "rag": 0.0815}}}

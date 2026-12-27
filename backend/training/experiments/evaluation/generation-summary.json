@@ -1,0 +1,861 @@
+{
+  "generated": "2026-12-27T20:36:01",
+  "raw_file": "generation-raw.jsonl",
+  "models": {
+    "explainify-base-1b": {
+      "id": "85716333ae5d",
+      "size": "1.3 GB"
+    },
+    "explainify-ft-1b": {
+      "id": "20692513ed27",
+      "size": "1.3 GB"
+    },
+    "llama3.1": {
+      "id": "46e0c10c039e",
+      "size": "4.9 GB"
+    }
+  },
+  "num_ctx": 4096,
+  "max_tokens": 2048,
+  "test_inputs": {
+    "explain": 120,
+    "quiz": 24,
+    "general": 40
+  },
+  "metric_kinds": {
+    "deterministic": "everything except keys starting model_judged_",
+    "model_judged": "model_judged_rationale_supported (nli-deberta-v3-small, Stage 5 auditor)"
+  },
+  "summary": {
+    "A/explain/constrained": {
+      "model": "explainify-base-1b",
+      "outputs": 240,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 8.68,
+        "p50": 8.34,
+        "p95": 13.67
+      },
+      "output_tokens_mean": 382.8,
+      "truncated": 0,
+      "json_valid": {
+        "n": 240,
+        "of": 240,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 235,
+        "of": 240,
+        "rate": 0.979
+      },
+      "all_prompt_rules_met": {
+        "n": 86,
+        "of": 240,
+        "rate": 0.358
+      },
+      "failures": {
+        "paragraph_count": 68,
+        "ambiguity_not_acknowledged": 52,
+        "follow_up_count": 51,
+        "eli5_sentence_length": 42,
+        "takeaway_count": 34,
+        "title_length": 30,
+        "follow_up_not_question": 28,
+        "markdown": 19,
+        "schema": 5
+      },
+      "eli5_sentence_rule_met": {
+        "n": 5,
+        "of": 48,
+        "rate": 0.104
+      },
+      "ambiguity_acknowledged": {
+        "n": 6,
+        "of": 60,
+        "rate": 0.1
+      },
+      "fk_grade_by_style": {
+        "bollywood": {
+          "mean": 10.5,
+          "sd": 1.89,
+          "n": 45
+        },
+        "eli5": {
+          "mean": 7.59,
+          "sd": 7.54,
+          "n": 47
+        },
+        "gossip": {
+          "mean": 10.34,
+          "sd": 2.19,
+          "n": 47
+        },
+        "simple": {
+          "mean": 11.01,
+          "sd": 2.08,
+          "n": 48
+        },
+        "technical": {
+          "mean": 14.36,
+          "sd": 2.24,
+          "n": 48
+        }
+      },
+      "style_order_eli5_simple_technical": {
+        "n": 37,
+        "of": 47,
+        "rate": 0.787
+      },
+      "words_mean": 187.8
+    },
+    "A/explain/free": {
+      "model": "explainify-base-1b",
+      "outputs": 240,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 7.94,
+        "p50": 7.63,
+        "p95": 11.5
+      },
+      "output_tokens_mean": 386.6,
+      "truncated": 1,
+      "json_valid": {
+        "n": 1,
+        "of": 240,
+        "rate": 0.004
+      },
+      "schema_valid": {
+        "n": 1,
+        "of": 240,
+        "rate": 0.004
+      },
+      "all_prompt_rules_met": {
+        "n": 0,
+        "of": 240,
+        "rate": 0.0
+      },
+      "failures": {
+        "invalid_json": 239,
+        "follow_up_count": 1,
+        "ambiguity_not_acknowledged": 1
+      },
+      "eli5_sentence_rule_met": {
+        "n": 0,
+        "of": 48,
+        "rate": 0.0
+      },
+      "ambiguity_acknowledged": {
+        "n": 0,
+        "of": 60,
+        "rate": 0.0
+      },
+      "fk_grade_by_style": {
+        "technical": {
+          "mean": 16.67,
+          "sd": 0.0,
+          "n": 1
+        }
+      },
+      "style_order_eli5_simple_technical": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "words_mean": 201
+    },
+    "A/general/plain": {
+      "model": "explainify-base-1b",
+      "outputs": 40,
+      "seeds": [
+        1000
+      ],
+      "latency_s": {
+        "mean": 0.5,
+        "p50": 0.43,
+        "p95": 1.24
+      },
+      "output_tokens_mean": 16.1,
+      "truncated": 0,
+      "correct": {
+        "n": 34,
+        "of": 40,
+        "rate": 0.85
+      },
+      "json_bleed": {
+        "n": 0,
+        "of": 40,
+        "rate": 0.0
+      }
+    },
+    "A/quiz/constrained": {
+      "model": "explainify-base-1b",
+      "outputs": 48,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 9.02,
+        "p50": 9.19,
+        "p95": 12.85
+      },
+      "output_tokens_mean": 400.3,
+      "truncated": 0,
+      "json_valid": {
+        "n": 48,
+        "of": 48,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 42,
+        "of": 48,
+        "rate": 0.875
+      },
+      "all_rules_met": {
+        "n": 30,
+        "of": 48,
+        "rate": 0.625
+      },
+      "failures": {
+        "schema": 6,
+        "all_or_none_of_the_above": 5,
+        "duplicate_questions": 5,
+        "question_count": 5
+      },
+      "correct_position_before_shuffle": {
+        "0": 64,
+        "1": 53,
+        "2": 52,
+        "3": 39
+      },
+      "model_judged_rationale_supported": {
+        "n": 101,
+        "of": 208,
+        "rate": 0.486
+      }
+    },
+    "A/quiz/free": {
+      "model": "explainify-base-1b",
+      "outputs": 48,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 11.5,
+        "p50": 8.71,
+        "p95": 42.44
+      },
+      "output_tokens_mean": 544.5,
+      "truncated": 4,
+      "json_valid": {
+        "n": 4,
+        "of": 48,
+        "rate": 0.083
+      },
+      "schema_valid": {
+        "n": 0,
+        "of": 48,
+        "rate": 0.0
+      },
+      "all_rules_met": {
+        "n": 0,
+        "of": 48,
+        "rate": 0.0
+      },
+      "failures": {
+        "invalid_json": 44,
+        "schema": 4
+      },
+      "correct_position_before_shuffle": {}
+    },
+    "Aplus/explain/constrained": {
+      "model": "explainify-base-1b",
+      "outputs": 240,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 8.57,
+        "p50": 8.59,
+        "p95": 13.87
+      },
+      "output_tokens_mean": 377.7,
+      "truncated": 0,
+      "json_valid": {
+        "n": 240,
+        "of": 240,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 239,
+        "of": 240,
+        "rate": 0.996
+      },
+      "all_prompt_rules_met": {
+        "n": 93,
+        "of": 240,
+        "rate": 0.388
+      },
+      "failures": {
+        "paragraph_count": 67,
+        "follow_up_count": 47,
+        "ambiguity_not_acknowledged": 47,
+        "takeaway_count": 44,
+        "eli5_sentence_length": 42,
+        "markdown": 11,
+        "follow_up_not_question": 9,
+        "title_length": 6,
+        "schema": 1
+      },
+      "eli5_sentence_rule_met": {
+        "n": 6,
+        "of": 48,
+        "rate": 0.125
+      },
+      "ambiguity_acknowledged": {
+        "n": 12,
+        "of": 60,
+        "rate": 0.2
+      },
+      "fk_grade_by_style": {
+        "bollywood": {
+          "mean": 11.38,
+          "sd": 2.6,
+          "n": 47
+        },
+        "eli5": {
+          "mean": 8.17,
+          "sd": 6.95,
+          "n": 48
+        },
+        "gossip": {
+          "mean": 10.48,
+          "sd": 2.88,
+          "n": 48
+        },
+        "simple": {
+          "mean": 10.33,
+          "sd": 1.93,
+          "n": 48
+        },
+        "technical": {
+          "mean": 13.84,
+          "sd": 1.78,
+          "n": 48
+        }
+      },
+      "style_order_eli5_simple_technical": {
+        "n": 38,
+        "of": 48,
+        "rate": 0.792
+      },
+      "words_mean": 183.0
+    },
+    "Aplus/general/plain": {
+      "model": "explainify-base-1b",
+      "outputs": 40,
+      "seeds": [
+        1000
+      ],
+      "latency_s": {
+        "mean": 0.38,
+        "p50": 0.32,
+        "p95": 0.91
+      },
+      "output_tokens_mean": 16.1,
+      "truncated": 0,
+      "correct": {
+        "n": 34,
+        "of": 40,
+        "rate": 0.85
+      },
+      "json_bleed": {
+        "n": 0,
+        "of": 40,
+        "rate": 0.0
+      }
+    },
+    "Aplus/quiz/constrained": {
+      "model": "explainify-base-1b",
+      "outputs": 48,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 8.76,
+        "p50": 8.11,
+        "p95": 16.19
+      },
+      "output_tokens_mean": 426.9,
+      "truncated": 0,
+      "json_valid": {
+        "n": 48,
+        "of": 48,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 30,
+        "of": 48,
+        "rate": 0.625
+      },
+      "all_rules_met": {
+        "n": 25,
+        "of": 48,
+        "rate": 0.521
+      },
+      "failures": {
+        "schema": 18,
+        "question_count": 3,
+        "all_or_none_of_the_above": 3
+      },
+      "correct_position_before_shuffle": {
+        "0": 49,
+        "1": 34,
+        "2": 33,
+        "3": 30
+      },
+      "model_judged_rationale_supported": {
+        "n": 95,
+        "of": 146,
+        "rate": 0.651
+      }
+    },
+    "C/explain/constrained": {
+      "model": "explainify-ft-1b",
+      "outputs": 240,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 7.31,
+        "p50": 7.33,
+        "p95": 11.62
+      },
+      "output_tokens_mean": 371.9,
+      "truncated": 0,
+      "json_valid": {
+        "n": 240,
+        "of": 240,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 239,
+        "of": 240,
+        "rate": 0.996
+      },
+      "all_prompt_rules_met": {
+        "n": 183,
+        "of": 240,
+        "rate": 0.762
+      },
+      "failures": {
+        "ambiguity_not_acknowledged": 55,
+        "eli5_sentence_length": 21,
+        "title_length": 18,
+        "takeaway_count": 17,
+        "follow_up_not_question": 4,
+        "paragraph_count": 3,
+        "follow_up_count": 3,
+        "schema": 1
+      },
+      "eli5_sentence_rule_met": {
+        "n": 27,
+        "of": 48,
+        "rate": 0.562
+      },
+      "ambiguity_acknowledged": {
+        "n": 5,
+        "of": 60,
+        "rate": 0.083
+      },
+      "fk_grade_by_style": {
+        "bollywood": {
+          "mean": 9.89,
+          "sd": 1.77,
+          "n": 48
+        },
+        "eli5": {
+          "mean": 4.51,
+          "sd": 0.95,
+          "n": 48
+        },
+        "gossip": {
+          "mean": 8.22,
+          "sd": 1.42,
+          "n": 47
+        },
+        "simple": {
+          "mean": 9.59,
+          "sd": 1.6,
+          "n": 48
+        },
+        "technical": {
+          "mean": 13.85,
+          "sd": 1.26,
+          "n": 48
+        }
+      },
+      "style_order_eli5_simple_technical": {
+        "n": 48,
+        "of": 48,
+        "rate": 1.0
+      },
+      "words_mean": 187.8
+    },
+    "C/explain/free": {
+      "model": "explainify-ft-1b",
+      "outputs": 240,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 7.08,
+        "p50": 6.89,
+        "p95": 11.29
+      },
+      "output_tokens_mean": 376.8,
+      "truncated": 0,
+      "json_valid": {
+        "n": 191,
+        "of": 240,
+        "rate": 0.796
+      },
+      "schema_valid": {
+        "n": 186,
+        "of": 240,
+        "rate": 0.775
+      },
+      "all_prompt_rules_met": {
+        "n": 138,
+        "of": 240,
+        "rate": 0.575
+      },
+      "failures": {
+        "invalid_json": 49,
+        "ambiguity_not_acknowledged": 42,
+        "eli5_sentence_length": 21,
+        "takeaway_count": 16,
+        "title_length": 9,
+        "schema": 5,
+        "follow_up_not_question": 4,
+        "follow_up_count": 3,
+        "paragraph_count": 3
+      },
+      "eli5_sentence_rule_met": {
+        "n": 17,
+        "of": 48,
+        "rate": 0.354
+      },
+      "ambiguity_acknowledged": {
+        "n": 4,
+        "of": 60,
+        "rate": 0.067
+      },
+      "fk_grade_by_style": {
+        "bollywood": {
+          "mean": 9.66,
+          "sd": 1.35,
+          "n": 32
+        },
+        "eli5": {
+          "mean": 4.67,
+          "sd": 0.98,
+          "n": 38
+        },
+        "gossip": {
+          "mean": 8.0,
+          "sd": 1.36,
+          "n": 33
+        },
+        "simple": {
+          "mean": 9.29,
+          "sd": 1.83,
+          "n": 40
+        },
+        "technical": {
+          "mean": 13.77,
+          "sd": 1.34,
+          "n": 43
+        }
+      },
+      "style_order_eli5_simple_technical": {
+        "n": 29,
+        "of": 29,
+        "rate": 1.0
+      },
+      "words_mean": 190.4
+    },
+    "C/general/plain": {
+      "model": "explainify-ft-1b",
+      "outputs": 40,
+      "seeds": [
+        1000
+      ],
+      "latency_s": {
+        "mean": 0.6,
+        "p50": 0.39,
+        "p95": 2.27
+      },
+      "output_tokens_mean": 26.5,
+      "truncated": 0,
+      "correct": {
+        "n": 35,
+        "of": 40,
+        "rate": 0.875
+      },
+      "json_bleed": {
+        "n": 0,
+        "of": 40,
+        "rate": 0.0
+      }
+    },
+    "C/quiz/constrained": {
+      "model": "explainify-ft-1b",
+      "outputs": 48,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 8.06,
+        "p50": 8.1,
+        "p95": 10.7
+      },
+      "output_tokens_mean": 388.9,
+      "truncated": 0,
+      "json_valid": {
+        "n": 48,
+        "of": 48,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 47,
+        "of": 48,
+        "rate": 0.979
+      },
+      "all_rules_met": {
+        "n": 31,
+        "of": 48,
+        "rate": 0.646
+      },
+      "failures": {
+        "question_count": 16,
+        "schema": 1,
+        "duplicate_questions": 1
+      },
+      "correct_position_before_shuffle": {
+        "0": 29,
+        "1": 151,
+        "2": 69
+      },
+      "model_judged_rationale_supported": {
+        "n": 247,
+        "of": 249,
+        "rate": 0.992
+      }
+    },
+    "C/quiz/free": {
+      "model": "explainify-ft-1b",
+      "outputs": 48,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "latency_s": {
+        "mean": 7.68,
+        "p50": 7.73,
+        "p95": 10.71
+      },
+      "output_tokens_mean": 408.2,
+      "truncated": 0,
+      "json_valid": {
+        "n": 45,
+        "of": 48,
+        "rate": 0.938
+      },
+      "schema_valid": {
+        "n": 38,
+        "of": 48,
+        "rate": 0.792
+      },
+      "all_rules_met": {
+        "n": 17,
+        "of": 48,
+        "rate": 0.354
+      },
+      "failures": {
+        "question_count": 21,
+        "schema": 7,
+        "duplicate_questions": 5,
+        "invalid_json": 3
+      },
+      "correct_position_before_shuffle": {
+        "0": 40,
+        "1": 108,
+        "2": 56
+      },
+      "model_judged_rationale_supported": {
+        "n": 202,
+        "of": 204,
+        "rate": 0.99
+      }
+    },
+    "REF/explain/constrained": {
+      "model": "llama3.1",
+      "outputs": 120,
+      "seeds": [
+        1000
+      ],
+      "latency_s": {
+        "mean": 32.77,
+        "p50": 33.2,
+        "p95": 42.53
+      },
+      "output_tokens_mean": 400.0,
+      "truncated": 0,
+      "json_valid": {
+        "n": 120,
+        "of": 120,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 120,
+        "of": 120,
+        "rate": 1.0
+      },
+      "all_prompt_rules_met": {
+        "n": 85,
+        "of": 120,
+        "rate": 0.708
+      },
+      "failures": {
+        "ambiguity_not_acknowledged": 24,
+        "eli5_sentence_length": 21,
+        "title_length": 14,
+        "takeaway_count": 2,
+        "markdown": 1
+      },
+      "eli5_sentence_rule_met": {
+        "n": 3,
+        "of": 24,
+        "rate": 0.125
+      },
+      "ambiguity_acknowledged": {
+        "n": 6,
+        "of": 30,
+        "rate": 0.2
+      },
+      "fk_grade_by_style": {
+        "bollywood": {
+          "mean": 9.55,
+          "sd": 1.78,
+          "n": 24
+        },
+        "eli5": {
+          "mean": 5.28,
+          "sd": 1.29,
+          "n": 24
+        },
+        "gossip": {
+          "mean": 7.76,
+          "sd": 1.42,
+          "n": 24
+        },
+        "simple": {
+          "mean": 9.93,
+          "sd": 1.18,
+          "n": 24
+        },
+        "technical": {
+          "mean": 15.1,
+          "sd": 1.88,
+          "n": 24
+        }
+      },
+      "style_order_eli5_simple_technical": {
+        "n": 24,
+        "of": 24,
+        "rate": 1.0
+      },
+      "words_mean": 188.8
+    },
+    "REF/general/plain": {
+      "model": "llama3.1",
+      "outputs": 40,
+      "seeds": [
+        1000
+      ],
+      "latency_s": {
+        "mean": 1.09,
+        "p50": 0.92,
+        "p95": 2.55
+      },
+      "output_tokens_mean": 9.6,
+      "truncated": 0,
+      "correct": {
+        "n": 40,
+        "of": 40,
+        "rate": 1.0
+      },
+      "json_bleed": {
+        "n": 0,
+        "of": 40,
+        "rate": 0.0
+      }
+    },
+    "REF/quiz/constrained": {
+      "model": "llama3.1",
+      "outputs": 24,
+      "seeds": [
+        1000
+      ],
+      "latency_s": {
+        "mean": 36.48,
+        "p50": 37.43,
+        "p95": 46.73
+      },
+      "output_tokens_mean": 441.6,
+      "truncated": 0,
+      "json_valid": {
+        "n": 24,
+        "of": 24,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "n": 24,
+        "of": 24,
+        "rate": 1.0
+      },
+      "all_rules_met": {
+        "n": 19,
+        "of": 24,
+        "rate": 0.792
+      },
+      "failures": {
+        "all_or_none_of_the_above": 5
+      },
+      "correct_position_before_shuffle": {
+        "0": 14,
+        "1": 52,
+        "2": 48,
+        "3": 5
+      },
+      "model_judged_rationale_supported": {
+        "n": 92,
+        "of": 119,
+        "rate": 0.773
+      }
+    }
+  }
+}

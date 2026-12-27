@@ -1,0 +1,16 @@
+# Stage 6 fine-tuning ONLY. A separate environment (training/.venv), never installed into the
+# backend's: the app does not import MLX, and none of this is needed to run Explainify.
+# Free, open-source (MIT / Apache-2.0), Apple-silicon only (MLX uses the Metal GPU).
+mlx==0.33.0
+mlx-lm==0.32.2
+# resolved by mlx-lm, pinned for reproducibility
+mlx-metal==0.33.0
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+numpy==2.5.5
+PyYAML==6.0.5
+Jinja2==3.1.6
+protobuf==7.37.1

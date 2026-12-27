@@ -1,0 +1,12 @@
+{
+  "split": "train",
+  "weights": {
+    "explain": 1,
+    "quiz": 1,
+    "rag": 3
+  },
+  "how": "scripts/train.py lists each train example's index `weight` times; records are not duplicated",
+  "unique_examples": 292,
+  "draws_per_epoch": 460,
+  "validation": "unweighted (each example once)"
+}

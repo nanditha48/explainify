@@ -1,0 +1,1065 @@
+{
+  "splits": {
+    "train": {
+      "file": "datasets/sft/train.jsonl",
+      "sha256": "9efee6d0da1d1fc889e7abcd1fdd02f1d758624f6b3113b90c6d835ebcb86cd5",
+      "examples": 292,
+      "by_task": {
+        "rag": 84,
+        "explain": 146,
+        "quiz": 62
+      },
+      "review_by_task": {
+        "explain": {
+          "reviewed (bollywood/gossip review)": 41,
+          "unreviewed": 97,
+          "reviewed (27-item sample)": 8
+        },
+        "quiz": {
+          "unreviewed": 53,
+          "reviewed (12-quiz sample)": 7,
+          "partly reviewed (flagged questions only)": 2
+        },
+        "rag": {
+          "fixed production refusal": 21,
+          "reviewed (all kept non-refusal answers)": 63
+        }
+      },
+      "regenerated": [
+        "ex-train-010-technical",
+        "ex-train-040-technical"
+      ],
+      "explain_by_style": {
+        "bollywood": 12,
+        "technical": 35,
+        "eli5": 33,
+        "simple": 39,
+        "gossip": 27
+      },
+      "explain_by_kind": {
+        "plain": 86,
+        "another_example": 20,
+        "simpler": 4,
+        "deeper": 3,
+        "profile": 20,
+        "compare": 4,
+        "again": 9
+      },
+      "explain_ambiguous": 6,
+      "quiz_by_count": {
+        "6": 10,
+        "5": 4,
+        "3": 6,
+        "default(5)": 27,
+        "7": 7,
+        "4": 8
+      },
+      "quiz_by_difficulty": {
+        "hard": 12,
+        "easy": 17,
+        "None": 21,
+        "medium": 12
+      },
+      "rag_by_expect": {
+        "refuse": 21,
+        "answer": 46,
+        "answer_or_clarify": 9,
+        "refuse_or_correct": 8
+      },
+      "rag_second_opinion_used": 11,
+      "tokens": {
+        "total": 269486,
+        "trained (assistant) tokens": 83297,
+        "max_example": 1241,
+        "mean_example": 923,
+        "mean_target": 285
+      }
+    },
+    "validation": {
+      "file": "datasets/sft/valid.jsonl",
+      "sha256": "817b5c979785fb13afdfa03396ce751f8855e55edbc93e08fbbcb15882ebf985",
+      "examples": 64,
+      "by_task": {
+        "explain": 37,
+        "rag": 16,
+        "quiz": 11
+      },
+      "review_by_task": {
+        "explain": {
+          "unreviewed": 37
+        },
+        "quiz": {
+          "reviewed (all validation quizzes)": 11
+        },
+        "rag": {
+          "reviewed (all kept non-refusal answers)": 12,
+          "fixed production refusal": 4
+        }
+      },
+      "regenerated": [],
+      "explain_by_style": {
+        "technical": 10,
+        "gossip": 7,
+        "bollywood": 7,
+        "eli5": 7,
+        "simple": 6
+      },
+      "explain_by_kind": {
+        "deeper": 2,
+        "plain": 20,
+        "profile": 3,
+        "again": 5,
+        "another_example": 5,
+        "compare": 2
+      },
+      "explain_ambiguous": 3,
+      "quiz_by_count": {
+        "default(5)": 4,
+        "7": 1,
+        "4": 5,
+        "3": 1
+      },
+      "quiz_by_difficulty": {
+        "None": 5,
+        "easy": 2,
+        "hard": 1,
+        "medium": 3
+      },
+      "rag_by_expect": {
+        "answer": 9,
+        "answer_or_clarify": 2,
+        "refuse": 4,
+        "refuse_or_correct": 1
+      },
+      "rag_second_opinion_used": 7,
+      "tokens": {
+        "total": 57095,
+        "trained (assistant) tokens": 18974,
+        "max_example": 1127,
+        "mean_example": 892,
+        "mean_target": 296
+      }
+    }
+  },
+  "dropped": {
+    "train": {
+      "explain:excluded": 50,
+      "explain:teacher_never_passed": 14,
+      "quiz:excluded": 33,
+      "quiz:teacher_never_passed": 5,
+      "rag:teacher_never_passed": 12,
+      "rag:excluded": 5
+    },
+    "validation": {
+      "explain:excluded": 1,
+      "explain:teacher_never_passed": 4,
+      "quiz:excluded": 6,
+      "quiz:teacher_never_passed": 2,
+      "rag:teacher_never_passed": 2
+    }
+  },
+  "teacher": {
+    "explain-train": {
+      "examples": 210,
+      "with_target": 196,
+      "rejection_reasons": {
+        "eli5_sentence_length": 34,
+        "takeaway_count": 2,
+        "paragraph_count": 9,
+        "title_length": 10,
+        "follow_up_count": 1,
+        "datamark_leak": 1,
+        "ambiguity_not_acknowledged": 20
+      },
+      "attempts": 271
+    },
+    "quiz-train": {
+      "examples": 100,
+      "with_target": 95,
+      "rejection_reasons": {
+        "rationales_not_supported": 16,
+        "all_or_none_of_the_above": 5,
+        "correct_option_length_giveaway": 2
+      },
+      "attempts": 118
+    },
+    "rag-train": {
+      "examples": 101,
+      "with_target": 89,
+      "rejection_reasons": {
+        "missing_facts": 22,
+        "evidence_not_cited": 6,
+        "verifier_unsupported": 10,
+        "verifier_partial": 1
+      },
+      "attempts": 104
+    },
+    "explain-validation": {
+      "examples": 42,
+      "with_target": 38,
+      "rejection_reasons": {
+        "eli5_sentence_length": 9,
+        "paragraph_count": 5,
+        "follow_up_count": 1,
+        "title_length": 4,
+        "ambiguity_not_acknowledged": 10
+      },
+      "attempts": 64
+    },
+    "quiz-validation": {
+      "examples": 19,
+      "with_target": 17,
+      "rejection_reasons": {
+        "rationales_not_supported": 4,
+        "duplicate_questions": 3
+      },
+      "attempts": 24
+    },
+    "rag-validation": {
+      "examples": 18,
+      "with_target": 16,
+      "rejection_reasons": {
+        "missing_facts": 6
+      },
+      "attempts": 18
+    }
+  },
+  "leakage": {
+    "file": "experiments/audit/leakage-pairs.json",
+    "sha256": "693d3d3cc30821594e50a4b42b081b3871e6e2a50129a13a88e462d0465f0d6e",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sentence_transformers": "6.3.0",
+    "semantic_threshold": 0.8,
+    "exact_pairs": 13,
+    "semantic_pairs": 8,
+    "exact_pairs_with_finetune_test": 0,
+    "semantic_pairs_with_finetune_test": 1,
+    "dispositions": {
+      "keep": 20,
+      "exclude": 1
+    }
+  },
+  "exclusions": {
+    "applied": [
+      {
+        "id": "rag-vet-07",
+        "split": "train",
+        "task": "rag",
+        "reason": "Leakage precaution: closest training question to a Stage 6 test question (ft-clinic-12, cosine 0.844, all-MiniLM-L6-v2); different document and answer. Directed by the reviewer.",
+        "basis": "approved list (leakage audit)",
+        "approved": "2026-12-26"
+      },
+      {
+        "id": "rag-release-03",
+        "split": "train",
+        "task": "rag",
+        "reason": "Factually misleading: describes a bug that 4.2 fixed as current behaviour.",
+        "basis": "approved list (RAG review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "rag-garden-02",
+        "split": "train",
+        "task": "rag",
+        "reason": "Imprecise: 'Plots measure 10 by 5 metres' (only full plots do).",
+        "basis": "approved list (RAG review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "rag-leave-10",
+        "split": "train",
+        "task": "rag",
+        "reason": "Not self-contained: 'It opens every January' has no subject (prompt v2 rule 7).",
+        "basis": "approved list (RAG review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "rag-release-02",
+        "split": "train",
+        "task": "rag",
+        "reason": "Not self-contained: 'Fixed images disappearing…' has no subject.",
+        "basis": "approved list (RAG review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-011-simple",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual error (uranium half-life 'relatively short'; 'all decayed after 9 billion years')",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-051-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual error (invented '2019 RBI rate rise')",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-061-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual error (Renaissance distortions)",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-088-technical",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual error (Fleming 'isolated penicillin')",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-094-eli5",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual error ('chemical symbol for a metal'; 'spins very fast')",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-094-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual error (orbital speed 47,400 km/h; 'galaxy far, far away')",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-cmp0-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual error (invented film-editing 'rule of three'; Psycho as restraint)",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-014-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "language drift (Hinglish)",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-043-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "language drift (Hinglish)",
+        "basis": "approved list (27-item sample review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-000-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: Casts CO2, photosynthesis's own input, as a 'pollutant' that clouds the sky with smog.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-004-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: Example credits 'Evaporation' with bringing water back to earth (conflates evaporation with precipitation).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-006-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Pairs a push on a boulder with Earth's gravity as its 'reaction' (classic third-law misconception); implies action and reaction balance.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-008-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'Covalent strong, ionic weak' (ionic bonds are strong); the proton/neutron story says nothing true about bonding.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-011-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Particles 'disappear into thin air'; 'when they reach their half-life they're gone, but the other half will stick around for twice as long'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-013-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: Neutrophils as 'recruiters', macrophages that 'chase away'; 'when you get sick it's because your immune system needs help from medicine'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-022-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: ISPs as 'accountants'; the example says the router connects you to a Wi-Fi network 'hosted by a server'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-023-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'Companies like Bitcoin' (Bitcoin is not a company).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-030-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: 'Lossy' shrinks files 'without losing their essence' with lossless sidekicks (Huffman, arithmetic); takeaway says compression reduces size 'without losing quality'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-040-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: Never explains repeated multiplication; self-help takeaways ('consistency and patience').",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-041-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'Smaller samples tend to have higher deviations'; outliers must be 'brought back in line'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-046-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Double-counts interest on interest; 50,000 at 8% for 5 years is about 73,466, not 64,387.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-047-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Price 'increases when Supply outmatches Demand' (reversed; contradicts its own takeaways).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-055-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Claudius as 'Caligula's cousin' (uncle) whose reforms caused the fall (four centuries early).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-057-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'James Watt invented the steam engine' (he improved Newcomen's); craftsmen 'thrilled' by factories.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-058-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Cylon as Solon's opponent (decades earlier); Solon flees Cylon's wrath; invented '2005 first free Mumbai elections inspired by Athens'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-062-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Magna Carta 'ensured fair trial by jury'; 'signed by King John and barons including Stephen Langton' (sealed; Langton was not a baron).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-064-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: Continental drift as an 'obstacle resisting convection'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-064-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Africa and Europe 'part of Gondwana'; drifting apart 'creating the Mediterranean' (they converge).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-065-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'Black hole at the centre of our galaxy, Messier 87 (M87), 6.5 million solar masses' (ours is Sgr A*, ~4 million; M87* is ~6.5 billion, in another galaxy).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-068-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: A light-year is 'also a measure of time' (repeated in takeaways).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-069-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: The Amazon as 'a natural greenhouse' (it is a carbon sink); takeaways are about the character, not the effect.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-071-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: Phases explained by how much sunlight the Moon reflects; new moon 'not reflecting any sunlight' (it is the viewing geometry).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-072-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Fireworks 'twinkle and change colour due to the same principle'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-080-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Microwaves 'between 3 kHz and 300 GHz' (that is the radio range; ovens use 2.45 GHz); glass and ceramic 'absorb more than they should'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-082-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Lift 'balances' drag (lift balances weight; thrust balances drag).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-084-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: Sprockets 'making tiny adjustments' while cruising; no real account of gear ratios.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-090-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Invented study: sugar pills gave 'just as much relief' as real headache medication.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-090-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'Placebos only work if you believe in them' (open-label placebos work); distorted angina study.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-092-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'The sun shining on the pavement, making it wet'; uses a genuinely causal pair (rain, wet streets) as the correlation example.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-098-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Jaguar 'endangered' and 'teetered on the brink of extinction' (IUCN: Near Threatened); 'forced' to be solitary.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-100-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Pitch 'refers to the angle at which a ball is thrown'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-cmp5-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'Wise guys called the Solons' (one person, Solon); credits him with democracy (Cleisthenes).",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-cmp6-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: 'Both binary numbers and the Monty Hall problem deal with probability'; game show where you 'choose two doors'.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-039-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "factual_error: Invented helper 'Theon'; Euclid (about 200 years later) cast as Pythagoras's rival.",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json) — regenerated record",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-002-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: reviewed in the 27-item sample (explain-review.json)",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-045-bollywood",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: reviewed in the 27-item sample (explain-review.json)",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-089-gossip",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading: reviewed in the 27-item sample (explain-review.json)",
+        "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-003-eli5",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading (entropy 'makes things hard to understand')",
+        "basis": "CONSISTENCY EXTENSION (not in the approved list): judged 'misleading' in the 27-item sample; the approved review criterion excludes misleading items, so it is applied to every item that was reviewed",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-035-technical",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading (ad hoc ANC equation presented as the representation)",
+        "basis": "CONSISTENCY EXTENSION (not in the approved list): judged 'misleading' in the 27-item sample; the approved review criterion excludes misleading items, so it is applied to every item that was reviewed",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-train-cmp1-simple",
+        "split": "train",
+        "task": "explain",
+        "reason": "misleading (kidneys 'work harder' to filter sugar)",
+        "basis": "CONSISTENCY EXTENSION (not in the approved list): judged 'misleading' in the 27-item sample; the approved review criterion excludes misleading items, so it is applied to every item that was reviewed",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-004",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q1)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-029",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q2)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-033",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q1)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-034",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q1)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-042",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q2)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-043",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q2)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-049",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q4)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-060",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q6)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-064",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q0)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-080",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong keys copied from source (#q0, #q1)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-082",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q2)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-084",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q1)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-091",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q1)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-092",
+        "split": "train",
+        "task": "quiz",
+        "reason": "wrong key (#q6)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-014",
+        "split": "train",
+        "task": "quiz",
+        "reason": "language drift (Hinglish)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-094",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-094-eli5 (excluded)",
+        "basis": "approved list (quiz review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-002",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-002-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-008",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-008-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-011",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-011-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-013",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-013-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-022",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-022-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-023",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-023-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-035",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-035-technical, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-040",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-040-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-041",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-041-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-046",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-046-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-047",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-047-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-057",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-057-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-062",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-062-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-065",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-065-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-068",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-068-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-090",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-090-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-train-097",
+        "split": "train",
+        "task": "quiz",
+        "reason": "built from ex-train-098-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+        "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "ex-validation-008-gossip",
+        "split": "validation",
+        "task": "explain",
+        "reason": "factual error (numerator and denominator swapped)",
+        "basis": "approved list (validation review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-validation-003",
+        "split": "validation",
+        "task": "quiz",
+        "reason": "wrong keys copied from source (heart rate, vasodilation)",
+        "basis": "approved list (validation review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-validation-006",
+        "split": "validation",
+        "task": "quiz",
+        "reason": "wrong key (copyleft 'permissive')",
+        "basis": "approved list (validation review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-validation-008",
+        "split": "validation",
+        "task": "quiz",
+        "reason": "wrong key (fraction swap)",
+        "basis": "approved list (validation review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-validation-013",
+        "split": "validation",
+        "task": "quiz",
+        "reason": "wrong key (#q2)",
+        "basis": "approved list (validation review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-validation-014",
+        "split": "validation",
+        "task": "quiz",
+        "reason": "wrong key (#q1)",
+        "basis": "approved list (validation review)",
+        "approved": "2026-12-27"
+      },
+      {
+        "id": "quiz-validation-018",
+        "split": "validation",
+        "task": "quiz",
+        "reason": "wrong key (chip 'piece of metal')",
+        "basis": "approved list (validation review)",
+        "approved": "2026-12-27"
+      }
+    ],
+    "proposed_pending_approval": []
+  },
+  "counts": {
+    "train": {
+      "teacher_records": 411,
+      "with_target_before_exclusions": 380,
+      "excluded": 88,
+      "removed_as_duplicate_or_too_long": 0,
+      "final": 292
+    },
+    "validation": {
+      "teacher_records": 79,
+      "with_target_before_exclusions": 71,
+      "excluded": 7,
+      "removed_as_duplicate_or_too_long": 0,
+      "final": 64
+    }
+  },
+  "sampling": {
+    "split": "train",
+    "weights": {
+      "explain": 1,
+      "quiz": 1,
+      "rag": 3
+    },
+    "how": "scripts/train.py lists each train example's index `weight` times; records are not duplicated",
+    "unique_examples": 292,
+    "draws_per_epoch": 460,
+    "validation": "unweighted (each example once)",
+    "sha256": "5ca73d0a329808425abb894398e70e76875eb100e937f2ecf475a39036e032e0"
+  },
+  "exclusion_counts": {
+    "train/rag": 5,
+    "train/explain": 50,
+    "train/quiz": 33,
+    "validation/explain": 1,
+    "validation/quiz": 6
+  },
+  "sources_sha256": {
+    "datasets/exclusions.json": "b850d4ca65df953e0d54b70d3fa28c38210e7bd173fdd333be0f8f6d360a706f",
+    "datasets/leakage_review.json": "982a701ec88e02a53cfe5967b29135075b884c583548aaac9567e64efdd96ab8",
+    "experiments/audit/narrative-review.json": "deb1c51343cfb3aa11e7e30c0aa163f0432f41ed24c4ae152d3843172a97e0e2",
+    "experiments/audit/explain-review.json": "4dc72cd83477e621ed8c502fc9cf232b0c31b6a13694be8e8e02c74cbfe87794",
+    "experiments/audit/rag-review.json": "be66026f3a9c19cb643afd51df573eb79288cd0a0aed2d5b41c17f62fd466395",
+    "experiments/audit/quiz-review.json": "c8826960816566f37c69e3125baa9ae9f34f431fa776a5b9c5d8b050dc520e4c",
+    "datasets/topics.py": "5b13c2912749d180a4f15ea25a5badeaa7e2ad32feb8f1df16574b0baf6eb951",
+    "datasets/rag_documents.py": "df5469e49dccbb0d601e9131e6d8ecae1999d0b2cb60ec768d735aa253b7b5e4",
+    "datasets/rag_test.py": "652f040112a2b461261ad791a74e4e209ea61802691043eea987b3403f80fd69",
+    "datasets/general_probe.py": "a6724bc80a9abfba00ee1dd67f088f1ac8dbdfcdcb33f3c339ba3406c77c91db",
+    "scripts/teacher.py": "fffa317fde7c8d038c1638412a8420d16f75c60261779ee7b9fd099deffbad3e",
+    "validators.py": "e5bf4671464f834989ffa1899fd1ebf1d784ce17ddef7ae9dd2f78e757c43b05"
+  },
+  "test_inputs": {
+    "explain_topics": 24,
+    "explain_prompts": 120,
+    "quiz_sources_sha256": "1f55ef77455bb32fd1b4bef40a8332f27f4b9c179e43e6891b6c8a364fbca0f7",
+    "finetune_test_lock": "be1e2da09641527b4c3710344c63a2dfb1c0fb1cc35d1ddb67bbb1fe491ade57"
+  },
+  "max_seq_length": 2048
+}

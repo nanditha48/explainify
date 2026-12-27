@@ -57,7 +57,7 @@ def main() -> None:
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     split = splits.get(args.split)
-    lock = splits.require_locked_test_set() if split.name == "test" else None
+    lock = splits.require_lock(split.name)
     if not split.claims:
         raise SystemExit(f"split {split.name} has no labelled claims")
     settings = get_settings()

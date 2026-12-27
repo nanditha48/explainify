@@ -1,0 +1,3217 @@
+{
+  "files": {
+    "datasets/raw/quiz-train.jsonl": {
+      "records": 100,
+      "sha256": "ebad47bbba3f0bffe5cc486526be8caf4d166a98b89b8f7fdf5e4cf281cd6c4b"
+    },
+    "datasets/raw/quiz-validation.jsonl": {
+      "records": 19,
+      "sha256": "4ef103134e550453ac9dcf926606cd2446d75e3a7240ad81e32f3ab7b780aa7e"
+    }
+  },
+  "splits": {
+    "train": {
+      "records": 100,
+      "kept": 95,
+      "dropped": 5,
+      "first_attempt_kept": 88,
+      "rejection_reasons": {
+        "rationales_not_supported": 16,
+        "all_or_none_of_the_above": 5,
+        "correct_option_length_giveaway": 2
+      },
+      "dropped_ids": [
+        "quiz-train-009",
+        "quiz-train-053",
+        "quiz-train-059",
+        "quiz-train-063",
+        "quiz-train-067"
+      ],
+      "requested_count": {
+        "None": 45,
+        "7": 15,
+        "6": 13,
+        "4": 10,
+        "3": 9,
+        "5": 8
+      },
+      "requested_difficulty": {
+        "None": 36,
+        "hard": 22,
+        "easy": 22,
+        "medium": 20
+      },
+      "source_style": {
+        "None": 100
+      },
+      "kept_targets_failing_recheck": [],
+      "questions": 488,
+      "answer_position_distribution": {
+        "0": 74,
+        "1": 229,
+        "2": 157,
+        "3": 28
+      },
+      "quizzes_with_one_key_position_for_every_question": [
+        "quiz-train-000",
+        "quiz-train-016",
+        "quiz-train-021",
+        "quiz-train-025",
+        "quiz-train-057",
+        "quiz-train-093",
+        "quiz-train-098",
+        "quiz-train-099"
+      ],
+      "question_flags": {
+        "rationale_shares_no_words_with_any_option": 65,
+        "rationale_points_to_other_option": 46,
+        "rationale_matches_several_options": 33,
+        "several_options_verbatim_in_source": 23,
+        "distractor_verbatim_in_source_but_key_not": 23,
+        "key_not_grounded_in_source": 10,
+        "near_identical_options": 6,
+        "identical_options": 1
+      },
+      "questions_with_any_flag": 181,
+      "flagged_questions": [
+        {
+          "id": "quiz-train-000#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "Where does the light-dependent reaction occur?",
+          "options": [
+            "In the stroma of chloroplasts",
+            "In the thylakoid membranes of chloroplasts",
+            "In the mitochondria of cells",
+            "In the nucleus of plant cells"
+          ],
+          "correct_index": 1,
+          "rationale": "The LDR occurs in the thylakoid membranes of chloroplasts, where light energy is absorbed by pigments such as chlorophyll a and converted into ATP and NADPH."
+        },
+        {
+          "id": "quiz-train-000#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the primary function of RuBisCO in photosynthesis?",
+          "options": [
+            "To absorb light energy",
+            "To convert CO2 into organic compounds using ATP and NADPH",
+            "To produce glucose from CO2 and H2O",
+            "To release oxygen as a byproduct"
+          ],
+          "correct_index": 1,
+          "rationale": "The key enzyme in this process is RuBisCO, which catalyzes the carboxylation of ribulose-1,5-bisphosphate to form 3-phosphoglycerate."
+        },
+        {
+          "id": "quiz-train-000#q2",
+          "flags": [
+            "near_identical_options",
+            "rationale_matches_several_options",
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is the overall equation for photosynthesis?",
+          "options": [
+            "6 CO2 + 6 H2O \u2192 C6H12O6 (glucose)",
+            "6 CO2 + 6 H2O + light energy \u2192 C6H12O6 (glucose) + 6 O2",
+            "C6H12O6 (glucose) + 6 O2 \u2192 6 CO2 + 6 H2O",
+            "6 CO2 + 6 H2O + light energy \u2192 C6H12O6 (glucose)"
+          ],
+          "correct_index": 1,
+          "rationale": "The overall equation for photosynthesis can be represented by the following chemical reaction: 6 CO2 + 6 H2O + light energy \u2192 C6H12O6 (glucose) + 6 O2."
+        },
+        {
+          "id": "quiz-train-001#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens when sunlight enters Earth's atmosphere?",
+          "options": [
+            "It is absorbed by the air",
+            "It is scattered in all directions",
+            "It is reflected back into space",
+            "It passes through without any change"
+          ],
+          "correct_index": 1,
+          "rationale": "When sunlight enters Earth's atmosphere, it encounters tiny molecules of gases that scatter the light."
+        },
+        {
+          "id": "quiz-train-001#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is responsible for the blue color we see in the daytime sky?",
+          "options": [
+            "The reflection of light from clouds",
+            "The absorption of sunlight by the air",
+            "Rayleigh scattering",
+            "The darkness of space"
+          ],
+          "correct_index": 2,
+          "rationale": "This effect is responsible for the blue color we see in the daytime sky."
+        },
+        {
+          "id": "quiz-train-001#q6",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens to the light as it interacts with tiny molecules in the atmosphere?",
+          "options": [
+            "It is absorbed",
+            "It is reflected back into space",
+            "It is scattered in all directions",
+            "It passes through without any change"
+          ],
+          "correct_index": 2,
+          "rationale": "When sunlight enters Earth's atmosphere, it encounters tiny molecules of gases that scatter the light."
+        },
+        {
+          "id": "quiz-train-003#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happens to the balls in the box as time passes?",
+          "options": [
+            "They stay neatly arranged by color",
+            "They get more organized and less disordered",
+            "They start bouncing around and getting mixed up",
+            "They disappear"
+          ],
+          "correct_index": 2,
+          "rationale": "That's basically what entropy does - it increases with time and makes things more disordered."
+        },
+        {
+          "id": "quiz-train-003#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is the key takeaway about entropy?",
+          "options": [
+            "It decreases over time as particles move around",
+            "It's a measure of order and organization in a system",
+            "It increases with time and makes things more disordered",
+            "It has nothing to do with disorder or chaos"
+          ],
+          "correct_index": 2,
+          "rationale": "Key takeaways: Entropy is a measure of disorder and chaos in a system. It increases over time as particles move around and mix with each other."
+        },
+        {
+          "id": "quiz-train-004#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What happens to water when the sun heats it up?",
+          "options": [
+            "It freezes into ice",
+            "It turns directly into rain",
+            "It evaporates",
+            "It stays in its current state"
+          ],
+          "correct_index": 2,
+          "rationale": "Evaporation happens when the sun heats up water on our planet."
+        },
+        {
+          "id": "quiz-train-004#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Where does the water vapor rise to after evaporation?",
+          "options": [
+            "The ocean floor",
+            "The clouds in the sky",
+            "The land surface",
+            "The atmosphere"
+          ],
+          "correct_index": 2,
+          "rationale": "Water vapor rises up to the sky and cools down, forming clouds."
+        },
+        {
+          "id": "quiz-train-004#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What role does the water cycle play in our Earth's climate system?",
+          "options": [
+            "It has no significant impact",
+            "It helps regulate temperature and weather patterns",
+            "It only affects ocean currents",
+            "It is completely unrelated"
+          ],
+          "correct_index": 1,
+          "rationale": "The water cycle is a crucial part of our Earth's climate system."
+        },
+        {
+          "id": "quiz-train-005#q0",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is necessary for rainbows to appear?",
+          "options": [
+            "The sun must be shining",
+            "Water drops are present in the air",
+            "A prism toy is needed",
+            "Colors mix together"
+          ],
+          "correct_index": 1,
+          "rationale": "We see that water drops help make rainbows."
+        },
+        {
+          "id": "quiz-train-005#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is responsible for making rainbows colorful?",
+          "options": [
+            "The water drops in the air",
+            "The prism toy used to create the effect",
+            "The different wavelengths of sunlight",
+            "The sun's brightness"
+          ],
+          "correct_index": 2,
+          "rationale": "We see that sun's light bends and splits into colors."
+        },
+        {
+          "id": "quiz-train-005#q4",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is a key factor in creating rainbows?",
+          "options": [
+            "A prism toy is necessary",
+            "Water drops are present in the air",
+            "The sun must be at a certain angle",
+            "Colors mix together"
+          ],
+          "correct_index": 1,
+          "rationale": "We see that water drops help make rainbows."
+        },
+        {
+          "id": "quiz-train-006#q0",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happens when one body exerts a force on another?",
+          "options": [
+            "The other body does nothing.",
+            "There is an equal and opposite force exerted back.",
+            "The first body gets stronger.",
+            "The second body moves faster."
+          ],
+          "correct_index": 1,
+          "rationale": "Newton's third law states that for any two objects interacting with each other, the forces they exert on each other are always action-reaction pairs."
+        },
+        {
+          "id": "quiz-train-006#q1",
+          "flags": [
+            "identical_options",
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the relationship between the forces exerted by object A and object B on each other?",
+          "options": [
+            "F_A = F_B",
+            "F_A = -2 * F_B",
+            "F_A = 0",
+            "F_A = -F_B"
+          ],
+          "correct_index": 3,
+          "rationale": "Mathematically, this can be represented by the equation F_A = -F_B,"
+        },
+        {
+          "id": "quiz-train-006#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Are action-reaction forces always equal and opposite in magnitude?",
+          "options": [
+            "No",
+            "Yes",
+            "Only sometimes",
+            "It depends on the situation."
+          ],
+          "correct_index": 1,
+          "rationale": "Action-reaction forces are always equal and opposite in magnitude."
+        },
+        {
+          "id": "quiz-train-007#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is the primary cause of static electricity?",
+          "options": [
+            "Friction between surfaces",
+            "Electrostatic induction from charged objects",
+            "Separation of electric charges within a material",
+            "Movement of free electrons"
+          ],
+          "correct_index": 2,
+          "rationale": "The separation of electric charges within a material is a fundamental process underlying static electricity."
+        },
+        {
+          "id": "quiz-train-007#q1",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What happens when two surfaces come into contact?",
+          "options": [
+            "They transfer heat to each other",
+            "They exchange electrons, resulting in one surface gaining a net positive charge and the other a net negative charge",
+            "They become magnetized",
+            "They repel each other"
+          ],
+          "correct_index": 1,
+          "rationale": "The process begins with triboelectrification, where two surfaces come into contact and transfer electrons."
+        },
+        {
+          "id": "quiz-train-007#q4",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What drives the movement of free electrons?",
+          "options": [
+            "The separation of electric charges within a material",
+            "The resulting electric field between charged surfaces",
+            "Friction between surfaces",
+            "Electrostatic induction from charged objects"
+          ],
+          "correct_index": 1,
+          "rationale": "The resulting electric field between the charged surfaces drives the movement of free electrons."
+        },
+        {
+          "id": "quiz-train-008#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is unique about covalent bonds compared to ionic bonds?",
+          "options": [
+            "Covalent bonds are always strong",
+            "Ionic bonds are always weak",
+            "Covalent bonds involve sharing electrons",
+            "Ionic bonds involve gaining or losing electrons"
+          ],
+          "correct_index": 2,
+          "rationale": "Bonds can be strong (covalent) or weak (ionic), but all contribute to the unique properties of molecules."
+        },
+        {
+          "id": "quiz-train-008#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "Why do atoms form chemical bonds?",
+          "options": [
+            "To gain more protons",
+            "To lose electrons and become stable",
+            "To share their electrons with other atoms",
+            "To attract neutrons"
+          ],
+          "correct_index": 2,
+          "rationale": "It's the sharing of electrons, the giving and taking, that creates something new and beautiful."
+        },
+        {
+          "id": "quiz-train-010#q2",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "Why are the tiny pieces of ice lighter than water?",
+          "options": [
+            "Because they're made of a different material",
+            "Because they're stuck together",
+            "Because they're smaller",
+            "Because they're less dense"
+          ],
+          "correct_index": 2,
+          "rationale": "They're lighter than the liquid juice."
+        },
+        {
+          "id": "quiz-train-010#q4",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "Why are ice and water different?",
+          "options": [
+            "Because they're made of different materials",
+            "Because one is hot and the other is cold",
+            "Because they have different densities",
+            "They're not really different"
+          ],
+          "correct_index": 0,
+          "rationale": "Water and ice are different, but they're both fun to play with."
+        },
+        {
+          "id": "quiz-train-011#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the significance of half-life in radioactive decay?",
+          "options": [
+            "It determines how long a substance remains radioactive",
+            "It measures the rate at which new radionuclides are formed",
+            "It serves as an expiration date for atoms",
+            "It indicates the amount of radiation emitted by a substance"
+          ],
+          "correct_index": 2,
+          "rationale": "Half-life is like their built-in timer, reminding them when it's time to say goodbye."
+        },
+        {
+          "id": "quiz-train-012#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What do vaccines introduce to your immune system?",
+          "options": [
+            "A harmless piece of the virus or bacteria",
+            "The actual virus or bacteria",
+            "Antibodies that fight off infections",
+            "Your body's natural defenses"
+          ],
+          "correct_index": 0,
+          "rationale": "When a vaccine is introduced, it's like a warning to your immune system about a potential threat."
+        },
+        {
+          "id": "quiz-train-012#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What do antibodies produced by the immune system recognize and fight off?",
+          "options": [
+            "Future infections",
+            "Past illnesses",
+            "Other viruses or bacteria",
+            "Your body's own cells"
+          ],
+          "correct_index": 0,
+          "rationale": "It starts producing antibodies that are super good at recognizing and fighting off that particular troublemaker."
+        },
+        {
+          "id": "quiz-train-012#q2",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens when your immune system recognizes the harmless piece of the virus or bacteria?",
+          "options": [
+            "It ignores it",
+            "It attacks it immediately",
+            "It produces antibodies to fight it off",
+            "It gets confused"
+          ],
+          "correct_index": 2,
+          "rationale": "Your immune system sees the warning and says, 'Oh no, we've got this!'"
+        },
+        {
+          "id": "quiz-train-014#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Kya DNA replication ek simple process hai?",
+          "options": [
+            "Yeh prakriya bahut complex hai",
+            "Yeh prakriya sirf kuch enzymes aur proteins ke saath hoti hai",
+            "DNA replication ek aisa process hai jo har cell mein ho sakta hai",
+            "Yeh prakriya cancer se bachne ke liye zaroori hai"
+          ],
+          "correct_index": 0,
+          "rationale": "It's a complex process involving multiple enzymes and proteins."
+        },
+        {
+          "id": "quiz-train-014#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Kya DNA replication ki accuracy bahut jaruri hai?",
+          "options": [
+            "Yeh prakriya sirf growth ke liye hoti hai",
+            "DNA replication ki accuracy cancer se bachne ke liye zaroori hai",
+            "Yeh prakriya bahut complex hai, aur agar yeh galat ho jaye toh DNA damage hota hai",
+            "Yeh prakriya har cell mein ho sakti hai"
+          ],
+          "correct_index": 2,
+          "rationale": "The accuracy of DNA replication is crucial to prevent genetic mutations and diseases like cancer."
+        },
+        {
+          "id": "quiz-train-014#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Kya ek galti DNA replication ke dauran disastrous consequences pahuncha sakti hai?",
+          "options": [
+            "Yeh prakriya sirf growth ke liye hoti hai",
+            "DNA replication ki accuracy cancer se bachne ke liye zaroori hai",
+            "Ek galti ka matlab yeh hai ki new cell ko apna genetic blueprint milta hai",
+            "Ek galti DNA damage hota hai, jo cancer ki aadat ban sakta hai"
+          ],
+          "correct_index": 3,
+          "rationale": "A single mistake in DNA replication can have disastrous consequences, affecting the entire organism."
+        },
+        {
+          "id": "quiz-train-015#q1",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is DNA made up of?",
+          "options": [
+            "Genes and proteins",
+            "A long molecule containing instructions for making proteins",
+            "The blueprint for building houses",
+            "Important molecules in our bodies"
+          ],
+          "correct_index": 1,
+          "rationale": "It's a long molecule that contains the instructions for making proteins."
+        },
+        {
+          "id": "quiz-train-015#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What do genes help create?",
+          "options": [
+            "Only plants and animals",
+            "Houses and buildings",
+            "Proteins and other important molecules in our bodies",
+            "Water and air"
+          ],
+          "correct_index": 2,
+          "rationale": "It helps create living things like plants and animals."
+        },
+        {
+          "id": "quiz-train-016#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens to muscle fibers when they get tired?",
+          "options": [
+            "They stop working forever",
+            "They grow bigger to be strong again",
+            "They move to other parts of the body",
+            "They get smaller"
+          ],
+          "correct_index": 1,
+          "rationale": "This makes your muscles better at moving and doing things."
+        },
+        {
+          "id": "quiz-train-016#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happens to your body when you exercise regularly?",
+          "options": [
+            "It gets weaker and slower",
+            "You can do more things",
+            "Your muscles get smaller",
+            "You feel tired all the time"
+          ],
+          "correct_index": 1,
+          "rationale": "Key takeaways: Exercise makes your muscles grow strong. Your body gets better at moving with practice."
+        },
+        {
+          "id": "quiz-train-016#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why do muscle fibers work hard when you exercise?",
+          "options": [
+            "Because they want to get tired",
+            "To make your muscles stronger",
+            "Because they are lazy",
+            "To make your body weaker"
+          ],
+          "correct_index": 1,
+          "rationale": "They get tired and then they grow bigger to be strong again."
+        },
+        {
+          "id": "quiz-train-018#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What hormone is responsible for regulating our sleep-wake cycle?",
+          "options": [
+            "Melatonin",
+            "Cortisol",
+            "Light",
+            "Adrenaline"
+          ],
+          "correct_index": 0,
+          "rationale": "This gentle knight is responsible for regulating our sleep-wake cycle."
+        },
+        {
+          "id": "quiz-train-020#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens to animals over time?",
+          "options": [
+            "They stay the same.",
+            "They get weaker and worse at their jobs.",
+            "They get stronger and better at their jobs.",
+            "They disappear from the planet."
+          ],
+          "correct_index": 2,
+          "rationale": "It's like a game where animals compete to be the strongest."
+        },
+        {
+          "id": "quiz-train-020#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Why do animals need to find food, stay safe, and take care of their babies?",
+          "options": [
+            "Because it's fun.",
+            "Because they have to survive in the wild.",
+            "Because someone else will do it for them.",
+            "Because they don't need to eat or sleep."
+          ],
+          "correct_index": 1,
+          "rationale": "They have to find food, stay safe, and take care of their babies."
+        },
+        {
+          "id": "quiz-train-020#q4",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What is the result of animals competing in the wild?",
+          "options": [
+            "Some animals get stronger and better at their jobs.",
+            "All animals become equally strong and good at their jobs.",
+            "Animals disappear from the planet.",
+            "The strongest animal wins a prize."
+          ],
+          "correct_index": 0,
+          "rationale": "It's like a game where animals compete to be the strongest."
+        },
+        {
+          "id": "quiz-train-020#q5",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happens when animals practice and get better at their jobs?",
+          "options": [
+            "They stay the same.",
+            "They get weaker and worse at their jobs.",
+            "They get stronger and better at their jobs.",
+            "They forget what they learned."
+          ],
+          "correct_index": 2,
+          "rationale": "It's the same for animals in the wild."
+        },
+        {
+          "id": "quiz-train-022#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the main role of routers on the internet?",
+          "options": [
+            "To store information and data for websites",
+            "To manage the flow of data between devices",
+            "To connect devices to the internet and facilitate communication",
+            "To act as hosts for websites and apps"
+          ],
+          "correct_index": 2,
+          "rationale": "Routers are like social coordinators, making sure everyone's connected and having a blast."
+        },
+        {
+          "id": "quiz-train-022#q4",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is the role of routers in connecting devices to the internet?",
+          "options": [
+            "They manage the flow of data between devices",
+            "They store information and data for websites",
+            "They act as social coordinators, making sure everyone's connected",
+            "They connect devices to the internet"
+          ],
+          "correct_index": 3,
+          "rationale": "Routers are like social coordinators, making sure everyone's connected and having a blast."
+        },
+        {
+          "id": "quiz-train-022#q5",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What do ISPs manage on the internet?",
+          "options": [
+            "The flow of data between devices",
+            "The connection of devices to the internet",
+            "The storage of information and data for websites",
+            "The flow of data and payment from users"
+          ],
+          "correct_index": 3,
+          "rationale": "ISPs are like the internet's accountants, making sure everyone pays their share of the bill."
+        },
+        {
+          "id": "quiz-train-023#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is blockchain primarily used for?",
+          "options": [
+            "Storing data securely",
+            "Helping people trust each other by agreeing on what's true and what's not",
+            "Making transactions faster",
+            "Creating digital books"
+          ],
+          "correct_index": 0,
+          "rationale": "Blockchain is actually a system that helps people trust each other."
+        },
+        {
+          "id": "quiz-train-023#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What happens when someone adds new pages to the book?",
+          "options": [
+            "Everyone gets to add new pages at any time",
+            "Only one person can add new pages, and everyone else agrees on what's true",
+            "Nothing changes in the book",
+            "The book is deleted"
+          ],
+          "correct_index": 1,
+          "rationale": "only one person gets to add new pages at a time!"
+        },
+        {
+          "id": "quiz-train-023#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What does blockchain help people do?",
+          "options": [
+            "Trust each other by agreeing on what's true and what's not",
+            "Store data securely",
+            "Make transactions faster",
+            "Create digital books"
+          ],
+          "correct_index": 0,
+          "rationale": "It's like building a community where everyone has the same rules and can work together."
+        },
+        {
+          "id": "quiz-train-024#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why is preprocessing important in Machine Learning?",
+          "options": [
+            "Because it's not crucial for achieving good results.",
+            "To make data more complex and harder to understand.",
+            "To help ML achieve its goal by removing irrelevant information.",
+            "To confuse ML with noise and complexity."
+          ],
+          "correct_index": 2,
+          "rationale": "the right preprocessing and feature engineering are crucial"
+        },
+        {
+          "id": "quiz-train-025#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens to the private key in Public Key Encryption?",
+          "options": [
+            "It's shared openly with everyone",
+            "It's kept hidden, even from those who want to steal secrets",
+            "It's used only for encryption",
+            "It's not needed at all"
+          ],
+          "correct_index": 1,
+          "rationale": "The private key must remain secret."
+        },
+        {
+          "id": "quiz-train-025#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What is shared openly in Public Key Encryption?",
+          "options": [
+            "The private key for everyone to use",
+            "The public key so anyone can encrypt messages",
+            "A secret password for decryption",
+            "Nothing is shared openly"
+          ],
+          "correct_index": 1,
+          "rationale": "The public key can be shared openly."
+        },
+        {
+          "id": "quiz-train-027#q2",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is Raja's goal when exploring the API world?",
+          "options": [
+            "To defeat Incompatibility",
+            "To learn about Standard",
+            "To understand how APIs work",
+            "To build a new city"
+          ],
+          "correct_index": 2,
+          "rationale": "With each step, Raja's understanding grew..."
+        },
+        {
+          "id": "quiz-train-028#q0",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "Where is data stored in cloud computing?",
+          "options": [
+            "On local devices like phones and laptops",
+            "On remote servers that can be accessed from anywhere",
+            "In a single computer at the company's office",
+            "Only on big companies' computers"
+          ],
+          "correct_index": 1,
+          "rationale": "Cloud computing stores data on remote servers instead of local devices."
+        },
+        {
+          "id": "quiz-train-028#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is one benefit of using cloud computing?",
+          "options": [
+            "It's only for big companies to use",
+            "You can access your files from anywhere with an internet connection",
+            "It's the cheapest way to store data",
+            "It's not secure"
+          ],
+          "correct_index": 1,
+          "rationale": "Anyone with an internet connection can use cloud computing, not just big companies."
+        },
+        {
+          "id": "quiz-train-029#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is Google's algorithm for ranking pages called?",
+          "options": [
+            "PageRank",
+            "LinkRank",
+            "SearchEngineRank",
+            "GoogleRank"
+          ],
+          "correct_index": 0,
+          "rationale": "It's based on how many other websites link back to a particular page."
+        },
+        {
+          "id": "quiz-train-029#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why are not all links created equal?",
+          "options": [
+            "Because they're all from the same website",
+            "Because some sites might link back just because they love you",
+            "Because Google's algorithm doesn't care about quality",
+            "Because it's impossible to tell which links are legit"
+          ],
+          "correct_index": 1,
+          "rationale": "Not all links are created equal (quality over quantity)"
+        },
+        {
+          "id": "quiz-train-029#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What else does Google consider when ranking pages?",
+          "options": [
+            "Only keywords and mobile-friendliness",
+            "User behavior, keywords, and mobile-friendliness",
+            "Only user behavior",
+            "Nothing else"
+          ],
+          "correct_index": 1,
+          "rationale": "Google also considers things like how long people stay on your site, what keywords they use, and even mobile-friendliness"
+        },
+        {
+          "id": "quiz-train-029#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens when a website links back to another page just because it loves the content?",
+          "options": [
+            "The link is ignored by Google's algorithm",
+            "The page ranks lower in search results",
+            "The link is considered legit",
+            "The page gets more traffic"
+          ],
+          "correct_index": 2,
+          "rationale": "Not all links are created equal (quality over quantity)"
+        },
+        {
+          "id": "quiz-train-029#q6",
+          "flags": [
+            "near_identical_options"
+          ],
+          "question": "What is one factor that Google considers when ranking pages?",
+          "options": [
+            "Only user behavior",
+            "Mobile-friendliness, keywords, and user behavior",
+            "User behavior only",
+            "Nothing else"
+          ],
+          "correct_index": 1,
+          "rationale": "Google also considers things like how long people stay on your site, what keywords they use, and even mobile-friendliness"
+        },
+        {
+          "id": "quiz-train-030#q2",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is the purpose of the binary tree in Huffman coding?",
+          "options": [
+            "To store the compressed data",
+            "To represent the frequency of each symbol",
+            "To assign shorter paths to more frequent symbols",
+            "To terminate the compressed data stream"
+          ],
+          "correct_index": 2,
+          "rationale": "The core idea behind Huffman coding is to create a binary tree where the most frequent symbols are assigned shorter paths."
+        },
+        {
+          "id": "quiz-train-031#q4",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What type of indexing depends on the query patterns and data distribution?",
+          "options": [
+            "Only clustered",
+            "Only non-clustered",
+            "Both clustered and non-clustered",
+            "Neither clustered nor non-clustered"
+          ],
+          "correct_index": 3,
+          "rationale": "Indexing can be either clustered or non-clustered, depending on the query patterns and data distribution."
+        },
+        {
+          "id": "quiz-train-032#q2",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is measured in the Mutual Capacitance (MC) method?",
+          "options": [
+            "The self-capacitance of individual electrodes",
+            "The mutual capacitance between adjacent electrodes",
+            "The electric field induced by the finger",
+            "The dielectric properties of the air gap"
+          ],
+          "correct_index": 1,
+          "rationale": "The MC method measures the mutual capacitance between adjacent electrodes."
+        },
+        {
+          "id": "quiz-train-032#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is used to detect changes in capacitance in capacitive touchscreens?",
+          "options": [
+            "Optical sensors",
+            "Infrared sensors",
+            "Electrodes made of ITO",
+            "Magnetic field detectors"
+          ],
+          "correct_index": 2,
+          "rationale": "Capacitive touchscreens operate on the principle of capacitive sensing, which detects changes in capacitance between a conductive layer and the human body."
+        },
+        {
+          "id": "quiz-train-033#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is the purpose of a base case in recursion?",
+          "options": [
+            "To handle large inputs",
+            "To optimize performance",
+            "To stop recursion and prevent stack overflows",
+            "To solve trivial solutions or edge cases"
+          ],
+          "correct_index": 3,
+          "rationale": "The base case is crucial for stopping recursion and preventing stack overflows."
+        },
+        {
+          "id": "quiz-train-034#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "How do the access times of RAM and storage devices compare?",
+          "options": [
+            "RAM has slower access times than storage devices",
+            "Storage devices have faster access times than RAM",
+            "The access times are equal between RAM and storage devices",
+            "Access time is not a relevant difference"
+          ],
+          "correct_index": 1,
+          "rationale": "Storage devices offer much larger capacities but slower access times than RAM."
+        },
+        {
+          "id": "quiz-train-034#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What type of memory technology does RAM utilize?",
+          "options": [
+            "Only Static Random Access Memory (SRAM)",
+            "Only Dynamic Random Access Memory (DRAM)",
+            "Both DRAM and SRAM",
+            "Neither DRAM nor SRAM"
+          ],
+          "correct_index": 2,
+          "rationale": "RAM consists of Dynamic Random Access Memory (DRAM) or Static Random Access Memory (SRAM)."
+        },
+        {
+          "id": "quiz-train-035#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is the underlying mechanism behind noise-cancelling headphones?",
+          "options": [
+            "Adaptive Filter Theory",
+            "Destructive Interference Principle",
+            "Real-time Signal Processing",
+            "Analog and Digital Signal Processing"
+          ],
+          "correct_index": 0,
+          "rationale": "The explanation states that 'the underlying mechanism is based on the Adaptive Filter Theory'."
+        },
+        {
+          "id": "quiz-train-035#q3",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What principle allows noise-cancelling headphones to eliminate ambient noise?",
+          "options": [
+            "Constructive Interference",
+            "Destructive Interference",
+            "Real-time Signal Processing",
+            "Analog and Digital Signal Processing"
+          ],
+          "correct_index": 1,
+          "rationale": "The explanation states that 'the noise cancellation process relies on the principle of destructive interference'."
+        },
+        {
+          "id": "quiz-train-035#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "several_options_verbatim_in_source",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is represented by y[n] = x[n] - H(z) \u2217 e[n]?",
+          "options": [
+            "The transfer function of the filter",
+            "The error signal",
+            "The filtered output and its mathematical representation",
+            "The input signal"
+          ],
+          "correct_index": 2,
+          "rationale": "The explanation states that 'Mathematically, this can be represented as y[n] = x[n] - H(z) \u2217 e[n]'."
+        },
+        {
+          "id": "quiz-train-037#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What does a derivative measure?",
+          "options": [
+            "The speed of an object",
+            "The rate at which something changes",
+            "The steepness of a hill",
+            "The distance traveled"
+          ],
+          "correct_index": 1,
+          "rationale": "A derivative measures the rate at which something changes."
+        },
+        {
+          "id": "quiz-train-037#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is similar about measuring the speed of a car and using derivatives in math?",
+          "options": [
+            "You need to know the exact location",
+            "You're dealing with functions, not objects",
+            "You measure how fast things change",
+            "You use different units"
+          ],
+          "correct_index": 2,
+          "rationale": "A derivative measures the rate at which something changes, such as the speed of an object or the slope of a curve."
+        },
+        {
+          "id": "quiz-train-037#q2",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "Why are derivatives useful in economics?",
+          "options": [
+            "To describe the motion of objects",
+            "To value investments and manage risk",
+            "To predict the weather",
+            "To calculate the area under curves"
+          ],
+          "correct_index": 1,
+          "rationale": "They're used to value investments and manage risk."
+        },
+        {
+          "id": "quiz-train-037#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What is a derivative like in terms of measuring steepness?",
+          "options": [
+            "It's like measuring the distance traveled",
+            "It's like measuring the speed of an object",
+            "It's like measuring how far up or down you'll go if you walk a certain distance",
+            "It's like measuring the exact location"
+          ],
+          "correct_index": 2,
+          "rationale": "A derivative tells us the rate at which that function changes as its input changes, think of it like measuring the steepness of a hill."
+        },
+        {
+          "id": "quiz-train-038#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is the foundation for probability theory?",
+          "options": [
+            "Kolmogorov's axioms",
+            "Relative frequency approach",
+            "Bayes' theorem",
+            "Conditional probability"
+          ],
+          "correct_index": 0,
+          "rationale": "Probability theory is rooted in the concept of Kolmogorov's axioms."
+        },
+        {
+          "id": "quiz-train-038#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is a key property of the probability measure?",
+          "options": [
+            "It satisfies non-negativity and normality",
+            "It assumes events are i.i.d.",
+            "It is always equal to 1",
+            "It is a function from a \u03c3-algebra to [0, 1]"
+          ],
+          "correct_index": 3,
+          "rationale": "The axioms establish the probability measure as a function from a \u03c3-algebra to [0, 1] that satisfies three key properties: non-negativity, normality, and countable additivity."
+        },
+        {
+          "id": "quiz-train-039#q1",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What do we need to square in order to find the hypotenuse?",
+          "options": [
+            "The length of the hypotenuse",
+            "The lengths of both legs",
+            "The length of one leg and the hypotenuse",
+            "The angles of the triangle"
+          ],
+          "correct_index": 1,
+          "rationale": "We square the lengths of the two legs."
+        },
+        {
+          "id": "quiz-train-039#q2",
+          "flags": [
+            "near_identical_options",
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is the result of squaring the lengths of the legs and adding them together?",
+          "options": [
+            "The length of one leg",
+            "The length of the hypotenuse",
+            "The sum of the lengths of both legs",
+            "The square of the length of the hypotenuse"
+          ],
+          "correct_index": 3,
+          "rationale": "This will give you the square of the length of the hypotenuse."
+        },
+        {
+          "id": "quiz-train-041#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What does Ravi's standard deviation measure?",
+          "options": [
+            "The average value of the data",
+            "How far each value strays from the mean",
+            "The sample size of the data",
+            "The highest value in the data"
+          ],
+          "correct_index": 1,
+          "rationale": "It measures the spread or dispersion of a set of numbers."
+        },
+        {
+          "id": "quiz-train-041#q1",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What happens when most values are close to the mean?",
+          "options": [
+            "The standard deviation increases",
+            "The standard deviation decreases",
+            "The sample size gets smaller",
+            "The outliers become more extreme"
+          ],
+          "correct_index": 1,
+          "rationale": "A lower standard deviation indicates that most values are close to the mean."
+        },
+        {
+          "id": "quiz-train-041#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What are values that are far removed from the mean called?",
+          "options": [
+            "Outliers",
+            "Inliers",
+            "Mean values",
+            "Average values"
+          ],
+          "correct_index": 0,
+          "rationale": "He must use all his skills to bring them back in line with the crowd."
+        },
+        {
+          "id": "quiz-train-042#q2",
+          "flags": [
+            "rationale_points_to_other_option",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is the role of Base Beta in Logarithm Raja's quest?",
+          "options": [
+            "To defeat Exponent Emperor X",
+            "To find the power to which a base number must be raised",
+            "To break down large numbers into smaller parts",
+            "To calculate logarithms"
+          ],
+          "correct_index": 2,
+          "rationale": "With his trusty sidekicks, Base Beta and Power Pi, he sets out to defeat the emperor..."
+        },
+        {
+          "id": "quiz-train-042#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the relationship between logarithms and exponents?",
+          "options": [
+            "They are always equal",
+            "They are inverses of each other",
+            "They are never related",
+            "One is a multiple of the other"
+          ],
+          "correct_index": 1,
+          "rationale": "The key idea behind logarithms is to find the power to which a base number must be raised..."
+        },
+        {
+          "id": "quiz-train-042#q5",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What does Logarithmic Derivative Durga represent?",
+          "options": [
+            "A challenge for Logarithm Raja",
+            "A benefit of using logarithms",
+            "A concept unrelated to logarithms",
+            "A sidekick for Base Beta"
+          ],
+          "correct_index": 0,
+          "rationale": "...they encounter various obstacles, including the treacherous Slope Sigma and the cunning Logarithmic Derivative Durga."
+        },
+        {
+          "id": "quiz-train-043#q0",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "Can you change your mind after making a choice?",
+          "options": [
+            "Yes, you can always stick with your original choice.",
+            "No, once you've made up your mind, it's final.",
+            "You have to think carefully before changing your mind.",
+            "Changing your mind is not allowed on this game show."
+          ],
+          "correct_index": 0,
+          "rationale": "Key takeaways: You can change your mind after you make a choice."
+        },
+        {
+          "id": "quiz-train-043#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Is it good to think carefully before making a decision?",
+          "options": [
+            "No, just make a quick choice.",
+            "It doesn't matter how much time you take.",
+            "Yes, because sometimes changing your mind helps you get what you really want.",
+            "Thinking carefully is only necessary for important decisions."
+          ],
+          "correct_index": 2,
+          "rationale": "It's good to think carefully before making a decision."
+        },
+        {
+          "id": "quiz-train-043#q6",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Is thinking carefully always necessary?",
+          "options": [
+            "Yes, every time you make a decision.",
+            "Only when it comes to important choices.",
+            "No, sometimes changing your mind helps you get what you really want.",
+            "Never, because the outcome is always certain."
+          ],
+          "correct_index": 2,
+          "rationale": "It's good to think carefully before making a decision."
+        },
+        {
+          "id": "quiz-train-044#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What two numbers do we use to count with in binary?",
+          "options": [
+            "0 and 2",
+            "1 and 3",
+            "0 and 1",
+            "4 and 5"
+          ],
+          "correct_index": 2,
+          "rationale": "Binary is a special way to count using only two numbers: 0 and 1."
+        },
+        {
+          "id": "quiz-train-044#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What can we use to help us remember how binary works?",
+          "options": [
+            "Only blocks",
+            "Only lights",
+            "Blocks or lights",
+            "Neither blocks nor lights"
+          ],
+          "correct_index": 2,
+          "rationale": "We can use blocks or lights to help us remember how binary works."
+        },
+        {
+          "id": "quiz-train-045#q0",
+          "flags": [
+            "rationale_matches_several_options",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What drives inflation?",
+          "options": [
+            "Monetary policy",
+            "Aggregate demand",
+            "Supply and demand imbalance",
+            "Cost-push factors"
+          ],
+          "correct_index": 1,
+          "rationale": "Inflation is driven by the interaction between aggregate demand and supply."
+        },
+        {
+          "id": "quiz-train-046#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What can happen if you're not careful with compound interest?",
+          "options": [
+            "You'll become rich quickly",
+            "You might fall prey to Kallu's traps and lose money",
+            "You'll earn the same amount every year",
+            "Nothing will change"
+          ],
+          "correct_index": 1,
+          "rationale": "It can also be used for nefarious purposes if not handled wisely."
+        },
+        {
+          "id": "quiz-train-046#q4",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why is it a good idea to start investing early?",
+          "options": [
+            "So you can earn more interest",
+            "Because the earlier you start, the less time your money has to grow",
+            "To avoid Kallu's tricks",
+            "So your money has more time to grow"
+          ],
+          "correct_index": 3,
+          "rationale": "The earlier you start investing, the more time your money has to grow."
+        },
+        {
+          "id": "quiz-train-047#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What happens to prices when supply outmatches demand?",
+          "options": [
+            "Prices tend to rise.",
+            "Prices tend to fall.",
+            "Price remains constant.",
+            "Demand increases."
+          ],
+          "correct_index": 1,
+          "rationale": "When supply exceeds demand, prices tend to fall."
+        },
+        {
+          "id": "quiz-train-047#q1",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "How does Price adjust the market?",
+          "options": [
+            "By increasing prices when supply outmatches demand and decreasing them when demand exceeds supply.",
+            "By keeping prices stable regardless of supply and demand.",
+            "By only changing prices when supply equals demand.",
+            "By never adjusting prices at all."
+          ],
+          "correct_index": 0,
+          "rationale": "Price is a flexible force that adjusts to balance supply and demand."
+        },
+        {
+          "id": "quiz-train-047#q2",
+          "flags": [
+            "near_identical_options"
+          ],
+          "question": "What is the relationship between Supply and Demand?",
+          "options": [
+            "They are always equal, with no room for change.",
+            "They constantly interact with each other in a delicate dance.",
+            "Supply is always greater than Demand.",
+            "Demand is always greater than Supply."
+          ],
+          "correct_index": 1,
+          "rationale": "Supply and demand are constantly interacting, like two dancers in a delicate dance."
+        },
+        {
+          "id": "quiz-train-047#q3",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What happens to prices when demand exceeds supply?",
+          "options": [
+            "Prices tend to fall.",
+            "Prices tend to rise.",
+            "Price remains constant.",
+            "Demand decreases."
+          ],
+          "correct_index": 1,
+          "rationale": "When demand outmatches supply, prices tend to rise."
+        },
+        {
+          "id": "quiz-train-047#q4",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "Why is Supply's love for Demand forbidden?",
+          "options": [
+            "Because Price wants them to be together.",
+            "Because Scarcity does not want them to be happy.",
+            "Because their love is too strong and will disrupt the market.",
+            "Because they are from different markets."
+          ],
+          "correct_index": 1,
+          "rationale": "But alas, their love is forbidden by the evil force of Scarcity."
+        },
+        {
+          "id": "quiz-train-048#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why is it important to ensure the accuracy of your financial info?",
+          "options": [
+            "Because FICO will forgive any mistakes",
+            "Because credit reporting agencies don't share your info with anyone",
+            "Because accurate info helps prevent identity theft",
+            "Because inaccurate info can affect your credit score"
+          ],
+          "correct_index": 3,
+          "rationale": "And just like how you try to hide from the rumor mill, you want to make sure they have accurate info about you!"
+        },
+        {
+          "id": "quiz-train-048#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the main purpose of a credit score?",
+          "options": [
+            "To determine your income",
+            "To rate your financial habits and predict future behavior",
+            "To decide who gets approved for apartments",
+            "To calculate your tax refund"
+          ],
+          "correct_index": 1,
+          "rationale": "Your credit score is like her report card - it rates how well you manage debt, pay bills on time, and keep a healthy balance between credit and debt."
+        },
+        {
+          "id": "quiz-train-049#q2",
+          "flags": [
+            "near_identical_options"
+          ],
+          "question": "Can a stock market index go up or down?",
+          "options": [
+            "Only up, never down",
+            "Only down, never up",
+            "Yes, just like a toy's value",
+            "No change at all"
+          ],
+          "correct_index": 2,
+          "rationale": "Indexes can go up or down, just like a toy's value."
+        },
+        {
+          "id": "quiz-train-049#q4",
+          "flags": [
+            "rationale_points_to_other_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What do big companies' performances affect?",
+          "options": [
+            "The weather forecast",
+            "The price of gold",
+            "The value of the stock market index",
+            "The performance of individual company stocks"
+          ],
+          "correct_index": 3,
+          "rationale": "Stock market indexes show how well companies are doing."
+        },
+        {
+          "id": "quiz-train-050#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "If you decide to play with blocks, what will happen to your time?",
+          "options": [
+            "You'll have more time for other activities.",
+            "You won't be able to watch TV.",
+            "You can still play with dolls.",
+            "You'll have less time for other things."
+          ],
+          "correct_index": 3,
+          "rationale": "Every choice means giving up something else."
+        },
+        {
+          "id": "quiz-train-050#q5",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is an example of giving up something else when making a choice?",
+          "options": [
+            "Playing with dolls and watching TV at the same time.",
+            "Choosing between blocks and dolls.",
+            "Having more free time than usual.",
+            "Not being able to play with both blocks and dolls."
+          ],
+          "correct_index": 3,
+          "rationale": "Every choice means giving up something else."
+        },
+        {
+          "id": "quiz-train-051#q0",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What do central banks help control?",
+          "options": [
+            "Borrowing and lending",
+            "Spending and saving",
+            "Inflation and employment",
+            "GDP and trade"
+          ],
+          "correct_index": 0,
+          "rationale": "Central banks help control borrowing and spending by setting interest rates."
+        },
+        {
+          "id": "quiz-train-052#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What drives the overexploitation of shared resources in the tragedy of the commons?",
+          "options": [
+            "The collective well-being of all agents",
+            "Individual self-interest and the Prisoner's Dilemma",
+            "Pareto optimality and institutional mechanisms",
+            "Mathematical modeling and game theory"
+          ],
+          "correct_index": 1,
+          "rationale": "This leads to overexploitation of the resource, as each agent assumes that others will not take more than their fair share."
+        },
+        {
+          "id": "quiz-train-052#q2",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Can Pareto optimality ensure sustainable management of shared resources?",
+          "options": [
+            "Yes",
+            "No",
+            "It depends on the scenario",
+            "Only if institutional mechanisms are in place"
+          ],
+          "correct_index": 1,
+          "rationale": "However, in the case of the commons, individual agents ignore the collective consequences and pursue their own self-interest, leading to a suboptimal outcome."
+        },
+        {
+          "id": "quiz-train-052#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What is the relationship between individual freedom and collective responsibility in sustainable resource management?",
+          "options": [
+            "They are mutually exclusive",
+            "They are equivalent concepts",
+            "One must be sacrificed for the other",
+            "They must be balanced"
+          ],
+          "correct_index": 3,
+          "rationale": "Sustainable resource management requires balancing individual freedom with collective responsibility."
+        },
+        {
+          "id": "quiz-train-054#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "Who had little power as king of France?",
+          "options": [
+            "King Louis XVI",
+            "Marie Antoinette",
+            "The nobles and clergy",
+            "The common people"
+          ],
+          "correct_index": 0,
+          "rationale": "In the late 18th century, France was ruled by King Louis XVI, who had little power and was often influenced by his wife Marie Antoinette."
+        },
+        {
+          "id": "quiz-train-054#q1",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "Who controlled most of the country's wealth and land?",
+          "options": [
+            "The king",
+            "Marie Antoinette",
+            "The nobles",
+            "The common people"
+          ],
+          "correct_index": 2,
+          "rationale": "The king's advisors were mostly nobles, who controlled most of the country's wealth and land."
+        },
+        {
+          "id": "quiz-train-054#q2",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What sparked widespread protests in France?",
+          "options": [
+            "A military victory by King Louis XVI",
+            "A financial crisis that led to food shortages and economic hardship",
+            "A royal decree granting more power to the common people",
+            "The Reign of Terror"
+          ],
+          "correct_index": 1,
+          "rationale": "In 1789, a financial crisis hit France, leading to food shortages and economic hardship."
+        },
+        {
+          "id": "quiz-train-055#q2",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What was a major problem in the Roman government?",
+          "options": [
+            "Corruption and mismanagement",
+            "Stability and security",
+            "Efficient administration",
+            "Strong leadership"
+          ],
+          "correct_index": 0,
+          "rationale": "The explanation states that 'Corruption and mismanagement also plagued the Roman government.'"
+        },
+        {
+          "id": "quiz-train-056#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What was the main problem with copying books before the printing press?",
+          "options": [
+            "It took too long",
+            "It cost too much money",
+            "It required special skills",
+            "It wasn't necessary"
+          ],
+          "correct_index": 0,
+          "rationale": "The explanation states that 'Before the printing press, books were copied by hand, which was a time-consuming and labor-intensive process.'"
+        },
+        {
+          "id": "quiz-train-056#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What was the result of making books more accessible?",
+          "options": [
+            "More people became interested in reading",
+            "Fewer people read books",
+            "Books were no longer important",
+            "Nothing changed"
+          ],
+          "correct_index": 0,
+          "rationale": "The explanation states that 'making knowledge more accessible to people across the world.'"
+        },
+        {
+          "id": "quiz-train-058#q4",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "How did people in Athens make decisions together?",
+          "options": [
+            "By fighting each other",
+            "By voting on rules and leaders",
+            "By sharing toys",
+            "By ignoring each other"
+          ],
+          "correct_index": 1,
+          "rationale": "They decided to let everyone have a say. Like sharing toys!"
+        },
+        {
+          "id": "quiz-train-060#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why did merchants diversify their cargo and routes?",
+          "options": [
+            "To minimize risk and maximize reward",
+            "To specialize in a single type of good",
+            "To follow established trade patterns",
+            "To avoid competition from other merchants"
+          ],
+          "correct_index": 0,
+          "rationale": "Merchants navigated this balance by diversifying their cargo and routes."
+        },
+        {
+          "id": "quiz-train-060#q5",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What was the result of the Silk Road's network structure?",
+          "options": [
+            "Inefficient trade and information exchange between distant regions",
+            "A significant increase in trade and cultural exchange between East and West",
+            "A decrease in market fluctuations along the route",
+            "No impact on trade patterns or economic activity"
+          ],
+          "correct_index": 1,
+          "rationale": "The Silk Road's network structure facilitated efficient trade and information exchange."
+        },
+        {
+          "id": "quiz-train-060#q6",
+          "flags": [
+            "near_identical_options",
+            "rationale_points_to_other_option"
+          ],
+          "question": "What type of goods were more lucrative than others along the Silk Road?",
+          "options": [
+            "Goods with high demand but low supply",
+            "Goods with low demand but high supply",
+            "Goods that were in high demand due to market fluctuations",
+            "Goods that were not affected by market fluctuations"
+          ],
+          "correct_index": 2,
+          "rationale": "The theorem highlights the interplay between supply and demand."
+        },
+        {
+          "id": "quiz-train-061#q0",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What was happening to art during this time period?",
+          "options": [
+            "People were copying old art.",
+            "Artists were making new things.",
+            "The Renaissance was not about art.",
+            "Science and math were more important than art."
+          ],
+          "correct_index": 1,
+          "rationale": "A long time ago, people were not making new things. They copied old art."
+        },
+        {
+          "id": "quiz-train-061#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happened when artists and scientists worked together?",
+          "options": [
+            "They disagreed on everything.",
+            "They made ugly paintings and sculptures.",
+            "They created beautiful art and new discoveries.",
+            "It didn't make a difference."
+          ],
+          "correct_index": 2,
+          "rationale": "Artists and scientists worked together. They made beautiful paintings and sculptures."
+        },
+        {
+          "id": "quiz-train-061#q4",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What was the overall mood during the Renaissance?",
+          "options": [
+            "People were unhappy and uncreative.",
+            "The time period was boring.",
+            "It was a happy time for making new discoveries.",
+            "Everyone was sad."
+          ],
+          "correct_index": 2,
+          "rationale": "People liked the new art and science during the Renaissance."
+        },
+        {
+          "id": "quiz-train-064#q5",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What role does Magma play in shaping the Crust?",
+          "options": [
+            "It destroys it completely",
+            "It fuels volcanic eruptions and shapes it anew",
+            "It has no effect on it",
+            "It creates new oceanic crust"
+          ],
+          "correct_index": 1,
+          "rationale": "The explanation states that 'Magma's creative force' is involved in shaping the Crust."
+        },
+        {
+          "id": "quiz-train-065#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What determines the size of a black hole?",
+          "options": [
+            "Its mass",
+            "The distance from its center to the event horizon",
+            "The speed at which it rotates",
+            "The type of star that formed it"
+          ],
+          "correct_index": 0,
+          "rationale": "Black holes come in various sizes..."
+        },
+        {
+          "id": "quiz-train-065#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Where are supermassive black holes typically found?",
+          "options": [
+            "At the edge of galaxies",
+            "In the center of stars",
+            "At the center of galaxy centers",
+            "On the surface of planets"
+          ],
+          "correct_index": 2,
+          "rationale": "Black holes come in various sizes..."
+        },
+        {
+          "id": "quiz-train-066#q1",
+          "flags": [
+            "several_options_verbatim_in_source",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What causes the air to rise and create an area of low pressure?",
+          "options": [
+            "The Coriolis effect",
+            "The Earth's rotation",
+            "Heat energy from the ocean evaporating water",
+            "Human activity"
+          ],
+          "correct_index": 2,
+          "rationale": "This heat energy from the ocean evaporates water, creating moist air that rises into the atmosphere."
+        },
+        {
+          "id": "quiz-train-066#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What happens to the air as it rushes in to fill the area of low pressure?",
+          "options": [
+            "It cools down and sinks",
+            "It rises and creates another area of low pressure",
+            "It spins faster and faster",
+            "It stays calm"
+          ],
+          "correct_index": 2,
+          "rationale": "Nature abhors a vacuum, so more air rushes in to fill the gap, and this process repeats itself over and over."
+        },
+        {
+          "id": "quiz-train-068#q2",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What do astronomers use light-years to measure?",
+          "options": [
+            "The weight of stars",
+            "The temperature of galaxies",
+            "Vast cosmic distances between stars and galaxies",
+            "The speed of spacecraft"
+          ],
+          "correct_index": 2,
+          "rationale": "It's a unit that helps astronomers like them navigate the cosmos and understand the secrets of the universe."
+        },
+        {
+          "id": "quiz-train-068#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "How far away is the nearest star to our solar system in light-years?",
+          "options": [
+            "1.24",
+            "4.24",
+            "9.46 trillion",
+            "100 billion"
+          ],
+          "correct_index": 1,
+          "rationale": "The nearest star to our solar system is about 4.24 light-years away, making it a challenging journey for any spacecraft."
+        },
+        {
+          "id": "quiz-train-068#q4",
+          "flags": [
+            "rationale_points_to_other_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What would be the time taken to cover one light-year if we were traveling at half the speed of light?",
+          "options": [
+            "Half a year",
+            "One year",
+            "Two years",
+            "Three years"
+          ],
+          "correct_index": 2,
+          "rationale": "It takes one year for light to cover one light-year when traveling at the speed of light."
+        },
+        {
+          "id": "quiz-train-069#q2",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What is one consequence of the Earth's temperature rising?",
+          "options": [
+            "Increased crop yields and improved air quality",
+            "More frequent and severe weather events",
+            "A decrease in global sea levels",
+            "No impact on marine ecosystems"
+          ],
+          "correct_index": 1,
+          "rationale": "This can cause problems like melting ice caps, rising sea levels, and extreme weather events."
+        },
+        {
+          "id": "quiz-train-069#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What is the role of certain gases that release heat into space?",
+          "options": [
+            "To trap more heat from the sun",
+            "To maintain a balance with greenhouse gases",
+            "To absorb sunlight and prevent warming",
+            "To reflect solar radiation back into space"
+          ],
+          "correct_index": 1,
+          "rationale": "Normally, this process is balanced by other gases that release heat into space."
+        },
+        {
+          "id": "quiz-train-069#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What would happen if the concentration of greenhouse gases remained constant?",
+          "options": [
+            "The Earth's temperature would continue to rise",
+            "There would be no change in global climate patterns",
+            "The planet would become cooler over time",
+            "Extreme weather events would decrease in frequency"
+          ],
+          "correct_index": 1,
+          "rationale": "However, human activities have increased the concentration of greenhouse gases in the atmosphere..."
+        },
+        {
+          "id": "quiz-train-071#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What causes the phases of the moon?",
+          "options": [
+            "The Earth's shadow on the lunar surface",
+            "The Moon's rotation around its axis",
+            "The Sun's radiation on the lunar surface",
+            "The gravitational pull of other planets"
+          ],
+          "correct_index": 0,
+          "rationale": "This is a consequence of the changing angle between the Sun, Earth, and Moon."
+        },
+        {
+          "id": "quiz-train-071#q2",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What affects the apparent size of the Moon in the sky?",
+          "options": [
+            "Its rotation around its axis",
+            "Its orbit around the Earth",
+            "The distance between the Sun and the Earth",
+            "The tilt of its axis relative to the ecliptic"
+          ],
+          "correct_index": 1,
+          "rationale": "The Moon's orbit is elliptical, which affects its apparent size in the sky."
+        },
+        {
+          "id": "quiz-train-071#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What causes the Moon to always present the same face to the Earth?",
+          "options": [
+            "Its rotation around its axis",
+            "Its orbit around the Earth",
+            "The gravitational pull of other planets",
+            "The tilt of its axis relative to the ecliptic"
+          ],
+          "correct_index": 0,
+          "rationale": "The Moon rotates synchronously with its orbital period."
+        },
+        {
+          "id": "quiz-train-071#q6",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is not a result of the Moon's rotation but rather its orbit?",
+          "options": [
+            "The lunar cycle",
+            "The Earth's shadow on the lunar surface",
+            "The phases of the moon",
+            "The apparent size of the Moon in the sky"
+          ],
+          "correct_index": 2,
+          "rationale": "The phases are not a result of the Moon's rotation but rather its orbit."
+        },
+        {
+          "id": "quiz-train-072#q2",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What happens to shorter wavelengths of light when passing through the Earth's atmosphere?",
+          "options": [
+            "They are absorbed",
+            "They pass straight through without bending",
+            "They bend more than longer wavelengths",
+            "They are reflected back"
+          ],
+          "correct_index": 2,
+          "rationale": "This bending effect is more pronounced for shorter wavelengths, such as blue and violet light."
+        },
+        {
+          "id": "quiz-train-073#q3",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is the goal of impressionist painting?",
+          "options": [
+            "To create a precise representation of the scene",
+            "To capture fleeting light effects and create an impression of the scene",
+            "To focus on realistic depictions of everyday life",
+            "To use bold brushstrokes to depict dramatic light effects"
+          ],
+          "correct_index": 1,
+          "rationale": "The artist's goal is to create an impression of the scene rather than a precise representation."
+        },
+        {
+          "id": "quiz-train-075#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "How many syllables does a haiku typically have?",
+          "options": [
+            "5",
+            "7",
+            "17",
+            "10"
+          ],
+          "correct_index": 2,
+          "rationale": "Haikus have a very specific structure with three lines and 17 total syllables."
+        },
+        {
+          "id": "quiz-train-075#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the typical number of syllables in the first line of a haiku?",
+          "options": [
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "correct_index": 1,
+          "rationale": "The first line has five syllables."
+        },
+        {
+          "id": "quiz-train-075#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "How many lines does a traditional haiku have?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "correct_index": 2,
+          "rationale": "They're all about having just 17 syllables in three lines."
+        },
+        {
+          "id": "quiz-train-076#q0",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What helps us draw shapes and pictures?",
+          "options": [
+            "Short lines",
+            "Long lines",
+            "Colors",
+            "Shapes"
+          ],
+          "correct_index": 1,
+          "rationale": "We can make it look like a real house by using special lines."
+        },
+        {
+          "id": "quiz-train-076#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Why do we use short lines when drawing close things?",
+          "options": [
+            "Because they are easy to draw",
+            "So they don't get lost in the distance",
+            "To show that they are small",
+            "Because they make our picture look messy"
+          ],
+          "correct_index": 2,
+          "rationale": "Short lines are for close things, like toys on the table."
+        },
+        {
+          "id": "quiz-train-076#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Why do we use long lines when drawing far things?",
+          "options": [
+            "Because they are hard to draw",
+            "So they don't get lost in the picture",
+            "To show that they are big",
+            "To make our picture look more interesting"
+          ],
+          "correct_index": 3,
+          "rationale": "Long lines are for far things, like a tree in the distance."
+        },
+        {
+          "id": "quiz-train-076#q4",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is an example of something we draw with short lines?",
+          "options": [
+            "A house",
+            "A tree in the distance",
+            "Toys on the table",
+            "A big box"
+          ],
+          "correct_index": 2,
+          "rationale": "Short lines are for close things, like toys on the table."
+        },
+        {
+          "id": "quiz-train-077#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the overall purpose of the hero's journey?",
+          "options": [
+            "To collect wealth and power",
+            "To go on a fun trip with friends",
+            "To help others in need and overcome obstacles",
+            "To stay safe at home"
+          ],
+          "correct_index": 2,
+          "rationale": "It's a story about a brave hero who goes on an adventure."
+        },
+        {
+          "id": "quiz-train-078#q1",
+          "flags": [
+            "rationale_points_to_other_option",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is the effect of 'temporal compression' in film editing?",
+          "options": [
+            "Slowing down the pace of events",
+            "Creating a sense of uncertainty in the viewer",
+            "Making time appear to pass more quickly than it actually does",
+            "Increasing the number of cuts per minute"
+          ],
+          "correct_index": 2,
+          "rationale": "This can be achieved through rapid cutting, fast-paced music, or other visual effects that create a sense of urgency."
+        },
+        {
+          "id": "quiz-train-078#q2",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "Why is careful consideration of narrative flow and pacing necessary in film editing?",
+          "options": [
+            "To create suspense",
+            "To make the story more complex",
+            "To balance the need for suspense with clarity and coherence",
+            "To use more special effects"
+          ],
+          "correct_index": 2,
+          "rationale": "Editors must balance the need for suspense with the need for clarity and coherence in the story."
+        },
+        {
+          "id": "quiz-train-078#q3",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What is 'temporal expansion' used to create in film editing?",
+          "options": [
+            "A sense of urgency",
+            "A sense of tension or unease",
+            "A sense of excitement",
+            "A sense of boredom"
+          ],
+          "correct_index": 1,
+          "rationale": "Conversely, 'temporal expansion' involves slowing down the pace of events to create a sense of tension or unease."
+        },
+        {
+          "id": "quiz-train-078#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is essential for effective suspense creation in film editing?",
+          "options": [
+            "Using only fast-paced music",
+            "Manipulating temporal rhythm carefully",
+            "Changing camera angles frequently",
+            "Making time appear to pass more quickly than it actually does"
+          ],
+          "correct_index": 1,
+          "rationale": "A delicate balance between pacing, narrative flow, and coherence is essential for effective suspense creation."
+        },
+        {
+          "id": "quiz-train-079#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is the primary mechanism behind most modern refrigerators?",
+          "options": [
+            "Evaporation",
+            "Compression",
+            "Condensation",
+            "Expansion"
+          ],
+          "correct_index": 0,
+          "rationale": "The vapor-compression refrigeration cycle is the fundamental mechanism behind most modern refrigerators."
+        },
+        {
+          "id": "quiz-train-079#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What happens to the refrigerant's temperature during evaporation?",
+          "options": [
+            "It remains constant",
+            "It increases",
+            "It decreases",
+            "It stays the same"
+          ],
+          "correct_index": 1,
+          "rationale": "During evaporation, the refrigerant absorbs heat from the interior, causing its temperature to rise."
+        },
+        {
+          "id": "quiz-train-079#q2",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "Where does the hot refrigerant release its heat in a refrigerator?",
+          "options": [
+            "In the compressor",
+            "In the condenser",
+            "In the expansion valve",
+            "In the evaporator"
+          ],
+          "correct_index": 1,
+          "rationale": "The hot refrigerant releases its heat to the exterior in the condenser."
+        },
+        {
+          "id": "quiz-train-079#q4",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What property of refrigerants allows for efficient heat transfer?",
+          "options": [
+            "High latent heat of condensation",
+            "Low latent heat of vaporization",
+            "High specific heat capacity",
+            "High thermal conductivity"
+          ],
+          "correct_index": 0,
+          "rationale": "Refrigerants with high latent heat of vaporization are ideal for efficient heat transfer in refrigeration systems."
+        },
+        {
+          "id": "quiz-train-080#q3",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What parameter is critical in designing efficient microwave ovens?",
+          "options": [
+            "Microwave power density",
+            "Dielectric properties of food",
+            "Size and shape of food item",
+            "Specific absorption rate (SAR)"
+          ],
+          "correct_index": 3,
+          "rationale": "The specific absorption rate (SAR) is a key parameter in designing efficient microwave ovens, as it balances energy absorption with thermal uniformity."
+        },
+        {
+          "id": "quiz-train-082#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happens when Lift and Drag are in harmony?",
+          "options": [
+            "The plane crashes to the ground",
+            "Lift overpowers Drag, causing turbulence",
+            "The plane stays up and flies smoothly",
+            "Drag pulls the plane down, but Lift doesn't help"
+          ],
+          "correct_index": 2,
+          "rationale": "The magic happens when Lift and Drag are in harmony; it's like they're having a secret conversation, working together to keep the plane soaring!"
+        },
+        {
+          "id": "quiz-train-082#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What affects the balance between Lift and Drag?",
+          "options": [
+            "Only the angle of attack",
+            "Only the shape of wings",
+            "Both the shape of wings and the angle of attack",
+            "Neither the shape of wings nor the angle of attack"
+          ],
+          "correct_index": 2,
+          "rationale": "The shape of the wings and the angle of attack affect lift and drag."
+        },
+        {
+          "id": "quiz-train-083#q0",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What is soap's role when you apply it to your dirty skin?",
+          "options": [
+            "It traps dirt particles inside itself",
+            "It cleans the dirt off your skin directly",
+            "It creates a new substance that makes water more effective at washing away dirt",
+            "It breaks down oil molecules into smaller pieces"
+          ],
+          "correct_index": 2,
+          "rationale": "Soap creates a new substance called a micelle that traps the dirt particles inside."
+        },
+        {
+          "id": "quiz-train-083#q3",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What is the key to understanding how soap works its magic?",
+          "options": [
+            "Emulsification and the creation of micelles",
+            "The ability of soap to break down oil molecules",
+            "The process of soap mixing with dirt and water",
+            "The type of chemical reaction that occurs when soap meets water"
+          ],
+          "correct_index": 0,
+          "rationale": "Emulsification is the key to understanding how soap works its magic."
+        },
+        {
+          "id": "quiz-train-084#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happens when you shift gears on a bike?",
+          "options": [
+            "Chain and Sprockets start dancing together",
+            "The Sprockets change their position on the back wheel",
+            "Chain and one of the Sprockets have a little dance party on the back wheel",
+            "You're giving Chain and the Sprockets new instructions to follow"
+          ],
+          "correct_index": 3,
+          "rationale": "When you shift gears, it's actually Chain and one of the Sprockets having a little dance party on the back wheel."
+        },
+        {
+          "id": "quiz-train-084#q2",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is the gear ratio in a bike's gear system?",
+          "options": [
+            "The number of teeth on each Sprocket",
+            "A secret handshake between Chain and the Sprockets",
+            "The speed at which Chain transmits power to the wheels",
+            "The perfect partnership between Chain and the Sprockets"
+          ],
+          "correct_index": 1,
+          "rationale": "The gear ratio is like their secret handshake, and if they get it wrong, the ride gets all wobbly!"
+        },
+        {
+          "id": "quiz-train-085#q0",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What triggers the breakdown of amino acids in an onion's cells to release syn-propanethial-S-oxide gas?",
+          "options": [
+            "The enzyme alliinase",
+            "The presence of water and oxygen",
+            "Higher temperatures or lower pH levels",
+            "The concentration of reactants"
+          ],
+          "correct_index": 0,
+          "rationale": "This enzyme catalyzes the breakdown of amino acids in the onion's cells, producing syn-propanethial-S-oxide gas."
+        },
+        {
+          "id": "quiz-train-085#q1",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is formed when syn-propanethial-S-oxide gas reacts with water and oxygen?",
+          "options": [
+            "Sulfuric acid",
+            "Syn-propanethial-S-oxide gas",
+            "Water vapor",
+            "Oxygen molecules"
+          ],
+          "correct_index": 0,
+          "rationale": "This gas is a volatile sulfur compound that reacts with water and oxygen to form sulfuric acid, which irritates the eyes' surface."
+        },
+        {
+          "id": "quiz-train-085#q3",
+          "flags": [
+            "several_options_verbatim_in_source",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is responsible for the pungency and tear-inducing properties of onions?",
+          "options": [
+            "Syn-propanethial-S-oxide gas",
+            "Sulfuric acid",
+            "The enzyme alliinase",
+            "Volatile sulfur compounds"
+          ],
+          "correct_index": 3,
+          "rationale": "Sulfur compounds like syn-propanethial-S-oxide are responsible for the pungency and tear-inducing properties of onions."
+        },
+        {
+          "id": "quiz-train-088#q1",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "How do we start the process of using the scientific method?",
+          "options": [
+            "By designing experiments",
+            "By making hypotheses",
+            "By asking questions or making observations",
+            "By analyzing results"
+          ],
+          "correct_index": 2,
+          "rationale": "The process starts with asking a question or making an observation about the world around us."
+        },
+        {
+          "id": "quiz-train-088#q2",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What do we try to come up with based on what we know so far?",
+          "options": [
+            "Answers",
+            "Hypotheses",
+            "Experiments",
+            "Results"
+          ],
+          "correct_index": 1,
+          "rationale": "We then try to come up with possible answers, or hypotheses, based on what we know so far."
+        },
+        {
+          "id": "quiz-train-088#q5",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What do we use to test our hypotheses?",
+          "options": [
+            "Experiments",
+            "Hypotheses",
+            "Observations",
+            "Questions"
+          ],
+          "correct_index": 0,
+          "rationale": "We then try to come up with possible answers, or hypotheses, based on what we know so far."
+        },
+        {
+          "id": "quiz-train-089#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What happens when we review material regularly and space out those reviews over time?",
+          "options": [
+            "The information becomes harder to recall",
+            "The information stays at the same level of difficulty to forget",
+            "The information becomes easier to remember",
+            "The information is forgotten completely"
+          ],
+          "correct_index": 2,
+          "rationale": "But if we review it regularly and space out those reviews over time, the information becomes harder to forget and easier to recall."
+        },
+        {
+          "id": "quiz-train-090#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What makes a placebo effective?",
+          "options": [
+            "The medicine itself",
+            "The doctor's words of encouragement",
+            "The patient's faith in the medication",
+            "The time it takes to work"
+          ],
+          "correct_index": 2,
+          "rationale": "It's when our minds trick us into feeling better because we believe something will work."
+        },
+        {
+          "id": "quiz-train-090#q2",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Can the placebo effect cure all illnesses?",
+          "options": [
+            "Yes",
+            "No",
+            "Only some",
+            "Maybe"
+          ],
+          "correct_index": 1,
+          "rationale": "The placebo effect is a powerful tool for healing, but it's not foolproof - we still need to use real medicine when necessary."
+        },
+        {
+          "id": "quiz-train-090#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Is the placebo effect just a trick?",
+          "options": [
+            "Yes",
+            "No",
+            "It's not clear",
+            "Maybe"
+          ],
+          "correct_index": 1,
+          "rationale": "Our minds are capable of amazing things when we believe in them - let's harness that power!"
+        },
+        {
+          "id": "quiz-train-090#q5",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is special about real medicine compared to a placebo?",
+          "options": [
+            "Nothing",
+            "It has more side effects",
+            "It takes longer to work",
+            "We still need to use it when necessary"
+          ],
+          "correct_index": 3,
+          "rationale": "Of course, this raises an interesting question - if a fake medicine can cure us, what makes the real one so special?"
+        },
+        {
+          "id": "quiz-train-090#q6",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Can our minds produce changes in our bodies just by thinking positively?",
+          "options": [
+            "No",
+            "Only sometimes",
+            "Yes",
+            "It's not clear"
+          ],
+          "correct_index": 2,
+          "rationale": "Our brains are powerful, and they can even produce real changes in our bodies if we think positively."
+        },
+        {
+          "id": "quiz-train-091#q0",
+          "flags": [
+            "rationale_matches_several_options",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is critical thinking all about?",
+          "options": [
+            "Questioning assumptions",
+            "Evaluating evidence",
+            "Being open-minded",
+            "Changing your mind"
+          ],
+          "correct_index": 1,
+          "rationale": "It's all about questioning assumptions and evaluating evidence like a detective solving a mystery!"
+        },
+        {
+          "id": "quiz-train-091#q1",
+          "flags": [
+            "rationale_points_to_other_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "Is critical thinking just about being negative or doubting everything?",
+          "options": [
+            "Yes, it's always negative",
+            "No way, it's only about being open-minded",
+            "Maybe, it depends on the situation",
+            "It's not really about being negative"
+          ],
+          "correct_index": 2,
+          "rationale": "But no way! It's actually about being open-minded, curious, and willing to change your mind when new information comes along."
+        },
+        {
+          "id": "quiz-train-092#q0",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What can be concluded from Data's initial assumption about rain and wet streets?",
+          "options": [
+            "Rain causes wet streets.",
+            "Wet streets cause rain.",
+            "There is no relationship between rain and wet streets.",
+            "The sun shining on the pavement makes it wet."
+          ],
+          "correct_index": 0,
+          "rationale": "Causation requires a clear understanding of the relationship between variables."
+        },
+        {
+          "id": "quiz-train-092#q4",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Why did Data's heart ache after realizing his mistake?",
+          "options": [
+            "He had to admit that he was wrong.",
+            "He lost his chance to solve the mystery.",
+            "He understood that Correlation doesn't imply causation.",
+            "He realized that rain causes wet streets."
+          ],
+          "correct_index": 2,
+          "rationale": "Data's heart aches as he realizes his mistake."
+        },
+        {
+          "id": "quiz-train-092#q6",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is the main difference between Correlation and Causation?",
+          "options": [
+            "Correlation implies a direct cause-and-effect relationship.",
+            "Causation requires a clear understanding of the relationship between variables.",
+            "Both are statistical associations that imply causation.",
+            "Neither implies causation or correlation."
+          ],
+          "correct_index": 1,
+          "rationale": "Correlation is just a statistical association and doesn't imply causation."
+        },
+        {
+          "id": "quiz-train-093#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is Ramesh's role in the story?",
+          "options": [
+            "He's a villain who creates bugs",
+            "He's a hero who conquers coding challenges",
+            "He's an interpreter who translates code",
+            "He's a compiler who runs code"
+          ],
+          "correct_index": 1,
+          "rationale": "In this tale, we also explore how the non-venomous snake shares its name with our beloved language."
+        },
+        {
+          "id": "quiz-train-093#q4",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is Leela's role in Ramesh's team?",
+          "options": [
+            "She's a brave and stalwart compiler",
+            "She's a cunning and agile tester",
+            "She's a wise and gentle interpreter",
+            "She's the leader of the team"
+          ],
+          "correct_index": 1,
+          "rationale": "Together, they formed an unstoppable team, coding wonders that amazed all who saw them."
+        },
+        {
+          "id": "quiz-train-095#q1",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What does WORA stand for in the context of Java?",
+          "options": [
+            "Write Once Run Everywhere",
+            "Write Only Readable Applications",
+            "Write Often Run Always",
+            "Write Anything Run Anywhere"
+          ],
+          "correct_index": 0,
+          "rationale": "That means developers could write once and run anywhere (WORA) - isn't that just like having a friend who gets along with everyone?"
+        },
+        {
+          "id": "quiz-train-096#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What kind of tasks do cranes help with on construction sites?",
+          "options": [
+            "Lifting heavy equipment only",
+            "Moving building materials and people around",
+            "Demolishing old buildings",
+            "Painting walls"
+          ],
+          "correct_index": 1,
+          "rationale": "Their long arm and pulley system allow them to lift loads that would be impossible for humans to handle alone."
+        },
+        {
+          "id": "quiz-train-096#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is true about different types of cranes?",
+          "options": [
+            "They're all the same",
+            "Some are fixed in one place, while others are mobile or even mounted on trucks",
+            "They can only be used indoors",
+            "They're all used for lifting people"
+          ],
+          "correct_index": 1,
+          "rationale": "Different types of cranes exist, each designed for specific tasks and environments."
+        },
+        {
+          "id": "quiz-train-098#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "How many species of mice are there?",
+          "options": [
+            "10",
+            "60",
+            "1000",
+            "a few dozen"
+          ],
+          "correct_index": 1,
+          "rationale": "Mice come in over 60 different species."
+        }
+      ],
+      "model_judged": {
+        "rationale_support_mean": 0.87,
+        "note": "Production NLI verifier's share of rationales supported by the source explanation, recorded at generation; quizzes below 0.5 were rejected. Model-judged, not deterministic."
+      }
+    },
+    "validation": {
+      "records": 19,
+      "kept": 17,
+      "dropped": 2,
+      "first_attempt_kept": 16,
+      "rejection_reasons": {
+        "rationales_not_supported": 4,
+        "duplicate_questions": 3
+      },
+      "dropped_ids": [
+        "quiz-validation-004",
+        "quiz-validation-007"
+      ],
+      "requested_count": {
+        "None": 7,
+        "4": 5,
+        "3": 3,
+        "6": 2,
+        "5": 1,
+        "7": 1
+      },
+      "requested_difficulty": {
+        "None": 8,
+        "easy": 4,
+        "medium": 4,
+        "hard": 3
+      },
+      "source_style": {
+        "None": 19
+      },
+      "kept_targets_failing_recheck": [],
+      "questions": 78,
+      "answer_position_distribution": {
+        "0": 11,
+        "1": 31,
+        "2": 32,
+        "3": 4
+      },
+      "quizzes_with_one_key_position_for_every_question": [
+        "quiz-validation-005",
+        "quiz-validation-006",
+        "quiz-validation-012"
+      ],
+      "question_flags": {
+        "rationale_shares_no_words_with_any_option": 7,
+        "rationale_points_to_other_option": 5,
+        "distractor_verbatim_in_source_but_key_not": 5,
+        "rationale_matches_several_options": 3,
+        "several_options_verbatim_in_source": 3,
+        "key_not_grounded_in_source": 1
+      },
+      "questions_with_any_flag": 22,
+      "flagged_questions": [
+        {
+          "id": "quiz-validation-000#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why do we use lenses in cameras?",
+          "options": [
+            "To take a picture of our face",
+            "To see things far away clearly",
+            "To bend light and make pictures",
+            "To change the color of the scene"
+          ],
+          "correct_index": 2,
+          "rationale": "Lenses help us see things far away clearly We can use lenses in cameras..."
+        },
+        {
+          "id": "quiz-validation-000#q2",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is special about how lenses work compared to our eyes?",
+          "options": [
+            "They don't bend light at all",
+            "They only focus on close objects",
+            "They bend light to make pictures",
+            "They are too weak to focus"
+          ],
+          "correct_index": 2,
+          "rationale": "When we look through a lens, it helps our eyes see."
+        },
+        {
+          "id": "quiz-validation-000#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Why do people wear sunglasses?",
+          "options": [
+            "To change the color of things they see",
+            "To take better pictures with their camera",
+            "To help their eyes see in bright light",
+            "To make their eyes bigger"
+          ],
+          "correct_index": 2,
+          "rationale": "It's like when you wear sunglasses on a sunny day."
+        },
+        {
+          "id": "quiz-validation-000#q4",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What is an example of how lenses are used?",
+          "options": [
+            "In special glasses to read books",
+            "In cameras to take pictures of the moon",
+            "To see things far away clearly like toys",
+            "Only in telescopes to look at stars"
+          ],
+          "correct_index": 0,
+          "rationale": "Lenses help us see things far away clearly like toys."
+        },
+        {
+          "id": "quiz-validation-002#q0",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What type of transport mechanism is osmosis?",
+          "options": [
+            "Active transport",
+            "Passive transport",
+            "Facilitated diffusion",
+            "Diffusion"
+          ],
+          "correct_index": 1,
+          "rationale": "Osmosis is a passive transport mechanism that facilitates the movement of water and solutes across cell membranes through diffusion and facilitated diffusion."
+        },
+        {
+          "id": "quiz-validation-002#q4",
+          "flags": [
+            "rationale_matches_several_options",
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What can be influenced by the rate of osmosis?",
+          "options": [
+            "Cellular function",
+            "Growth and survival",
+            "Both cellular function and growth and survival",
+            "Neither cellular function nor growth and survival"
+          ],
+          "correct_index": 2,
+          "rationale": "Osmosis can have significant implications for cellular function, growth, and survival."
+        },
+        {
+          "id": "quiz-validation-003#q2",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is Diastole's role in the heart's rhythm?",
+          "options": [
+            "To pump blood through the body",
+            "To fill the chambers with blood for the next beat",
+            "To speed up the heart rate",
+            "To slow down the heart rate"
+          ],
+          "correct_index": 1,
+          "rationale": "The explanation states that 'Diastole, whose cunning ways make the heart chambers fill with blood like a clever thief filling a sack'."
+        },
+        {
+          "id": "quiz-validation-003#q4",
+          "flags": [
+            "rationale_matches_several_options"
+          ],
+          "question": "What does Sanjiv do against Vasodilation's plans?",
+          "options": [
+            "He slows down his pace",
+            "He speeds up his pace",
+            "He pumps life-giving blood through the body",
+            "He relaxes blood vessels"
+          ],
+          "correct_index": 2,
+          "rationale": "The explanation states that 'Sanjiv, our heroic heart, keeps life flowing by pumping blood against gravity and pressure'."
+        },
+        {
+          "id": "quiz-validation-003#q5",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "Why does Diastole fill the chambers with blood?",
+          "options": [
+            "To slow down the heart rate",
+            "To speed up the heart rate",
+            "To recharge for the next beat",
+            "To pump blood through the body"
+          ],
+          "correct_index": 2,
+          "rationale": "The explanation states that 'Diastole's cunning ways become clear: she's just trying to recharge for the next beat'."
+        },
+        {
+          "id": "quiz-validation-009#q0",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What are vectors like, according to this explanation?",
+          "options": [
+            "Arrows in space",
+            "Directions without size",
+            "Points on a graph",
+            "Lines in geometry"
+          ],
+          "correct_index": 0,
+          "rationale": "Vectors are described as 'directions with size' that have both magnitude and direction."
+        },
+        {
+          "id": "quiz-validation-012#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Who was Alexander Graham Bell struggling to connect with through sign language?",
+          "options": [
+            "His deaf father",
+            "His deaf mother",
+            "His hearing teacher",
+            "His business partner"
+          ],
+          "correct_index": 1,
+          "rationale": "He was determined to find a way to communicate over long distances, just like a hero of old."
+        },
+        {
+          "id": "quiz-validation-012#q2",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "What impact did the telephone have on society?",
+          "options": [
+            "It only affected business relationships",
+            "It transformed the way people interacted, enabling rapid exchange of ideas and information",
+            "It had no effect on personal relationships",
+            "It was only used for long-distance communication"
+          ],
+          "correct_index": 1,
+          "rationale": "The telephone has had far-reaching effects on society, from business to personal relationships."
+        },
+        {
+          "id": "quiz-validation-014#q0",
+          "flags": [
+            "rationale_shares_no_words_with_any_option",
+            "key_not_grounded_in_source"
+          ],
+          "question": "What do seismologists use to feel the jolts during an earthquake?",
+          "options": [
+            "Seismometers",
+            "Thermometers",
+            "Barometers",
+            "Spectrometers"
+          ],
+          "correct_index": 0,
+          "rationale": "Seismologists use special machines called seismographs to feel the jolts."
+        },
+        {
+          "id": "quiz-validation-014#q1",
+          "flags": [
+            "rationale_points_to_other_option"
+          ],
+          "question": "Why do we measure earthquakes?",
+          "options": [
+            "To know how far away they are",
+            "To predict when they will happen again",
+            "So we can help people who get hurt",
+            "To study the Earth's rotation"
+          ],
+          "correct_index": 2,
+          "rationale": "We measure earthquakes to know how strong they are and where they hit."
+        },
+        {
+          "id": "quiz-validation-015#q1",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What causes a comet's tail to form?",
+          "options": [
+            "Gravitational interactions with other celestial bodies",
+            "Solar radiation",
+            "Orbital perturbations",
+            "Planetary collisions"
+          ],
+          "correct_index": 1,
+          "rationale": "The perihelion passage of a comet is typically characterized by intense solar radiation."
+        },
+        {
+          "id": "quiz-validation-015#q2",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What dominates the composition of comets?",
+          "options": [
+            "Dust and rocky particles",
+            "Water ice and smaller amounts of dust and rocky particles",
+            "Gas and liquid",
+            "Plasma"
+          ],
+          "correct_index": 1,
+          "rationale": "The composition of comets is typically dominated by water ice, along with smaller amounts of dust and rocky particles."
+        },
+        {
+          "id": "quiz-validation-015#q4",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What do comet ices originate from?",
+          "options": [
+            "The early solar system",
+            "The outer solar system",
+            "Other galaxies",
+            "Unknown"
+          ],
+          "correct_index": 0,
+          "rationale": "The ices in a comet nucleus are thought to originate from the early solar system."
+        },
+        {
+          "id": "quiz-validation-015#q6",
+          "flags": [
+            "several_options_verbatim_in_source"
+          ],
+          "question": "What do Kepler's laws describe?",
+          "options": [
+            "The composition of comets",
+            "Orbital mechanics and gravitational interactions",
+            "The formation of the solar system",
+            "Planetary collisions"
+          ],
+          "correct_index": 1,
+          "rationale": "The orbital mechanics of comets can be described using Kepler's laws."
+        },
+        {
+          "id": "quiz-validation-018#q0",
+          "flags": [
+            "distractor_verbatim_in_source_but_key_not"
+          ],
+          "question": "What is a chip primarily made of?",
+          "options": [
+            "A small piece of metal",
+            "A tasty snack food",
+            "A type of software",
+            "A large electronic component"
+          ],
+          "correct_index": 0,
+          "rationale": "A chip is a small piece of semiconductor material used in electronics."
+        },
+        {
+          "id": "quiz-validation-018#q1",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "Why are chips often connected to other devices?",
+          "options": [
+            "Because they need to be charged",
+            "To perform their special job",
+            "So they can communicate with each other",
+            "To look trendy"
+          ],
+          "correct_index": 2,
+          "rationale": "It's always connected to something else - like a phone or a computer."
+        },
+        {
+          "id": "quiz-validation-018#q3",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is meant by 'chips come in different flavors'?",
+          "options": [
+            "They have different shapes and sizes",
+            "They are made from different materials",
+            "They have different tastes and smells",
+            "They are used for different purposes"
+          ],
+          "correct_index": 1,
+          "rationale": "It's like they're trying to be the trendiest new thing on the block!"
+        },
+        {
+          "id": "quiz-validation-018#q5",
+          "flags": [
+            "rationale_shares_no_words_with_any_option"
+          ],
+          "question": "What is special about chips compared to other electronic components?",
+          "options": [
+            "They are very small and lightweight",
+            "They have multiple layers of material",
+            "They are only used in computers",
+            "They are not connected to other devices"
+          ],
+          "correct_index": 1,
+          "rationale": "Chips come in different materials, each with its own special job."
+        }
+      ],
+      "model_judged": {
+        "rationale_support_mean": 0.912,
+        "note": "Production NLI verifier's share of rationales supported by the source explanation, recorded at generation; quizzes below 0.5 were rejected. Model-judged, not deterministic."
+      }
+    }
+  },
+  "cross_quiz_duplicate_questions": []
+}

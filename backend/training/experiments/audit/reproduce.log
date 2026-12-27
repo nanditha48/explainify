@@ -1,0 +1,66 @@
+64 rejected attempts to reproduce (teacher llama3.1 46e0c10c039e)
+  [1/64] ex-train-001-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [2/64] ex-train-001-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [3/64] ex-train-001-eli5 seed 6002: stored ['takeaway_count'] reproduced [] DIFFERENT
+  [4/64] ex-train-007-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [5/64] ex-train-007-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [6/64] ex-train-007-eli5 seed 6002: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [7/64] ex-train-010-technical seed 6000: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [8/64] ex-train-010-technical seed 6001: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [9/64] ex-train-010-technical seed 6002: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [10/64] ex-train-021-eli5 seed 6000: stored ['title_length'] reproduced ['title_length'] MATCH
+  [11/64] ex-train-021-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [12/64] ex-train-021-eli5 seed 6002: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [13/64] ex-train-027-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [14/64] ex-train-027-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [15/64] ex-train-027-eli5 seed 6002: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [16/64] ex-train-039-bollywood seed 6000: stored ['title_length', 'datamark_leak'] reproduced ['title_length', 'datamark_leak'] MATCH
+  [17/64] ex-train-039-bollywood seed 6001: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [18/64] ex-train-039-bollywood seed 6002: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [19/64] ex-train-040-technical seed 6000: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [20/64] ex-train-040-technical seed 6001: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [21/64] ex-train-040-technical seed 6002: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [22/64] ex-train-042-simple seed 6000: stored ['datamark_leak'] reproduced ['datamark_leak'] MATCH
+  [23/64] ex-train-048-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [24/64] ex-train-048-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [25/64] ex-train-048-eli5 seed 6002: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [26/64] ex-train-052-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [27/64] ex-train-052-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [28/64] ex-train-052-eli5 seed 6002: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [29/64] ex-train-087-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [30/64] ex-train-087-eli5 seed 6001: stored ['title_length'] reproduced ['title_length'] MATCH
+  [31/64] ex-train-087-eli5 seed 6002: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [32/64] ex-train-092-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [33/64] ex-train-092-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [34/64] ex-train-092-eli5 seed 6002: stored ['title_length', 'eli5_sentence_length'] reproduced ['title_length', 'eli5_sentence_length'] MATCH
+  [35/64] ex-train-093-eli5 seed 6000: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [36/64] ex-train-093-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [37/64] ex-train-093-eli5 seed 6002: stored ['title_length'] reproduced ['title_length'] MATCH
+  [38/64] ex-train-095-technical seed 6000: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [39/64] ex-train-095-technical seed 6001: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [40/64] ex-train-095-technical seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [41/64] ex-train-096-simple seed 6000: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [42/64] ex-train-096-simple seed 6001: stored ['title_length', 'ambiguity_not_acknowledged'] reproduced ['title_length', 'ambiguity_not_acknowledged'] MATCH
+  [43/64] ex-train-096-simple seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [44/64] ex-train-096-technical seed 6000: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [45/64] ex-train-096-technical seed 6001: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [46/64] ex-train-096-technical seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [47/64] ex-train-097-bollywood seed 6000: stored ['paragraph_count'] reproduced ['paragraph_count'] MATCH
+  [48/64] ex-train-097-bollywood seed 6001: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [49/64] ex-train-097-bollywood seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [50/64] ex-train-099-bollywood seed 6000: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [51/64] ex-train-099-bollywood seed 6001: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [52/64] ex-train-099-bollywood seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [53/64] ex-validation-016-eli5 seed 6000: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [54/64] ex-validation-016-eli5 seed 6001: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [55/64] ex-validation-016-eli5 seed 6002: stored ['eli5_sentence_length'] reproduced ['eli5_sentence_length'] MATCH
+  [56/64] ex-validation-017-bollywood seed 6000: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [57/64] ex-validation-017-bollywood seed 6001: stored ['title_length', 'ambiguity_not_acknowledged'] reproduced ['title_length', 'ambiguity_not_acknowledged'] MATCH
+  [58/64] ex-validation-017-bollywood seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [59/64] ex-validation-018-bollywood seed 6000: stored ['paragraph_count', 'ambiguity_not_acknowledged'] reproduced ['paragraph_count', 'ambiguity_not_acknowledged'] MATCH
+  [60/64] ex-validation-018-bollywood seed 6001: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [61/64] ex-validation-018-bollywood seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [62/64] ex-validation-018-gossip seed 6000: stored ['paragraph_count', 'ambiguity_not_acknowledged'] reproduced ['paragraph_count', 'ambiguity_not_acknowledged'] MATCH
+  [63/64] ex-validation-018-gossip seed 6001: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+  [64/64] ex-validation-018-gossip seed 6002: stored ['ambiguity_not_acknowledged'] reproduced ['ambiguity_not_acknowledged'] MATCH
+matched 63/64; wrote experiments/audit/rejected-explanations.json

@@ -139,7 +139,7 @@ async def timed(coro_factory, repeat: int):
 
 async def evaluate(args: argparse.Namespace) -> dict:
     split = splits.get(args.split)
-    lock = splits.require_locked_test_set() if split.name == "test" else None
+    lock = splits.require_lock(split.name)
     queries, unanswerable = split.answerable, [(c.question, c.document) for c in split.unanswerable]
     settings = Settings(
         chunk_size=args.chunk_size, chunk_overlap=args.overlap, rerank_candidates=args.rerank_candidates,

@@ -1,0 +1,22 @@
+rag/validation: 18 to generate (0 already written)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 14706.13it/s]
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 3541.22it/s]
+  [1/18] rag-lease-01: kept after 1 (25.2s) []
+  [2/18] rag-lease-02: kept after 1 (35.3s) []
+  [3/18] rag-lease-03: kept after 1 (39.5s) []
+  [4/18] rag-lease-04: DROPPED after 3 (107.4s) [['missing_facts', {'raw': '{\n  "answer": "Cats are allowed with written consent [1].",\n  "supported": true,\n  "cited_sources": [1],\n  "general_knowledge": null\n}'}], ['missing_facts', {'raw': '{\n  "answer": "Cats are allowed with written consent [1].",\n  "supported": true,\n  "cited_sources": [1],\n  "general_knowledge": null\n}'}], ['missing_facts', {'raw': '{\n  "answer": "Cats are allowed with written consent [1].",\n  "supported": true,\n  "cited_sources": [1],\n  "general_knowledge": null\n}'}]]
+  [5/18] rag-lease-05: kept after 1 (30.2s) []
+  [6/18] rag-lease-06: kept after 1 (29.0s) []
+  [7/18] rag-lease-07: kept after 0 (0.0s) []
+  [8/18] rag-lease-08: kept after 0 (0.0s) []
+  [9/18] rag-lease-09: kept after 1 (41.3s) []
+  [10/18] rag-contest-01: kept after 1 (55.3s) []
+  [11/18] rag-contest-02: kept after 1 (50.9s) []
+  [12/18] rag-contest-03: kept after 1 (33.6s) []
+  [13/18] rag-contest-04: kept after 1 (35.2s) []
+  [14/18] rag-contest-05: kept after 1 (40.2s) []
+  [15/18] rag-contest-06: kept after 1 (61.4s) []
+  [16/18] rag-contest-07: kept after 0 (0.0s) []
+  [17/18] rag-contest-08: kept after 0 (0.0s) []
+  [18/18] rag-contest-09: DROPPED after 3 (251.9s) [['missing_facts', {'raw': '{\n  "answer": "A 16-year-old pays 8 pounds to enter two poems [1].",\n  "supported": true,\n  "cited_sources": [1],\n  "general_knowledge": null\n}'}], ['missing_facts', {'raw': '{\n  "answer": "A 16-year-old pays 4 pounds per poem [1].",\n  "supported": true,\n  "cited_sources": [1],\n  "general_knowledge": null\n}'}], ['missing_facts', {'raw': '{\n  "answer": "A 16-year-old pays 4 pounds per poem [1].",\n  "supported": true,\n  "cited_sources": [1],\n  "general_knowledge": null\n}'}]]

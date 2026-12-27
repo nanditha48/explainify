@@ -1,0 +1,1177 @@
+{
+ "ids": [
+  "quiz-test-018",
+  "quiz-test-002",
+  "quiz-test-015",
+  "quiz-test-008",
+  "quiz-test-001",
+  "quiz-test-000"
+ ],
+ "seed": 6,
+ "blind": [
+  {
+   "code": "Q00",
+   "item": "quiz-test-018",
+   "questions": [
+    {
+     "question": "What family of plants do apples belong to?",
+     "options": [
+      "Citrus",
+      "Rose",
+      "Olive",
+      "Pine"
+     ],
+     "correct_index": 1,
+     "rationale": "The explanation states that apples are a type of fruit that belongs to the rose family."
+    },
+    {
+     "question": "How do most people consume apples?",
+     "options": [
+      "Only in juice form",
+      "Only in baked goods",
+      "Fresh or used in recipes",
+      "Never eaten fresh"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation mentions that apples are often eaten fresh, but also used in various recipes."
+    },
+    {
+     "question": "What is a characteristic of apple trees?",
+     "options": [
+      "They grow in tropical climates only",
+      "They require warm winters and cool summers to thrive",
+      "They can grow in any climate",
+      "They don't need water"
+     ],
+     "correct_index": 1,
+     "rationale": "The explanation states that apples grow on trees, typically in temperate climates with cool winters and warm summers."
+    },
+    {
+     "question": "What is unique about the texture of an apple?",
+     "options": [
+      "It's always soft",
+      "It's crunchy but also very hard",
+      "It's only juicy",
+      "It's crunchy and has a juicy pulp inside"
+     ],
+     "correct_index": 3,
+     "rationale": "The explanation describes apples as having a crunchy texture and a juicy pulp inside."
+    },
+    {
+     "question": "What is true about the flavor of most apples?",
+     "options": [
+      "They are all sweet",
+      "They are all tart",
+      "They can be either sweet or tart",
+      "They have no flavor"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation states that the most common types of apples are sweet, tart, or a combination of both."
+    }
+   ]
+  },
+  {
+   "code": "Q01",
+   "item": "quiz-test-018",
+   "questions": [
+    {
+     "question": "What type of climate do apples typically grow in?",
+     "options": [
+      "Warm and hot",
+      "Cool and mild",
+      "Temperate and moderate",
+      "Harsh and extreme"
+     ],
+     "correct_index": 1,
+     "rationale": "Apples are a type of fruit that grows on trees, typically in temperate climates with cool winters and warm summers."
+    },
+    {
+     "question": "What is the most common texture found inside an apple?",
+     "options": [
+      "Crunchy",
+      "Soft",
+      "Juicy",
+      "Tart"
+     ],
+     "correct_index": 1,
+     "rationale": "Apples have a crunchy texture and a juicy pulp inside."
+    },
+    {
+     "question": "What are some common uses for apples beyond eating fresh?",
+     "options": [
+      "Making juice",
+      "Baking",
+      "Cooking",
+      "Gardening"
+     ],
+     "correct_index": 2,
+     "rationale": "Apples are often eaten fresh, but also used in baking, cooking, and making juice."
+    },
+    {
+     "question": "What is the typical color of an apple's skin?",
+     "options": [
+      "Red",
+      "Green",
+      "Yellow",
+      "Striped"
+     ],
+     "correct_index": 1,
+     "rationale": "The skin can be red, green, yellow, or even striped, depending on the variety."
+    },
+    {
+     "question": "How do apples usually get prepared for consumption?",
+     "options": [
+      "Cut into pieces",
+      "Sliced thinly",
+      "Juiced",
+      "Grilled"
+     ],
+     "correct_index": 2,
+     "rationale": "They're often eaten fresh, but also used in baking, cooking, and making juice."
+    },
+    {
+     "question": "What is a common characteristic of apples that varies between varieties?",
+     "options": [
+      "Size",
+      "Shape",
+      "Color",
+      "Texture"
+     ],
+     "correct_index": 1,
+     "rationale": "Apples have different flavors and textures depending on the variety."
+    }
+   ]
+  },
+  {
+   "code": "Q02",
+   "item": "quiz-test-018",
+   "questions": [
+    {
+     "question": "What is a characteristic of apples that distinguishes them from other fruits?",
+     "options": [
+      "They have seeds",
+      "Their skin can be striped",
+      "They grow on vines",
+      "They are typically round in shape"
+     ],
+     "correct_index": 2,
+     "rationale": "The correct answer is 'They grow on trees'. This is a key characteristic of apples that distinguishes them from other fruits."
+    },
+    {
+     "question": "Which part of the apple tree produces fruit?",
+     "options": [
+      "The roots",
+      "The leaves",
+      "The flowers",
+      "The branches"
+     ],
+     "correct_index": 1,
+     "rationale": "The correct answer is 'The branches'. The branches are where apples grow on trees."
+    },
+    {
+     "question": "What is a common characteristic of most apple varieties?",
+     "options": [
+      "They have a strong smell",
+      "Their skin can be green or yellow",
+      "They are typically red in color",
+      "They are often eaten fresh"
+     ],
+     "correct_index": 3,
+     "rationale": "The correct answer is 'They are often eaten fresh'. This is a common characteristic of most apple varieties."
+    },
+    {
+     "question": "What happens to the pulp inside an apple when it's ripe?",
+     "options": [
+      "It becomes soft",
+      "It stays crunchy",
+      "It turns brown",
+      "It remains green"
+     ],
+     "correct_index": 0,
+     "rationale": "The correct answer is 'It becomes soft'. As apples ripen, their skin changes color and their texture becomes softer."
+    },
+    {
+     "question": "Which part of the apple tree is responsible for producing the majority of its fruit?",
+     "options": [
+      "The roots",
+      "The leaves",
+      "The flowers",
+      "The branches"
+     ],
+     "correct_index": 2,
+     "rationale": "The correct answer is 'The branches'. The branches are where apples grow on trees."
+    }
+   ]
+  },
+  {
+   "code": "Q03",
+   "item": "quiz-test-002",
+   "questions": [
+    {
+     "question": "What is the primary difference between nuclear fusion and other forms of energy production?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 0,
+     "rationale": "Nuclear fusion requires incredibly high temperatures and pressures to initiate and sustain the reaction. In contrast, most forms of energy production rely on lower temperatures and pressures to achieve similar results."
+    },
+    {
+     "question": "What is the approximate temperature required for nuclear fusion to occur?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 1,
+     "rationale": "According to Einstein's equation E=mc^2, a tiny amount of mass is converted into an enormous amount of energy. For nuclear fusion to occur, this process requires temperatures in the range of millions of degrees Celsius."
+    },
+    {
+     "question": "What is the primary byproduct of nuclear fusion?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 2,
+     "rationale": "The result of nuclear fusion is a massive release of energy in the form of heat and light. This energy can be harnessed to generate electricity."
+    },
+    {
+     "question": "What is the name given to the process where atomic nuclei combine to release vast amounts of energy?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 3,
+     "rationale": "This process is called nuclear fusion because it involves the combination of atomic nuclei. It requires incredibly high temperatures and pressures to initiate and sustain the reaction."
+    },
+    {
+     "question": "What is one potential limitation of nuclear fusion as a source of energy?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 2,
+     "rationale": "One potential limitation of nuclear fusion is that it requires extremely high temperatures and pressures to achieve stable reactions. This can make it difficult to scale up the process for practical use."
+    },
+    {
+     "question": "What is a key characteristic of nuclear fusion that allows it to mimic the sun's power?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 1,
+     "rationale": "Nuclear fusion mimics the sun's power because it involves the combination of atomic nuclei. This process releases vast amounts of energy in the form of heat and light."
+    }
+   ]
+  },
+  {
+   "code": "Q04",
+   "item": "quiz-test-002",
+   "questions": [
+    {
+     "question": "What is nuclear fusion a process where atomic nuclei combine to do?",
+     "options": [
+      "To release energy",
+      "To create new elements",
+      "To form heavier atoms",
+      "To destroy existing ones"
+     ],
+     "correct_index": 1,
+     "rationale": "This process involves the combination of atomic nuclei (nuclei)."
+    },
+    {
+     "question": "What is required for nuclear fusion to initiate and sustain a reaction?",
+     "options": [
+      "High temperatures",
+      "Low pressures",
+      "Moderate temperatures",
+      "No special conditions"
+     ],
+     "correct_index": 2,
+     "rationale": "It requires incredibly high temperatures and pressures to initiate and sustain the reaction."
+    },
+    {
+     "question": "What is released in nuclear fusion as energy?",
+     "options": [
+      "Light and heat",
+      "Radioactive waste",
+      "Electricity",
+      "Water"
+     ],
+     "correct_index": 1,
+     "rationale": "In this process, a tiny amount of mass is converted into an enormous amount of energy, according to Einstein's famous equation E=mc^2."
+    },
+    {
+     "question": "What does nuclear fusion mimic in terms of power?",
+     "options": [
+      "The sun's heat",
+      "A star's light",
+      "A planet's atmosphere",
+      "A cloud's density"
+     ],
+     "correct_index": 1,
+     "rationale": "This process mimics the sun's power and has the potential to provide clean, sustainable energy."
+    },
+    {
+     "question": "What is released in nuclear fusion as a result of the reaction?",
+     "options": [
+      "Only heat",
+      "Only light",
+      "Both heat and light",
+      "Neither heat nor light"
+     ],
+     "correct_index": 1,
+     "rationale": "This process releases vast amounts of energy in the form of heat and light."
+    },
+    {
+     "question": "What is required for nuclear fusion to work efficiently?",
+     "options": [
+      "A specific type of fuel",
+      "High temperatures and pressures",
+      "Low pressure and temperature",
+      "No special conditions"
+     ],
+     "correct_index": 2,
+     "rationale": "It requires incredibly high temperatures and pressures to initiate and sustain the reaction."
+    }
+   ]
+  },
+  {
+   "code": "Q05",
+   "item": "quiz-test-002",
+   "questions": [
+    {
+     "question": "What happens to a tiny amount of mass during nuclear fusion?",
+     "options": [
+      "It is converted into energy",
+      "It remains unchanged",
+      "It increases in size",
+      "It disappears"
+     ],
+     "correct_index": 0,
+     "rationale": "According to Einstein's famous equation E=mc^2, a tiny amount of mass is converted into an enormous amount of energy."
+    },
+    {
+     "question": "Why does nuclear fusion require high temperatures and pressures?",
+     "options": [
+      "To slow down the reaction",
+      "To speed up the reaction",
+      "To initiate and sustain the reaction",
+      "To cool down the reaction"
+     ],
+     "correct_index": 2,
+     "rationale": "High temperatures and pressures are required to initiate and sustain the nuclear fusion reaction."
+    },
+    {
+     "question": "What is released in the form of heat and light during nuclear fusion?",
+     "options": [
+      "A massive amount of energy",
+      "A small amount of energy",
+      "No energy at all",
+      "Only heat"
+     ],
+     "correct_index": 0,
+     "rationale": "The result of nuclear fusion is a massive release of energy in the form of heat and light, much like the sun's power."
+    },
+    {
+     "question": "What can be harnessed from nuclear fusion to generate electricity?",
+     "options": [
+      "A small amount of energy",
+      "No energy at all",
+      "Only heat",
+      "A massive amount of energy"
+     ],
+     "correct_index": 3,
+     "rationale": "The energy released during nuclear fusion can be harnessed to generate electricity, providing a clean and sustainable source of energy."
+    },
+    {
+     "question": "What is the result of combining two hydrogen atoms in nuclear fusion?",
+     "options": [
+      "Two helium atoms",
+      "One helium atom and one hydrogen atom",
+      "No change at all",
+      "A single hydrogen atom"
+     ],
+     "correct_index": 1,
+     "rationale": "In the process of nuclear fusion, two hydrogen atoms combine to create a single helium atom."
+    },
+    {
+     "question": "Why is nuclear fusion considered a clean and sustainable source of energy?",
+     "options": [
+      "Because it produces no greenhouse gases",
+      "Because it has the potential to provide clean, sustainable energy",
+      "Because it requires low temperatures and pressures",
+      "Because it is not used by humans"
+     ],
+     "correct_index": 1,
+     "rationale": "Nuclear fusion is considered a clean and sustainable source of energy because it mimics the sun's power and has the potential to provide clean, sustainable energy."
+    }
+   ]
+  },
+  {
+   "code": "Q06",
+   "item": "quiz-test-015",
+   "questions": [
+    {
+     "question": "What is the main reason for the ocean's salinity?",
+     "options": [
+      "The sun evaporates water from the ocean.",
+      "Rocks on land release minerals into the environment through weathering.",
+      "Plants in the ocean produce salt as a byproduct.",
+      "The Earth's core is made of salt and it seeps into the ocean."
+     ],
+     "correct_index": 1,
+     "rationale": "This option correctly identifies weathering as the process that breaks down rocks, releasing minerals into the environment."
+    },
+    {
+     "question": "How do rivers contribute to the ocean's salinity?",
+     "options": [
+      "By removing salt from the water.",
+      "By carrying nutrients and minerals from land into the sea.",
+      "By evaporating water from the ocean.",
+      "By filtering out impurities from the water."
+     ],
+     "correct_index": 1,
+     "rationale": "This option correctly states that rivers carry mineral-rich waters into the ocean, contributing to its salinity."
+    },
+    {
+     "question": "What is weathering?",
+     "options": [
+      "The process by which plants absorb minerals from rocks.",
+      "The process by which wind and water break down rocks over time.",
+      "The process by which the Earth's core cools and solidifies.",
+      "The process by which the ocean evaporates into the atmosphere."
+     ],
+     "correct_index": 1,
+     "rationale": "This option correctly defines weathering as the breakdown of rocks by wind, water, and ice."
+    },
+    {
+     "question": "What is the source of the minerals that make the ocean salty?",
+     "options": [
+      "The Earth's core.",
+      "Rocks on land that are broken down through weathering.",
+      "Plants in the ocean.",
+      "The atmosphere."
+     ],
+     "correct_index": 1,
+     "rationale": "This option correctly identifies rocks on land as the source of the minerals that contribute to the ocean's salinity."
+    },
+    {
+     "question": "How long does it take for the natural process that makes the ocean salty to occur?",
+     "options": [
+      "Days or weeks.",
+      "Months or years.",
+      "Centuries or millennia.",
+      "Instantly."
+     ],
+     "correct_index": 2,
+     "rationale": "This option correctly states that the process occurs over a long period of time, involving weathering and the gradual release of minerals into the environment."
+    }
+   ]
+  },
+  {
+   "code": "Q07",
+   "item": "quiz-test-015",
+   "questions": [
+    {
+     "question": "Why do rivers and streams carry minerals from rocks on land into the ocean?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 0,
+     "rationale": "They pick up tiny particles from the earth that are rich in salt and other minerals during their journey."
+    },
+    {
+     "question": "What is the process by which rocks break down over time to release their mineral content?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 1,
+     "rationale": "It involves weathering, a natural process that wears away rocks with wind, water, and ice."
+    },
+    {
+     "question": "What contributes to the ocean's salty taste as more minerals from rocks on land flow into it?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 2,
+     "rationale": "The increased mineral content in these waters over time through weathering adds to its salinity."
+    },
+    {
+     "question": "What is the result of this process that contributes to the ocean's salty taste?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 3,
+     "rationale": "It leads to a greater concentration of salt in the ocean over time."
+    },
+    {
+     "question": "Why does the ocean become more salty as minerals from rocks on land flow into it?",
+     "options": [
+      "...",
+      "...",
+      "...",
+      "..."
+     ],
+     "correct_index": 0,
+     "rationale": "Because these minerals are carried by rivers and streams, increasing the amount of salt in the ocean over time."
+    }
+   ]
+  },
+  {
+   "code": "Q08",
+   "item": "quiz-test-015",
+   "questions": [
+    {
+     "question": "What causes the ocean to be salty?",
+     "options": [
+      "Only from human activities",
+      "From minerals in rocks on land",
+      "Due to temperature changes",
+      "Because of pollution"
+     ],
+     "correct_index": 0,
+     "rationale": "The ocean is salty because of a natural process that involves water, rocks, and time."
+    },
+    {
+     "question": "What happens to the minerals in rocks on land as they are broken down?",
+     "options": [
+      "They stay in place",
+      "They get lost forever",
+      "They come into contact with other elements",
+      "They disappear"
+     ],
+     "correct_index": 1,
+     "rationale": "These minerals come from rocks on land that are broken down by weathering, a process where wind, water, and ice wear them away over time."
+    },
+    {
+     "question": "What is the result of more mineral-rich waters flowing into the ocean?",
+     "options": [
+      "A decrease in salinity",
+      "An increase in temperature",
+      "No change in taste",
+      "A decrease in overall quality"
+     ],
+     "correct_index": 2,
+     "rationale": "As more and more of these mineral-rich waters flow into the ocean, they contribute to its salty taste."
+    },
+    {
+     "question": "What is responsible for releasing minerals into the environment?",
+     "options": [
+      "Only through human activities",
+      "From plants and animals",
+      "Due to temperature changes",
+      "Because of pollution"
+     ],
+     "correct_index": 2,
+     "rationale": "Weathering is the process that breaks down these rocks, releasing their mineral content into the environment."
+    },
+    {
+     "question": "What happens over time as more minerals are released?",
+     "options": [
+      "The ocean becomes less salty",
+      "It stays the same",
+      "It gets warmer",
+      "It disappears"
+     ],
+     "correct_index": 2,
+     "rationale": "Over time, this natural process contributes to the ocean's salty taste."
+    }
+   ]
+  },
+  {
+   "code": "Q09",
+   "item": "quiz-test-008",
+   "questions": [
+    {
+     "question": "What is the primary purpose of a large battery pack in an electric car?",
+     "options": [
+      "to store energy",
+      "to power the engine directly",
+      "to reduce emissions",
+      "to improve fuel efficiency"
+     ],
+     "correct_index": 0,
+     "rationale": "The correct answer is to store energy because it powers the electric motor."
+    },
+    {
+     "question": "What happens when you press the accelerator pedal in an electric car?",
+     "options": [
+      "the car stops moving",
+      "it makes the car go faster",
+      "the computer sends more electricity to the motor",
+      "the battery runs out of charge"
+     ],
+     "correct_index": 1,
+     "rationale": "The correct answer is that it tells the computer to send more electricity to the motor because when you press the accelerator pedal in an electric car, it makes the car go faster."
+    },
+    {
+     "question": "What type of power source can a battery pack be charged from?",
+     "options": [
+      "a wall socket",
+      "a gas station",
+      "an external power source like a charging station",
+      "none of the above"
+     ],
+     "correct_index": 2,
+     "rationale": "The correct answer is that it can be charged from an external power source like a charging station because electric cars use electricity instead of gasoline to power their engines."
+    },
+    {
+     "question": "What happens when you stop pressing the accelerator pedal in an electric car?",
+     "options": [
+      "the car starts moving",
+      "it stops moving",
+      "the computer sends more electricity to the motor",
+      "the battery runs out of charge"
+     ],
+     "correct_index": 3,
+     "rationale": "The correct answer is that it makes the car go slower because when you stop pressing the accelerator pedal in an electric car, it tells the computer to send less electricity to the motor."
+    },
+    {
+     "question": "What type of emissions does an electric car produce?",
+     "options": [
+      "gasoline",
+      "diesel",
+      "hydrogen",
+      "none of the above"
+     ],
+     "correct_index": 0,
+     "rationale": "The correct answer is that it produces zero tailpipe emissions because electric cars use electricity instead of gasoline to power their engines."
+    }
+   ]
+  },
+  {
+   "code": "Q10",
+   "item": "quiz-test-008",
+   "questions": [
+    {
+     "question": "What happens when you press the accelerator pedal in an electric car?",
+     "options": [
+      "The car slows down",
+      "The computer checks the battery level",
+      "The computer sends more electricity to the motor, making the car go faster",
+      "The engine switches to gasoline power"
+     ],
+     "correct_index": 2,
+     "rationale": "According to the explanation, pressing the accelerator pedal tells the computer to send more electricity to the motor."
+    },
+    {
+     "question": "How is the battery in an electric car typically charged?",
+     "options": [
+      "Through a process called regenerative braking",
+      "From an external power source such as a wall socket or charging station",
+      "By converting kinetic energy into electrical energy",
+      "Only at a gas station"
+     ],
+     "correct_index": 1,
+     "rationale": "The explanation states that the battery can be charged from an external power source."
+    },
+    {
+     "question": "What is a key benefit of electric cars compared to traditional gas-powered cars?",
+     "options": [
+      "They are faster",
+      "They have more cargo space",
+      "They produce zero tailpipe emissions",
+      "They require less maintenance"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation highlights that electric cars produce zero tailpipe emissions, making them a cleaner alternative."
+    },
+    {
+     "question": "What is the primary function of the motor in an electric car?",
+     "options": [
+      "To store energy from the battery",
+      "To convert kinetic energy into electrical energy",
+      "To turn the wheels of the car using energy from the battery",
+      "To charge the battery"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation explains that the motor uses energy from the battery to turn the wheels."
+    },
+    {
+     "question": "Why do electric cars not need gasoline?",
+     "options": [
+      "Because they have a large cargo space",
+      "Because they use electricity instead of gasoline to power their engines",
+      "Because they require less maintenance",
+      "Because they are faster"
+     ],
+     "correct_index": 1,
+     "rationale": "The explanation states that electric cars use electricity instead of gasoline to power their engines."
+    }
+   ]
+  },
+  {
+   "code": "Q11",
+   "item": "quiz-test-008",
+   "questions": [
+    {
+     "question": "What type of energy does an electric car use instead of gasoline?",
+     "options": [
+      "Gasoline",
+      "Electricity",
+      "Hydrogen fuel",
+      "Water"
+     ],
+     "correct_index": 0,
+     "rationale": "An electric car uses electricity from a battery to power its engine."
+    },
+    {
+     "question": "How do electric cars produce zero tailpipe emissions?",
+     "options": [
+      "By burning gasoline inside the engine",
+      "By using a different type of fuel",
+      "By not producing any emissions at all",
+      "Through a special filter"
+     ],
+     "correct_index": 2,
+     "rationale": "Electric cars produce zero tailpipe emissions."
+    },
+    {
+     "question": "What is stored in an electric car's battery pack?",
+     "options": [
+      "Gasoline",
+      "Water",
+      "Hydrogen fuel",
+      "Food"
+     ],
+     "correct_index": 1,
+     "rationale": "The motor uses this energy to turn the wheels of the car."
+    },
+    {
+     "question": "How do electric cars charge their batteries from an external source?",
+     "options": [
+      "By using a wall socket or charging station",
+      "Through solar panels",
+      "By driving over water",
+      "By flying"
+     ],
+     "correct_index": 1,
+     "rationale": "An electric car can be charged from an external power source."
+    },
+    {
+     "question": "What happens when you press the accelerator pedal in an electric car?",
+     "options": [
+      "The engine starts to run",
+      "The wheels turn faster",
+      "The car accelerates more quickly",
+      "It stops moving"
+     ],
+     "correct_index": 1,
+     "rationale": "When you press the accelerator pedal in an electric car, it tells the computer to send more electricity to the motor."
+    },
+    {
+     "question": "What is a key benefit of using electricity instead of gasoline in an electric car?",
+     "options": [
+      "Higher fuel costs",
+      "Less maintenance required",
+      "Reduced noise pollution",
+      "Increased energy efficiency"
+     ],
+     "correct_index": 2,
+     "rationale": "They produce zero tailpipe emissions."
+    }
+   ]
+  },
+  {
+   "code": "Q12",
+   "item": "quiz-test-001",
+   "questions": [
+    {
+     "question": "What are the four main states of matter?",
+     "options": [
+      "solid and liquid",
+      "solid, liquid, gas, and plasma",
+      "gas and plasma",
+      "liquid and solid"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation lists all four states: solid, liquid, gas, and plasma."
+    },
+    {
+     "question": "What happens to particles in a solid?",
+     "options": [
+      "They are widely spaced",
+      "They can easily change shape",
+      "They are closely packed together",
+      "They have lost electrons"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation states that in solids, particles are 'closely packed together'."
+    },
+    {
+     "question": "What is plasma?",
+     "options": [
+      "A state of matter where atoms gain or lose electrons",
+      "A type of gas",
+      "A solid with a high melting point",
+      "A liquid with low viscosity"
+     ],
+     "correct_index": 0,
+     "rationale": "The explanation defines plasma as 'a less common state where atoms are ionized, meaning they've lost or gained electrons'."
+    },
+    {
+     "question": "What can cause materials to change state?",
+     "options": [
+      "Only temperature changes",
+      "Only pressure changes",
+      "Changes in temperature or pressure",
+      "Nothing can cause a material to change state"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation states that 'the transition between states happens when something changes temperature or pressure'."
+    },
+    {
+     "question": "What is unique about the properties of plasma?",
+     "options": [
+      "It conducts electricity and heat",
+      "It has a high melting point",
+      "It can easily change shape",
+      "It is very dense"
+     ],
+     "correct_index": 0,
+     "rationale": "The explanation states that 'plasma is a less common state where atoms are ionized, meaning they've lost or gained electrons. This allows them to conduct electricity and heat'."
+    }
+   ]
+  },
+  {
+   "code": "Q13",
+   "item": "quiz-test-001",
+   "questions": [
+    {
+     "question": "What are states of matter made up of?",
+     "options": [
+      "Solids",
+      "Liquids",
+      "Gases",
+      "Plasma"
+     ],
+     "correct_index": 1,
+     "rationale": "In solids, particles are closely packed together."
+    },
+    {
+     "question": "How do liquids and gases differ from each other?",
+     "options": [
+      "They have the same properties as solids",
+      "They're made up of widely spaced particles",
+      "They can't change shape easily",
+      "They don't exist at all"
+     ],
+     "correct_index": 1,
+     "rationale": "Liquids have more freedom to move around each other."
+    },
+    {
+     "question": "What happens when a material changes from one state to another?",
+     "options": [
+      "It stays the same",
+      "It melts into a liquid",
+      "It vaporizes into gas",
+      "It turns into plasma"
+     ],
+     "correct_index": 1,
+     "rationale": "Changes in temperature or pressure can cause materials to change state."
+    },
+    {
+     "question": "What is unique about plasma states?",
+     "options": [
+      "They have no atoms at all",
+      "They're made up of widely spaced particles that can easily change shape",
+      "They don't exist at all",
+      "They're always solid"
+     ],
+     "correct_index": 1,
+     "rationale": "Plasma is a less common state where atoms are ionized."
+    },
+    {
+     "question": "What happens when something changes its temperature or pressure?",
+     "options": [
+      "It stays the same",
+      "It melts into a liquid",
+      "It vaporizes into gas",
+      "It turns into plasma"
+     ],
+     "correct_index": 1,
+     "rationale": "For example, water turns from solid (ice) to liquid (water) as it warms up."
+    }
+   ]
+  },
+  {
+   "code": "Q14",
+   "item": "quiz-test-001",
+   "questions": [
+    {
+     "question": "What are the four main states of matter?",
+     "options": [
+      "solid",
+      "liquid",
+      "gas",
+      "plasma"
+     ],
+     "correct_index": 0,
+     "rationale": "The explanation states that there are four main states of matter: solid, liquid, gas, and plasma."
+    },
+    {
+     "question": "Why do particles in solids have a fixed position?",
+     "options": [
+      "because they are tightly packed",
+      "because they are loosely packed",
+      "because they are ionized",
+      "because they are not present"
+     ],
+     "correct_index": 1,
+     "rationale": "The explanation states that particles in solids are closely packed together."
+    },
+    {
+     "question": "What happens to water when it warms up?",
+     "options": [
+      "it turns into ice",
+      "it turns into steam",
+      "it remains the same",
+      "it turns from solid to liquid"
+     ],
+     "correct_index": 2,
+     "rationale": "The explanation states that water turns from solid (ice) to liquid (water) as it warms up."
+    },
+    {
+     "question": "Why do materials change state when they are heated or cooled?",
+     "options": [
+      "because of changes in temperature",
+      "because of changes in pressure",
+      "because of changes in the arrangement of particles",
+      "because of changes in the properties of atoms and molecules"
+     ],
+     "correct_index": 3,
+     "rationale": "The explanation states that changes in temperature or pressure can cause materials to change state."
+    },
+    {
+     "question": "What is plasma?",
+     "options": [
+      "a gas made up of widely spaced particles",
+      "a solid made up of tightly packed particles",
+      "an ionized gas",
+      "a liquid made up of loosely packed particles"
+     ],
+     "correct_index": 3,
+     "rationale": "The explanation states that plasma is a less common state where atoms are ionized."
+    }
+   ]
+  },
+  {
+   "code": "Q15",
+   "item": "quiz-test-000",
+   "questions": [
+    {
+     "question": "What do telescopes collect from distant objects?",
+     "options": [
+      "Light",
+      "Images",
+      "Sounds",
+      "Vibrations"
+     ],
+     "correct_index": 0,
+     "rationale": "A telescope collects light from distant objects."
+    },
+    {
+     "question": "How does a telescope focus its collected light?",
+     "options": [
+      "By using lenses",
+      "By using mirrors",
+      "Both lenses and mirrors",
+      "Neither lenses nor mirrors"
+     ],
+     "correct_index": 2,
+     "rationale": "One end of the telescope collects light while the other end magnifies it for our eyes."
+    },
+    {
+     "question": "What type of lens or mirror is used in most telescopes?",
+     "options": [
+      "Lenses only",
+      "Mirrors only",
+      "Both lenses and mirrors",
+      "Neither lenses nor mirrors"
+     ],
+     "correct_index": 1,
+     "rationale": "Each type has its own strengths and weaknesses, but they all work on the same basic principle."
+    },
+    {
+     "question": "What happens to light as it passes through a telescope?",
+     "options": [
+      "It stays the same",
+      "It gets stronger",
+      "It bends and focuses on a point inside the tube",
+      "It disappears"
+     ],
+     "correct_index": 1,
+     "rationale": "This focused light is what we see as an image of the distant object."
+    },
+    {
+     "question": "What do different types of telescopes use to focus their collected light?",
+     "options": [
+      "Lenses only",
+      "Mirrors only",
+      "Both lenses and mirrors",
+      "Neither lenses nor mirrors"
+     ],
+     "correct_index": 2,
+     "rationale": "Each type has its own strengths and weaknesses, but they all work on the same basic principle."
+    },
+    {
+     "question": "What is one of the main purposes of a telescope?",
+     "options": [
+      "To study planets",
+      "To explore space",
+      "To collect data from distant objects",
+      "To communicate with aliens"
+     ],
+     "correct_index": 2,
+     "rationale": "Telescopes help us explore space and learn more about the universe."
+    }
+   ]
+  },
+  {
+   "code": "Q16",
+   "item": "quiz-test-000",
+   "questions": [
+    {
+     "question": "What happens to light as it enters a telescope?",
+     "options": [
+      "It passes straight through",
+      "It bends and focuses on a point inside the tube",
+      "It gets reflected off a surface",
+      "It disappears into thin air"
+     ],
+     "correct_index": 0,
+     "rationale": "Light is bent and focused by lenses or mirrors in a telescope."
+    },
+    {
+     "question": "What type of telescopes use lenses?",
+     "options": [
+      "Refractors",
+      "Reflectors",
+      "Both",
+      "Neither"
+     ],
+     "correct_index": 1,
+     "rationale": "Refractors are the most common type of telescope that uses lenses to collect and focus light."
+    },
+    {
+     "question": "Which part of a telescope collects light from distant objects?",
+     "options": [
+      "The lens at one end",
+      "The mirror at one end",
+      "Both",
+      "Neither"
+     ],
+     "correct_index": 2,
+     "rationale": "One end of the telescope collects light from the object we want to observe."
+    },
+    {
+     "question": "What is special about how refractors work?",
+     "options": [
+      "They use a convex lens",
+      "They use a concave lens",
+      "Both are used for different types of telescopes",
+      "Neither is used for refractors"
+     ],
+     "correct_index": 3,
+     "rationale": "Refractors use lenses to bend and focus light."
+    },
+    {
+     "question": "What type of telescope uses mirrors?",
+     "options": [
+      "Refractors",
+      "Reflectors",
+      "Both",
+      "Neither"
+     ],
+     "correct_index": 0,
+     "rationale": "Reflectors are the most common type of telescope that uses mirrors to collect and focus light."
+    }
+   ]
+  },
+  {
+   "code": "Q17",
+   "item": "quiz-test-000",
+   "questions": [
+    {
+     "question": "What is the main purpose of a telescope?",
+     "options": [
+      "To take pictures of space",
+      "To collect and focus light from distant objects",
+      "To communicate with aliens",
+      "To measure the temperature of stars"
+     ],
+     "correct_index": 1,
+     "rationale": "This option accurately describes how telescopes work, as explained in the text."
+    },
+    {
+     "question": "What happens to light when it enters a telescope?",
+     "options": [
+      "It is absorbed by the telescope",
+      "It passes through a lens or mirror that makes it bend and focus on a point inside the tube",
+      "It is reflected back out of the telescope",
+      "It is scattered in all directions"
+     ],
+     "correct_index": 1,
+     "rationale": "This option accurately describes what happens to light when it enters a telescope, as explained in the text."
+    },
+    {
+     "question": "What are two types of telescopes mentioned in the explanation?",
+     "options": [
+      "Refractors and Reflectors",
+      "Telescopes with lenses and Telescopes with mirrors",
+      "Space Telescopes and Ground Telescopes",
+      "Optical Telescopes and Radio Telescopes"
+     ],
+     "correct_index": 0,
+     "rationale": "This option accurately lists the two types of telescopes mentioned in the explanation."
+    },
+    {
+     "question": "Why do different types of telescopes have their own strengths and weaknesses?",
+     "options": [
+      "Because they are made by different companies",
+      "Because they use different materials",
+      "Because they work on the same basic principle but with slight variations",
+      "Because they are used for different purposes"
+     ],
+     "correct_index": 2,
+     "rationale": "This option accurately explains why different types of telescopes have their own strengths and weaknesses, as mentioned in the explanation."
+    },
+    {
+     "question": "What do we see when we look through a telescope?",
+     "options": [
+      "A distorted image of the distant object",
+      "The focused light that has been collected from the distant object",
+      "Nothing at all",
+      "A completely different object"
+     ],
+     "correct_index": 1,
+     "rationale": "This option accurately describes what we see when we look through a telescope, as explained in the text."
+    }
+   ]
+  }
+ ]
+}

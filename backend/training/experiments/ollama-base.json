@@ -1,0 +1,14 @@
+{
+  "ollama_model": "explainify-base-1b",
+  "ollama_id": "85716333ae5d",
+  "ollama_size": "1.3 GB",
+  "quantize": "q8_0",
+  "from": "training/models/llama32-1b-explainify",
+  "stops": [
+    "<|start_header_id|>",
+    "<|end_header_id|>",
+    "<|eot_id|>"
+  ],
+  "template_source": "ollama show llama3.1 --template",
+  "adapter": null
+}

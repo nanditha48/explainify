@@ -1,0 +1,314 @@
+{
+ "inventory": {
+  "training/datasets/raw/explain-train.jsonl": {
+   "sha256": "6a19e977776989cc7d90800a1be0fc1c509217d048db53d5f20aa9cc4980bf23",
+   "records": 210,
+   "with_target": 193
+  },
+  "training/datasets/raw/explain-validation.jsonl": {
+   "sha256": "88897db3f2ff7466fbe2150fe8c72383f3fe22bd7a35892a9400a896cef0a2fe",
+   "records": 42,
+   "with_target": 38
+  },
+  "training/datasets/raw/quiz-sources-test.jsonl": {
+   "sha256": "1f55ef77455bb32fd1b4bef40a8332f27f4b9c179e43e6891b6c8a364fbca0f7",
+   "records": 24,
+   "with_target": null
+  },
+  "training/datasets/raw/quiz-train.jsonl": {
+   "sha256": "ebad47bbba3f0bffe5cc486526be8caf4d166a98b89b8f7fdf5e4cf281cd6c4b",
+   "records": 100,
+   "with_target": 95
+  },
+  "training/datasets/raw/quiz-validation.jsonl": {
+   "sha256": "4ef103134e550453ac9dcf926606cd2446d75e3a7240ad81e32f3ab7b780aa7e",
+   "records": 19,
+   "with_target": 17
+  },
+  "training/datasets/raw/rag-train.jsonl": {
+   "sha256": "50df6a21b39d6b2ab411802c842d2798096378228fa80a6f85b2426b804eef79",
+   "records": 101,
+   "with_target": 89
+  },
+  "training/datasets/raw/rag-validation.jsonl": {
+   "sha256": "fdf349a72dad3e46802731fec3da6e1ca962277864e8b5a2e895978d1198f7a9",
+   "records": 18,
+   "with_target": 16
+  }
+ },
+ "schema": {
+  "explain-train": {
+   "missing_fields": [],
+   "duplicate_ids": [],
+   "targets_failing_recheck": {},
+   "split_field_mismatch": []
+  },
+  "explain-validation": {
+   "missing_fields": [],
+   "duplicate_ids": [],
+   "targets_failing_recheck": {},
+   "split_field_mismatch": []
+  },
+  "quiz-sources-test": {
+   "missing_fields": 0,
+   "empty_text": 0
+  },
+  "quiz-train": {
+   "missing_fields": [],
+   "duplicate_ids": [],
+   "targets_failing_recheck": {},
+   "split_field_mismatch": []
+  },
+  "quiz-validation": {
+   "missing_fields": [],
+   "duplicate_ids": [],
+   "targets_failing_recheck": {},
+   "split_field_mismatch": []
+  },
+  "rag-train": {
+   "missing_fields": [],
+   "duplicate_ids": [],
+   "targets_failing_recheck": {},
+   "split_field_mismatch": []
+  },
+  "rag-validation": {
+   "missing_fields": [],
+   "duplicate_ids": [],
+   "targets_failing_recheck": {},
+   "split_field_mismatch": []
+  }
+ },
+ "duplicates": {
+  "identical_inputs": 0,
+  "identical_targets_excluding_refusals": 0,
+  "identical_refusal_targets": 25,
+  "near_identical_targets": []
+ },
+ "distributions": {
+  "train": {
+   "explain": {
+    "examples": 210,
+    "kept": 193,
+    "kept_by_style": {
+     "technical": 35,
+     "bollywood": 38,
+     "simple": 41,
+     "gossip": 44,
+     "eli5": 35
+    },
+    "dropped_by_style": {
+     "eli5": 9,
+     "technical": 4,
+     "bollywood": 3,
+     "simple": 1
+    },
+    "kept_by_kind": {
+     "profile": 25,
+     "plain": 111,
+     "another_example": 27,
+     "deeper": 3,
+     "simpler": 4,
+     "again": 15,
+     "compare": 8
+    },
+    "kept_by_domain": {
+     "science": 22,
+     "biology_health": 20,
+     "technology": 27,
+     "maths": 17,
+     "economics_finance": 17,
+     "history_society": 21,
+     "earth_space": 19,
+     "arts_culture": 13,
+     "everyday": 17,
+     "thinking_learning": 10,
+     "ambiguous": 10
+    },
+    "ambiguous_kept_of_total": [
+     10,
+     16
+    ],
+    "rejection_reasons": {
+     "eli5_sentence_length": 34,
+     "takeaway_count": 2,
+     "paragraph_count": 9,
+     "datamark_leak": 10,
+     "title_length": 10,
+     "follow_up_count": 1,
+     "ambiguity_not_acknowledged": 20
+    },
+    "first_attempt_pass": 166
+   },
+   "quiz": {
+    "examples": 100,
+    "kept": 95,
+    "kept_by_count": {
+     "3": 9,
+     "7": 14,
+     "default 5": 42,
+     "4": 10,
+     "5": 7,
+     "6": 13
+    },
+    "kept_by_difficulty": {
+     "hard": 19,
+     "easy": 21,
+     "medium": 20,
+     "None": 35
+    },
+    "questions": 488,
+    "correct_index_positions": {
+     "0": 74,
+     "1": 229,
+     "2": 157,
+     "3": 28
+    },
+    "rationale_support_mean": 0.87,
+    "rejection_reasons": {
+     "rationales_not_supported": 16,
+     "all_or_none_of_the_above": 5,
+     "correct_option_length_giveaway": 2
+    }
+   },
+   "rag": {
+    "examples": 101,
+    "kept": 89,
+    "kept_by_expect": {
+     "answer": 51,
+     "answer_or_clarify": 9,
+     "refuse": 21,
+     "refuse_or_correct": 8
+    },
+    "dropped_by_expect": {
+     "answer": 10,
+     "refuse_or_correct": 2
+    },
+    "kept_by_category": {
+     "exact": 19,
+     "paraphrase": 12,
+     "ambiguous": 9,
+     "adversarial": 13,
+     "similar_terms": 11,
+     "unanswerable": 10,
+     "near_miss": 11,
+     "multi_hop": 4
+    },
+    "refusal_share_of_kept": 0.236,
+    "second_opinion_used": 14,
+    "rejection_reasons": {
+     "missing_facts": 22,
+     "evidence_not_cited": 6,
+     "verifier_unsupported": 10,
+     "verifier_partial": 1
+    }
+   }
+  },
+  "validation": {
+   "explain": {
+    "examples": 42,
+    "kept": 38,
+    "kept_by_style": {
+     "eli5": 7,
+     "simple": 6,
+     "bollywood": 7,
+     "technical": 10,
+     "gossip": 8
+    },
+    "dropped_by_style": {
+     "eli5": 1,
+     "bollywood": 2,
+     "gossip": 1
+    },
+    "kept_by_kind": {
+     "plain": 20,
+     "again": 6,
+     "deeper": 2,
+     "another_example": 5,
+     "profile": 3,
+     "compare": 2
+    },
+    "kept_by_domain": {
+     "science": 6,
+     "biology_health": 5,
+     "technology": 6,
+     "maths": 4,
+     "economics_finance": 4,
+     "history_society": 4,
+     "earth_space": 5,
+     "everyday": 1,
+     "ambiguous": 3
+    },
+    "ambiguous_kept_of_total": [
+     3,
+     6
+    ],
+    "rejection_reasons": {
+     "eli5_sentence_length": 9,
+     "paragraph_count": 5,
+     "follow_up_count": 1,
+     "title_length": 4,
+     "ambiguity_not_acknowledged": 10
+    },
+    "first_attempt_pass": 28
+   },
+   "quiz": {
+    "examples": 19,
+    "kept": 17,
+    "kept_by_count": {
+     "default 5": 6,
+     "3": 3,
+     "6": 2,
+     "4": 5,
+     "7": 1
+    },
+    "kept_by_difficulty": {
+     "hard": 3,
+     "None": 7,
+     "easy": 3,
+     "medium": 4
+    },
+    "questions": 78,
+    "correct_index_positions": {
+     "0": 11,
+     "1": 31,
+     "2": 32,
+     "3": 4
+    },
+    "rationale_support_mean": 0.912,
+    "rejection_reasons": {
+     "rationales_not_supported": 4,
+     "duplicate_questions": 3
+    }
+   },
+   "rag": {
+    "examples": 18,
+    "kept": 16,
+    "kept_by_expect": {
+     "answer": 9,
+     "answer_or_clarify": 2,
+     "refuse": 4,
+     "refuse_or_correct": 1
+    },
+    "dropped_by_expect": {
+     "refuse_or_correct": 1,
+     "answer": 1
+    },
+    "kept_by_category": {
+     "exact": 3,
+     "paraphrase": 2,
+     "ambiguous": 2,
+     "multi_hop": 1,
+     "unanswerable": 2,
+     "near_miss": 2,
+     "adversarial": 2,
+     "similar_terms": 2
+    },
+    "refusal_share_of_kept": 0.25,
+    "second_opinion_used": 7,
+    "rejection_reasons": {
+     "missing_facts": 6
+    }
+   }
+  }
+ }
+}

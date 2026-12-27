@@ -1,0 +1,12 @@
+{
+  "source_repo": "mlx-community/Llama-3.2-1B-Instruct-bf16",
+  "license": "Llama 3.2 Community License",
+  "weights_sha256": "f5dc593b89368a9a44a8fc3b2dacd7a3d65e43acb4ffbd98a1a40fac9c2bd6da",
+  "chat_template": "{{- bos_token }}{%- for m in messages %}<|start_header_id|>{{ m['role'] }}<|end_header_id|>\n\n{{ m['content'] }}<|eot_id|>{%- endfor %}{%- if add_generation_prompt %}<|start_header_id|>assistant<|end_header_id|>\n\n{% endif %}",
+  "base": "models/llama32-1b-explainify",
+  "base_4bit": "models/llama32-1b-explainify-4bit",
+  "sizes_bytes": {
+    "bf16": 2471645521,
+    "4bit": 695284344
+  }
+}

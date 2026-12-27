@@ -1,0 +1,35 @@
+# NOT RUN in Stage 6: only the LoRA experiment (lora.yaml) was approved. Kept for a later comparison.
+# Stage 6 comparison: identical to lora.yaml except the frozen base is 4-bit (QLoRA-style, NOT NF4:
+# MLX affine 4-bit, group size 64; bitsandbytes NF4 needs CUDA).
+# Paths are relative to backend/. Every value here is recorded in experiments/<name>/metrics.json.
+name: qlora-r16-4bit
+model: training/models/llama32-1b-explainify-4bit   # the same weights quantised to 4 bits, frozen
+data: training/datasets/sft                          # train.jsonl / valid.jsonl from scripts/prepare.py
+fine_tune_type: lora
+seed: 6
+num_layers: 16             # LoRA in all 16 transformer blocks
+batch_size: 1
+grad_accumulation_steps: 8 # effective batch 8 examples per optimizer step (micro-batch 1: peak memory)
+iters: 1376                # same schedule as lora.yaml
+learning_rate: 2.0e-4
+lr_schedule:
+  name: cosine_decay
+  warmup: 8                # optimizer steps
+  warmup_init: 1.0e-6
+  arguments: [2.0e-4, 164, 2.0e-5]
+optimizer: adamw
+optimizer_config:
+  adamw:
+    weight_decay: 0.0
+max_seq_length: 2048
+mask_prompt: true          # loss on the assistant tokens only
+grad_checkpoint: false
+steps_per_report: 20
+steps_per_eval: 100
+val_batches: -1            # the whole validation set every time
+save_every: 100
+lora_parameters:
+  keys: [self_attn.q_proj, self_attn.k_proj, self_attn.v_proj, self_attn.o_proj, mlp.gate_proj, mlp.up_proj, mlp.down_proj]
+  rank: 16
+  scale: 2.0               # mlx-lm's scale = alpha / rank (alpha 32)
+  dropout: 0.05

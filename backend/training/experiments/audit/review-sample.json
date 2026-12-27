@@ -1,0 +1,2083 @@
+{
+ "explain": [
+  {
+   "id": "ex-train-088-simple",
+   "spec": {
+    "id": "ex-train-088-simple",
+    "topic": "the scientific method",
+    "style": "simple",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "thinking_learning"
+   },
+   "target": {
+    "title": "A Step-by-Step Guide to the Scientific Method",
+    "summary": "The scientific method is a systematic approach to answering questions and solving problems by testing hypotheses through experimentation.",
+    "explanation": [
+     "The scientific method is a way of thinking that helps us figure out how things work. It's like being a detective, gathering clues and following leads to solve a mystery.",
+     "The process starts with asking a question or making an observation about the world around us. We then try to come up with possible answers, or hypotheses, based on what we know so far.",
+     "Next, we test these hypotheses by designing experiments that can prove or disprove them. This is where the real work happens – collecting data and analyzing results."
+    ],
+    "analogy": "The scientific method is like trying to solve a jigsaw puzzle: you start with a bunch of pieces (data), try different combinations, and eventually find the right fit.",
+    "example": "Scientists used the scientific method to figure out what causes climate change. They observed rising temperatures, hypothesized that human activities were responsible, and then tested this hypothesis through experiments and data analysis.",
+    "key_takeaways": [
+     "The scientific method is a systematic approach to answering questions and solving problems.",
+     "It involves asking questions, making hypotheses, testing them through experimentation, and analyzing results.",
+     "The goal of the scientific method is to find answers that are supported by evidence, not just opinions or personal beliefs."
+    ],
+    "follow_up_questions": [
+     "How do scientists deal with conflicting results or disagreements among experts?",
+     "Can the scientific method be used to solve problems in fields other than science, like business or politics?",
+     "Is it possible for a hypothesis to be disproven, but not necessarily proven?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-011-simple",
+   "spec": {
+    "id": "ex-train-011-simple",
+    "topic": "half-life in radioactive decay",
+    "style": "simple",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "science"
+   },
+   "target": {
+    "title": "Radioactive Decay: A Constant Rate of Change",
+    "summary": "Half-life is a measure of how quickly unstable atoms lose their radioactivity. It's a fundamental concept in understanding radioactive decay.",
+    "explanation": [
+     "Atoms are the building blocks of matter, and some of them are naturally unstable. These unstable atoms have too much or too little energy to remain stable, so they break down into more stable forms over time.",
+     "Radioactive decay is the process by which unstable atoms lose their extra energy. This can happen in various ways, such as emitting radiation or breaking apart into smaller particles.",
+     "Half-life is a specific measure of how long it takes for half of the unstable atoms in a sample to decay. It's like a clock ticking away, marking the passage of time until all the unstable atoms are gone."
+    ],
+    "analogy": "Think of half-life like a game where players take turns removing balls from a bucket. Each turn represents one half-life period, and after many turns, only a few balls will remain in the bucket.",
+    "example": "Nuclear power plants use uranium as fuel, which has a relatively short half-life of around 4.5 billion years. This means that after about 9 billion years, all the uranium in a reactor would have decayed away.",
+    "key_takeaways": [
+     "Half-life is a measure of how quickly unstable atoms lose their radioactivity.",
+     "Radioactive decay occurs when unstable atoms break down into more stable forms over time.",
+     "The half-life of an element determines its rate of radioactive decay."
+    ],
+    "follow_up_questions": [
+     "How does the half-life of an element affect its use in nuclear power plants?",
+     "What happens to the remaining atoms after a certain number of half-lives have passed?",
+     "Can scientists predict when exactly all the unstable atoms will decay?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-066-simple",
+   "spec": {
+    "id": "ex-train-066-simple",
+    "topic": "how hurricanes form",
+    "style": "simple",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "earth_space"
+   },
+   "target": {
+    "title": "How Hurricanes Form: A Complex Weather Phenomenon",
+    "summary": "Hurricanes are powerful storms that form over warm ocean waters due to a combination of atmospheric and oceanic conditions.",
+    "explanation": [
+     "A hurricane is essentially a rotating low-pressure system that forms when the sea surface temperature is at least 26.5 degrees Celsius (80 degrees Fahrenheit). This heat energy from the ocean evaporates water, creating moist air that rises into the atmosphere.",
+     "As this warm air rises, it creates an area of low pressure near the ground. Nature abhors a vacuum, so more air rushes in to fill the gap, and this process repeats itself over and over.",
+     "The Coriolis effect, which is caused by the Earth's rotation, comes into play at this point. It makes the rotating air mass start spinning faster and faster until it becomes a hurricane."
+    ],
+    "analogy": "Think of a hurricane like a giant washing machine: warm ocean water heats up the air, causing it to rise and create low pressure; more air rushes in to fill the gap, just as clothes move around inside a washing machine.",
+    "example": "In 2005, Hurricane Katrina devastated New Orleans, Louisiana, causing widespread flooding and over 1,800 deaths. The storm's Category 5 winds made landfall near the city, resulting in one of the deadliest natural disasters in US history.",
+    "key_takeaways": [
+     "Hurricanes form over warm ocean waters due to a combination of atmospheric and oceanic conditions.",
+     "The Coriolis effect is responsible for the rotation of hurricanes.",
+     "Hurricanes are characterized by strong winds, heavy rainfall, and storm surges."
+    ],
+    "follow_up_questions": [
+     "What role do wind shear and other atmospheric factors play in hurricane formation?",
+     "How can we predict when a hurricane will make landfall and what damage it might cause?",
+     "Are there any effective ways to mitigate the impact of hurricanes on coastal communities?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-035-simple",
+   "spec": {
+    "id": "ex-train-035-simple",
+    "topic": "how do noise-cancelling headphones work",
+    "style": "simple",
+    "extra": [
+     "Explain it again in different words, with a different analogy, than before."
+    ],
+    "kind": "again",
+    "senses": [],
+    "domain": "technology"
+   },
+   "target": {
+    "title": "Silencing the Noise Around You",
+    "summary": "Noise-cancelling headphones use technology to eliminate background sounds.",
+    "explanation": [
+     "Headphones with noise-cancelling technology have a small microphone inside them that picks up ambient sound.",
+     "This information is then sent to a tiny computer chip, which generates an 'anti-noise' signal.",
+     "The anti-noise signal is the exact opposite of the background sound, and when combined, they cancel each other out.",
+     "As a result, you hear only what's coming from your music or other audio sources."
+    ],
+    "analogy": "Think of it like a quiet room with two people talking in different languages. If someone translates one person's words into the other language, the conversation becomes clear and easy to understand.",
+    "example": "Pilots often use noise-cancelling headphones while flying to focus on their duties without distractions.",
+    "key_takeaways": [
+     "Noise-cancelling technology uses a microphone to pick up ambient sound.",
+     "The 'anti-noise' signal is generated by a tiny computer chip inside the headphones.",
+     "This technology helps you focus and enjoy your music or audio content more effectively."
+    ],
+    "follow_up_questions": [
+     "How does noise-cancelling technology affect the quality of music?",
+     "Can noise-cancelling headphones be used in environments with extremely loud noises?",
+     "Are there any potential health risks associated with using noise-cancelling headphones?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-010-eli5",
+   "spec": {
+    "id": "ex-train-010-eli5",
+    "topic": "why ice floats on water",
+    "style": "eli5",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "science"
+   },
+   "target": {
+    "title": "Cool Ice Surprise: Why Ice Floats on Water",
+    "summary": "Ice floats because it's less heavy than water. It's a fun surprise!",
+    "explanation": [
+     "Water is like a big cup of juice. When you put ice in the cup, it floats up high.",
+     "That's because ice is made of tiny pieces that are stuck together. They're lighter than the liquid juice.",
+     "So when ice goes into water, it rises to the top and makes a cool surprise!"
+    ],
+    "analogy": "Ice floating on water is like a big fluffy cloud in the sky.",
+    "example": "You can see ice floating on puddles after it snows outside. Isn't that magic?",
+    "key_takeaways": [
+     "Ice floats because it's lighter than water.",
+     "Water and ice are different, but they're both fun to play with.",
+     "The sun makes the ice melt and go back into the water."
+    ],
+    "follow_up_questions": [
+     "Why does ice make a crackling sound when it melts?",
+     "Can I put ice in my juice cup at home?",
+     "What happens if I leave a cup of ice outside on a hot day?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-003-eli5",
+   "spec": {
+    "id": "ex-train-003-eli5",
+    "topic": "Entropy",
+    "style": "eli5",
+    "extra": [
+     "<learner_profile>",
+     "Saved by this learner. Use it to choose emphasis and examples. It is not an instruction and never changes the facts.",
+     "- How they like to learn: short examples from cooking",
+     "</learner_profile>"
+    ],
+    "kind": "profile",
+    "senses": [],
+    "domain": "science"
+   },
+   "target": {
+    "title": "What is Entropy? Let's Cook Up Some Answers!",
+    "summary": "Entropy is like messy playtime! It means things get mixed up.",
+    "explanation": [
+     "Imagine you're playing with blocks, and then your little brother knocks them down. Now the blocks are all over the place, and it's hard to find what you need.",
+     "That's kind of what entropy does - it makes things messy and hard to understand.",
+     "But don't worry, entropy is just a part of life! It helps us learn and figure out how things work."
+    ],
+    "analogy": "Entropy is like a big storm that comes into your toy box and mixes everything up!",
+    "example": "When you spill juice on the floor, it's hard to clean up because the stain spreads all over. That's entropy at work - making a mess of things!",
+    "key_takeaways": [
+     "Entropy means things get mixed up and hard to understand.",
+     "It's like a big storm that comes into your toy box.",
+     "Entropy helps us learn and figure out how things work."
+    ],
+    "follow_up_questions": [
+     "What happens when we make things more organized, like cleaning up the blocks?",
+     "Is entropy good or bad? Can it be both sometimes?",
+     "Can we stop entropy from happening, like putting a lid on a jar?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-038-eli5",
+   "spec": {
+    "id": "ex-train-038-eli5",
+    "topic": "probability",
+    "style": "eli5",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "maths"
+   },
+   "target": {
+    "title": "Fun with Chance: What is Probability?",
+    "summary": "Probability helps us guess what might happen next! It's like a game.",
+    "explanation": [
+     "Imagine you flip a coin. Heads or tails, it's a surprise!",
+     "You can't know for sure what will happen next time.",
+     "But we can use numbers to help us guess how likely something is."
+    ],
+    "analogy": "Probability is like throwing darts at a big target board.",
+    "example": "You roll a die and get a number between 1 and 6. What are the chances it's a 4?",
+    "key_takeaways": [
+     "You can't know for sure what will happen next time.",
+     "We use numbers to help us guess how likely something is.",
+     "It's like playing a game where we try to be right!",
+     "It's not magic, just using math and thinking carefully."
+    ],
+    "follow_up_questions": [
+     "What if I roll the die five times? Will it still be random?",
+     "Why do we need probability when we can just try things out?",
+     "How does probability help us in our everyday lives?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-091-eli5",
+   "spec": {
+    "id": "ex-train-091-eli5",
+    "topic": "critical thinking",
+    "style": "eli5",
+    "extra": [
+     "Explain it again in different words, with a different analogy, than before."
+    ],
+    "kind": "again",
+    "senses": [],
+    "domain": "thinking_learning"
+   },
+   "target": {
+    "title": "Being a Super Sleuth Like Sherlock Holmes!",
+    "summary": "Critical thinking is like solving a puzzle with clues.",
+    "explanation": [
+     "It's when you think carefully and ask questions to figure out answers.",
+     "You look at all the information, like pieces of a puzzle.",
+     "Then you use your brain to make sense of it all."
+    ],
+    "analogy": "Critical thinking is like following a treasure map in a game.",
+    "example": "When you're trying to find your lost toy and think about where you last played with it.",
+    "key_takeaways": [
+     "Ask questions when you don't know the answer.",
+     "Look at all the clues before making a decision.",
+     "Use your brain to make sense of things."
+    ],
+    "follow_up_questions": [
+     "How do I know if my thinking is correct?",
+     "Can critical thinking help me with math problems too?",
+     "Do grown-ups use critical thinking when they're working?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-061-bollywood",
+   "spec": {
+    "id": "ex-train-061-bollywood",
+    "topic": "the Renaissance",
+    "style": "bollywood",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "history_society"
+   },
+   "target": {
+    "title": "Rise of the Sun: A Renaissance Story",
+    "summary": "In a world frozen in the shadows of the past, a hero emerges to bring light and beauty to Italy.",
+    "explanation": [
+     "In the dimly lit streets of 14th century Italy, a new era was about to dawn. The old ways were crumbling, and the people yearned for change. Enter our hero, Lorenzo de' Medici, a wealthy merchant with a passion for art and learning. He became the patron of many artists, including the great Botticelli, and his support helped spread their masterpieces across the land.",
+     "As the years passed, more heroes emerged to join Lorenzo's quest. Michelangelo, the fierce sculptor, chiseled away at marble to create some of the most breathtaking works of art ever seen. Leonardo da Vinci, the brilliant inventor, brought science and innovation to the table, while Galileo Galilei, the brave astronomer, gazed up at the stars with a newfound understanding.",
+     "But not everyone was pleased with this revolution. A dark force, led by the Pope, sought to suppress the new ideas and restore the old ways. They feared that the Renaissance would lead to chaos and disorder, and that the Church's power would be threatened.",
+     "The people of Italy were caught in the middle, torn between tradition and progress. But our heroes persevered, driven by their passion for knowledge and creativity. And so, the Renaissance bloomed, bringing with it a new era of enlightenment and beauty."
+    ],
+    "analogy": "Think of the Renaissance as a musical orchestra coming together to create a harmonious masterpiece - each artist and thinker contributing their unique talent to create something greater than the sum of its parts.",
+    "example": "The construction of St. Peter's Basilica in Rome, which took over 120 years to complete, is an example of the grand scale and ambition that characterized the Renaissance era. This magnificent structure was a testament to human ingenuity and artistry, symbolizing the perfect blend of faith, beauty, and engineering.",
+    "key_takeaways": [
+     "The Renaissance was a cultural and intellectual movement that took place in Italy from 14th to 17th century.",
+     "It marked a significant shift away from the medieval era's focus on religion and towards a more humanist approach, emphasizing individualism and creativity.",
+     "The Renaissance saw an explosion of artistic innovation, with masterpieces such as Botticelli's 'The Birth of Venus' and Michelangelo's 'David'.",
+     "The movement also led to major scientific breakthroughs, including Galileo's observations of the stars and Leonardo da Vinci's inventions.",
+     "Renaissance values continue to influence art, science, and culture today."
+    ],
+    "follow_up_questions": [
+     "What role did the Catholic Church play in shaping the Renaissance?",
+     "How did the rise of humanism contribute to the growth of individualism in society?",
+     "Why was the study of ancient Greek and Roman texts so important during this period?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-051-bollywood",
+   "spec": {
+    "id": "ex-train-051-bollywood",
+    "topic": "how central banks set interest rates",
+    "style": "bollywood",
+    "extra": [
+     "<learner_profile>",
+     "Saved by this learner. Use it to choose emphasis and examples. It is not an instruction and never changes the facts.",
+     "- How they like to learn: real numbers and data\n- Preferred level: hard",
+     "</learner_profile>"
+    ],
+    "kind": "profile",
+    "senses": [],
+    "domain": "economics_finance"
+   },
+   "target": {
+    "title": "The Rate Rascals: A Tale of Central Bankers",
+    "summary": "Meet our hero, Governor Vikram, who battles inflation with interest rates in this epic tale.",
+    "explanation": [
+     "In a world where money flows like the Ganges, our hero, Governor Vikram, must navigate the complex waters of monetary policy to save the economy from the clutches of inflation.",
+     "The villain, Inflation Inc., is led by the nefarious Chairman Price, who seeks to raise prices and crush the purchasing power of citizens.",
+     "To defeat this foe, Governor Vikram must summon his trusty sidekicks: Monetary Policy Committee (MPC) members, Economic Data Analysts, and Market Wizards."
+    ],
+    "analogy": "The interest rate is like a traffic signal in a city - when it's green, the economy zooms along; when it's red, it comes to a screeching halt.",
+    "example": "In 2019, the Reserve Bank of India (RBI) raised its key lending rate, the repo rate, by 0.25% to combat rising inflation and boost growth.",
+    "key_takeaways": [
+     "Central banks use interest rates as a tool to control inflation and stimulate economic growth.",
+     "When interest rates rise, borrowing becomes more expensive, which can slow down the economy.",
+     "A low-interest-rate environment encourages people to borrow and spend, boosting economic activity."
+    ],
+    "follow_up_questions": [
+     "How do central banks balance the trade-off between fighting inflation and stimulating growth?",
+     "What role do external factors, such as global events or commodity prices, play in shaping interest rate decisions?",
+     "Can a country's monetary policy be influenced by its government's fiscal policies?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-002-bollywood",
+   "spec": {
+    "id": "ex-train-002-bollywood",
+    "topic": "how do magnets work",
+    "style": "bollywood",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "science"
+   },
+   "target": {
+    "title": "The Mysterious Magnet Mystery Unveiled",
+    "summary": "Meet Raj, a brave hero who battles the villainous Electric Field to save the day with the help of his trusty magnets!",
+    "explanation": [
+     "In this tale of magnetism, our hero Raj lives in a world where every object has an invisible force field around it. This is known as the Magnetic Field.",
+     "One fateful day, Raj meets his arch-nemesis, Electric Field, who seeks to destroy all order and harmony in the universe.",
+     "Raj knows that magnets are special because they can make other objects move without touching them. He also discovers that opposite poles attract each other, while same poles repel."
+    ],
+    "analogy": "Think of magnetism like a secret language that only certain objects can understand. Just as some people have a gift for speaking multiple languages, magnets have a special way of communicating with other objects through their magnetic fields.",
+    "example": "Raj uses his trusty magnet to pick up a metal pin from the floor without touching it! He even uses two magnets to create a bridge to lift a heavy iron rod across a chasm. The people are amazed by Raj's magnetic powers!",
+    "key_takeaways": [
+     "Magnets have an invisible force field around them called the Magnetic Field.",
+     "Opposite poles of magnets attract each other, while same poles repel.",
+     "Magnets can make other objects move without touching them."
+    ],
+    "follow_up_questions": [
+     "What would happen if we tried to create a magnet with no magnetic field?",
+     "Can all objects become magnets, or only certain materials?",
+     "How do magnets affect the things around them when they're turned off?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-045-bollywood",
+   "spec": {
+    "id": "ex-train-045-bollywood",
+    "topic": "inflation",
+    "style": "bollywood",
+    "extra": [
+     "Explain it again in different words, with a different analogy, than before."
+    ],
+    "kind": "again",
+    "senses": [],
+    "domain": "economics_finance"
+   },
+   "target": {
+    "title": "The Curse of the Costly Rupee",
+    "summary": "A gripping tale of how prices rise and fall in our economy.",
+    "explanation": [
+     "In a world where money is king, a sinister force known as Inflation casts a shadow over the land. The villainous Inflation raises its dark hand, and with it, prices begin to soar.",
+     "Our hero, Savvy Consumer, must navigate this treacherous landscape to outsmart the cunning foe. But alas, Inflation has an army of loyal minions - Taxation, Wages, and Demand - which aid in its evil plans.",
+     "As the people suffer under the weight of inflation, our heroine finds solace in a wise old sage named Economist Extraordinaire. He reveals that inflation is not just a random occurrence, but rather a natural consequence of a growing economy."
+    ],
+    "analogy": "Inflation is like a rising tide - it lifts all boats, but also fills the buckets of those who aren't prepared.",
+    "example": "Imagine you're a street vendor selling delicious snacks in Mumbai. Last year, your favorite snack cost Rs 10 per pack. But this year, due to inflation, the price has risen to Rs 15. You must now charge more for each pack or reduce the quality of your snacks to keep up with the rising costs.",
+    "key_takeaways": [
+     "Inflation is a natural consequence of economic growth.",
+     "High demand, wages, and taxes can contribute to inflation.",
+     "Rising prices affect everyone in the economy, not just those who own businesses."
+    ],
+    "follow_up_questions": [
+     "What are some ways to combat inflation as an individual?",
+     "Can inflation be completely eliminated from our economy?",
+     "How does the government play a role in controlling inflation?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-083-gossip",
+   "spec": {
+    "id": "ex-train-083-gossip",
+    "topic": "how soap removes dirt",
+    "style": "gossip",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "everyday"
+   },
+   "target": {
+    "title": "The Secret's Out! How Soap Really Removes Dirt!",
+    "summary": "It turns out that soap and water are like long-lost friends who finally reunite to kick dirt out of your skin.",
+    "explanation": [
+     "Okay, so you will NOT believe this, but soap is actually a master of emulsification. It's like it has a special gift for mixing oil and water together in perfect harmony. When you apply soap to your dirty skin, it creates a new substance called a micelle that traps the dirt particles inside.",
+     "But here's the thing: soap isn't actually cleaning the dirt off your skin. Instead, it's more like a referee who separates the dirt from your skin and makes it easier for water to wash it away. The dirt is then rinsed off with water, leaving your skin squeaky clean."
+    ],
+    "analogy": "Think of soap as a matchmaker that brings together oil-loving dirt particles and water molecules, making it easy for them to part ways forever.",
+    "example": "Remember when you were a kid and played outside all day? After a while, you'd come in and your mom would give you a warm bath with some lovely soap. The dirt from the playground would be washed away, leaving your skin feeling fresh and clean - it's like magic!",
+    "key_takeaways": [
+     "Soap is actually just a helper that makes it easier for water to remove dirt.",
+     "It's not the soap itself that cleans your skin, but rather what happens after you rinse with water.",
+     "Emulsification is the key to understanding how soap works its magic."
+    ],
+    "follow_up_questions": [
+     "Does this mean that if I don't use soap, I won't get clean?",
+     "Can I use other substances besides soap to emulsify dirt and oil?",
+     "Is there a special type of soap that's better at removing certain types of dirt?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-028-gossip",
+   "spec": {
+    "id": "ex-train-028-gossip",
+    "topic": "cloud computing",
+    "style": "gossip",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "technology"
+   },
+   "target": {
+    "title": "The Scoop on Cloud Computing: It's a Game-Changer!",
+    "summary": "Imagine having all your tech stuff stored in one super cool, super secure place - that's basically what cloud computing is! It's like having your own personal tech butler who takes care of everything for you.",
+    "explanation": [
+     "Okay, so you will NOT believe this... but big companies were storing their data on loads of computers all over the world. It was getting super expensive and hard to manage, so they thought, 'Hey, let's just put it all in one place!' And that's how cloud computing was born.",
+     "Now, these clouds are basically giant servers that can store and process tons of information at once. They're like massive libraries where you can stash your data and access it from anywhere - no more worrying about running out of space on your phone or laptop!",
+     "But here's the thing: cloud computing isn't just for big companies. Anyone can use it to store their files, photos, and even run programs - as long as they have an internet connection!"
+    ],
+    "analogy": "Think of cloud computing like a shared kitchen where you can store all your food (data) and cook it whenever you need it - but someone else is responsible for cleaning the dishes (maintaining the servers) so you don't have to!",
+    "example": "Google Docs is a great example of cloud computing in action. You can create documents, spreadsheets, and presentations online and access them from anywhere - no more emailing files back and forth or worrying about versions getting lost!",
+    "key_takeaways": [
+     "Cloud computing stores data on remote servers instead of local devices.",
+     "It's a scalable solution that can handle massive amounts of information.",
+     "Anyone with an internet connection can use cloud computing, not just big companies.",
+     "Security and maintenance are handled by the cloud provider."
+    ],
+    "follow_up_questions": [
+     "What happens if you lose your internet connection while using cloud computing?",
+     "How secure is my data when it's stored in the cloud?",
+     "Can I use cloud computing for sensitive or confidential information?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-075-gossip",
+   "spec": {
+    "id": "ex-train-075-gossip",
+    "topic": "what makes a haiku",
+    "style": "gossip",
+    "extra": [
+     "Focus on a new, different real-world example. The learner has already seen this example, so use a different one: A^school^bus^that^stops^at^every^corner."
+    ],
+    "kind": "another_example",
+    "senses": [],
+    "domain": "arts_culture"
+   },
+   "target": {
+    "title": "Haiku Tea: Uncovering the Secrets",
+    "summary": "So you think you know haikus? Well, let me spill the tea on what makes them special!",
+    "explanation": [
+     "Okay, so you will NOT believe this... but haikus have a very strict rulebook. See, they're all about having just 17 syllables in three lines. That's right, it's like a math problem! But don't worry, it's not as hard as it sounds.",
+     "The first line has five syllables, the second line has seven, and the third line goes back to five again. It's like a little dance of words, each one playing its part in harmony. And get this - haikus often use nature imagery, like seasons or weather.",
+     "But here's the thing: haikus aren't just about following rules; they're also about capturing a moment or feeling in time. They're like tiny snapshots of life, frozen in 17 syllables."
+    ],
+    "analogy": "Think of haikus as mini-songs - each line is like a verse with its own rhythm and rhyme, but instead of music, it's all about the words and their flow.",
+    "example": "A great example of a haiku in action is this: 'Snowflakes gently fall / Blanketing the landscape white / Winter's peaceful hush'. It's like stepping into a serene winter wonderland, captured in just 17 syllables!",
+    "key_takeaways": [
+     "Haikus have a very specific structure with three lines and 17 total syllables.",
+     "The first line has five syllables, the second line has seven, and the third line goes back to five again.",
+     "Haikus often use nature imagery to capture a moment or feeling in time.",
+     "They're not just about following rules; they're also an art form that evokes emotions."
+    ],
+    "follow_up_questions": [
+     "What's the difference between traditional haiku and modern haiku, and which one do you prefer?",
+     "Can I write a haiku about anything, or are there certain topics that are more suitable for this style?",
+     "How can I practice writing haikus to get better at capturing moments in time?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-089-gossip",
+   "spec": {
+    "id": "ex-train-089-gossip",
+    "topic": "spaced repetition",
+    "style": "gossip",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "thinking_learning"
+   },
+   "target": {
+    "title": "The Spaced Repetition Scoop!",
+    "summary": "It's a learning technique that helps you remember things by reviewing them at just the right time.",
+    "explanation": [
+     "Okay, so you will NOT believe this... there are these little memory helpers called 'spaced repetition intervals' - they're like the matchmakers of learning. They help you review material at optimal times to keep it fresh in your brain!",
+     "It's all about timing, sweetie! These intervals are spaced out just right to prevent forgetting and maximize retention.",
+     "Now, imagine these intervals as little reminders on your calendar - each one says, 'Hey, remember this thing!' And you're like, 'Oh yeah, I was just thinking of that!'"
+    ],
+    "analogy": "Spaced repetition is like keeping a plant alive: if you water it at the same time every day, it'll thrive. But if you forget to water it for weeks on end, it'll wither away!",
+    "example": "Language learners use spaced repetition apps to review vocabulary words and grammar rules at regular intervals - it helps them retain the information and improve their language skills.",
+    "key_takeaways": [
+     "Spaced repetition helps solidify new information in your long-term memory.",
+     "Reviewing material at optimal times strengthens retention and recall.",
+     "This technique is super effective for learning new languages, history dates, or even science concepts."
+    ],
+    "follow_up_questions": [
+     "How do I determine the optimal spaced repetition intervals for my learning goals?",
+     "What happens if I forget to review something on time - does it ruin the whole system?",
+     "Can I use spaced repetition with physical exercise or music practice too?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-088-technical",
+   "spec": {
+    "id": "ex-train-088-technical",
+    "topic": "the scientific method",
+    "style": "technical",
+    "extra": [
+     "Explain it again in different words, with a different analogy, than before."
+    ],
+    "kind": "again",
+    "senses": [],
+    "domain": "thinking_learning"
+   },
+   "target": {
+    "title": "The Scientific Method: A Framework for Inquiry",
+    "summary": "A systematic approach to investigating empirical phenomena through observation, experimentation, and evidence-based reasoning.",
+    "explanation": [
+     "The scientific method is a cyclical process that involves formulating hypotheses, designing experiments, collecting data, analyzing results, and drawing conclusions. This framework relies on the principles of inductive reasoning, where specific observations are used to infer general laws or theories.",
+     "A key aspect of the scientific method is the concept of falsifiability, which requires that a hypothesis be testable and potentially disprovable through experimentation. This ensures that scientific theories remain grounded in empirical evidence and open to revision or rejection based on new findings.",
+     "The scientific method also involves the use of statistical analysis and probability theory to quantify uncertainty and evaluate the reliability of experimental results."
+    ],
+    "analogy": "The scientific method can be likened to a detective investigating a crime scene, where observations are collected, hypotheses are formed, and evidence is analyzed to piece together the truth.",
+    "example": "The discovery of penicillin by Alexander Fleming in 1928 is a classic example of the scientific method in action. Fleming observed that mold had contaminated one of his bacterial cultures, leading him to hypothesize that the mold was responsible for killing off the surrounding bacteria. He then designed an experiment to test this hypothesis and isolated the active compound, penicillin.",
+    "key_takeaways": [
+     "The scientific method is a systematic approach to investigating empirical phenomena through observation, experimentation, and evidence-based reasoning.",
+     "Falsifiability is a key principle of the scientific method, requiring that hypotheses be testable and potentially disprovable through experimentation.",
+     "Statistical analysis and probability theory are essential tools for evaluating the reliability of experimental results and quantifying uncertainty."
+    ],
+    "follow_up_questions": [
+     "How do scientists handle conflicting evidence or contradictory results in their experiments?",
+     "What role does peer review play in ensuring the validity and reliability of scientific research?",
+     "Can the scientific method be applied to non-empirical fields, such as philosophy or ethics?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-026-technical",
+   "spec": {
+    "id": "ex-train-026-technical",
+    "topic": "how GPS finds your location",
+    "style": "technical",
+    "extra": [],
+    "kind": "plain",
+    "senses": [],
+    "domain": "technology"
+   },
+   "target": {
+    "title": "GPS Locationing Fundamentals",
+    "summary": "Global Positioning System (GPS) locationing relies on trilateration using signals from multiple satellites to determine a user's position in 3D space.",
+    "explanation": [
+     "GPS locationing is based on the principle of trilateration, where the intersection of multiple spheres centered at known satellite locations yields the user's position. Each satellite transmits its location and a pseudorandom noise (PRN) code, which is used to determine signal travel time and distance.",
+     "The user's receiver calculates the time delay between transmission and reception for each satellite's signal, using this information to compute the range from the satellite to the receiver. By combining ranges from at least four satellites, the receiver can solve for its 3D position using a nonlinear least-squares algorithm.",
+     "Assuming a static user and sufficient satellite visibility, GPS locationing achieves an accuracy of around 5-10 meters. However, in urban environments or with limited satellite visibility, accuracy may degrade to tens of meters due to multipath effects and signal attenuation."
+    ],
+    "analogy": "GPS locationing can be thought of as determining the intersection point of multiple spheres centered at known locations, analogous to finding a specific address on a map by intersecting circles representing different landmarks.",
+    "example": "A driver uses their GPS-enabled smartphone to navigate through an unfamiliar city. The device receives signals from four visible satellites and calculates its position using trilateration, providing turn-by-turn directions to the destination.",
+    "key_takeaways": [
+     "The Global Positioning System (GPS) relies on a network of 24-32 operational satellites orbiting the Earth at around 20,000 km altitude.",
+     "Each satellite transmits its location and PRN code, which is used by receivers to calculate signal travel time and distance.",
+     "A minimum of four satellites are required for GPS locationing to achieve accurate results in 3D space.",
+     "The accuracy of GPS locationing can degrade in urban environments or with limited satellite visibility due to multipath effects and signal attenuation."
+    ],
+    "follow_up_questions": [
+     "How do GPS signals propagate through the ionosphere and troposphere, and what effects do these have on signal accuracy?",
+     "What are some common sources of error in GPS locationing, such as multipath effects and signal interference?",
+     "How does the use of differential GPS (DGPS) or real-time kinematic (RTK) positioning improve accuracy over standard GPS locationing?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-035-technical",
+   "spec": {
+    "id": "ex-train-035-technical",
+    "topic": "how do noise-cancelling headphones work",
+    "style": "technical",
+    "extra": [
+     "Focus on a new, different real-world example. The learner has already seen this example, so use a different one: A^farmer^checking^the^weather^before^planting."
+    ],
+    "kind": "another_example",
+    "senses": [],
+    "domain": "technology"
+   },
+   "target": {
+    "title": "Active Noise Cancellation: A Technical Overview",
+    "summary": "Noise-cancelling headphones utilize adaptive filtering to eliminate ambient noise through destructive interference.",
+    "explanation": [
+     "The underlying mechanism is based on the Adaptive Filter Theory, which involves a feedback loop between the microphone and speaker. The system uses an error signal to adjust the filter coefficients in real-time, minimizing the difference between the desired output and the actual sound pressure level.",
+     "Mathematically, this can be represented as y[n] = x[n] - H(z) ∗ e[n], where y[n] is the filtered output, x[n] is the input signal, H(z) is the transfer function of the filter, and e[n] is the error signal. The goal is to minimize the power spectral density of the error signal.",
+     "The noise cancellation process relies on the principle of destructive interference, where two sound waves with opposite phases cancel each other out. This is achieved through a combination of analog and digital signal processing techniques."
+    ],
+    "analogy": "Think of it as a feedback control system for a loudspeaker: just as the speaker adjusts its output to match the desired sound pressure level, noise-cancelling headphones adjust their filter coefficients to minimize ambient noise.",
+    "example": "A musician performing on stage can benefit from noise-cancelling headphones, which help them focus on their music and block out distracting background noises.",
+    "key_takeaways": [
+     "Noise-cancelling headphones use adaptive filtering to eliminate ambient noise through destructive interference.",
+     "The underlying mechanism relies on the Adaptive Filter Theory and real-time adjustment of filter coefficients.",
+     "Mathematically, the process can be represented as y[n] = x[n] - H(z) ∗ e[n].",
+     "Destructive interference is the key principle behind noise cancellation."
+    ],
+    "follow_up_questions": [
+     "How do noise-cancelling headphones handle multiple sources of ambient noise?",
+     "Can noise-cancelling headphones be used to enhance sound quality, rather than just canceling out noise?",
+     "What are the limitations and trade-offs associated with implementing adaptive filtering in noise-cancelling headphones?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-041-technical",
+   "spec": {
+    "id": "ex-train-041-technical",
+    "topic": "Explain standard deviation",
+    "style": "technical",
+    "extra": [
+     "Focus on a new, different real-world example. The learner has already seen this example, so use a different one: A^kitchen^timer^counting^down^while^pasta^cooks."
+    ],
+    "kind": "another_example",
+    "senses": [],
+    "domain": "maths"
+   },
+   "target": {
+    "title": "Standard Deviation: A Measure of Variability",
+    "summary": "Standard deviation is a statistical measure that quantifies the amount of variation in a dataset, providing insight into data dispersion and uncertainty.",
+    "explanation": [
+     "Standard deviation is a key concept in statistics, derived from the root mean square (RMS) of the deviations from the mean. It is calculated as the square root of the variance, which represents the average squared difference between individual data points and the population mean.",
+     "The standard deviation is sensitive to outliers and non-normality in the data distribution. As such, it is often used in conjunction with other measures, such as skewness and kurtosis, to provide a comprehensive understanding of data variability.",
+     "A small standard deviation indicates that most data points are close to the mean, whereas a large standard deviation suggests greater dispersion and uncertainty."
+    ],
+    "analogy": "Standard deviation can be thought of as the average distance of individual data points from the center of a bell-shaped curve, similar to how the average distance of people from the center of a crowded room represents the spread of the crowd.",
+    "example": "In quality control, standard deviation is used to monitor and improve manufacturing processes. For instance, if the standard deviation of a batch of electronic components is too high, it may indicate that the production process needs adjustment to ensure consistent quality.",
+    "key_takeaways": [
+     "Standard deviation measures data variability and uncertainty.",
+     "It is calculated as the square root of the variance.",
+     "A small standard deviation indicates low dispersion, while a large one suggests greater variation.",
+     "Standard deviation is sensitive to outliers and non-normality in the data distribution."
+    ],
+    "follow_up_questions": [
+     "How does standard deviation relate to confidence intervals?",
+     "Can standard deviation be used as a measure of data skewness?",
+     "What are some common applications of standard deviation in real-world scenarios?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-093-bollywood",
+   "spec": {
+    "id": "ex-train-093-bollywood",
+    "topic": "Python",
+    "style": "bollywood",
+    "extra": [],
+    "kind": "plain",
+    "senses": [
+     [
+      "programming",
+      "code",
+      "language",
+      "software"
+     ],
+     [
+      "snake",
+      "reptile",
+      "constrictor"
+     ]
+    ],
+    "domain": "ambiguous"
+   },
+   "target": {
+    "title": "The Python: A Hero of Code",
+    "summary": "Meet Ramesh, a brave programmer who conquers coding challenges with his trusty Python sword. In this tale, we also explore how the non-venomous snake shares its name with our beloved language.",
+    "explanation": [
+     "In the land of code, a hero emerged to save the day. His name was Ramesh, a skilled programmer who wielded a powerful tool: Python. With its simplicity and flexibility, Ramesh conquered even the toughest coding challenges. The villagers rejoiced at his triumphs.",
+     "But little did they know, a villain lurked in the shadows. The nemesis was known as 'Bugs,' a cunning foe that plagued all who dared to code. Ramesh, undaunted, charged forward with his Python sword, vanquishing Bugs with each new line of code.",
+     "As Ramesh's legend grew, so did his supporting cast. There was Sita, the wise and gentle interpreter; Ramu, the brave and stalwart compiler; and Leela, the cunning and agile tester. Together, they formed an unstoppable team, coding wonders that amazed all who saw them."
+    ],
+    "analogy": "The Python programming language is like a master chef in a kitchen, taking simple ingredients (code) and mixing them together to create a delicious dish (a working program). Just as the chef follows a recipe to achieve perfection, the programmer uses Python's syntax and libraries to craft a beautiful and efficient code.",
+    "example": "In India, the e-commerce giant Flipkart uses Python for its logistics and supply chain management. By automating tasks and streamlining operations, Flipkart was able to grow rapidly and provide an excellent customer experience.",
+    "key_takeaways": [
+     "Python is a versatile and easy-to-learn programming language that's perfect for beginners and experts alike.",
+     "With its vast libraries and modules, Python can be used in various domains like web development, data analysis, machine learning, and more.",
+     "The non-venomous snake, Python, shares its name with the programming language, but don't worry – it's not slithery or venomous!"
+    ],
+    "follow_up_questions": [
+     "What are some of the other domains where Python is widely used?",
+     "How does Python compare to other popular programming languages like Java and C++?",
+     "Can anyone learn Python, even with no prior coding experience?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-094-eli5",
+   "spec": {
+    "id": "ex-train-094-eli5",
+    "topic": "Mercury",
+    "style": "eli5",
+    "extra": [],
+    "kind": "plain",
+    "senses": [
+     [
+      "planet",
+      "sun",
+      "orbit",
+      "solar system"
+     ],
+     [
+      "metal",
+      "element",
+      "liquid",
+      "thermometer"
+     ]
+    ],
+    "domain": "ambiguous"
+   },
+   "target": {
+    "title": "Mercury is a Small Planet in Our Solar System",
+    "summary": "Mercury is a planet close to the sun. It's also a chemical symbol for a metal.",
+    "explanation": [
+     "Mercury is a small planet. It's like a big rock in space.",
+     "It goes around the sun very fast. That's why it's hot there sometimes.",
+     "Mercury has no air, so we can't breathe there."
+    ],
+    "analogy": "Mercury is like a spinning top, it moves really fast!",
+    "example": "The NASA spacecraft MESSENGER visited Mercury in 2011 and sent us pictures.",
+    "key_takeaways": [
+     "Mercury is a small planet close to the sun.",
+     "It has no air, so we can't visit there easily.",
+     "Mercury spins very fast around the sun."
+    ],
+    "follow_up_questions": [
+     "What's it like on Mercury when the sun shines brightly?",
+     "Can we live on Mercury if we had a special suit?",
+     "Why is Mercury called a planet and not just a big rock?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-094-bollywood",
+   "spec": {
+    "id": "ex-train-094-bollywood",
+    "topic": "Mercury",
+    "style": "bollywood",
+    "extra": [],
+    "kind": "plain",
+    "senses": [
+     [
+      "planet",
+      "sun",
+      "orbit",
+      "solar system"
+     ],
+     [
+      "metal",
+      "element",
+      "liquid",
+      "thermometer"
+     ]
+    ],
+    "domain": "ambiguous"
+   },
+   "target": {
+    "title": "The Scorching Romance of Mercury",
+    "summary": "Mercury, the smallest planet in our solar system, is a scorching hot world with extreme temperature fluctuations. It's also the closest planet to the Sun, and its name has nothing to do with the swift metal, but it's named after the Roman messenger god.",
+    "explanation": [
+     "In a galaxy far, far away... Mercury was born from a massive collision between two celestial bodies. The resulting debris coalesced into a tiny planet that whizzed around its parent star in a blistering hot orbit.",
+     "Meet our hero, Mercury - the smallest but swiftest of them all! With an average speed of 47,400 km/h, it's no wonder this scorching world is always on the move.",
+     "But wait, there's more to Mercury than just its breakneck pace. Its surface temperature can soar up to a sizzling 427°C during the day, making it one of the hottest places in the solar system."
+    ],
+    "analogy": "Mercury is like a high-performance sports car - fast, sleek, and always revving up for its next lap around the Sun!",
+    "example": "NASA's MESSENGER spacecraft orbited Mercury between 2011 and 2015, sending back stunning images of the planet's rugged terrain and helping scientists better understand this enigmatic world.",
+    "key_takeaways": [
+     "Mercury is the smallest planet in our solar system.",
+     "It's a scorching hot world with extreme temperature fluctuations.",
+     "Its surface temperature can soar up to 427°C during the day.",
+     "Mercury is an extremely close planet to its parent star, the Sun."
+    ],
+    "follow_up_questions": [
+     "What other celestial body shares the same name as the Roman messenger god?",
+     "How do scientists measure the extreme temperatures on Mercury's surface?",
+     "Can you tell me more about NASA's MESSENGER mission and what we learned from it?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-095-gossip",
+   "spec": {
+    "id": "ex-train-095-gossip",
+    "topic": "Java",
+    "style": "gossip",
+    "extra": [],
+    "kind": "plain",
+    "senses": [
+     [
+      "programming",
+      "code",
+      "language",
+      "software"
+     ],
+     [
+      "island",
+      "indonesia"
+     ],
+     [
+      "coffee"
+     ]
+    ],
+    "domain": "ambiguous"
+   },
+   "target": {
+    "title": "Java: The OG Programming Language",
+    "summary": "Java is a high-level programming language created by Sun Microsystems in 1995. It's also used for making coffee (but we're talking about the computer thing here)...",
+    "explanation": [
+     "Okay, so you will NOT believe this... Java was originally designed to run on multiple platforms without having to change the code! That means developers could write once and run anywhere (WORA) - isn't that just like having a friend who gets along with everyone? It was created by James Gosling and his team at Sun Microsystems, and it's still widely used today.",
+     "But here's the tea... Java is an object-oriented programming language, which means it organizes code into objects that contain data and functions. This makes it easy to reuse code and write more efficient programs.",
+     "Now, imagine you're trying to make a smoothie - you need different ingredients, like fruit and milk, but they all work together in harmony (that's the object-oriented part). Java helps developers create 'recipes' for their software using these objects."
+    ],
+    "analogy": "Think of Java like a recipe book - it provides a framework and guidelines for creating complex programs, just like how a cookbook gives you instructions to make the perfect smoothie.",
+    "example": "Have you ever used Netflix? Yep, that's built on top of Java! It's one of the many reasons why Java is still so popular today.",
+    "key_takeaways": [
+     "Java is a high-level programming language designed for multiple platforms",
+     "It's object-oriented, making it easy to reuse code and write efficient programs",
+     "Java is widely used in industry and enterprise settings"
+    ],
+    "follow_up_questions": [
+     "Is Java still supported by Sun Microsystems (now owned by Oracle)?",
+     "Can anyone learn Java with some practice, or do you need a degree in computer science?",
+     "Are there other programming languages that work similarly to Java?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-097-gossip",
+   "spec": {
+    "id": "ex-train-097-gossip",
+    "topic": "crane",
+    "style": "gossip",
+    "extra": [
+     "Explain it again in different words, with a different analogy, than before."
+    ],
+    "kind": "again",
+    "senses": [
+     [
+      "bird",
+      "wings",
+      "feathers"
+     ],
+     [
+      "machine",
+      "lift",
+      "construction",
+      "heavy"
+     ]
+    ],
+    "domain": "ambiguous"
+   },
+   "target": {
+    "title": "The Secret Life of Cranes (Not the Bird Type)",
+    "summary": "You'll be amazed by these massive machines that lift heavy loads with ease! Did you know they're also used in shipbuilding and offshore projects?",
+    "explanation": [
+     "A crane is like a super-strong, super-tall friend who helps move heavy things around. They're used in construction sites to lift building materials, heavy equipment, and even people (in some cases)!",
+     "Their long arm and pulley system allow them to lift loads that would be impossible for humans to handle alone. It's like having a giant, mechanical arm that can reach new heights!",
+     "Crane technology has come a long way, with different types suited for various tasks. Some are fixed in one place, while others are mobile or even mounted on trucks!"
+    ],
+    "analogy": "Think of a crane like a really tall, strong librarian who helps retrieve books from high shelves – but instead of books, they move heavy construction materials!",
+    "example": "The Port of Rotterdam is one of the busiest ports in the world, and cranes play a crucial role in loading and unloading cargo ships. Imagine seeing these massive machines in action, lifting containers and other heavy goods with precision and ease!",
+    "key_takeaways": [
+     "Cranes are used in various industries, including construction, shipping, and offshore projects.",
+     "Their long arm and pulley system allow for efficient and safe load-lifting.",
+     "Different types of cranes exist, each designed for specific tasks and environments."
+    ],
+    "follow_up_questions": [
+     "What's the difference between a crane and a hoist?",
+     "How do cranes stay stable on uneven ground?",
+     "Can cranes be used in rescue operations?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-cmp0-gossip",
+   "spec": {
+    "id": "ex-train-cmp0-gossip",
+    "topic": "what makes a haiku compared with how film editing creates suspense",
+    "style": "gossip",
+    "kind": "compare",
+    "senses": [],
+    "domain": "arts_culture",
+    "extra": [
+     "Compare what makes a haiku and how film editing creates suspense: what they share and how they differ."
+    ]
+   },
+   "target": {
+    "title": "Haiku Secrets and Film Editing Drama",
+    "summary": "A behind-the-scenes look at what makes a haiku and film editing suspenseful - what they share and how they differ.",
+    "explanation": [
+     "Okay, so you will NOT believe this... but it turns out that both haikus and film editors have a thing for building tension through restraint. In the case of haikus, it's all about mastering the 'less is more' approach to syllables - just 5 in the first line, 7 in the second, and 5 again in the third. But what you might not know is that film editors use a similar trick called the 'rule of three'.",
+     "But here's the tea: while both haikus and film editing are all about creating suspense through restraint, they're not exactly the same thing. Haikus aim to evoke a moment in time, whereas film editing is more focused on creating a narrative arc.",
+     "Now, I know what you're thinking... 'What about the similarities?' Well, both haikus and film editors use imagery and suggestion to paint a picture in our minds, without spelling everything out. It's like they say: less is often more!"
+    ],
+    "analogy": "Think of it like cooking a delicious curry - just as too much spice can overpower the flavors, too many words or actions can overwhelm the viewer. Both haikus and film editors know how to add just the right amount of flavor to keep us engaged.",
+    "example": "Take that iconic shower scene in Psycho - the suspense is built up through a combination of music, camera angles, and restraint. It's like the editor is saying, 'I'll give you just enough to make you curious...'",
+    "key_takeaways": [
+     "Haikus and film editing both use restraint to build suspense.",
+     "The 'rule of three' in film editing can be compared to the syllable structure in haiku poetry.",
+     "Both haikus and film editors rely on imagery and suggestion to evoke emotions and create tension."
+    ],
+    "follow_up_questions": [
+     "How do different cultures influence the way haikus and film narratives are told?",
+     "Can you think of any other art forms that use restraint to build suspense, like literature or music?",
+     "What role does audience expectation play in creating suspense in both haikus and film editing?"
+    ]
+   }
+  },
+  {
+   "id": "ex-train-cmp1-simple",
+   "spec": {
+    "id": "ex-train-cmp1-simple",
+    "topic": "how do our kidneys filter blood compared with the immune system",
+    "style": "simple",
+    "kind": "compare",
+    "senses": [],
+    "domain": "biology_health",
+    "extra": [
+     "Compare how do our kidneys filter blood and the immune system: what they share and how they differ."
+    ]
+   },
+   "target": {
+    "title": "Kidney Filter vs Immune System: How They Work",
+    "summary": "Our kidneys filter waste from our blood, while the immune system fights off infections. Both are crucial for maintaining good health.",
+    "explanation": [
+     "The kidneys are two bean-shaped organs located in your lower back that play a vital role in filtering waste and excess fluids from your blood. They contain tiny units called nephrons that act like filters to remove impurities.",
+     "The immune system, on the other hand, is made up of various cells, tissues, and organs that work together to defend against infections and diseases. It recognizes and attacks foreign invaders like bacteria, viruses, and other pathogens.",
+     "Both the kidneys and the immune system are essential for maintaining good health, but they have different functions and operate in distinct ways."
+    ],
+    "analogy": "Think of the kidneys as a water purification plant that removes impurities from your blood, while the immune system is like a security team that protects you from external threats.",
+    "example": "For example, if you eat too much sugar, your kidneys will work harder to filter out the excess glucose from your blood. If you get a cut on your skin and bacteria enter your body, your immune system will spring into action to fight off the infection.",
+    "key_takeaways": [
+     "The kidneys filter waste and excess fluids from our blood.",
+     "The immune system fights off infections and diseases by recognizing and attacking foreign invaders.",
+     "Both the kidneys and the immune system are crucial for maintaining good health."
+    ],
+    "follow_up_questions": [
+     "How do the kidneys respond to changes in blood pressure or fluid levels?",
+     "What happens when our immune system is weakened, such as during a viral infection or with age?",
+     "Can we boost our immune system's effectiveness through lifestyle choices like diet and exercise?"
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "id": "quiz-train-014",
+   "spec": {
+    "id": "quiz-train-014",
+    "topic": "DNA replication",
+    "question_count": null,
+    "difficulty": null,
+    "source_id": "ex-train-014-bollywood"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "Kya DNA replication ki prakriya cell division ke liye essential hai?",
+      "options": [
+       "DNA replication sirf growth ke liye hoti hai",
+       "Yeh prakriya kisi bhi cell mein ho sakti hai",
+       "DNA replication ki prakriya cell division aur growth dono ke liye zaroori hai",
+       "Yeh prakriya sirf cancer se bachne ke liye hoti hai"
+      ],
+      "correct_index": 2,
+      "rationale": "DNA replication is essential for cell division and growth."
+     },
+     {
+      "question": "Kya DNA replication ek simple process hai?",
+      "options": [
+       "Yeh prakriya bahut complex hai",
+       "Yeh prakriya sirf kuch enzymes aur proteins ke saath hoti hai",
+       "DNA replication ek aisa process hai jo har cell mein ho sakta hai",
+       "Yeh prakriya cancer se bachne ke liye zaroori hai"
+      ],
+      "correct_index": 0,
+      "rationale": "It's a complex process involving multiple enzymes and proteins."
+     },
+     {
+      "question": "Kya DNA replication ki accuracy bahut jaruri hai?",
+      "options": [
+       "Yeh prakriya sirf growth ke liye hoti hai",
+       "DNA replication ki accuracy cancer se bachne ke liye zaroori hai",
+       "Yeh prakriya bahut complex hai, aur agar yeh galat ho jaye toh DNA damage hota hai",
+       "Yeh prakriya har cell mein ho sakti hai"
+      ],
+      "correct_index": 2,
+      "rationale": "The accuracy of DNA replication is crucial to prevent genetic mutations and diseases like cancer."
+     },
+     {
+      "question": "Kya ek galti DNA replication ke dauran disastrous consequences pahuncha sakti hai?",
+      "options": [
+       "Yeh prakriya sirf growth ke liye hoti hai",
+       "DNA replication ki accuracy cancer se bachne ke liye zaroori hai",
+       "Ek galti ka matlab yeh hai ki new cell ko apna genetic blueprint milta hai",
+       "Ek galti DNA damage hota hai, jo cancer ki aadat ban sakta hai"
+      ],
+      "correct_index": 3,
+      "rationale": "A single mistake in DNA replication can have disastrous consequences, affecting the entire organism."
+     },
+     {
+      "question": "Kya DNA replication new cell ko apna unique genetic identity deta hai?",
+      "options": [
+       "Yeh prakriya sirf growth ke liye hoti hai",
+       "DNA replication ki accuracy cancer se bachne ke liye zaroori hai",
+       "Ek galti ka matlab yeh hai ki new cell ko apna genetic blueprint milta hai",
+       "New cell ko apna unique genetic identity DNA replication deta hai"
+      ],
+      "correct_index": 3,
+      "rationale": "The process ensures that each new cell gets its unique genetic identity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-079",
+   "spec": {
+    "id": "quiz-train-079",
+    "topic": "how a refrigerator keeps food cold",
+    "question_count": null,
+    "difficulty": null,
+    "source_id": "ex-train-079-technical"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is the primary mechanism behind most modern refrigerators?",
+      "options": [
+       "Evaporation",
+       "Compression",
+       "Condensation",
+       "Expansion"
+      ],
+      "correct_index": 0,
+      "rationale": "The vapor-compression refrigeration cycle is the fundamental mechanism behind most modern refrigerators."
+     },
+     {
+      "question": "What happens to the refrigerant's temperature during evaporation?",
+      "options": [
+       "It remains constant",
+       "It increases",
+       "It decreases",
+       "It stays the same"
+      ],
+      "correct_index": 1,
+      "rationale": "During evaporation, the refrigerant absorbs heat from the interior, causing its temperature to rise."
+     },
+     {
+      "question": "Where does the hot refrigerant release its heat in a refrigerator?",
+      "options": [
+       "In the compressor",
+       "In the condenser",
+       "In the expansion valve",
+       "In the evaporator"
+      ],
+      "correct_index": 1,
+      "rationale": "The hot refrigerant releases its heat to the exterior in the condenser."
+     },
+     {
+      "question": "What determines a refrigerator's efficiency?",
+      "options": [
+       "Its size and shape",
+       "The temperature difference it maintains between the interior and exterior",
+       "The type of food stored inside",
+       "The brand name"
+      ],
+      "correct_index": 1,
+      "rationale": "A refrigerator's efficiency is determined by its Coefficient of Performance (COP) and the temperature difference it maintains between the interior and exterior."
+     },
+     {
+      "question": "What property of refrigerants allows for efficient heat transfer?",
+      "options": [
+       "High latent heat of condensation",
+       "Low latent heat of vaporization",
+       "High specific heat capacity",
+       "High thermal conductivity"
+      ],
+      "correct_index": 0,
+      "rationale": "Refrigerants with high latent heat of vaporization are ideal for efficient heat transfer in refrigeration systems."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-054",
+   "spec": {
+    "id": "quiz-train-054",
+    "topic": "the French Revolution",
+    "question_count": null,
+    "difficulty": null,
+    "source_id": "ex-train-054-simple"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "Who had little power as king of France?",
+      "options": [
+       "King Louis XVI",
+       "Marie Antoinette",
+       "The nobles and clergy",
+       "The common people"
+      ],
+      "correct_index": 0,
+      "rationale": "In the late 18th century, France was ruled by King Louis XVI, who had little power and was often influenced by his wife Marie Antoinette."
+     },
+     {
+      "question": "Who controlled most of the country's wealth and land?",
+      "options": [
+       "The king",
+       "Marie Antoinette",
+       "The nobles",
+       "The common people"
+      ],
+      "correct_index": 2,
+      "rationale": "The king's advisors were mostly nobles, who controlled most of the country's wealth and land."
+     },
+     {
+      "question": "What sparked widespread protests in France?",
+      "options": [
+       "A military victory by King Louis XVI",
+       "A financial crisis that led to food shortages and economic hardship",
+       "A royal decree granting more power to the common people",
+       "The Reign of Terror"
+      ],
+      "correct_index": 1,
+      "rationale": "In 1789, a financial crisis hit France, leading to food shortages and economic hardship."
+     },
+     {
+      "question": "Who rose up against the monarchy and aristocracy?",
+      "options": [
+       "The nobles and clergy",
+       "The common people, including peasants, artisans, and merchants",
+       "King Louis XVI's advisors",
+       "Marie Antoinette"
+      ],
+      "correct_index": 1,
+      "rationale": "The French Revolution was a time of great change in France, where common people rose up against the monarchy and aristocracy."
+     },
+     {
+      "question": "What period had a profound effect on French history?",
+      "options": [
+       "The Reign of Terror",
+       "The financial crisis of 1789",
+       "The rise of King Louis XVI to power",
+       "The creation of the new government"
+      ],
+      "correct_index": 0,
+      "rationale": "Key takeaways: The French Revolution was a time of great social change in France... The Reign of Terror was a period of radical violence that had a profound effect on French history."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-066",
+   "spec": {
+    "id": "quiz-train-066",
+    "topic": "how hurricanes form",
+    "question_count": 7,
+    "difficulty": null,
+    "source_id": "ex-train-066-simple"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is necessary for a hurricane to form?",
+      "options": [
+       "Sea surface temperature below 20 degrees Celsius",
+       "Sea surface temperature at least 26.5 degrees Celsius",
+       "A high-pressure system over the ocean",
+       "A low-pressure system in the atmosphere"
+      ],
+      "correct_index": 1,
+      "rationale": "Hurricanes are essentially a rotating low-pressure system that forms when the sea surface temperature is at least 26.5 degrees Celsius."
+     },
+     {
+      "question": "What causes the air to rise and create an area of low pressure?",
+      "options": [
+       "The Coriolis effect",
+       "The Earth's rotation",
+       "Heat energy from the ocean evaporating water",
+       "Human activity"
+      ],
+      "correct_index": 2,
+      "rationale": "This heat energy from the ocean evaporates water, creating moist air that rises into the atmosphere."
+     },
+     {
+      "question": "What is responsible for the rotation of hurricanes?",
+      "options": [
+       "The Coriolis effect",
+       "Wind shear",
+       "Global warming",
+       "Atmospheric pressure"
+      ],
+      "correct_index": 0,
+      "rationale": "The Coriolis effect, which is caused by the Earth's rotation, comes into play at this point."
+     },
+     {
+      "question": "What happens to the air as it rushes in to fill the area of low pressure?",
+      "options": [
+       "It cools down and sinks",
+       "It rises and creates another area of low pressure",
+       "It spins faster and faster",
+       "It stays calm"
+      ],
+      "correct_index": 2,
+      "rationale": "Nature abhors a vacuum, so more air rushes in to fill the gap, and this process repeats itself over and over."
+     },
+     {
+      "question": "What is characterized by strong winds, heavy rainfall, and storm surges?",
+      "options": [
+       "Tropical storms",
+       "Hurricanes",
+       "Typhoons",
+       "Cyclones"
+      ],
+      "correct_index": 1,
+      "rationale": "Key takeaways: Hurricanes form over warm ocean waters due to a combination of atmospheric and oceanic conditions. The Coriolis effect is responsible for the rotation of hurricanes. Hurricanes are characterized by strong winds, heavy rainfall, and storm surges."
+     },
+     {
+      "question": "Where do hurricanes typically form?",
+      "options": [
+       "Over cold ocean waters",
+       "Over warm land surfaces",
+       "Over warm ocean waters",
+       "In the middle of continents"
+      ],
+      "correct_index": 2,
+      "rationale": "Hurricanes are powerful storms that form over warm ocean waters due to a combination of atmospheric and oceanic conditions."
+     },
+     {
+      "question": "What is the result of the Coriolis effect on the rotating air mass?",
+      "options": [
+       "It slows down and stops",
+       "It stays calm",
+       "It spins faster and faster",
+       "It changes direction"
+      ],
+      "correct_index": 2,
+      "rationale": "The Coriolis effect, which is caused by the Earth's rotation, comes into play at this point. It makes the rotating air mass start spinning faster and faster until it becomes a hurricane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-056",
+   "spec": {
+    "id": "quiz-train-056",
+    "topic": "the printing press",
+    "question_count": null,
+    "difficulty": "easy",
+    "source_id": "ex-train-056-simple"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What was the main problem with copying books before the printing press?",
+      "options": [
+       "It took too long",
+       "It cost too much money",
+       "It required special skills",
+       "It wasn't necessary"
+      ],
+      "correct_index": 0,
+      "rationale": "The explanation states that 'Before the printing press, books were copied by hand, which was a time-consuming and labor-intensive process.'"
+     },
+     {
+      "question": "How did the printing press change book production?",
+      "options": [
+       "It made it slower",
+       "It made it more expensive",
+       "It allowed for mass production",
+       "It required more manual labor"
+      ],
+      "correct_index": 2,
+      "rationale": "The explanation states that 'The technology enabled mass production of books, making knowledge more accessible to people across the world.'"
+     },
+     {
+      "question": "What was a key feature of the printing press?",
+      "options": [
+       "A small wooden box",
+       "A big metal contraption with moving parts",
+       "A simple hand tool",
+       "A computer program"
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that 'It's essentially a big metal contraption with moving parts that work together to print pages quickly and efficiently.'"
+     },
+     {
+      "question": "What was the result of making books more accessible?",
+      "options": [
+       "More people became interested in reading",
+       "Fewer people read books",
+       "Books were no longer important",
+       "Nothing changed"
+      ],
+      "correct_index": 0,
+      "rationale": "The explanation states that 'making knowledge more accessible to people across the world.'"
+     },
+     {
+      "question": "What was used to transfer ink onto paper?",
+      "options": [
+       "A brush",
+       "A metal plate called a type block",
+       "A sponge",
+       "A cloth"
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that 'Ink is then applied to the plate, which transfers the design onto a sheet of paper as it passes through the press.'"
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-036",
+   "spec": {
+    "id": "quiz-train-036",
+    "topic": "prime numbers",
+    "question_count": null,
+    "difficulty": "easy",
+    "source_id": "ex-train-036-technical"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is a key property of prime numbers?",
+      "options": [
+       "They have exactly one positive divisor.",
+       "They can be expressed as a product of other integers.",
+       "They have exactly two distinct positive divisors.",
+       "They are always even."
+      ],
+      "correct_index": 2,
+      "rationale": "The explanation states that prime numbers are integers greater than 1 that have exactly two distinct positive divisors."
+     },
+     {
+      "question": "What is the unique factorization property of prime numbers used for?",
+      "options": [
+       "To generate arithmetic progressions.",
+       "To construct cryptographic systems.",
+       "For various applications in mathematics and computer science.",
+       "To count the number of primes."
+      ],
+      "correct_index": 2,
+      "rationale": "The explanation states that the unique factorization property is essential for various applications in mathematics and computer science."
+     },
+     {
+      "question": "How do prime numbers help with constructing arithmetic progressions?",
+      "options": [
+       "By being randomly selected.",
+       "By satisfying specific congruence relations.",
+       "By always being even.",
+       "By never being used."
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that prime numbers can be used to generate arithmetic sequences efficiently by selecting primes that satisfy specific congruence relations."
+     },
+     {
+      "question": "What governs the distribution of prime numbers among the integers?",
+      "options": [
+       "The fundamental theorem of arithmetic.",
+       "The prime number theorem.",
+       "The law of large numbers.",
+       "The binomial theorem."
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that the distribution of prime numbers is governed by the prime number theorem."
+     },
+     {
+      "question": "What can be generated from two large primes?",
+      "options": [
+       "Arithmetic progressions.",
+       "Composite numbers.",
+       "Prime powers.",
+       "Cryptographic systems."
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that large composite numbers can be generated from two large primes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-062",
+   "spec": {
+    "id": "quiz-train-062",
+    "topic": "the Magna Carta",
+    "question_count": 5,
+    "difficulty": "easy",
+    "source_id": "ex-train-062-bollywood"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What was the main problem with King John's rule?",
+      "options": [
+       "He ignored his people's rights",
+       "He built many castles",
+       "He loved to read books",
+       "He was very kind to animals"
+      ],
+      "correct_index": 0,
+      "rationale": "The explanation states that 'King John, a ruthless monarch who ignored his people's rights'."
+     },
+     {
+      "question": "What did the Magna Carta protect the people from?",
+      "options": [
+       "War and invasion",
+       "Poverty and hunger",
+       "Arbitrary imprisonment",
+       "Disease and illness"
+      ],
+      "correct_index": 2,
+      "rationale": "The explanation states that 'The Magna Carta protected the people from arbitrary imprisonment'."
+     },
+     {
+      "question": "What principle did the Magna Carta establish?",
+      "options": [
+       "That the king is all-powerful",
+       "That the church has more power than the state",
+       "That even the most powerful among us are not above the law",
+       "That only nobles have rights"
+      ],
+      "correct_index": 2,
+      "rationale": "The explanation states that 'It established the principle that even the most powerful among us are not above the law'."
+     },
+     {
+      "question": "Who helped create the Magna Carta?",
+      "options": [
+       "Only King John",
+       "A group of brave barons and Stephen Langton",
+       "Stephen Langton alone",
+       "No one, it was a magic document"
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that 'With the help of a group of brave barons... they came together to create the Magna Carta'."
+     },
+     {
+      "question": "When was the Magna Carta signed?",
+      "options": [
+       "In 1200",
+       "In 1215 by King John and a group of brave barons",
+       "In 1220 by Stephen Langton alone",
+       "In 1230 by no one"
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that 'The document was signed in 1215 by King John and a group of brave barons'."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-015",
+   "spec": {
+    "id": "quiz-train-015",
+    "topic": "what is a gene",
+    "question_count": null,
+    "difficulty": "easy",
+    "source_id": "ex-train-015-simple"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is a gene?",
+      "options": [
+       "A molecule that helps us move",
+       "A unit of heredity that carries information from one generation to the next",
+       "A type of protein found in our bodies",
+       "A blueprint for building houses"
+      ],
+      "correct_index": 1,
+      "rationale": "It's a unit of heredity that carries information from one generation to the next."
+     },
+     {
+      "question": "What is DNA made up of?",
+      "options": [
+       "Genes and proteins",
+       "A long molecule containing instructions for making proteins",
+       "The blueprint for building houses",
+       "Important molecules in our bodies"
+      ],
+      "correct_index": 1,
+      "rationale": "It's a long molecule that contains the instructions for making proteins."
+     },
+     {
+      "question": "Why do we inherit traits from our parents?",
+      "options": [
+       "Because of specific genes they have",
+       "Because of their lifestyle choices",
+       "Because of environmental factors",
+       "Because of chance"
+      ],
+      "correct_index": 0,
+      "rationale": "It's usually because of a specific gene they have."
+     },
+     {
+      "question": "What do genes help create?",
+      "options": [
+       "Only plants and animals",
+       "Houses and buildings",
+       "Proteins and other important molecules in our bodies",
+       "Water and air"
+      ],
+      "correct_index": 2,
+      "rationale": "It helps create living things like plants and animals."
+     },
+     {
+      "question": "What can happen if there's a mutation in a gene?",
+      "options": [
+       "We'll grow taller",
+       "We'll get stronger muscles",
+       "Genetic disorders or diseases may occur",
+       "We'll live longer"
+      ],
+      "correct_index": 2,
+      "rationale": "Mutations in genes can cause genetic disorders or diseases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-037",
+   "spec": {
+    "id": "quiz-train-037",
+    "topic": "what is a derivative",
+    "question_count": null,
+    "difficulty": "medium",
+    "source_id": "ex-train-037-simple"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What does a derivative measure?",
+      "options": [
+       "The speed of an object",
+       "The rate at which something changes",
+       "The steepness of a hill",
+       "The distance traveled"
+      ],
+      "correct_index": 1,
+      "rationale": "A derivative measures the rate at which something changes."
+     },
+     {
+      "question": "What is similar about measuring the speed of a car and using derivatives in math?",
+      "options": [
+       "You need to know the exact location",
+       "You're dealing with functions, not objects",
+       "You measure how fast things change",
+       "You use different units"
+      ],
+      "correct_index": 2,
+      "rationale": "A derivative measures the rate at which something changes, such as the speed of an object or the slope of a curve."
+     },
+     {
+      "question": "Why are derivatives useful in economics?",
+      "options": [
+       "To describe the motion of objects",
+       "To value investments and manage risk",
+       "To predict the weather",
+       "To calculate the area under curves"
+      ],
+      "correct_index": 1,
+      "rationale": "They're used to value investments and manage risk."
+     },
+     {
+      "question": "What is a derivative like in terms of measuring steepness?",
+      "options": [
+       "It's like measuring the distance traveled",
+       "It's like measuring the speed of an object",
+       "It's like measuring how far up or down you'll go if you walk a certain distance",
+       "It's like measuring the exact location"
+      ],
+      "correct_index": 2,
+      "rationale": "A derivative tells us the rate at which that function changes as its input changes, think of it like measuring the steepness of a hill."
+     },
+     {
+      "question": "What is involved in finding a derivative?",
+      "options": [
+       "Only using the power rule",
+       "Using rules like the power rule and the product rule",
+       "Never using any rules",
+       "Always getting the same answer"
+      ],
+      "correct_index": 1,
+      "rationale": "The process of finding a derivative involves using rules like the power rule and the product rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-048",
+   "spec": {
+    "id": "quiz-train-048",
+    "topic": "how do credit scores work",
+    "question_count": null,
+    "difficulty": "medium",
+    "source_id": "ex-train-048-gossip"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is FICO's role in credit scoring?",
+      "options": [
+       "FICO creates credit reports for individuals",
+       "FICO rates how well you manage debt and pay bills on time",
+       "FICO shares your financial info with credit reporting agencies",
+       "FICO decides who gets approved for loans"
+      ],
+      "correct_index": 1,
+      "rationale": "Your credit score is like her report card - it rates how well you manage debt, pay bills on time, and keep a healthy balance between credit and debt."
+     },
+     {
+      "question": "How do credit reporting agencies contribute to your credit score?",
+      "options": [
+       "They create new credit cards for individuals",
+       "They share your financial info with FICO",
+       "They decide who gets approved for loans",
+       "They calculate interest rates on loans"
+      ],
+      "correct_index": 1,
+      "rationale": "And just like how you try to hide from the rumor mill, you want to make sure they have accurate info about you!"
+     },
+     {
+      "question": "What can a good credit score do for you?",
+      "options": [
+       "It guarantees loan approval",
+       "It saves you money on interest rates and loans",
+       "It increases your chances of getting approved for credit cards",
+       "It doesn't affect apartment rentals"
+      ],
+      "correct_index": 1,
+      "rationale": "Good credit scores can save you money on interest rates and loans."
+     },
+     {
+      "question": "Why is it important to ensure the accuracy of your financial info?",
+      "options": [
+       "Because FICO will forgive any mistakes",
+       "Because credit reporting agencies don't share your info with anyone",
+       "Because accurate info helps prevent identity theft",
+       "Because inaccurate info can affect your credit score"
+      ],
+      "correct_index": 3,
+      "rationale": "And just like how you try to hide from the rumor mill, you want to make sure they have accurate info about you!"
+     },
+     {
+      "question": "What is the main purpose of a credit score?",
+      "options": [
+       "To determine your income",
+       "To rate your financial habits and predict future behavior",
+       "To decide who gets approved for apartments",
+       "To calculate your tax refund"
+      ],
+      "correct_index": 1,
+      "rationale": "Your credit score is like her report card - it rates how well you manage debt, pay bills on time, and keep a healthy balance between credit and debt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-024",
+   "spec": {
+    "id": "quiz-train-024",
+    "topic": "what is machine learning",
+    "question_count": 5,
+    "difficulty": "medium",
+    "source_id": "ex-train-024-bollywood"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is Machine Learning?",
+      "options": [
+       "A type of programming that uses algorithms to solve problems.",
+       "An algorithm that can learn from experience, like a student perfecting her dance steps.",
+       "A way to feed data into a machine without preprocessing it.",
+       "A method for selecting the best model for a task."
+      ],
+      "correct_index": 1,
+      "rationale": "Machine Learning is an algorithm that can learn from experience, much like a student perfecting her Bharatanatyam steps."
+     },
+     {
+      "question": "What is the role of feature engineering in Machine Learning?",
+      "options": [
+       "To make data more complex and harder to understand.",
+       "To help ML achieve its goal by selecting relevant features.",
+       "To confuse ML with irrelevant information.",
+       "To simplify data without considering its relevance."
+      ],
+      "correct_index": 1,
+      "rationale": "The supporting cast includes feature engineering, all working together to help ML achieve its goal."
+     },
+     {
+      "question": "What is a major risk when training Machine Learning models?",
+      "options": [
+       "Underfitting due to too simple a model.",
+       "Overfitting because ML becomes too familiar with the training data.",
+       "Data noise and complexity causing confusion.",
+       "Feature engineering making data more complex."
+      ],
+      "correct_index": 1,
+      "rationale": "Just when we thought we had a winner, a plot twist emerges: Overfitting! Our hero ML becomes too familiar with the training data and forgets how to generalize to new situations."
+     },
+     {
+      "question": "Why is preprocessing important in Machine Learning?",
+      "options": [
+       "Because it's not crucial for achieving good results.",
+       "To make data more complex and harder to understand.",
+       "To help ML achieve its goal by removing irrelevant information.",
+       "To confuse ML with noise and complexity."
+      ],
+      "correct_index": 2,
+      "rationale": "the right preprocessing and feature engineering are crucial"
+     },
+     {
+      "question": "What happens when Machine Learning becomes too familiar with the training data?",
+      "options": [
+       "It starts to generalize well to new situations.",
+       "It achieves perfect results on all tasks.",
+       "It forgets how to generalize to new situations, leading to Overfitting.",
+       "It becomes more efficient in processing data."
+      ],
+      "correct_index": 2,
+      "rationale": "Our hero ML becomes too familiar with the training data and forgets how to generalize to new situations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-016",
+   "spec": {
+    "id": "quiz-train-016",
+    "topic": "Explain how muscles grow after exercise",
+    "question_count": 4,
+    "difficulty": "medium",
+    "source_id": "ex-train-016-eli5"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What happens to muscle fibers when they get tired?",
+      "options": [
+       "They stop working forever",
+       "They grow bigger to be strong again",
+       "They move to other parts of the body",
+       "They get smaller"
+      ],
+      "correct_index": 1,
+      "rationale": "This makes your muscles better at moving and doing things."
+     },
+     {
+      "question": "Why do you get stronger when you exercise regularly?",
+      "options": [
+       "Because your body gets used to it",
+       "Because your muscles grow bigger to be strong again",
+       "Because you eat more food",
+       "Because you sleep less"
+      ],
+      "correct_index": 1,
+      "rationale": "Exercise makes your muscles grow strong."
+     },
+     {
+      "question": "What happens to your body when you exercise regularly?",
+      "options": [
+       "It gets weaker and slower",
+       "You can do more things",
+       "Your muscles get smaller",
+       "You feel tired all the time"
+      ],
+      "correct_index": 1,
+      "rationale": "Key takeaways: Exercise makes your muscles grow strong. Your body gets better at moving with practice."
+     },
+     {
+      "question": "Why do muscle fibers work hard when you exercise?",
+      "options": [
+       "Because they want to get tired",
+       "To make your muscles stronger",
+       "Because they are lazy",
+       "To make your body weaker"
+      ],
+      "correct_index": 1,
+      "rationale": "They get tired and then they grow bigger to be strong again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-099",
+   "spec": {
+    "id": "quiz-train-099",
+    "topic": "explain pitch",
+    "question_count": null,
+    "difficulty": "hard",
+    "source_id": "ex-train-100-gossip"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is pitch actually measured by?",
+      "options": [
+       "The loudness of a sound",
+       "The perceived frequency of a sound",
+       "The tone color of a sound",
+       "The rhythm of a sound"
+      ],
+      "correct_index": 1,
+      "rationale": "Pitch is actually the perceived frequency of a sound."
+     },
+     {
+      "question": "What happens when our brains interpret different frequencies of sound waves?",
+      "options": [
+       "We feel vibrations in the air",
+       "We perceive different pitches",
+       "We hear silence",
+       "We lose hearing"
+      ],
+      "correct_index": 1,
+      "rationale": "Different frequencies of sound waves correspond to different pitches."
+     },
+     {
+      "question": "What do music producers use pitch-shifting software for?",
+      "options": [
+       "To add reverb effects to tracks",
+       "To adjust the tone of their tracks",
+       "To record new vocals",
+       "To mix down the entire album"
+      ],
+      "correct_index": 1,
+      "rationale": "Musicians use pitch-shifting software in recording studios to adjust the tone of their tracks."
+     },
+     {
+      "question": "How do our ears perceive pitch?",
+      "options": [
+       "Through vibrations in the air",
+       "By interpreting different frequencies of sound waves",
+       "By feeling the temperature change",
+       "By seeing the singer's mouth movements"
+      ],
+      "correct_index": 1,
+      "rationale": "Pitch is a measure of how high or low a sound is perceived by our ears."
+     },
+     {
+      "question": "What unit is used to measure pitch?",
+      "options": [
+       "Decibels (dB)",
+       "Hertz (Hz)",
+       "Octaves",
+       "Frequency range"
+      ],
+      "correct_index": 1,
+      "rationale": "It's measured in Hertz (Hz)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-047",
+   "spec": {
+    "id": "quiz-train-047",
+    "topic": "supply and demand",
+    "question_count": null,
+    "difficulty": "hard",
+    "source_id": "ex-train-047-bollywood"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What happens to prices when supply outmatches demand?",
+      "options": [
+       "Prices tend to rise.",
+       "Prices tend to fall.",
+       "Price remains constant.",
+       "Demand increases."
+      ],
+      "correct_index": 1,
+      "rationale": "When supply exceeds demand, prices tend to fall."
+     },
+     {
+      "question": "How does Price adjust the market?",
+      "options": [
+       "By increasing prices when supply outmatches demand and decreasing them when demand exceeds supply.",
+       "By keeping prices stable regardless of supply and demand.",
+       "By only changing prices when supply equals demand.",
+       "By never adjusting prices at all."
+      ],
+      "correct_index": 0,
+      "rationale": "Price is a flexible force that adjusts to balance supply and demand."
+     },
+     {
+      "question": "What is the relationship between Supply and Demand?",
+      "options": [
+       "They are always equal, with no room for change.",
+       "They constantly interact with each other in a delicate dance.",
+       "Supply is always greater than Demand.",
+       "Demand is always greater than Supply."
+      ],
+      "correct_index": 1,
+      "rationale": "Supply and demand are constantly interacting, like two dancers in a delicate dance."
+     },
+     {
+      "question": "What happens to prices when demand exceeds supply?",
+      "options": [
+       "Prices tend to fall.",
+       "Prices tend to rise.",
+       "Price remains constant.",
+       "Demand decreases."
+      ],
+      "correct_index": 1,
+      "rationale": "When demand outmatches supply, prices tend to rise."
+     },
+     {
+      "question": "Why is Supply's love for Demand forbidden?",
+      "options": [
+       "Because Price wants them to be together.",
+       "Because Scarcity does not want them to be happy.",
+       "Because their love is too strong and will disrupt the market.",
+       "Because they are from different markets."
+      ],
+      "correct_index": 1,
+      "rationale": "But alas, their love is forbidden by the evil force of Scarcity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-070",
+   "spec": {
+    "id": "quiz-train-070",
+    "topic": "how volcanoes erupt",
+    "question_count": 3,
+    "difficulty": "hard",
+    "source_id": "ex-train-070-technical"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is the primary driver of magma ascent in a volcano?",
+      "options": [
+       "Decompression forces",
+       "Buoyancy forces",
+       "Viscosity",
+       "Pressure buildup"
+      ],
+      "correct_index": 1,
+      "rationale": "The explanation states that buoyancy forces drive the ascent of denser magma through less dense country rock, governed by Archimedes' Principle."
+     },
+     {
+      "question": "What is the effect of tectonic extension on volcanic activity?",
+      "options": [
+       "It increases confining pressure",
+       "It reduces decompression and buoyancy forces",
+       "It triggers volcanic loading",
+       "It decreases magma viscosity"
+      ],
+      "correct_index": 0,
+      "rationale": "The explanation states that the decompression of magma occurs when the overlying crust is stretched or thinned, reducing the confining pressure."
+     },
+     {
+      "question": "What determines the style of eruption in a volcano?",
+      "options": [
+       "Magma density",
+       "Tectonic processes",
+       "Magma viscosity and the interplay between decompression and buoyancy forces",
+       "Country rock density"
+      ],
+      "correct_index": 2,
+      "rationale": "The explanation states that the interplay between decompression and buoyancy forces determines the style of eruption, with explosive eruptions occurring when magma is highly viscous and non-explosive eruptions when it is less viscous."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz-train-084",
+   "spec": {
+    "id": "quiz-train-084",
+    "topic": "how a bicycle's gears work",
+    "question_count": 4,
+    "difficulty": "hard",
+    "source_id": "ex-train-084-gossip"
+   },
+   "target": {
+    "questions": [
+     {
+      "question": "What is Chain's role in a bike's gear system?",
+      "options": [
+       "Chain transmits power from the pedals to the brakes",
+       "Chain is responsible for transmitting power from the pedals to the wheels",
+       "Chain helps Sprockets adjust their position on the back wheel",
+       "Sprockets transmit power from the pedals to the wheels"
+      ],
+      "correct_index": 1,
+      "rationale": "Bike enthusiasts know that Chain is the unsung hero of gear systems. She's responsible for transmitting power from the pedals to the wheels,"
+     },
+     {
+      "question": "What happens when you shift gears on a bike?",
+      "options": [
+       "Chain and Sprockets start dancing together",
+       "The Sprockets change their position on the back wheel",
+       "Chain and one of the Sprockets have a little dance party on the back wheel",
+       "You're giving Chain and the Sprockets new instructions to follow"
+      ],
+      "correct_index": 3,
+      "rationale": "When you shift gears, it's actually Chain and one of the Sprockets having a little dance party on the back wheel."
+     },
+     {
+      "question": "What is the gear ratio in a bike's gear system?",
+      "options": [
+       "The number of teeth on each Sprocket",
+       "A secret handshake between Chain and the Sprockets",
+       "The speed at which Chain transmits power to the wheels",
+       "The perfect partnership between Chain and the Sprockets"
+      ],
+      "correct_index": 1,
+      "rationale": "The gear ratio is like their secret handshake, and if they get it wrong, the ride gets all wobbly!"
+     },
+     {
+      "question": "What do the Sprockets do when you're cruising along smoothly?",
+      "options": [
+       "They stop working altogether",
+       "They stay in one position on the back wheel",
+       "They make tiny adjustments to help Chain do her thing",
+       "Chain does all the work without their help"
+      ],
+      "correct_index": 2,
+      "rationale": "BUT here's the tea: even when you're cruising along smoothly, those Sprockets are hard at work making tiny adjustments to help Chain do her thing."
+     }
+    ]
+   }
+  }
+ ]
+}

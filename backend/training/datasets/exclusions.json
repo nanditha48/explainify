@@ -1,0 +1,779 @@
+{
+ "description": "Training and validation examples excluded from SFT. Applied by training/scripts/prepare.py. The raw teacher records, including every rejection reason, are kept unchanged in datasets/raw/; nothing is deleted. 'basis' says why each entry is here; entries marked CONSISTENCY EXTENSION or PROPAGATION go beyond the item lists approved on 2026-12-27 by applying the approved criteria, and are reported as such.",
+ "applied": [
+  {
+   "id": "rag-vet-07",
+   "split": "train",
+   "task": "rag",
+   "reason": "Leakage precaution: closest training question to a Stage 6 test question (ft-clinic-12, cosine 0.844, all-MiniLM-L6-v2); different document and answer. Directed by the reviewer.",
+   "basis": "approved list (leakage audit)",
+   "approved": "2026-12-26"
+  },
+  {
+   "id": "rag-release-03",
+   "split": "train",
+   "task": "rag",
+   "reason": "Factually misleading: describes a bug that 4.2 fixed as current behaviour.",
+   "basis": "approved list (RAG review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "rag-garden-02",
+   "split": "train",
+   "task": "rag",
+   "reason": "Imprecise: 'Plots measure 10 by 5 metres' (only full plots do).",
+   "basis": "approved list (RAG review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "rag-leave-10",
+   "split": "train",
+   "task": "rag",
+   "reason": "Not self-contained: 'It opens every January' has no subject (prompt v2 rule 7).",
+   "basis": "approved list (RAG review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "rag-release-02",
+   "split": "train",
+   "task": "rag",
+   "reason": "Not self-contained: 'Fixed images disappearing…' has no subject.",
+   "basis": "approved list (RAG review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-011-simple",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual error (uranium half-life 'relatively short'; 'all decayed after 9 billion years')",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-051-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual error (invented '2019 RBI rate rise')",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-061-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual error (Renaissance distortions)",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-088-technical",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual error (Fleming 'isolated penicillin')",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-094-eli5",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual error ('chemical symbol for a metal'; 'spins very fast')",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-094-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual error (orbital speed 47,400 km/h; 'galaxy far, far away')",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-cmp0-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual error (invented film-editing 'rule of three'; Psycho as restraint)",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-014-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "language drift (Hinglish)",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-043-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "language drift (Hinglish)",
+   "basis": "approved list (27-item sample review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-000-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: Casts CO2, photosynthesis's own input, as a 'pollutant' that clouds the sky with smog.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-004-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: Example credits 'Evaporation' with bringing water back to earth (conflates evaporation with precipitation).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-006-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Pairs a push on a boulder with Earth's gravity as its 'reaction' (classic third-law misconception); implies action and reaction balance.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-008-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'Covalent strong, ionic weak' (ionic bonds are strong); the proton/neutron story says nothing true about bonding.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-011-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Particles 'disappear into thin air'; 'when they reach their half-life they're gone, but the other half will stick around for twice as long'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-013-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: Neutrophils as 'recruiters', macrophages that 'chase away'; 'when you get sick it's because your immune system needs help from medicine'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-022-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: ISPs as 'accountants'; the example says the router connects you to a Wi-Fi network 'hosted by a server'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-023-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'Companies like Bitcoin' (Bitcoin is not a company).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-030-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: 'Lossy' shrinks files 'without losing their essence' with lossless sidekicks (Huffman, arithmetic); takeaway says compression reduces size 'without losing quality'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-040-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: Never explains repeated multiplication; self-help takeaways ('consistency and patience').",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-041-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'Smaller samples tend to have higher deviations'; outliers must be 'brought back in line'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-046-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Double-counts interest on interest; 50,000 at 8% for 5 years is about 73,466, not 64,387.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-047-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Price 'increases when Supply outmatches Demand' (reversed; contradicts its own takeaways).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-055-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Claudius as 'Caligula's cousin' (uncle) whose reforms caused the fall (four centuries early).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-057-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'James Watt invented the steam engine' (he improved Newcomen's); craftsmen 'thrilled' by factories.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-058-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Cylon as Solon's opponent (decades earlier); Solon flees Cylon's wrath; invented '2005 first free Mumbai elections inspired by Athens'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-062-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Magna Carta 'ensured fair trial by jury'; 'signed by King John and barons including Stephen Langton' (sealed; Langton was not a baron).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-064-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: Continental drift as an 'obstacle resisting convection'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-064-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Africa and Europe 'part of Gondwana'; drifting apart 'creating the Mediterranean' (they converge).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-065-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'Black hole at the centre of our galaxy, Messier 87 (M87), 6.5 million solar masses' (ours is Sgr A*, ~4 million; M87* is ~6.5 billion, in another galaxy).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-068-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: A light-year is 'also a measure of time' (repeated in takeaways).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-069-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: The Amazon as 'a natural greenhouse' (it is a carbon sink); takeaways are about the character, not the effect.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-071-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: Phases explained by how much sunlight the Moon reflects; new moon 'not reflecting any sunlight' (it is the viewing geometry).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-072-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Fireworks 'twinkle and change colour due to the same principle'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-080-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Microwaves 'between 3 kHz and 300 GHz' (that is the radio range; ovens use 2.45 GHz); glass and ceramic 'absorb more than they should'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-082-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Lift 'balances' drag (lift balances weight; thrust balances drag).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-084-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: Sprockets 'making tiny adjustments' while cruising; no real account of gear ratios.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-090-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Invented study: sugar pills gave 'just as much relief' as real headache medication.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-090-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'Placebos only work if you believe in them' (open-label placebos work); distorted angina study.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-092-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'The sun shining on the pavement, making it wet'; uses a genuinely causal pair (rain, wet streets) as the correlation example.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-098-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Jaguar 'endangered' and 'teetered on the brink of extinction' (IUCN: Near Threatened); 'forced' to be solitary.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-100-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Pitch 'refers to the angle at which a ball is thrown'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-cmp5-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'Wise guys called the Solons' (one person, Solon); credits him with democracy (Cleisthenes).",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-cmp6-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: 'Both binary numbers and the Monty Hall problem deal with probability'; game show where you 'choose two doors'.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-039-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "factual_error: Invented helper 'Theon'; Euclid (about 200 years later) cast as Pythagoras's rival.",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json) — regenerated record",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-002-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: reviewed in the 27-item sample (explain-review.json)",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-045-bollywood",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: reviewed in the 27-item sample (explain-review.json)",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-089-gossip",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading: reviewed in the 27-item sample (explain-review.json)",
+   "basis": "approved review gate: bollywood/gossip review (narrative-review.json)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-003-eli5",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading (entropy 'makes things hard to understand')",
+   "basis": "CONSISTENCY EXTENSION (not in the approved list): judged 'misleading' in the 27-item sample; the approved review criterion excludes misleading items, so it is applied to every item that was reviewed",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-035-technical",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading (ad hoc ANC equation presented as the representation)",
+   "basis": "CONSISTENCY EXTENSION (not in the approved list): judged 'misleading' in the 27-item sample; the approved review criterion excludes misleading items, so it is applied to every item that was reviewed",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-train-cmp1-simple",
+   "split": "train",
+   "task": "explain",
+   "reason": "misleading (kidneys 'work harder' to filter sugar)",
+   "basis": "CONSISTENCY EXTENSION (not in the approved list): judged 'misleading' in the 27-item sample; the approved review criterion excludes misleading items, so it is applied to every item that was reviewed",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-004",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q1)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-029",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q2)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-033",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q1)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-034",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q1)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-042",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q2)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-043",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q2)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-049",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q4)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-060",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q6)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-064",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q0)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-080",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong keys copied from source (#q0, #q1)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-082",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q2)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-084",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q1)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-091",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q1)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-092",
+   "split": "train",
+   "task": "quiz",
+   "reason": "wrong key (#q6)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-014",
+   "split": "train",
+   "task": "quiz",
+   "reason": "language drift (Hinglish)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-094",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-094-eli5 (excluded)",
+   "basis": "approved list (quiz review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-002",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-002-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-008",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-008-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-011",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-011-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-013",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-013-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-022",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-022-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-023",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-023-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-035",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-035-technical, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-040",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-040-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-041",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-041-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-046",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-046-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-047",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-047-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-057",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-057-gossip, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-062",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-062-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-065",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-065-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-068",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-068-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-090",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-090-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-train-097",
+   "split": "train",
+   "task": "quiz",
+   "reason": "built from ex-train-098-bollywood, which failed review (errors propagate into answer keys, audit §4.2)",
+   "basis": "PROPAGATION of the approved rule used for quiz-train-094",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "ex-validation-008-gossip",
+   "split": "validation",
+   "task": "explain",
+   "reason": "factual error (numerator and denominator swapped)",
+   "basis": "approved list (validation review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-validation-003",
+   "split": "validation",
+   "task": "quiz",
+   "reason": "wrong keys copied from source (heart rate, vasodilation)",
+   "basis": "approved list (validation review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-validation-006",
+   "split": "validation",
+   "task": "quiz",
+   "reason": "wrong key (copyleft 'permissive')",
+   "basis": "approved list (validation review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-validation-008",
+   "split": "validation",
+   "task": "quiz",
+   "reason": "wrong key (fraction swap)",
+   "basis": "approved list (validation review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-validation-013",
+   "split": "validation",
+   "task": "quiz",
+   "reason": "wrong key (#q2)",
+   "basis": "approved list (validation review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-validation-014",
+   "split": "validation",
+   "task": "quiz",
+   "reason": "wrong key (#q1)",
+   "basis": "approved list (validation review)",
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "quiz-validation-018",
+   "split": "validation",
+   "task": "quiz",
+   "reason": "wrong key (chip 'piece of metal')",
+   "basis": "approved list (validation review)",
+   "approved": "2026-12-27"
+  }
+ ],
+ "proposed_pending_approval": [],
+ "counts": {
+  "train/rag": 5,
+  "train/explain": 50,
+  "train/quiz": 33,
+  "validation/explain": 1,
+  "validation/quiz": 6
+ },
+ "counts_by_basis": {
+  "approved list": 37,
+  "approved review gate": 38,
+  "CONSISTENCY EXTENSION": 3,
+  "PROPAGATION of the approved rule used for quiz-train-094": 17
+ }
+}

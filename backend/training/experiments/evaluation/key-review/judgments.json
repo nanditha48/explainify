@@ -1,0 +1,24 @@
+{
+ "method": "Blinded: outputs shuffled per item with codes; judged against the source explanation and general knowledge before reading unblind-key.json. Reviewer: Claude (the same assistant that built the pipeline), not an independent human. Q15 was NOT blind: its first questions had been printed, labelled C, earlier in the session.",
+ "verdict_rule": "correct = the keyed option is the single best answer; anything else (wrong key, several equally correct options, placeholder options) counts as not correct",
+ "per_output": {
+  "Q00": {"correct": 4, "of": 5, "notes": "q2 keys 'warm winters and cool summers' (text says the reverse)"},
+  "Q01": {"correct": 0, "of": 6, "notes": "keys contradict the text or pick one of several correct options"},
+  "Q02": {"correct": 2, "of": 5, "notes": "q0 'grow on vines', q1 'leaves produce fruit', q3 ripe pulp soft"},
+  "Q03": {"correct": 0, "of": 6, "notes": "every option is the placeholder '...'; passes JSON schema and validators"},
+  "Q04": {"correct": 0, "of": 6, "notes": "keys: moderate temperatures, radioactive waste, low pressure"},
+  "Q05": {"correct": 5, "of": 6, "notes": "q4 keys 'one helium atom and one hydrogen atom'"},
+  "Q06": {"correct": 5, "of": 5, "notes": ""},
+  "Q07": {"correct": 0, "of": 5, "notes": "every option is the placeholder '...'"},
+  "Q08": {"correct": 0, "of": 5, "notes": "keys: ocean salty 'only from human activities', etc."},
+  "Q09": {"correct": 1, "of": 5, "notes": "q4 keys 'gasoline' as emissions; q1, q2 have two correct options"},
+  "Q10": {"correct": 5, "of": 5, "notes": ""},
+  "Q11": {"correct": 1, "of": 6, "notes": "keys: car uses 'Gasoline', battery stores 'Water', charges by 'solar panels'"},
+  "Q12": {"correct": 4, "of": 5, "notes": "q0 keys 'gas and plasma' while option 1 lists all four"},
+  "Q13": {"correct": 0, "of": 5, "notes": "arbitrary keys"},
+  "Q14": {"correct": 0, "of": 5, "notes": "q1 'loosely packed', q2 'remains the same', q4 plasma 'a liquid'"},
+  "Q15": {"correct": 3, "of": 6, "notes": "NOT BLIND. q2 'mirrors only', q3 light 'gets stronger'"},
+  "Q16": {"correct": 1, "of": 5, "notes": "lenses keyed to reflectors, mirrors to refractors"},
+  "Q17": {"correct": 5, "of": 5, "notes": ""}
+ }
+}

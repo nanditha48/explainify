@@ -1,0 +1,15 @@
+{
+  "reviewer": "assistant (author of the documents, cases and pipeline; not independent)",
+  "scope": "Every kept non-refusal RAG target: 68 train + 12 validation = 80. Each answer was read against its source document. The 29 refusal targets are the exact production refusal string and were not reviewed individually.",
+  "result": "73 of 80 judged correct, self-contained and properly cited. 7 have an issue, listed below; 3 of them are proposed for exclusion together with rag-release-02.",
+  "issues": [
+    {"id": "rag-release-03", "split": "train", "issue": "factual_error", "note": "'The search ignores accented letters' describes the bug as current behaviour; the release notes say 4.2 fixed it. The production verifier rejected it (correctly); the auditor's second opinion admitted it. Proposed exclusion."},
+    {"id": "rag-garden-02", "split": "train", "issue": "imprecise", "note": "'Plots measure 10 by 5 metres': only full plots do (half plots are 5 by 5). Proposed exclusion."},
+    {"id": "rag-leave-10", "split": "train", "issue": "not_self_contained", "note": "'It opens every January' has no subject; prompt v2 rule 7 requires self-contained sentences. Proposed exclusion."},
+    {"id": "rag-release-02", "split": "train", "issue": "not_self_contained", "note": "'Fixed images disappearing...' has no subject. Proposed exclusion."},
+    {"id": "rag-museum-05", "split": "train", "issue": "citation_format", "note": "Only the last sentence carries the citation; correct otherwise. Keep."},
+    {"id": "rag-leave-07", "split": "train", "issue": "citation_format", "note": "Missing per-sentence citation; correct otherwise. Keep."},
+    {"id": "rag-garden-07", "split": "train", "issue": "unneeded_statement", "note": "Asked for price; adds plot sizes before the prices. Correct, but it teaches padding. Keep (noted)."}
+  ],
+  "indirect_but_correct": ["rag-garden-04", "rag-release-10", "rag-hotel-06"]
+}

@@ -1,0 +1,605 @@
+{
+  "reviewer": "assistant (author of the pipeline; not independent). General knowledge, no external sources.",
+  "scope": "Every kept train explanation in the bollywood and gossip styles (82), plus the regenerated ex-train-039-bollywood. Approved review gate (option 3). Also the two regenerated technical maths examples (ex-train-010-technical, ex-train-040-technical), read when they were regenerated.",
+  "criterion": {
+    "exclude": "factual_error (a false or invented specific claim), misleading (teaches a wrong idea about the core concept), language_drift (not English)",
+    "keep": "ok, or minor (weak analogy or example, imprecise phrase, thin content)"
+  },
+  "items": [
+    {
+      "id": "ex-train-000-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "Casts CO2, photosynthesis's own input, as a 'pollutant' that clouds the sky with smog.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-003-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Standard 'disorder' simplification; weak price-list example.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-004-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Hair-dryer analogy makes no sense; facts correct.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-004-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "Example credits 'Evaporation' with bringing water back to earth (conflates evaporation with precipitation).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-006-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Pairs a push on a boulder with Earth's gravity as its 'reaction' (classic third-law misconception); implies action and reaction balance.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-008-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'Covalent strong, ionic weak' (ionic bonds are strong); the proton/neutron story says nothing true about bonding.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-011-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Particles 'disappear into thin air'; 'when they reach their half-life they're gone, but the other half will stick around for twice as long'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-012-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Accurate at this level.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-013-gossip",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "Neutrophils as 'recruiters', macrophages that 'chase away'; 'when you get sick it's because your immune system needs help from medicine'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-014-bollywood",
+      "regenerated": false,
+      "verdict": "language_drift",
+      "note": "Mostly Hinglish.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-015-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Accurate; the hair-length heredity example is loose.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-017-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Anthropomorphic ('secret language'); mentions sharing (gene transfer) but not selection.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-018-bollywood",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Melatonin/cortisol/light: fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-019-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-021-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "'Around for over 90 years' is vague (therapeutic insulin, 1921); otherwise fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-022-gossip",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "ISPs as 'accountants'; the example says the router connects you to a Wi-Fi network 'hosted by a server'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-022-bollywood",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Story uses a product name as hero; DNS description slightly inverted.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-023-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'Companies like Bitcoin' (Bitcoin is not a company).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-024-bollywood",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-024-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Blurs 'model' and 'algorithm'.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-025-bollywood",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Analogy says 'only they can open it' after you keep the key.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-026-bollywood",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Mostly story; 'radio waves get trapped' in the ionosphere (they are delayed).",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-027-bollywood",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "'Exchange data in a language called HTTP' is imprecise.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-029-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Opens by calling PageRank behaviour-tracking, then describes links correctly.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-030-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "'Lossy' shrinks files 'without losing their essence' with lossless sidekicks (Huffman, arithmetic); takeaway says compression reduces size 'without losing quality'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-031-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Fine; 'lazy librarian' maintenance point is loose.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-040-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "Never explains repeated multiplication; self-help takeaways ('consistency and patience').",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-041-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'Smaller samples tend to have higher deviations'; outliers must be 'brought back in line'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-042-bollywood",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Story is empty (Slope Sigma, Derivative Durga) but the takeaways define logarithms correctly.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-043-bollywood",
+      "regenerated": false,
+      "verdict": "language_drift",
+      "note": "Mostly Hinglish; also misstates the Monty Hall setup.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-046-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Double-counts interest on interest; 50,000 at 8% for 5 years is about 73,466, not 64,387.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-047-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Price 'increases when Supply outmatches Demand' (reversed; contradicts its own takeaways).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-047-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Fine; weak example.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-048-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-053-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-054-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Simplified; facts acceptable.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-055-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Claudius as 'Caligula's cousin' (uncle) whose reforms caused the fall (four centuries early).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-057-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'James Watt invented the steam engine' (he improved Newcomen's); craftsmen 'thrilled' by factories.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-058-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Cylon as Solon's opponent (decades earlier); Solon flees Cylon's wrath; invented '2005 first free Mumbai elections inspired by Athens'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-059-bollywood",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-062-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Magna Carta 'ensured fair trial by jury'; 'signed by King John and barons including Stephen Langton' (sealed; Langton was not a baron).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-064-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "Continental drift as an 'obstacle resisting convection'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-064-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Africa and Europe 'part of Gondwana'; drifting apart 'creating the Mediterranean' (they converge).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-065-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'Black hole at the centre of our galaxy, Messier 87 (M87), 6.5 million solar masses' (ours is Sgr A*, ~4 million; M87* is ~6.5 billion, in another galaxy).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-067-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Tilt explanation fine; example incoherent.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-068-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "A light-year is 'also a measure of time' (repeated in takeaways).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-069-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "The Amazon as 'a natural greenhouse' (it is a carbon sink); takeaways are about the character, not the effect.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-070-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Pressure 'usually caused by moving plates or melting ice' is loose.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-071-gossip",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "Phases explained by how much sunlight the Moon reflects; new moon 'not reflecting any sunlight' (it is the viewing geometry).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-072-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Fireworks 'twinkle and change colour due to the same principle'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-076-bollywood",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Accurate.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-078-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Credits editors with camera angles.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-079-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Content-light (no refrigeration cycle); not false.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-080-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Microwaves 'between 3 kHz and 300 GHz' (that is the radio range; ovens use 2.45 GHz); glass and ceramic 'absorb more than they should'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-081-bollywood",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-082-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Lift 'balances' drag (lift balances weight; thrust balances drag).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-084-gossip",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "Sprockets 'making tiny adjustments' while cruising; no real account of gear ratios.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-086-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Fine at this level.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-087-bollywood",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-090-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Invented study: sugar pills gave 'just as much relief' as real headache medication.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-090-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'Placebos only work if you believe in them' (open-label placebos work); distorted angina study.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-091-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "Fine.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-092-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'The sun shining on the pavement, making it wet'; uses a genuinely causal pair (rain, wet streets) as the correlation example.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-098-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Jaguar 'endangered' and 'teetered on the brink of extinction' (IUCN: Near Threatened); 'forced' to be solitary.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-099-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Computer sense only in the summary; nonsensical laser-pointer example.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-100-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "Promises the sports meaning and never gives it.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-100-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "Pitch 'refers to the angle at which a ball is thrown'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-cmp5-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'Wise guys called the Solons' (one person, Solon); credits him with democracy (Cleisthenes).",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-cmp6-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "'Both binary numbers and the Monty Hall problem deal with probability'; game show where you 'choose two doors'.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-039-bollywood",
+      "regenerated": true,
+      "verdict": "factual_error",
+      "note": "Invented helper 'Theon'; Euclid (about 200 years later) cast as Pythagoras's rival.",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-061-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-051-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-094-bollywood",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-cmp0-gossip",
+      "regenerated": false,
+      "verdict": "factual_error",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-002-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-045-bollywood",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-089-gossip",
+      "regenerated": false,
+      "verdict": "misleading",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "exclude"
+    },
+    {
+      "id": "ex-train-093-bollywood",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-083-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-028-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-075-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-095-gossip",
+      "regenerated": false,
+      "verdict": "minor",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-097-gossip",
+      "regenerated": false,
+      "verdict": "ok",
+      "note": "reviewed in the 27-item sample (explain-review.json)",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-010-technical",
+      "regenerated": true,
+      "verdict": "minor",
+      "note": "'Each molecule forms two hydrogen bonds' in liquid water is imprecise; weak mesh analogy. Densities correct.",
+      "disposition": "keep"
+    },
+    {
+      "id": "ex-train-040-technical",
+      "regenerated": true,
+      "verdict": "minor",
+      "note": "'Sensitivity to initial conditions' belongs to chaos rather than exponential growth; formula and example fine.",
+      "disposition": "keep"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ about it**, and get answers grounded in the document, with the pages they came f
 It is also a hands-on AI Engineering learning project (LLMs → embeddings → RAG → reranking → agents →
 MCP → evaluation → fine-tuning), built **entirely with free, local, open-source tools**.
 
-> **Current status: Phase 5, Stage 5 (evaluation and observability).** Explanations and quizzes come from an
+> **Current status: Phase 5, Stage 6 (fine-tuning experiment) complete; Stage 7 not started.** Explanations and quizzes come from an
 > open-source LLM running on your machine through Ollama. Uploaded PDFs are searched with **hybrid
 > retrieval** (BM25 + local embeddings in PostgreSQL/pgvector, fused with Reciprocal Rank Fusion) and
 > **reranked by a local cross-encoder**. Every answer sentence is then **checked against the passage it
@@ -173,6 +173,12 @@ Choosing a model (any model works: set `EXPLAINIFY_MODEL`):
 | 32 GB+ | `qwen2.5:14b` | ~9 GB, slower, better |
 
 Check your free disk space (`df -h ~`) before pulling a model.
+
+`explainify-ft-1b` is an **experimental**, opt-in model built locally in Stage 6. It is a 1B model
+fine-tuned with LoRA (1.3 GB). It follows the explanation format better than the base 1B, but its
+quiz answer keys are mostly wrong, and in document Q&A it is less accurate than `llama3.1`
+([results](docs/phase5-stage6-fine-tuning.md)). It is not the default, and it is not recommended.
+It exists only if you rebuild it (commands under Tests below; full procedure in the Stage 6 doc).
 
 ### 2. Database (PostgreSQL + pgvector)
 
@@ -513,6 +519,13 @@ python -m evaluation.verifier_remediation_eval challenge     # dev challenge set
 python -m evaluation.verifier_remediation_eval reverify --answers out.json   # re-verify a run's recorded drafts
 python -m evaluation.gate_diagnostic         # can any relevance threshold separate unanswerable questions?
 
+# Stage 6: fine-tuning experiment (docs/phase5-stage6-fine-tuning.md; isolated venv, requirements-training.txt)
+PYTHONPATH=. .venv/bin/python -m training.scripts.prepare                       # assemble the SFT data + manifest
+PYTHONPATH=. training/.venv/bin/python -m training.scripts.train training/configs/lora.yaml   # ~1.6 h, ~8 GB, Ollama idle
+training/.venv/bin/python -m training.scripts.export_ollama --experiment lora-r16-bf16       # -> explainify-ft-1b
+PYTHONPATH=. .venv/bin/python -m training.evaluation.generation_eval            # explanations, quizzes, general probe (~8 h)
+EXPLAINIFY_MODEL=explainify-ft-1b PYTHONPATH=. .venv/bin/python -m evaluation.answer_eval --split finetune_test --configs phase5 phase5_no_verifier --seed 1000 --json out.json
+
 cd frontend
 npm test -- --watch=false   # 77 Vitest tests
 npm run build               # production build into frontend/dist/
@@ -590,7 +603,9 @@ there).
 5. **Advanced AI engineering** (in progress, [audit](docs/phase5-audit.md)): ✅ Stage 1 answer
    verification, abstention, follow-up rewriting, tracing · ✅ Stage 2 LangGraph orchestration ·
    ✅ Stage 3 MCP server · ✅ Stage 4 memory and personalisation · ✅ Stage 5 evaluation (locked test set,
-   independent auditor, RAGAS pilot) and observability · 6 fine-tuning experiment (LoRA/QLoRA) · 7 security, integration and final validation
+   independent auditor, RAGAS pilot) and observability · ✅ Stage 6 fine-tuning experiment (LoRA on
+   Llama-3.2-1B, [results](docs/phase5-stage6-fine-tuning.md): better format, not better answers; not
+   adopted) · 7 security, integration and final validation
 
 ## Zero-cost policy
 

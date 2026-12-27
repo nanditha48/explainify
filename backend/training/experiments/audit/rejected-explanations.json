@@ -1,0 +1,1518 @@
+{
+  "teacher": "llama3.1",
+  "digest": "46e0c10c039e",
+  "matched": 63,
+  "attempts": 64,
+  "results": [
+    {
+      "id": "ex-train-001-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "Why is the sky blue?",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n    \"title\": \"Why is the Sky a Happy Blue Color?\",\n    \"summary\": \"The sky looks blue because of tiny particles in air.\",\n    \"explanation\": [\n        \"When sunlight comes into our world, it's like a big ball.\",\n        \"But when it hits the tiny particles in the air, it scatters.\",\n        \"That means it bounces all around and reaches our eyes.\"\n    ],\n    \"analogy\": \"It's like throwing a stone into a pond and watching ripples go\",\n    \"example\": \"When you're outside on a sunny day, look up at the sky and see how blue it is!\",\n    \"key_takeaways\": [\n        \"The sky looks blue because of tiny particles in the air.\",\n        \"Sunlight scatters when it hits these tiny particles.\",\n        \"That's why we see different colors when we look up.\"\n    ],\n    \"follow_up_questions\": [\n        \"What happens if there are no tiny particles in the air?\",\n        \"Why do we see more blue on a sunny day?\",\n        \"Can I make the sky turn other colors?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-001-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "Why is the sky blue?",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Why is the Sky Blue? Let's Find Out!\",\n  \"summary\": \"The sky looks blue because of tiny particles in air.\",\n  \"explanation\": [\n    \"When sunlight comes to Earth, it hits tiny particles\",\n    \"in the air called molecules. These particles are too small\",\n    \"to see, but they bounce light around like a ball.\"\n  ],\n  \"analogy\": \"Imagine throwing a ball into a big room with toys - the ball bounces off toys and changes direction.\",\n  \"example\": \"When you look at the sky on a sunny day, it looks blue! That's because of all those tiny particles bouncing light around.\",\n  \"key_takeaways\": [\n    \"The sky looks blue because of tiny air particles\",\n    \"Sunlight hits these particles and bounces back\",\n    \"This makes everything we see look blue\"\n  ],\n  \"follow_up_questions\": [\n    \"What would happen if there were no air particles?\",\n    \"Can we make the sky look different colors?\",\n    \"Why do some days have a big bright sun?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-001-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "Why is the sky blue?",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "takeaway_count"
+      ],
+      "reproduced_reasons": [],
+      "reasons_match": false,
+      "raw": "{\n  \"title\": \"Why is the Sky Such a Happy Blue?\",\n  \"summary\": \"The sky looks blue because of tiny things in air.\",\n  \"explanation\": [\n    \"Sunlight comes into Earth's air from big bright star we call sun.\",\n    \"Air has tiny things like dust and water drops that help light travel.\",\n    \"These tiny things bounce sunlight back to our eyes, making it look blue!\"\n  ],\n  \"analogy\": \"Remember when you play with a prism in the light? It makes colors too!\",\n  \"example\": \"Look outside on a sunny day, what color is the sky?\",\n  \"key_takeaways\": [\n    \"Sunlight helps make the sky look blue.\",\n    \"Air has tiny things that help light travel and change color.\",\n    \"Our eyes see these changes as different colors in the sky.\"\n  ],\n  \"follow_up_questions\": [\n    \"Why does it look more blue on some days than others?\",\n    \"Can we see other colors in the air like blue?\",\n    \"Is the sky always blue when it's sunny outside?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-007-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how does static electricity happen",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Why Things Get Stuck Together with Static Electricity\",\n  \"summary\": \"Things get stuck because of tiny particles that move around.\",\n  \"explanation\": [\n    \"When you rub a balloon on your hair, it makes tiny particles move really fast.\",\n    \"These particles are like little bugs that jump off the balloon and onto other things.\",\n    \"Sometimes these particles stick to each other and make things get stuck together.\"\n  ],\n  \"analogy\": \"It's like when you shake up a bag of potato chips and they all stick together!\",\n  \"example\": \"You might have seen it happen when you take off your socks and they stick to the bed sheet.\",\n  \"key_takeaways\": [\n    \"Static electricity happens when tiny particles move really fast.\",\n    \"These particles can stick to other things and make them get stuck.\",\n    \"Rubbing things together can make static electricity happen.\"\n  ],\n  \"follow_up_questions\": [\n    \"Why does it only happen sometimes?\",\n    \"Can I make a machine that makes static electricity happen on purpose?\",\n    \"Will my cat get hurt if they rub against something with static electricity?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-007-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how does static electricity happen",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Static Electricity is Like a Fun Surprise!\",\n\"summary\": \"Static electricity happens when things rub together and make sparks.\",\n\"explanation\": [\n\"Imagine you're playing with a balloon and it makes your hair stand up. That's because the balloon has extra tiny particles that jump off and make static electricity. It's like when you get excited and jump up and down!\",\n\"When things move around, they can rub against each other and share these tiny particles. This makes some of them stay behind and get stuck in one place.\",\n\"Sometimes we see sparks or even hear a little zapping sound when static electricity happens. It's like a tiny surprise that happens when things touch!\"\n],\n\"analogy\": \"Static electricity is like a hug from your favorite stuffed animal, it sticks to you!\",\n\"example\": \"You know how sometimes you take off your socks and they make a funny noise on the floor? That's because your socks have static electricity in them!\",\n\"key_takeaways\": [\n\"Things that move around can make static electricity when they rub together.\",\n\"Some particles can stick to things and make sparks or zapping sounds.\",\n\"You might feel it when you touch something with static electricity!\"\n],\n\"follow_up_questions\": [\n\"What happens if I touch something with static electricity?\",\n\"Why do some things get more static electricity than others?\",\n\"How can we use static electricity in a fun way?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-007-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how does static electricity happen",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Static Electricity is Like a Magic Sparkle\",\n  \"summary\": \"When things rub together, they can make a special spark.\",\n  \"explanation\": [\n    \"Things like balloons and hairbrushes can make static electricity when they rub together.\",\n    \"This happens because the rubbing makes tiny parts of things move really fast.\",\n    \"These moving parts are like little cars that get excited and crash into each other.\"\n  ],\n  \"analogy\": \"It's like when you rub a balloon on your hair and it sticks to the wall, just like magic!\",\n  \"example\": \"You can see static electricity when you take off your sweater and it makes a funny crackling sound.\",\n  \"key_takeaways\": [\n    \"Rubbing things together can make static electricity happen.\",\n    \"It's not always easy to see or feel static electricity.\",\n    \"Sometimes static electricity can be helpful, like making balloons stick.\"\n  ],\n  \"follow_up_questions\": [\n    \"What happens when you touch something with static electricity on it?\",\n    \"Can I make static electricity happen with my toys too?\",\n    \"Why does static electricity go away sometimes?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-010-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "why ice floats on water",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Densities of Water: The Anomalous Case of Ice\",\n  \"summary\": \"Ice floats on water due to its lower density, which is a result of hydrogen bonding and molecular arrangement.\",\n  \"explanation\": [\n    \"The anomalous behavior of ice is attributed to the unique properties of water molecules. In liquid water, each molecule forms two hydrogen bonds with neighboring molecules, resulting in a relatively high density. However, when water freezes, these hydrogen bonds form a crystalline lattice structure that expands and becomes less dense.\",\n    \"This phenomenon can be understood through the concept of intermolecular forces. The hydrogen bonding between water molecules is stronger than the van der Waals forces responsible for the cohesion of other substances. As a result, ice has a lower density (approximately 0.92 g/cm^3) compared to liquid water (approximately 1.00 g/cm^3).\",\n    \"The density difference between ice and liquid water is crucial in determining its buoyancy. According to Archimedes' Principle, an object will float if it is less dense than the surrounding fluid. In this case, ice floats on top of liquid water due to its lower density.\"\n  ],\n  \"analogy\": \"Think of a crystal lattice as a rigid framework that expands when filled with molecules, similar to how a metal mesh expands when filled with air.\",\n  \"example\": \"The Great Lakes in North America are an example where the phenomenon of ice floating on water is observed. During winter months, the surface temperature of the lakes drops below freezing, causing the formation of a layer of ice that floats on top of the liquid water beneath.\",\n  \"key_takeaways\": [\n    \"Ice has a lower density than liquid water due to its crystalline lattice structure.\",\n    \"Hydrogen bonding between water molecules is responsible for this anomalous behavior.\",\n    \"The density difference between ice and liquid water determines its buoyancy.\"\n  ],\n  \"follow_up_questions\": [\n    \"What are the implications of this phenomenon on marine ecosystems?\",\n    \"Can we engineer materials with similar properties to ice, such as low-density ceramics or polymers?\",\n    \"How does the presence of impurities in water affect its freezing point and density?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-010-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "why ice floats on water",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n    \"title\": \"Thermodynamic Anomaly: Why Ice Floats on Water\",\n    \"summary\": \"Ice floats on water due to its lower density, a phenomenon attributed to hydrogen bonding and molecular structure.\",\n    \"explanation\": [\n        \"The anomalous behavior of ice is rooted in the unique arrangement of hydrogen bonds between water molecules. In liquid water, these bonds are randomly distributed, allowing for efficient packing and higher density. Conversely, in solid ice, these bonds arrange in a crystalline lattice, creating more space between molecules and resulting in lower density.\",\n        \"This difference in molecular structure leads to an increase in volume when water freezes, causing the formation of a less dense solid phase. This phenomenon is described by the Clausius-Clapeyron equation, which relates the change in entropy to temperature and pressure.\",\n        \"The specific heat capacity of ice also plays a crucial role in its floating behavior. As ice absorbs heat from the surrounding water, it expands and becomes less dense, further contributing to its ability to float.\"\n    ],\n    \"analogy\": \"Think of hydrogen bonds as 'molecular springs' that are compressed in liquid water but expand in solid ice, creating more space between molecules.\",\n    \"example\": \"The Great Lakes in North America experience a unique phenomenon during winter: the formation of a thick layer of floating ice on top of the lake's surface. This is due to the lower density of ice compared to liquid water, allowing it to float and form a protective barrier against further freezing.\",\n    \"key_takeaways\": [\n        \"The density of ice is approximately 0.92 g/cm^3, while that of liquid water is around 1.00 g/cm^3.\",\n        \"Hydrogen bonding in water molecules is responsible for the anomalous behavior of ice.\",\n        \"The Clausius-Clapeyron equation describes the relationship between entropy change and temperature/pressure.\"\n    ],\n    \"follow_up_questions\": [\n        \"How does the presence of impurities or dissolved gases affect the density of ice?\",\n        \"Can you explain the role of surface tension in the formation of ice on water surfaces?\",\n        \"What are some potential applications of understanding the thermodynamic properties of ice?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-010-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "why ice floats on water",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Thermodynamic Explanation of Ice Floating on Water\",\n  \"summary\": \"Ice floats on water due to its lower density caused by hydrogen bonding and molecular structure.\",\n  \"explanation\": [\n    \"The phenomenon is primarily attributed to the unique arrangement of water molecules in ice, which form a crystalline lattice with hydrogen bonds between them. This results in an increase in volume and a decrease in density compared to liquid water.\",\n    \"According to the Clausius-Clapeyron equation, ΔH = -nRT^2(∂P/∂T)_T, where ΔH is the enthalpy of fusion, n is the number of moles, R is the gas constant, T is temperature, and (∂P/∂T)_T is the derivative of pressure with respect to temperature at constant temperature.\",\n    \"The density of ice (ρ_i) is approximately 0.92 g/cm^3, while that of liquid water (ρ_l) is around 1.00 g/cm^3. This difference in densities allows ice to float on top of liquid water.\"\n  ],\n  \"analogy\": \"Think of it as a crowd of people at a concert: when they're all packed tightly together, they can't move freely, but when they form a loose formation, they take up more space and are less dense.\",\n  \"example\": \"The Great Lakes in North America experience this phenomenon during winter months. As the temperature drops, ice forms on top of the water, allowing it to float and reducing the pressure on the lakebed.\",\n  \"key_takeaways\": [\n    \"Ice floats on water due to its lower density caused by hydrogen bonding and molecular structure.\",\n    \"The Clausius-Clapeyron equation explains the relationship between temperature and phase transitions in materials.\",\n    \"The difference in densities between ice and liquid water is approximately 8%.\"\n  ],\n  \"follow_up_questions\": [\n    \"What are the implications of this phenomenon on aquatic ecosystems during winter months?\",\n    \"How does the presence of impurities or dissolved gases affect the density of ice and its floating behavior?\",\n    \"Can we apply this understanding to design materials with specific thermal properties?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-021-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "what does insulin do",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "title_length"
+      ],
+      "reproduced_reasons": [
+        "title_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Magic of Insulin: What It Does for Our Bodies\",\n  \"summary\": \"Insulin is a helper that makes our bodies work right.\",\n  \"explanation\": [\n    \"Our bodies use food to give us energy, like cars using gasoline.\",\n    \"But sometimes, our bodies don't make enough helpers to use the fuel.\",\n    \"That's where insulin comes in – it helps our bodies use the fuel.\"\n  ],\n  \"analogy\": \"Insulin is like a key that unlocks our body's fuel tank.\",\n  \"example\": \"Imagine you have a toy car that needs gasoline to move. Insulin is like adding the right amount of gas to make your car go 'vroom'!\",\n  \"key_takeaways\": [\n    \"Our bodies need insulin to use food for energy.\",\n    \"Insulin helps our bodies work properly, like a key in a lock.\",\n    \"We get insulin from our pancreas, which is a special part inside us.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do people get too much or too little insulin?\",\n    \"Can we make more insulin if we don't have enough?\",\n    \"What happens if our bodies can't use the fuel because of insulin?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-021-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "what does insulin do",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Insulin is a Helper for Your Body\",\n\"summary\": \"Insulin helps your body use sugar from food.\",\n\"explanation\": [\n\"Sugar is like candy for your body. It makes you feel happy and strong. But too much sugar can be bad news!\",\n\"When you eat, your body breaks down food into tiny pieces called sugars. Insulin is a special helper that makes sure these sugars get inside your cells where they belong.\",\n\"Your cells are like little houses. They need insulin to open the doors so the sugars can come in and make them strong.\"\n],\n\"analogy\": \"Insulin is like a key that unlocks the doors of your cells\",\n\"example\": \"Imagine you have a big bag of candy, and insulin is like a helper who makes sure the candy gets distributed evenly throughout your body so everyone has enough!\",\n\"key_takeaways\": [\n\"Your body needs insulin to use sugar from food.\",\n\"Sugar is like fuel for your body. Too much can be bad news!\",\n\"Insulin helps keep your cells healthy by letting sugars in\",\n\"Your pancreas makes insulin, but sometimes it doesn't make enough\"\n],\n\"follow_up_questions\": [\"How does the pancreas know when to make more insulin?\", \"What happens if you don't have enough insulin?\", \"Can you eat too little sugar and still need insulin?\"]\n}"
+    },
+    {
+      "id": "ex-train-021-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "what does insulin do",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"What is Insulin? Let's Learn About It!\",\n  \"summary\": \"Insulin helps our bodies use sugar for energy and fun!\",\n  \"explanation\": [\n    \"Our body uses food to get energy, like a toy car runs on fuel.\",\n    \"When we eat, our body breaks down food into sugar. That's yummy!\",\n    \"But too much sugar is bad news! Our body needs help using it.\"\n  ],\n  \"analogy\": \"Insulin is like a special key that unlocks the door to energy\",\n  \"example\": \"Just like how you need milk with cereal, our body needs insulin with sugar\",\n  \"key_takeaways\": [\n    \"Insulin helps our body use sugar for energy.\",\n    \"Too much sugar can be bad news for our bodies.\",\n    \"We need insulin to feel happy and healthy.\"\n  ],\n  \"follow_up_questions\": [\n    \"What happens if we don't have enough insulin?\",\n    \"Can people get too much insulin in their body?\",\n    \"How do doctors help people with low or no insulin?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-027-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "What is an API?",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n    \"title\": \"APIs are Like Special Messengers for Computers\",\n    \"summary\": \"An API helps computers talk to each other easily.\",\n    \"explanation\": [\n        \"Imagine you want a toy from your friend's house. You can't just go and take it, right? But if your friend gives you a special note that says 'I have a toy, come get it!', you can go get the toy. An API is like that special note.\",\n        \"When computers need something from another computer, they use an API to ask for help. It's like sending a message saying 'Hey, can you give me some information?'\",\n        \"The other computer then sends back the answer through the API. It's like getting the toy from your friend!\"\n    ],\n    \"analogy\": \"An API is like a special messenger between two houses.\",\n    \"example\": \"You use an API when you watch a video on YouTube. The website asks for help from its special computers, and they send back the video to show you.\",\n    \"key_takeaways\": [\n        \"APIs help computers talk to each other easily.\",\n        \"An API is like a special messenger between two computers.\",\n        \"Computers use APIs to ask for information or help.\"\n    ],\n    \"follow_up_questions\": [\n        \"What happens if the message gets lost in the mail?\",\n        \"Can an API be used by humans too?\",\n        \"How do computers know what to do with the answer?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-027-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "What is an API?",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"APIs are like Special Messengers for Computers\",\n  \"summary\": \"APIs help computers talk to each other and share things.\",\n  \"explanation\": [\n    \"Imagine you want a toy from your friend's house. You can't just go get it, right? You need to ask your mom or dad to help you get the toy from their house.\",\n    \"An API is like a special messenger who helps computers talk to each other and share things. It makes sure they are safe and happy when they share stuff.\",\n    \"Just like how we need permission to take something from our friend's house, computers need permission to share things with each other using an API.\"\n  ],\n  \"analogy\": \"APIs are like messengers who help friends share toys with each other\",\n  \"example\": \"When you use a bank app on your phone, it talks to the bank's computer using an API. The API helps the bank's computer understand what you want and gives you the right answer.\",\n  \"key_takeaways\": [\n    \"APIs are special messengers for computers who help them talk and share things\",\n    \"Computers need permission to share things with each other using APIs\",\n    \"APIs make sure computers are safe when they share stuff\"\n  ],\n  \"follow_up_questions\": [\n    \"How do APIs help us get the right information from a computer?\",\n    \"Can we use an API to talk to our friends' computers too?\",\n    \"Why do we need permission to use an API sometimes?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-027-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "What is an API?",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"APIs are like Special Messengers for Computers\",\n  \"summary\": \"An API is a special way computers talk to each other.\",\n  \"explanation\": [\n    \"Imagine you want a toy from your friend, but they're not here.\",\n    \"You ask Mommy to get the toy from your friend's house.\",\n    \"But instead of getting it yourself, Mommy tells your friend what you need.\"\n  ],\n  \"analogy\": \"An API is like a messenger who helps computers talk to each other.\",\n  \"example\": \"When you use Google Maps on your phone, it talks to the internet and gets the best route for you. It's using an API to ask for help!\",\n  \"key_takeaways\": [\n    \"APIs help computers talk to each other in a special way.\",\n    \"They make it easy for apps and websites to work together.\",\n    \"APIs are like secret messengers that help things get done.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do APIs know what we want when we ask them?\",\n    \"Can APIs talk to animals or just computers?\",\n    \"What if I wanted to create my own API for fun?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-039-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "profile",
+      "topic": "the Pythagorean theorem",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "title_length",
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "title_length",
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n    \"title\": \"Pythagoras: The Hero Who Cracked the Code of Right Triangles\",\n    \"summary\": \"Meet Pythagoras, a mathematician who solved the mystery of right triangles and changed the world with his theorem.\",\n    \"explanation\": [\n        \"In a land far, far away, there lived a brilliant mathematician named Pythagoras. He was on a quest to unlock the secrets of right triangles, which were like puzzles that no one could solve. The hero, Pythagoras, encountered a sly villain, 'The Squared Side', who was always trying to confuse him with his tricks.\",\n        \"Pythagoras knew that in a right triangle, there are two shorter sides and one longer side. He called the shorter sides 'a' and 'b', and the longer side 'c'. The hero realized that if he could figure out how to relate these three sides, he would unlock the secret of the right triangle.\",\n        \"One day, Pythagoras had an epiphany! He discovered that the square of the longest side (c) is equal to the sum of the squares of the two shorter sides (a and b). This was like finding the treasure chest at the end of a long journey. The hero exclaimed, 'A-ha! I've cracked the code!' And thus, the Pythagorean theorem was born.\"\n    ],\n    \"analogy\": \"Imagine you're building a house with two walls that meet at a 90-degree angle. The Pythagorean theorem is like finding out how long the diagonal beam (c) needs to be, based on the length of the two shorter beams (a and b).\",\n    \"example\": \"A carpenter uses the Pythagorean theorem to calculate the length of a diagonal piece of wood needed for a staircase. If the horizontal distance between the stairs is 3 meters and the vertical distance is 4 meters, the carpenter can use the theorem to find that the diagonal is approximately 5 meters long.\",\n    \"key_takeaways\": [\n        \"The Pythagorean theorem is a mathematical formula that helps you figure out the longest side of a right triangle.\",\n        \"To use the theorem, you need to know the lengths of the two shorter sides (a and b).\",\n        \"Once you have those lengths, you can calculate the length of the longest side (c) using the formula c^2 = a^2 + b^2.\"\n    ],\n    \"follow_up_questions\": [\n        \"How does Pythagoras' theorem relate to other mathematical concepts like algebra and geometry?\",\n        \"Can you use the Pythagorean theorem to solve problems with triangles that are not right triangles?\",\n        \"Is there more to the story of Pythagoras than just his famous theorem?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-039-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "profile",
+      "topic": "the Pythagorean theorem",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Pythagoras Ki Kahani: The Secret of Right Angles\",\n  \"summary\": \"Join Pythagoras on his quest to unlock the mystery of right-angled triangles.\",\n  \"explanation\": [\n    \"In a small village, there lived a wise man named Pythagoras. He was known for his curiosity and love for mathematics. One day, he stumbled upon an interesting problem: how to find the length of the hypotenuse (the long side opposite the right angle) in a triangle.\",\n    \"Pythagoras met a clever friend, Theon, who helped him work on the problem. Together, they discovered that by using two other sides - the base and height - they could calculate the length of the hypotenuse. This was a groundbreaking discovery that would change the way people understood triangles forever!\",\n    \"But, as Pythagoras delved deeper into his research, he encountered an obstacle: Euclid, a powerful mathematician who didn't want to share his secrets with anyone. Pythagoras had to use all his wit and cunning to outsmart Euclid and reveal his findings to the world.\"\n  ],\n  \"analogy\": \"Just as a perfectly balanced dosa requires the right proportions of ingredients, Pythagoras' theorem helps us find the perfect balance between the lengths of triangle sides.\",\n  \"example\": \"Imagine you're building a treehouse with a ladder that's 15 feet long and another ladder that's 20 feet long. If you want to know how long the ladder across the top (the hypotenuse) should be, Pythagoras' theorem comes in handy: it tells us that the length of the hypotenuse is √(15^2 + 20^2) = √(225 + 400) = √625 = 25 feet!\",\n  \"key_takeaways\": [\n    \"Pythagoras' theorem helps us find the length of the hypotenuse in a right-angled triangle.\",\n    \"The theorem uses the formula: a² + b² = c², where 'a' and 'b' are the lengths of the other two sides, and 'c' is the length of the hypotenuse.\",\n    \"This discovery has many real-world applications, from building architecture to physics and engineering.\"\n  ],\n  \"follow_up_questions\": [\n    \"Can we apply Pythagoras' theorem to any type of triangle?\",\n    \"How does the theorem help us in everyday life, apart from just calculating lengths?\",\n    \"Is there more to Pythagoras' story that we haven't discovered yet?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-039-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "profile",
+      "topic": "the Pythagorean theorem",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Pythagoras Unleashed: The Ultimate Love Story\",\n\"summary\": \"In a world of right-angled triangles, Pythagoras' theorem reigns supreme, solving mysteries and winning hearts.\",\n\"explanation\": [\n\"The hero of our tale is a clever mathematician named Pythagoras. He falls in love with the enchanting Mrs. Hypotenuse, but alas! She's the square root of the sum of his beloved triangle's legs. Will he find a way to win her heart?\",\n\"As Pythagoras ponders this enigma, he realizes that the equation a^2 + b^2 = c^2 holds the key to unlocking Mrs. Hypotenuse's secret. With this magical formula, he can conquer any right-angled triangle and claim his beloved.\",\n\"But wait! What about the angles? Does Pythagoras' theorem care for them? Ah, yes! The supporting cast of sine, cosine, and tangent join the fray, ensuring that our hero's calculations are accurate and true.\"\n],\n\"analogy\": \"Pythagoras' theorem is like a master chef combining the perfect ingredients to create a mouth-watering dish. Just as a pinch of salt enhances flavors, the squares of the triangle's legs add up to reveal the mighty Hypotenuse.\",\n\"example\": \"Imagine building a staircase with 3 steps and 4 steps leading up to it. Pythagoras' theorem helps you calculate the length of the hypotenuse (the big diagonal) so that you can ensure the stairs are safe and sturdy for everyone who uses them.\",\n\"key_takeaways\": [\n\"Pythagoras' theorem is a powerful equation that solves right-angled triangles\",\n\"The theorem helps us find the length of the hypotenuse using the legs of the triangle\",\n\"It's all about squares, addition, and the magic of numbers\",\n\"Right-angled triangles are everywhere in real life, from building design to cooking recipes!\",\n\"Don't be afraid to apply Pythagoras' theorem to your everyday problems\"\n],\n\"follow_up_questions\": [\n\"What happens when you have a right-angled triangle with no legs that are whole numbers?\",\n\"How can I use Pythagoras' theorem in my own cooking and baking adventures?\",\n\"Can the theorem help me solve puzzles and mysteries beyond triangles?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-040-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "exponential growth",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Exponential Growth: A Mathematical Phenomenon\",\n\"summary\": \"Exponential growth is a rapid increase in quantity or value that accelerates over time, often described by the equation y = ab^x.\",\n\"explanation\": [\n\"The underlying mechanism of exponential growth is the repeated application of a fixed multiplier to an initial value. This can be modeled using the formula y = ab^x, where y is the final value, a is the initial value, b is the growth factor, and x is the number of iterations or time period.\",\n\"In many cases, exponential growth is driven by feedback loops, where the output of one process becomes the input for another. This can create an accelerating effect, leading to rapid increases in quantity or value.\",\n\"Exponential growth is often contrasted with linear growth, which occurs at a constant rate over time. However, exponential growth can be difficult to predict and control due to its sensitivity to initial conditions and parameters.\"\n],\n\"analogy\": \"Exponential growth is like a snowball rolling down a hill, gaining size and speed as it goes, until it becomes an unstoppable force.\",\n\"example\": \"The growth of the internet has been an example of exponential growth. In the early 1990s, the number of users was small, but as more people joined, the network effect took hold, leading to rapid increases in user base and online activity.\",\n\"key_takeaways\": [\n\"The key characteristic of exponential growth is its accelerating rate over time.\",\n\"The formula y = ab^x is a common mathematical model for exponential growth.\",\n\"Feedback loops can drive exponential growth by creating an accelerating effect.\",\n\"Exponential growth can be difficult to predict and control due to its sensitivity to initial conditions and parameters.\"\n],\n\"follow_up_questions\": [\n\"What are some real-world examples of exponential decay, where the rate of change is negative?\",\n\"How does the concept of exponential growth apply to complex systems, such as economies or ecosystems?\",\n\"Can exponential growth be sustained indefinitely, or are there limits to its acceleration?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-040-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "exponential growth",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Exponential Growth: A Mathematical Phenomenon\",\n  \"summary\": \"Exponential growth is a type of growth where the rate of change accelerates over time, often modeled using differential equations and characterized by a rapid increase in magnitude.\",\n  \"explanation\": [\n    \"In exponential growth, the dependent variable increases at an accelerating rate due to the underlying mechanisms, such as population dynamics or chemical reactions. This can be mathematically represented by the equation y(t) = Ae^(kt), where A is the initial value, k is the growth rate constant, and t is time.\",\n    \"The growth rate constant (k) determines the steepness of the growth curve, with positive values indicating exponential growth and negative values indicating decay. The half-life, which is the time required for the magnitude to decrease by half, can be calculated using the formula t1/2 = ln(2)/|k|.\",\n    \"Exponential growth often assumes a constant growth rate (k) over time, but in reality, this may not always hold due to factors such as resource limitations or external disturbances. This assumption is crucial for accurately modeling and predicting exponential growth phenomena.\"\n  ],\n  \"analogy\": \"The snowball effect: just as a small snowball rolling down a hill gains speed and size rapidly, an exponentially growing system accelerates its growth over time.\",\n  \"example\": \"The growth of a bacterial culture in a controlled environment is a classic example of exponential growth. Initially, the number of bacteria increases slowly, but as the population grows, the rate of increase accelerates, leading to a rapid explosion in numbers.\",\n  \"key_takeaways\": [\n    \"Exponential growth is characterized by an accelerating rate of change over time.\",\n    \"The growth rate constant (k) determines the steepness of the growth curve and can be used to calculate the half-life.\",\n    \"Exponential growth often assumes a constant growth rate, but this may not always hold in reality due to external factors.\"\n  ],\n  \"follow_up_questions\": [\n    \"How does exponential growth relate to other types of growth, such as linear or logarithmic growth?\",\n    \"Can you provide examples of real-world systems that exhibit exponential decay rather than growth?\",\n    \"What are some common applications and implications of understanding exponential growth in fields like economics, ecology, and engineering?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-040-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "exponential growth",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Exponential Growth: A Mathematical Phenomenon\",\n  \"summary\": \"Exponential growth is a type of growth where the rate of increase accelerates over time, often modeled using differential equations and characterized by an exponential function.\",\n  \"explanation\": [\n    \"Exponential growth occurs when a quantity increases at a rate proportional to its current value. This is typically represented mathematically as dy/dx = ky, where y is the dependent variable, x is the independent variable, and k is a constant of proportionality.\",\n    \"The solution to this differential equation is given by y(x) = y0 * e^(kx), where y0 is the initial value. This function exhibits exponential growth when k > 0, as the rate of increase accelerates over time due to the increasing value of e^(kx).\",\n    \"Exponential growth can be observed in various real-world phenomena, such as population dynamics, chemical reactions, and financial investments.\"\n  ],\n  \"analogy\": \"Exponential growth is like a snowball rolling down a hill, gaining momentum and size as it goes, illustrating how small initial differences can lead to significant outcomes over time.\",\n  \"example\": \"The growth of a bacterial culture in a petri dish is an example of exponential growth. Initially, the bacteria multiply slowly, but as they adapt to their environment, their rate of reproduction accelerates exponentially, leading to a rapid increase in population size.\",\n  \"key_takeaways\": [\n    \"Exponential growth is characterized by an accelerating rate of increase over time.\",\n    \"The mathematical model for exponential growth involves differential equations and exponential functions.\",\n    \"Exponential growth can be observed in various real-world phenomena, including population dynamics and chemical reactions.\"\n  ],\n  \"follow_up_questions\": [\n    \"How does the value of k affect the rate of exponential growth?\",\n    \"Can exponential growth occur in systems with multiple interacting variables?\",\n    \"What are some common applications of exponential growth models in engineering and science?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-042-simple",
+      "split": "train",
+      "style": "simple",
+      "kind": "profile",
+      "topic": "what are logarithms",
+      "senses": [],
+      "kept_later": true,
+      "seed": 6000,
+      "stored_reasons": [
+        "datamark_leak"
+      ],
+      "reproduced_reasons": [
+        "datamark_leak"
+      ],
+      "reasons_match": true,
+      "raw": "{\n    \"title\": \"Unlocking the Secret of Logarithms\",\n    \"summary\": \"Logarithms are a powerful tool for solving complex equations and analyzing data.\",\n    \"explanation\": [\n        \"Imagine you're trying to find your way through a dense forest. You can't see very far ahead, but you have a map that shows you how to get from one landmark to the next. Logarithms work in a similar way, helping us break down complex problems into manageable parts.\",\n        \"A logarithm is essentially the power to which we must raise a number to get another number. For example, if we want to find the value of x in 2^x = 8, we can use logarithms to solve for x.\",\n        \"Logarithms are useful because they help us simplify complex calculations and make predictions about real-world phenomena. They're like a superpower that helps us understand the world around us.\"\n    ],\n    \"analogy\": \"Think of logarithms as a GPS system for math problems, helping you navigate from one point to another.\",\n    \"example\": \"Engineers use logarithms to design and optimize electronic circuits, ensuring they can handle large amounts of data without overheating or losing signal strength.\",\n    \"key_takeaways\": [\n        \"Logarithms are a powerful tool for solving complex equations and analyzing data.\",\n        \"They help us break down problems into manageable parts by finding the power to which we must raise a number to get another number.\",\n        \"Logarithms have many real-world applications, from engineering to finance.\"\n    ],\n    \"follow_up_questions\": [\n        \"How do logarithms relate to exponents and how can I use them together?\",\n        \"Can you explain how logarithms are used in finance and economics?\",\n        \"Are there any limitations or challenges associated with using logarithms?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-048-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how do credit scores work",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Your Special Number: Understanding Credit Scores\",\n  \"summary\": \"Credit scores help grown-ups borrow money for big things.\",\n  \"explanation\": [\n    \"Imagine you want a new bike, but you don't have enough money. A bank says 'Okay, I'll lend you the money if you promise to pay me back.' But first, they need to know if you're good at keeping promises.\",\n    \"They look at how well you've kept your promises in the past. If you always paid for toys on time, they think you're good at paying back loans too!\",\n    \"This helps the bank decide who gets a loan and who doesn't.\"\n  ],\n  \"analogy\": \"Think of credit scores like stickers on a report card. Just as stickers show how well you did in school, your credit score shows how well you manage money.\",\n  \"example\": \"Your mom might use her credit score to buy a new house or car. She needs a good credit score so the bank will lend her the money!\",\n  \"key_takeaways\": [\n    \"Credit scores help grown-ups borrow money for big things.\",\n    \"Keeping promises and paying on time helps your credit score go up!\",\n    \"A good credit score is like having a special badge that says 'I'm responsible!'\"\n  ],\n  \"follow_up_questions\": [\n    \"Why do banks care about how well you kept your promises?\",\n    \"Can I have a credit score when I grow up?\",\n    \"What happens if my credit score goes down?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-048-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how do credit scores work",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Credit Scores are Like Report Cards for Money\",\n\"summary\": \"Your credit score shows how good you are with money.\",\n\"explanation\":\n[\n\"When you borrow money, like from a bank, it's like asking your friend to lend you their toy. You promise to give the toy back, but sometimes you don't. That makes your friend unhappy and they might not want to lend you toys again. A credit score is like a report card for how well you keep your promises.\",\n\"If you use money wisely and pay it back on time, that's good! It's like doing all your homework and getting an A+. Your credit score goes up, and people trust you with more money.\",\n\"But if you don't pay back the money or break other rules, it's bad. That's like not doing your homework and getting a bad grade. Your credit score goes down, and people might not want to lend you money anymore.\"\n],\n\"analogy\": \"Your credit score is like a school report card, showing how well you use money.\",\n\"example\": \"Imagine you want to buy a bike that costs $100, but your parents say you have to pay for it in installments. If you make all the payments on time, you get a good credit score and can borrow more money later.\",\n\"key_takeaways\":\n[\n\"You keep track of how well you use money with a credit score.\",\n\"A good credit score means people trust you with money.\",\n\"If you're bad with money, your credit score goes down.\",\n\"Paying back loans on time helps your credit score go up.\",\n\"People might not lend you money if your credit score is low.\"\n],\n\"follow_up_questions\":\n[\n\"Why do some people have very high or very low credit scores?\",\n\"How can I make sure my credit score stays good?\",\n\"What happens if someone borrows too much money and can't pay it back?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-048-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how do credit scores work",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Credit Scores are Like Report Cards for Money\",\n  \"summary\": \"A credit score is like a report card for how you borrow money. It helps lenders know if they can trust you.\",\n  \"explanation\": [\n    \"Imagine you want to borrow your friend's toy, but first, you need to show them that you're responsible. That's kind of what a credit score does - it shows lenders if you're good at paying back money.\",\n    \"When you borrow money or pay bills on time, it's like getting an A+ on your report card. Lenders see this and think you're trustworthy!\",\n    \"But if you miss payments or owe too much money, it's like getting a bad grade on your report card. Lenders might not want to lend you more money.\"\n  ],\n  \"analogy\": \"Your credit score is like a sticker chart in your wallet - it shows how good you are at borrowing and paying back money.\",\n  \"example\": \"Imagine you want to buy a new bike, but the store says you need to have a good credit score first. If you do, they'll trust that you'll pay for the bike when you borrow it!\",\n  \"key_takeaways\": [\n    \"Paying bills on time helps your credit score get better.\",\n    \"Missing payments makes your credit score go down.\",\n    \"Having a good credit score can help you get loans or credit cards.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do I know what my credit score is?\",\n    \"Can I have a perfect credit score forever?\",\n    \"What happens if someone else owes me money?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-052-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "the tragedy of the commons",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Park Share Problem is a Big Mess!\",\n  \"summary\": \"People share toys but not taking care of them together.\",\n  \"explanation\": [\n    \"Imagine you and your friends play in a big park every day. You all like to use the swings, slide, and sandbox.\",\n    \"But when one friend breaks something or makes a mess, they don't clean it up. They just leave it for others to fix.\",\n    \"This is what happens when people share things but don't work together to take care of them.\"\n  ],\n  \"analogy\": \"Sharing toys with your friends, but not putting them away afterwards.\",\n  \"example\": \"A park in a town where kids play every day. The swings get broken and the sandbox gets messy because no one cleans up after themselves.\",\n  \"key_takeaways\": [\n    \"When we share things, we should work together to take care of them.\",\n    \"If one person breaks something, they should help fix it.\",\n    \"We need rules or helpers to make sure everyone takes care of shared things.\"\n  ],\n  \"follow_up_questions\": [\n    \"What happens when there's no park helper to clean up?\",\n    \"Can we still play in the park if some friends don't take turns?\",\n    \"How can we share toys and books without making a mess?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-052-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "the tragedy of the commons",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Sharing Toys Can Be a Problem\",\n\"summary\": \"When we share things with others, it can get messy.\",\n\"explanation\": [\n\"When we all use the same park playground, it gets broken.\",\n\"People might not take care of it because they think someone else will fix it.\",\n\"This is what happens when lots of people share one thing.\"\n],\n\"analogy\": \"Imagine you're playing with your friends in a sandbox. Everyone wants to build a castle, but nobody helps keep it neat. Soon the whole sandbox is messy and nobody can play nicely anymore!\",\n\"example\": \"A big farm has many cows that eat the same grass. If too many cows come, the grass gets eaten up fast and there's not enough for any of them.\",\n\"key_takeaways\": [\n\"Don't take things without asking first.\",\n\"We need to share things fairly so everyone can use them.\",\n\"When we all use one thing, it needs taking care of.\"\n],\n\"follow_up_questions\": [\n\"Why do people sometimes not listen when others ask them nicely?\",\n\"What happens if we don't take turns on the playground swings?\",\n\"How can we make sure there's enough food for all the cows?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-052-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "the tragedy of the commons",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Sharing Toys Can Be a Problem\",\n  \"summary\": \"When we share things, sometimes people take too much.\",\n  \"explanation\":\n    [\n      \"Imagine you're playing with your friends in the park. You all share toys, but one friend takes all the best toys.\",\n      \"Your mom says 'share and be kind', but it's hard when everyone wants to play with the fun things.\",\n      \"This is like a big toy box where everyone puts their favorite toys. But if too many people take too much, there won't be anything left for anyone else.\"\n    ],\n  \"analogy\": \"It's like sharing cookies at snack time - everyone takes one or two, but someone might grab all the rest!\",\n  \"example\": \"Imagine a park with swings and slides. If too many kids play on the swings, they get broken, and nobody can play anymore.\",\n  \"key_takeaways\":\n    [\n      \"Sharing is important, but taking too much isn't fair.\",\n      \"We need to share and be kind to others.\",\n      \"If we take too much, there won't be anything left for anyone else.\"\n    ],\n  \"follow_up_questions\":\n    [\n      \"Why do people sometimes take more than their fair share?\",\n      \"How can we make sure everyone has enough toys to play with?\",\n      \"What happens if someone doesn't want to share?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-087-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "another_example",
+      "topic": "confirmation bias",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n    \"title\": \"Why We Like Our Favorite Toys Too Much Sometimes\",\n    \"summary\": \"We like our favorite toys and foods too much sometimes.\",\n    \"explanation\": [\n        \"Our brains are like computers that store happy memories about things we love.\",\n        \"When we see or hear something we like, it makes us feel happy again.\",\n        \"But if someone tells us a new thing about it, we might not listen.\"\n    ],\n    \"analogy\": \"It's like when you really want a certain toy and won't trade it for anything. But then your friend says it's broken and you don't believe them!\",\n    \"example\": \"Imagine going to the park and seeing a yummy ice cream truck. You love their ice cream, but they raise their prices too high one week. You might not like that new price.\",\n    \"key_takeaways\": [\n        \"Our brains can be stubborn about things we love.\",\n        \"We might not listen when someone tells us something bad about our favorite things.\",\n        \"It's good to try new things and hear different opinions.\"\n    ],\n    \"follow_up_questions\": [\n        \"What happens if someone you trust tells you something bad about your favorite toy?\",\n        \"Can we always be sure that what we think is true really is true?\",\n        \"How can we listen to other people's ideas without feeling sad?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-087-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "another_example",
+      "topic": "confirmation bias",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "title_length"
+      ],
+      "reproduced_reasons": [
+        "title_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Why We Like What We Hear and Don't Listen to Other News\",\n  \"summary\": \"We like what we hear and don't listen to other news.\",\n  \"explanation\": [\n    \"Imagine you really love ice cream. You want it every day!\",\n    \"But sometimes your mom says no, you can only have it on weekends.\",\n    \"This makes you feel sad and upset. But then you see a sign that says ice cream is free today! You run to get some ice cream and forget about the rule.\"\n  ],\n  \"analogy\": \"It's like choosing which toy to play with at the playground. We like what we choose and don't want to try something else.\",\n  \"example\": \"Let's say you're shopping for a new bike, but the shop changes its prices every week. You only look at the price that day and think it's cheap. But next week, the price is higher, and you didn't see that one.\",\n  \"key_takeaways\": [\n    \"We like what we hear and don't listen to other news.\",\n    \"This can make us unhappy when things change or go wrong.\",\n    \"It's good to look at different opinions and try new things.\"\n  ],\n  \"follow_up_questions\": [\n    \"Why do people have different opinions about the same thing?\",\n    \"Can confirmation bias happen with friends or family too?\",\n    \"How can we be fair and listen to other news?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-087-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "another_example",
+      "topic": "confirmation bias",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Don't Get Stuck in Your Own Little World\",\n  \"summary\": \"We like to think we're right, but sometimes we're not.\",\n  \"explanation\":\n    [\n      \"Imagine you want a toy, but Mom says no. You might think it's the best toy ever.\",\n      \"You see pictures of other kids playing with that toy and having fun. This makes you even more sure it's great.\",\n      \"But maybe your friend has a different toy that's just as good.\"\n    ],\n  \"analogy\": \"It's like eating only one flavor of ice cream because you love it, but missing out on other yummy flavors.\",\n  \"example\": \"Imagine going to the park and seeing swings being used by people who have never seen them before. They might think they're too scary or not fun.\",\n  \"key_takeaways\":\n    [\n      \"We can get stuck in our own thoughts and miss new ideas.\",\n      \"It's okay to change your mind when you see something new.\",\n      \"Trying new things helps us learn and grow.\"\n    ],\n  \"follow_up_questions\":\n    [\"Why do we like to think we're right all the time?\", \"What if someone else has a different opinion, what then?\", \"Can we be friends with people who have different ideas?\"]\n}"
+    },
+    {
+      "id": "ex-train-092-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "correlation vs causation",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Magic of Seeing Two Things Together\",\n  \"summary\": \"When two things happen together, does one cause the other?\",\n  \"explanation\": [\n    \"Imagine you see your friend and a big ice cream cone at the same time.\",\n    \"You might think eating the ice cream made them happy. But maybe they were already happy!\",\n    \"It's like seeing a dog and a ball together - just because they're near each other doesn't mean one makes the other happen.\"\n  ],\n  \"analogy\": \"Like finding a toy under the couch and thinking it fell there, we think 'A' caused 'B', but maybe not.\",\n  \"example\": \"Your mom gives you a cookie when you finish your dinner - does eating dinner make her give cookies?\",\n  \"key_takeaways\": [\n    \"Just because two things happen together doesn't mean one causes the other.\",\n    \"We need to think carefully about what's really happening, like with our friend and ice cream.\",\n    \"Sometimes we see a connection where there isn't one - that's okay!\"\n  ],\n  \"follow_up_questions\": [\n    \"Can we always tell if two things are connected or not?\",\n    \"What if many people see the same two things together - does it mean they're related?\",\n    \"How can we figure out what really causes something to happen?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-092-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "correlation vs causation",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Correlation vs Causation: A Fun Puzzle!\",\n\"summary\": \"Some things happen together, but one doesn't make the other.\",\n\"explanation\":\n[\n\"When you eat candy, your teeth get yucky. This happens often, so it's easy to think candy makes teeth yucky. But maybe you had a party with lots of food and played outside too. It's hard to know for sure what made your teeth yucky. That's why we need to be careful not to confuse things.\",\n\"We see two friends playing together on the swings. One friend is wearing red shoes, and the other has blue shoes. They both get sunburned. Does that mean the red shoes caused the sunburn? No way! It was just the sunshine that hurt them both.\",\n\"When you wear a new coat to school, your teacher says it's nice. But maybe someone else wore a cool hat too, and the teacher liked that instead. We need to figure out what really made the teacher happy.\"\n],\n\"analogy\": \"Imagine playing with building blocks: just because two blocks are near each other doesn't mean they're stuck together.\",\n\"example\": \"When scientists looked at people who exercise regularly, they also found those people tend to eat more fruits and veggies. Does that mean exercising makes you hungry for healthy food? Nope! Maybe people who like to exercise already eat well too.\",\n\"key_takeaways\":\n[\n\"When two things happen together, it doesn't always mean one causes the other.\",\n\"We need to think carefully about what's really happening when we see a connection between things.\",\n\"It's okay to make mistakes and try again to figure out what's going on.\"\n],\n\"follow_up_questions\":\n[\n\"Do you think it would be easy or hard to tell if eating candy caused cavities?\",\n\"What else might happen when two friends play together that makes us confused?\",\n\"Why do we need to be careful about correlation vs causation in our daily lives?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-092-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "correlation vs causation",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "title_length",
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "title_length",
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Why Things Happen Together is Not Always a Good Reason\",\n  \"summary\": \"Things can happen together but one thing doesn't make other happen.\",\n  \"explanation\": [\n    \"Imagine you eat ice cream and then get a tummy ache. Does ice cream give you a tummy ache? No!\",\n    \"Just because two things are near each other, they don't always make each other happen.\",\n    \"Think of it like playing with blocks. You can put blocks together but that doesn't mean one block makes the other one fall.\"\n  ],\n  \"analogy\": \"Blocks falling down when you put them together is like things happening together\",\n  \"example\": \"Some people think drinking coffee makes them smarter, but research shows that's not true.\",\n  \"key_takeaways\": [\n    \"Things can happen together, but it doesn't mean one thing caused the other.\",\n    \"Just because two things are near each other, they don't always make each other happen.\",\n    \"We need to look for more clues before we say something causes another thing.\"\n  ],\n  \"follow_up_questions\": [\n    \"What if lots of people drink coffee and get smarter?\",\n    \"Can I still eat ice cream even if it gives me a tummy ache sometimes?\",\n    \"How do scientists figure out what really makes things happen?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-093-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "Python",
+      "senses": [
+        [
+          "programming",
+          "code",
+          "language",
+          "software"
+        ],
+        [
+          "snake",
+          "reptile",
+          "constrictor"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n    \"title\": \"Python: Fun to Play with Code Blocks!\",\n    \"summary\": \"Python is a game where you play with code blocks. It's like building with blocks, but for computers.\",\n    \"explanation\": [\n        \"Imagine you have lots of colorful blocks. Each block has a special job, like counting or drawing.\",\n        \"You can connect the blocks together to make something new and fun! That's what Python is.\",\n        \"Just like how you learn to build with blocks, you learn to play with code blocks in Python.\"\n    ],\n    \"analogy\": \"Like building with Legos, but for computers!\",\n    \"example\": \"Imagine a toy robot that can talk and draw pictures. You can use Python to make it do cool things!\",\n    \"key_takeaways\": [\n        \"Python is a way to play with code blocks.\",\n        \"You connect the blocks together to make something new.\",\n        \"It's like building with blocks, but for computers.\"\n    ],\n    \"follow_up_questions\": [\n        \"Can I use Python to build a real robot?\",\n        \"How do I know which block to use first?\",\n        \"Can I play with code blocks all by myself?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-093-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "Python",
+      "senses": [
+        [
+          "programming",
+          "code",
+          "language",
+          "software"
+        ],
+        [
+          "snake",
+          "reptile",
+          "constrictor"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Python is Fun to Play With\",\n  \"summary\": \"Python is a game where you make fun things happen on computers. It's also a type of snake, but we're talking about the computer thing here.\",\n  \"explanation\": [\n    \"Imagine you have lots of toys and blocks, and you want them to do things together. Python helps you make that happen with your computer.\",\n    \"You can use Python to talk to computers and tell them what to do. It's like giving instructions to a robot!\",\n    \"People all around the world use Python to make games, websites, and even help doctors do their jobs.\"\n  ],\n  \"analogy\": \"Python is like building with blocks, but instead of physical blocks, you're using computer code.\",\n  \"example\": \"A kid made a game where you can feed a virtual dog and play with it. They used Python to make the game work!\",\n  \"key_takeaways\": [\n    \"Python is a way to talk to computers and tell them what to do.\",\n    \"You can use Python to make games, websites, and other fun things.\",\n    \"Many people around the world use Python for their jobs.\"\n  ],\n  \"follow_up_questions\": [\n    \"What kind of things can I make with Python when I grow up?\",\n    \"Can I use Python to talk to my friends on the computer too?\",\n    \"How do I get started learning Python and making fun things happen?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-093-eli5",
+      "split": "train",
+      "style": "eli5",
+      "kind": "profile",
+      "topic": "Python",
+      "senses": [
+        [
+          "programming",
+          "code",
+          "language",
+          "software"
+        ],
+        [
+          "snake",
+          "reptile",
+          "constrictor"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "title_length"
+      ],
+      "reproduced_reasons": [
+        "title_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Python: A Fun Way to Tell Computers What to Do\",\n\"summary\": \"Python is a special way to talk to computers, like a secret language. It's also a type of snake.\",\n\"explanation\": [\n\"Computers are smart, but they need help doing things. Python helps them understand what we want them to do.\",\n\"We use Python to tell the computer what game to play or what picture to draw.\",\n\"It's like giving instructions to a friend, but with words that computers love.\"\n],\n\"analogy\": \"Imagine you have a toy robot, and you give it a special set of cards to follow. Each card has a task on it, like 'pick up block' or 'draw smiley face'. That's kind of like how Python works with computers.\",\n\"example\": \"You can use Python to create a game where you have to catch butterflies on the screen. It's so much fun!\",\n\"key_takeaways\": [\n\"Python is a special way to talk to computers.\",\n\"We use Python to give instructions to the computer.\",\n\"It's like giving a friend a set of cards with tasks on them.\"\n],\n\"follow_up_questions\": [\n\"What else can we tell computers to do with Python?\",\n\"Why do we need a special language for computers?\",\n\"Can we use Python to make art or music?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-095-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "Java",
+      "senses": [
+        [
+          "programming",
+          "code",
+          "language",
+          "software"
+        ],
+        [
+          "island",
+          "indonesia"
+        ],
+        [
+          "coffee"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Java: A Platform-Independent Object-Oriented Programming Language\",\n  \"summary\": \"Java is a statically-typed language that compiles to bytecode for virtual machines, with a focus on platform independence and robust security features. It also refers to the popular Java development kit (JDK) used for Android app development.\",\n  \"explanation\": [\n    \"Java is designed around the concept of object-oriented programming (OOP), which organizes code into reusable classes and objects. This allows developers to write modular, maintainable code that can be easily extended or modified.\",\n    \"The Java Virtual Machine (JVM) is responsible for executing Java bytecode on a given platform. The JVM provides a sandboxed environment for Java code to run in, ensuring robust security features such as memory management and access control.\",\n    \"Java's platform independence is achieved through the use of bytecode, which can be executed on any platform that has a JVM implementation. This allows developers to write once and deploy anywhere, making it an attractive choice for cross-platform development.\"\n  ],\n  \"analogy\": \"Java is like a set of LEGO bricks - each brick (class) can be combined with others in various ways to build complex structures (programs), and the LEGO system ensures that the bricks fit together seamlessly regardless of their origin.\",\n  \"example\": \"The Android operating system, developed by Google, uses Java as its primary programming language for app development. The Android SDK provides a set of tools and libraries for building Android apps using Java, which can then be deployed on millions of devices worldwide.\",\n  \"key_takeaways\": [\n    \"Java is a statically-typed language that compiles to bytecode for virtual machines.\",\n    \"The JVM provides a sandboxed environment for Java code to run in, ensuring robust security features.\",\n    \"Java's platform independence allows developers to write once and deploy anywhere.\"\n  ],\n  \"follow_up_questions\": [\n    \"What are the trade-offs between using Java's garbage collection versus manual memory management?\",\n    \"How does Java's type system impact performance compared to dynamically-typed languages like JavaScript?\",\n    \"Can you explain the differences between the JVM and other virtual machines, such as .NET Common Language Runtime?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-095-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "Java",
+      "senses": [
+        [
+          "programming",
+          "code",
+          "language",
+          "software"
+        ],
+        [
+          "island",
+          "indonesia"
+        ],
+        [
+          "coffee"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Java: A High-Performance Object-Oriented Programming Language\",\n  \"summary\": \"Java is a statically-typed, object-oriented programming language designed for large-scale applications. It's also used as a platform for developing Android apps.\",\n  \"explanation\": [\n    \"Java is built on top of the Java Virtual Machine (JVM) architecture, which provides a sandboxed environment for running bytecode. The JVM translates compiled Java code into native machine code at runtime, allowing for platform independence and dynamic loading of libraries.\",\n    \"The Java language itself is based on the concept of encapsulation, where data and methods are bundled together in classes. This promotes modularity, reusability, and ease of maintenance. Java's type system ensures memory safety through explicit type declarations and automatic garbage collection.\",\n    \"Java's performance is optimized through Just-In-Time (JIT) compilation, which translates frequently executed code into native machine code. This reduces the overhead of interpretation and improves execution speed.\"\n  ],\n  \"analogy\": \"Java can be thought of as a high-performance sports car with advanced safety features - it provides the power and flexibility needed for complex applications while ensuring reliability and maintainability.\",\n  \"example\": \"The Android operating system is built using Java, demonstrating its ability to handle large-scale, distributed systems. The JVM's sandboxing feature ensures that apps run securely without compromising the underlying system.\",\n  \"key_takeaways\": [\n    \"Java is a statically-typed language with platform independence and dynamic loading capabilities.\",\n    \"It uses encapsulation and explicit type declarations for memory safety and modularity.\",\n    \"Just-In-Time compilation optimizes performance through native code generation.\"\n  ],\n  \"follow_up_questions\": [\n    \"How does Java's garbage collection mechanism impact application performance?\",\n    \"Can you explain the trade-offs between Java's platform independence and native code execution speed?\",\n    \"What are some common pitfalls to avoid when using Java for large-scale applications?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-095-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "plain",
+      "topic": "Java",
+      "senses": [
+        [
+          "programming",
+          "code",
+          "language",
+          "software"
+        ],
+        [
+          "island",
+          "indonesia"
+        ],
+        [
+          "coffee"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Java: A Platform-Independent Object-Oriented Programming Language\",\n  \"summary\": \"Java is a statically-typed, object-oriented programming language designed for large-scale software development. It is also used as a platform for Android app development.\",\n  \"explanation\": [\n    \"Java is based on the concept of 'write once, run anywhere' (WORA), which allows Java code to be compiled into bytecode that can run on any platform with a Java Virtual Machine (JVM) installed. This is achieved through the use of a virtual machine and a runtime environment.\",\n    \"The JVM interprets the bytecode at runtime, providing platform independence and allowing Java programs to run on multiple operating systems without modification. The JVM also provides memory management and security features.\",\n    \"Java's object-oriented programming model is based on encapsulation, inheritance, and polymorphism. It supports multithreading and concurrency through the use of threads and locks.\"\n  ],\n  \"analogy\": \"Java can be thought of as a recipe book that can be used in any kitchen, regardless of its type or brand.\",\n  \"example\": \"The Android operating system is built using Java, with millions of apps developed for it every year. The JVM allows these apps to run on various Android devices without modification.\",\n  \"key_takeaways\": [\n    \"Java is a statically-typed language that supports object-oriented programming\",\n    \"It is designed for large-scale software development and provides platform independence through the use of a virtual machine\",\n    \"The JVM interprets bytecode at runtime, providing memory management and security features\",\n    \"Java's OOP model is based on encapsulation, inheritance, and polymorphism\"\n  ],\n  \"follow_up_questions\": [\n    \"What are the trade-offs between using Java and other programming languages like C++ or Python?\",\n    \"How does Java's garbage collection mechanism impact performance and memory usage?\",\n    \"Can you explain the difference between a JVM and a runtime environment?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-096-simple",
+      "split": "train",
+      "style": "simple",
+      "kind": "profile",
+      "topic": "what is a bank",
+      "senses": [
+        [
+          "money",
+          "deposit",
+          "loan",
+          "account"
+        ],
+        [
+          "river",
+          "riverbank",
+          "shore"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"A Bank: Where You Store Your Money Safely\",\n  \"summary\": \"A bank is a place where people store their money for safekeeping, earning interest on it, and using financial services. It also refers to an institution that provides loans to individuals and businesses.\",\n  \"explanation\": [\n    \"A bank is like a secure locker where you can deposit your money, withdraw it when needed, and earn some extra cash in return. This way, you don't have to keep large amounts of cash at home or carry it around.\",\n    \"When you put your money in a bank, the bank uses it to make loans to other people who need money for various reasons. In exchange, the bank charges interest on these loans, which is essentially the extra amount you earn when keeping your money with them.\",\n    \"Banks also offer other services like helping you manage your finances, providing credit cards, and facilitating transactions between different accounts.\"\n  ],\n  \"analogy\": \"Think of a bank as a trusted friend who keeps your valuables safe while you're away and helps you grow your wealth over time.\",\n  \"example\": \"Imagine you've just started a new job and want to save some money for emergencies. You deposit $1,000 into your savings account at the bank, which earns an interest rate of 2% per annum. After one year, you'll have earned around $20 in interest, making your total balance $1,020.\",\n  \"key_takeaways\": [\n    \"Banks are secure places to store and manage your money.\",\n    \"Banks earn money by lending it to others and charging interest on these loans.\",\n    \"Banks offer various services like financial management and transaction facilitation.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do banks ensure the security of their customers' deposits?\",\n    \"What are the different types of accounts offered by banks, and which one is best for me?\",\n    \"Can I use a bank's services if I don't have a lot of money to deposit?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-096-simple",
+      "split": "train",
+      "style": "simple",
+      "kind": "profile",
+      "topic": "what is a bank",
+      "senses": [
+        [
+          "money",
+          "deposit",
+          "loan",
+          "account"
+        ],
+        [
+          "river",
+          "riverbank",
+          "shore"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "title_length",
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "title_length",
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"What is a Bank? A Safe Place for Your Money\",\n  \"summary\": \"A bank is an institution where people deposit and borrow money. It's also known as a financial intermediary.\",\n  \"explanation\": [\n    \"A bank is a place where you can put your money, which is then used to make loans to other people or businesses. This way, the bank earns interest on the loan and uses it to pay its employees and maintain its operations.\",\n    \"When you deposit money into a bank account, it's insured by government agencies in case the bank goes bankrupt. This means that your money is protected up to a certain amount.\",\n    \"Banks also offer other financial services like checking accounts, credit cards, and investment advice.\"\n  ],\n  \"analogy\": \"Think of a bank as a middleman between people who have extra money and those who need it for various purposes, just like a matchmaker between two people looking for love.\",\n  \"example\": \"Imagine you're going on a trip to Europe and want to exchange your dollars for euros. You can go to a currency exchange office or use an ATM linked to your bank account to withdraw local currency.\",\n  \"key_takeaways\": [\n    \"Banks are institutions that provide safe storage for money and offer financial services like loans and investments.\",\n    \"Depositing money in a bank is insured by government agencies, protecting it up to a certain amount.\",\n    \"Banks earn interest on loans and use it to pay employees and maintain operations.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do banks determine the interest rates for loans?\",\n    \"What are some risks associated with using online banking services?\",\n    \"Can you explain how credit scores work in relation to bank accounts?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-096-simple",
+      "split": "train",
+      "style": "simple",
+      "kind": "profile",
+      "topic": "what is a bank",
+      "senses": [
+        [
+          "money",
+          "deposit",
+          "loan",
+          "account"
+        ],
+        [
+          "river",
+          "riverbank",
+          "shore"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"What is a Bank? A Simple Explanation\",\n  \"summary\": \"A bank is an institution where people deposit and borrow money. It also provides financial services, such as investing and saving.\",\n  \"explanation\": [\n    \"A bank is a place where individuals and businesses can store their money safely. When you deposit money into a bank account, it's like storing your cash in a secure vault.\",\n    \"Banks use the deposited money to make loans to other people or businesses. This helps the economy grow by allowing more people to invest in projects or start new ventures.\",\n    \"In addition to lending, banks offer various financial services, such as investing and saving options. They can help you plan for retirement or achieve long-term financial goals.\"\n  ],\n  \"analogy\": \"A bank is like a librarian for money: it keeps track of your funds, provides access to them when needed, and offers guidance on how to use them effectively.\",\n  \"example\": \"Imagine you're starting a small business. You deposit $10,000 into a bank account to cover initial expenses. The bank then lends this money to another entrepreneur who needs funding for their own startup, creating a cycle of economic growth.\",\n  \"key_takeaways\": [\n    \"Banks are institutions that store and manage money on behalf of individuals and businesses.\",\n    \"They use deposited funds to make loans, which helps the economy grow by enabling investments and new ventures.\",\n    \"Banks offer various financial services, including investing and saving options, to help people achieve their long-term goals.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do banks ensure that deposited money is safe from theft or loss?\",\n    \"What are the benefits of using a bank account versus keeping cash at home?\",\n    \"Can individuals or businesses start their own private banking system, or are traditional banks necessary?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-096-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "again",
+      "topic": "what is a bank",
+      "senses": [
+        [
+          "money",
+          "deposit",
+          "loan",
+          "account"
+        ],
+        [
+          "river",
+          "riverbank",
+          "shore"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Banking as a Financial Intermediary System\",\n  \"summary\": \"A bank is a financial institution that facilitates transactions between individuals, businesses, and governments by providing liquidity, risk management, and investment services. It also refers to the physical or digital location where these services are offered.\",\n  \"explanation\": [\n    \"In its most common meaning, a bank acts as a financial intermediary system, connecting borrowers with lenders through various instruments such as deposits, loans, and securities. This is achieved by leveraging economies of scale in information gathering, risk assessment, and asset management.\",\n    \"The core mechanism underlying banking operations is the fractional reserve system, where banks hold a fraction of deposits in reserve and invest the remaining amount in assets that generate returns. The ratio of reserves to deposits is typically regulated by central banks to maintain monetary stability.\",\n    \"Banks employ various algorithms and models to assess creditworthiness, manage risk, and optimize investment portfolios. For instance, the Basel Accords provide a framework for calculating capital requirements based on asset risk weights and market volatility.\"\n  ],\n  \"analogy\": \"Banking can be likened to a complex network of water pipes, where deposits flow in as 'water' and loans emerge as 'pressure' that drives economic activity.\",\n  \"example\": \"Consider a small business owner who takes out a loan from a bank to purchase new equipment. The bank assesses the borrower's creditworthiness, sets interest rates, and disburses funds, which are then used to stimulate economic growth.\",\n  \"key_takeaways\": [\n    \"Banks act as financial intermediaries between savers and borrowers.\",\n    \"The fractional reserve system enables banks to invest deposited funds in assets that generate returns.\",\n    \"Regulatory frameworks such as the Basel Accords ensure prudent risk management and capital adequacy.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do central banks influence monetary policy through banking regulations?\",\n    \"What are the implications of digital banking on traditional financial intermediation?\",\n    \"Can you explain the concept of securitization in the context of banking?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-096-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "again",
+      "topic": "what is a bank",
+      "senses": [
+        [
+          "money",
+          "deposit",
+          "loan",
+          "account"
+        ],
+        [
+          "river",
+          "riverbank",
+          "shore"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Financial Intermediaries: A Technical Overview\",\n  \"summary\": \"A bank is a financial institution that facilitates transactions between depositors and borrowers by managing liquidity and risk. Additionally, banks also provide payment services to merchants.\",\n  \"explanation\": [\n    \"Banks operate as intermediaries between savers (depositors) and borrowers, mobilizing idle funds from depositors and allocating them to creditworthy borrowers. This process is facilitated through a complex system of financial instruments, including loans, deposits, and securities.\",\n    \"The core function of a bank is to manage liquidity by maintaining an optimal level of cash reserves and short-term investments. This ensures that the bank can meet its short-term obligations while also providing funds for long-term lending.\",\n    \"Banks also engage in risk management activities, such as credit scoring, collateral evaluation, and hedging, to mitigate potential losses from default or market fluctuations.\"\n  ],\n  \"analogy\": \"A bank can be thought of as a hydraulic system, where deposits are the input pressure, loans are the output flow, and interest rates are the resistance that affects the flow rate.\",\n  \"example\": \"Consider a small business owner who needs to finance the purchase of new equipment. The business owner opens a checking account with a local bank, which provides a line of credit to facilitate the purchase. In this scenario, the bank acts as an intermediary between the business owner (borrower) and the supplier (lender).\",\n  \"key_takeaways\": [\n    \"Banks operate by mobilizing idle funds from depositors and allocating them to borrowers.\",\n    \"The core function of a bank is to manage liquidity and risk.\",\n    \"Banks engage in various financial activities, including lending, investing, and payment processing.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do banks determine the interest rates for loans and deposits?\",\n    \"What are some common types of risks that banks face, and how do they mitigate them?\",\n    \"Can you explain the role of central banks in regulating the banking system?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-096-technical",
+      "split": "train",
+      "style": "technical",
+      "kind": "again",
+      "topic": "what is a bank",
+      "senses": [
+        [
+          "money",
+          "deposit",
+          "loan",
+          "account"
+        ],
+        [
+          "river",
+          "riverbank",
+          "shore"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Financial Intermediaries: A Technical Overview\",\n  \"summary\": \"A bank is a financial institution that facilitates transactions between depositors and borrowers through various mechanisms.\",\n  \"explanation\": [\n    \"Banks operate by accepting deposits from individuals and businesses, which are then used to fund loans and investments. This process involves the management of liquidity risk, credit risk, and operational risk.\",\n    \"The core business model of a bank is based on the concept of fractional reserve banking, where a small fraction of deposits is held in reserve and the remainder is lent out or invested.\",\n    \"Banks employ various techniques to manage their balance sheets, including asset-liability management (ALM) and interest rate risk management.\"\n  ],\n  \"analogy\": \"A bank can be thought of as a hydraulic system, where deposits are the input pressure, loans and investments are the output flow, and the bank's capital is the reservoir that maintains the system's stability.\",\n  \"example\": \"Consider a commercial bank providing a $1 million loan to a small business. The bank would use this loan to generate interest income, which would then be used to cover its operating expenses and maintain its capital buffer.\",\n  \"key_takeaways\": [\n    \"Banks operate by managing the flow of funds between depositors and borrowers.\",\n    \"Fractional reserve banking is the core mechanism that enables banks to create new money through lending.\",\n    \"Asset-liability management (ALM) is crucial for maintaining a bank's stability and profitability.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do central banks regulate the money supply in an economy?\",\n    \"What are some common types of risk management strategies employed by banks?\",\n    \"Can you explain the concept of securitization and its role in modern banking?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-097-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "plain",
+      "topic": "crane",
+      "senses": [
+        [
+          "bird",
+          "wings",
+          "feathers"
+        ],
+        [
+          "machine",
+          "lift",
+          "construction",
+          "heavy"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "paragraph_count"
+      ],
+      "reproduced_reasons": [
+        "paragraph_count"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"The Towering Romance of the Crane\",\n\"summary\": \"In a world where steel and sky entwine, our hero rises above the rest. But little does he know, his true test lies ahead.\",\n\"explanation\": [\n\"Aryan, our dashing hero, is a crane operator with a heart of gold. He's been working on the construction site for months, expertly lifting heavy loads into place. But amidst the chaos, Aryan's love interest, Priya, joins the team as a safety inspector. Little does he know, their romance will be put to the test when they face a villainous obstacle: a malfunctioning crane that threatens to topple the entire project.\",\n\"With Aryan's skills and Priya's keen eye for detail, they work together to unravel the mystery behind the faulty crane. As they dig deeper, they uncover a web of deceit and negligence that puts everyone's lives at risk.\",\n\"The plot thickens as Aryan and Priya confront the true culprit: a greedy developer who's willing to sacrifice safety for profit. Will our heroes be able to stop him and save the day?\",\n\"But wait, there's more! The crane also has another meaning - a type of bird known for its majestic migrations. Perhaps one day, we'll see a romance between Aryan and a lovely crane named Karan.\",\n\"Meanwhile, back on the construction site, Aryan and Priya face a series of challenges as they work together to complete their mission. From navigating treacherous scaffolding to avoiding a pesky mosquito infestation, every obstacle becomes an opportunity for their love to grow stronger.\"\n],\n\"analogy\": \"The crane is like a majestic elephant - both strong, gentle giants that command respect and awe.\",\n\"example\": \"In the 2013 movie 'Chennai Express', a crane plays a crucial role in the train heist scene. The cinematography showcases the crane's agility as it expertly lifts heavy equipment into place.\",\n\"key_takeaways\": [\n\"A crane is an indispensable tool on construction sites, used for lifting and moving heavy loads.\",\n\"With its hydraulic system and operator-controlled movements, the crane provides precision and accuracy.\",\n\"In the world of wildlife, cranes are revered for their majestic migrations and distinctive calls.\",\n\"Cranes can be found in various settings, from bustling cities to serene countryside landscapes.\",\n\"Aryan's love story may have been fictional, but the romance between humans and technology is very real.\"\n],\n\"follow_up_questions\": [\n\"What other industries rely heavily on crane operations?\",\n\"How do cranes ensure safety for operators and bystanders?\",\n\"What are some potential drawbacks of using cranes in construction projects?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-097-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "plain",
+      "topic": "crane",
+      "senses": [
+        [
+          "bird",
+          "wings",
+          "feathers"
+        ],
+        [
+          "machine",
+          "lift",
+          "construction",
+          "heavy"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Mighty Crane: A Hero of Industry\",\n  \"summary\": \"Meet Ramesh, a brave crane operator who lifts heavy loads with ease! But little does he know, his profession also has a darker side, where cranes are used in demolition and destruction.\",\n  \"explanation\": [\n    \"In the bustling city of Mumbai, Ramesh works on the construction site of a new skyscraper. His trusty crane, lovingly named 'Lakshmi', is an essential tool in his daily work. With precision and skill, Ramesh uses Lakshmi to lift massive building materials, carefully placing them into position.\",\n    \"But what makes Ramesh's job so challenging? It's not just the weight of the loads, but also the delicate balance between stability and movement. A slight miscalculation can lead to disaster, causing damage to the structure or even worse, injuries to his crew.\",\n    \"As the story unfolds, we learn that cranes have been used for centuries in various forms. From ancient civilizations to modern engineering marvels, these machines have played a vital role in shaping our world. Whether it's construction, mining, or disaster relief, cranes are the unsung heroes of industry.\"\n  ],\n  \"analogy\": \"The crane is like a skilled dancer, carefully balancing its movements to execute the perfect lift, just as a ballet dancer balances her steps to create a breathtaking performance.\",\n  \"example\": \"Imagine being on the construction site of the Burj Khalifa, the world's tallest building. Cranes are used extensively in such projects, lifting heavy steel beams and concrete blocks into place with precision and speed.\",\n  \"key_takeaways\": [\n    \"Cranes are versatile machines used in various industries for lifting heavy loads.\",\n    \"Crane operators require great skill and precision to perform their job safely.\",\n    \"The crane has a long history, dating back to ancient civilizations.\",\n    \"Modern cranes are engineered with advanced technology to ensure stability and control.\"\n  ],\n  \"follow_up_questions\": [\n    \"What are the different types of cranes used in industry today?\",\n    \"How do crane operators prepare for emergencies on-site?\",\n    \"Can you explain the concept of hydraulic power in cranes?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-097-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "plain",
+      "topic": "crane",
+      "senses": [
+        [
+          "bird",
+          "wings",
+          "feathers"
+        ],
+        [
+          "machine",
+          "lift",
+          "construction",
+          "heavy"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Mighty Crane: Hero of Heavy Lifting\",\n  \"summary\": \"Meet Raja, the brave crane operator who saves the day by lifting heavy loads with ease! But little do we know, there's another type of crane, a small mobile one, used for precision tasks like surgery.\",\n  \"explanation\":\n    [\n      \"In the bustling city of Mumbai, construction is in full swing. Raja, our hero, operates a massive crane to lift heavy steel beams into place. His rival, the cunning Engineer Vikram, seeks to sabotage Raja's efforts with his evil plans.\",\n      \"But Raja outsmarts Vikram and successfully completes the task. The city's residents celebrate as the construction project comes to fruition. Little do they know, Raja has a secret: he's also an expert in operating smaller cranes for delicate tasks.\",\n      \"Raja's skills are put to the test once again when he's tasked with lifting a massive generator into place. But just as he's about to complete the task, disaster strikes - a strong gust of wind threatens to topple the crane!\"\n    ],\n  \"analogy\": \"A crane is like a mighty eagle, soaring high and lifting heavy loads with ease.\",\n  \"example\": \"The famous Gateway of India monument in Mumbai was built using massive cranes that lifted heavy stone blocks into place. It's a testament to the engineering marvels of the past!\",\n  \"key_takeaways\":\n    [\n      \"Cranes are used for both heavy lifting and precision tasks.\",\n      \"There are two main types of cranes: mobile and fixed, each with its own uses.\",\n      \"Crane operators must be highly skilled and trained in their work.\",\n      \"Cranes can lift massive loads with ease, making them essential in construction projects.\"\n    ],\n  \"follow_up_questions\":\n    [\n      \"What are the different types of cranes used in construction, and what's their main function?\",\n      \"How do crane operators ensure the safety of themselves and others during operations?\",\n      \"Can you tell me more about the smaller mobile cranes used for precision tasks?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-train-099-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "another_example",
+      "topic": "mouse",
+      "senses": [
+        [
+          "rodent",
+          "animal",
+          "tail"
+        ],
+        [
+          "computer",
+          "cursor",
+          "click",
+          "pointer"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"The Heroic Mouse - A Tale of Discovery\",\n\"summary\": \"In a world full of mystery, a tiny hero emerges to change the course of history. The mouse is not just a small creature, but also a type of computer input device.\",\n\"explanation\": [\n\"The story begins with our hero, the mouse, who was once just a myth in the land of computing. But as time passed, it evolved into a real-life marvel that brought joy and efficiency to millions. The mouse is a pointing device that allows users to navigate through digital realms with ease, a true companion in the world of technology.\",\n\"With its humble beginnings in the 1960s, the mouse was initially met with skepticism by many. But as its potential became clear, it quickly gained popularity and became an essential tool for professionals and gamers alike. Today, the mouse is an integral part of our digital lives, a testament to human ingenuity and innovation.\",\n\"The mouse's design has undergone significant changes over the years, from the simple one-button wonder to the complex multi-functional marvels we see today. Its ergonomic shape and customizable buttons make it a comfortable companion for long gaming sessions or intense work periods.\"\n],\n\"analogy\": \"The mouse is like a trusty map, guiding us through uncharted territories of cyberspace with precision and accuracy.\",\n\"example\": \"Imagine yourself on a safari adventure in the digital savannah, using your trusty mouse to navigate through treacherous terrain and discover hidden treasures. The mouse helps you stay focused and accurate as you explore this vast digital landscape.\",\n\"key_takeaways\": [\n\"The mouse is an essential tool for computer users around the world.\",\n\"It has undergone significant changes since its inception in the 1960s.\",\n\"The mouse is not just a pointing device, but also a symbol of human innovation and ingenuity.\"\n],\n\"follow_up_questions\": [\n\"What are some common types of mice used today?\",\n\"How does the mouse compare to other computer input devices like keyboards and touchpads?\",\n\"What role does the mouse play in the development of virtual reality technology?\"\n]\n}"
+    },
+    {
+      "id": "ex-train-099-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "another_example",
+      "topic": "mouse",
+      "senses": [
+        [
+          "rodent",
+          "animal",
+          "tail"
+        ],
+        [
+          "computer",
+          "cursor",
+          "click",
+          "pointer"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Mighty Mouse: A Hero of Precision\",\n  \"summary\": \"Meet Ravi, a brave and agile mouse who navigates the digital world with ease. By day, he's a humble computing input device, but by night, he's a precision instrument, helping humans create masterpieces.\",\n  \"explanation\": [\n    \"In a small computer lab, Ravi lived in a cozy little box, waiting to be summoned by his human friends. His heroics began with the press of a key or the click of a button, as he accurately translated every movement into digital commands.\",\n    \"But little did anyone know, Ravi had a secret life. By night, he'd venture out of his box and explore the vast expanse of the internet, using his precision-crafted sensors to navigate the vast digital landscape.\",\n    \"Ravi's supporting cast included the wise old CPU, who guided him through the complexities of computing; the cunning Virus, who tried to sabotage Ravi's efforts; and the mysterious User, who controlled Ravi's every move.\"\n  ],\n  \"analogy\": \"Like a conductor leading an orchestra, Ravi coordinates the movements of his human friends, ensuring that every note is played perfectly in harmony.\",\n  \"example\": \"A young artist, Rohan, uses Ravi to create stunning digital paintings. With precise strokes and deliberate clicks, Ravi helps Rohan bring his imagination to life on the screen.\",\n  \"key_takeaways\": [\n    \"Ravi's precision-crafted sensors allow him to accurately translate movements into digital commands.\",\n    \"As a computing input device, Ravi is an essential tool for humans, helping them create masterpieces and complete tasks with ease.\",\n    \"Despite his humble appearance, Ravi has a secret life as a digital explorer, navigating the vast expanse of the internet by night.\"\n  ],\n  \"follow_up_questions\": [\n    \"What are some common uses of mice in everyday computing?\",\n    \"How does Ravi's accuracy compare to other computing input devices?\",\n    \"Can humans use multiple mice at once to increase productivity?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-train-099-bollywood",
+      "split": "train",
+      "style": "bollywood",
+      "kind": "another_example",
+      "topic": "mouse",
+      "senses": [
+        [
+          "rodent",
+          "animal",
+          "tail"
+        ],
+        [
+          "computer",
+          "cursor",
+          "click",
+          "pointer"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Hero of Your Computer Screen: The Mouse\",\n  \"summary\": \"Meet Raja, a brave computer operator who tames the digital jungle with his trusty mouse! But what is this magical tool that helps him conquer tasks in seconds?\",\n  \"explanation\": [\n    \"Raja's arch-nemesis, Mr. Malfunction, a pesky software bug that causes chaos on screens everywhere.\",\n    \"But Raja is not alone - he has the support of his loyal sidekicks: Scroll Master, who helps navigate through endless pages, and Clicky, the swift and precise assistant who completes tasks with lightning speed.\",\n    \"As Raja battles Mr. Malfunction, he realizes that this magical tool, called a mouse, is actually a tiny device connected to his computer by a cord or wireless signal. It has two main parts: the sensor, which detects movement, and the buttons, which help Raja communicate with his digital world.\"\n  ],\n  \"analogy\": \"Think of the mouse as a skilled musician's instrument - just like how a violinist uses their bow to create beautiful music, a computer user uses their mouse to navigate and interact with digital creations.\",\n  \"example\": \"Imagine Dr. Patel, a renowned scientist, using her mouse to carefully analyze complex data patterns in her research laboratory, making groundbreaking discoveries that change the world!\",\n  \"key_takeaways\": [\n    \"A mouse is an input device used to control a computer or other electronic devices.\",\n    \"It helps users navigate through digital interfaces and communicate with their computers.\",\n    \"The mouse has two main parts: a sensor and buttons.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do different types of mice, like trackpads and touchscreens, compare to traditional mice?\",\n    \"Can you explain how the accuracy and precision of a mouse can be affected by its movement speed and sensitivity settings?\",\n    \"What are some common issues or problems that can occur with mouse usage, and how can they be prevented?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-validation-016-eli5",
+      "split": "validation",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how a thermostat works",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Magic Box Keeps Your Room Just Right\",\n  \"summary\": \"A thermostat is a special box that makes your room comfy.\",\n  \"explanation\": [\n    \"It's like a magic box that talks to the heater and air conditioner.\",\n    \"When it gets too hot or cold, it says 'Hey, slow down!'\",\n    \"The heater and air conditioner listen and make things right.\"\n  ],\n  \"analogy\": \"A thermostat is like a mom who keeps the family room cozy.\",\n  \"example\": \"My mom uses a thermostat to keep our living room just right for movie night.\",\n  \"key_takeaways\": [\n    \"Thermostats help keep your room comfy by talking to heaters and air conditioners.\",\n    \"They make sure it's not too hot or cold, just right!\",\n    \"You can set the temperature on a thermostat to your liking.\"\n  ],\n  \"follow_up_questions\": [\n    \"How does the magic box know when it's too hot or cold?\",\n    \"Can I touch the heater and air conditioner if they're working hard?\",\n    \"Why do we need thermostats, can't we just use blankets?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-validation-016-eli5",
+      "split": "validation",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how a thermostat works",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Thermostat Magic: Keeping You Warm and Cozy!\",\n\"summary\": \"A thermostat is like a special helper for your house.\",\n\"explanation\":\n[\n\"A thermostat is a little machine that helps keep you warm. It lives in your house, just like you do! It talks to the air conditioner or heater in your home, saying 'Hey, it's time to get warmer!' or 'Whoa, slow down! We're too hot already!'\",\n\"It checks the room to see if it's too cold or too hot. If it's not right, it tells the air conditioner or heater what to do.\",\n\"The thermostat is like a good helper because it makes sure you stay comfortable always.\"\n],\n\"analogy\": \"A thermostat is like a babysitter for your house, keeping it just right!\",\n\"example\": \"My mom uses a thermostat in her car to keep me warm on cold days. It's super smart and helps us stay cozy while driving.\",\n\"key_takeaways\":\n[\n\"A thermostat keeps your home at the perfect temperature always.\",\n\"It talks to the air conditioner or heater to get it right.\",\n\"The thermostat is like a helper that makes sure you're comfy.\",\n\"It checks the room often to make sure everything is just right.\"\n],\n\"follow_up_questions\": [\"Can thermostats work in really big buildings too?\", \"How do thermostats know when to turn on and off?\", \"Can I build my own thermostat at home?\"]\n}"
+    },
+    {
+      "id": "ex-validation-016-eli5",
+      "split": "validation",
+      "style": "eli5",
+      "kind": "plain",
+      "topic": "how a thermostat works",
+      "senses": [],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reproduced_reasons": [
+        "eli5_sentence_length"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Magic Box That Keeps You Warm\",\n  \"summary\": \"A thermostat is a special box that helps keep us warm.\",\n  \"explanation\": [\n    \"Imagine you're playing outside on a cold day and you want to go inside where it's warm and cozy like your living room. A thermostat is like a helper that makes sure the house stays at just the right temperature for you, not too hot or too cold.\",\n    \"When the room gets cold, the thermostat tells the heater to turn on and make the room warmer. When the room gets too warm, it tells the heater to stop so it doesn't get too hot.\",\n    \"It's like having a special friend who helps keep your house just right for you.\"\n  ],\n  \"analogy\": \"A thermostat is like a babysitter watching over your house and making sure everything is okay.\",\n  \"example\": \"Your mom might use the thermostat to make the living room warm so you can play inside on a cold day.\",\n  \"key_takeaways\": [\n    \"A thermostat helps keep us warm by turning the heater on or off.\",\n    \"It's like having a special helper who takes care of your house temperature.\",\n    \"We need to set the right temperature so we're not too hot or too cold.\"\n  ],\n  \"follow_up_questions\": [\n    \"How does the thermostat know when it's time to turn on the heater?\",\n    \"Can I touch the thermostat to make sure it's working?\",\n    \"What happens if the thermostat breaks and can't help us anymore?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-validation-017-bollywood",
+      "split": "validation",
+      "style": "bollywood",
+      "kind": "profile",
+      "topic": "bat",
+      "senses": [
+        [
+          "animal",
+          "mammal",
+          "wings",
+          "fly",
+          "echolocation"
+        ],
+        [
+          "cricket",
+          "baseball",
+          "sport",
+          "hit"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"The Winged Wonders of Mumbai\",\n\"summary\": \"Meet Raju the Bat, a hero who navigates the night skies with echolocation. But beware of the villainous Mosquito, threatening to disrupt his habitat.\",\n\"explanation\":\n[\n\"Raju is a member of the species Pteropus giganteus, found in the Indian subcontinent. He's a large bat, with a wingspan of up to 1.5 meters and weighing around 600 grams.\",\n\"As Raju takes flight, he uses echolocation to navigate through the dark skies. This biological sonar system emits high-frequency sounds beyond human hearing, which are then reflected back as echoes, helping him detect objects and prey.\",\n\"Raju's diet consists mainly of fruits, nectar, and pollen, but he'll also consume insects to supplement his nutrition.\"\n],\n\"analogy\": \"Just like a GPS system, Raju's echolocation helps him navigate through the dark skies with precision.\",\n\"example\": \"During the monsoon season in Mumbai, Raju and his colony roost in the city's forests, emerging at night to feast on the ripe mangoes and figs that fall from the trees.\",\n\"key_takeaways\":\n[\n\"Bats are incredibly agile flyers, capable of reaching speeds up to 64 km/h.\",\n\"Echolocation is a remarkable biological system, allowing bats to detect objects and prey in complete darkness.\",\n\"The Indian flying fox (Pteropus giganteus) is one of the largest bat species in the world.\",\n\"Bats play a vital role in pollination and seed dispersal, just like bees.\",\n\"They have a unique way of communicating with each other through high-pitched calls and body language.\"\n],\n\"follow_up_questions\":\n[\n\"What percentage of bats use echolocation to navigate? Can you tell me more about their social behavior?\",\n\"How do bats adapt to changes in their environment, such as the arrival of new predators or climate shifts?\",\n\"What's the average lifespan of a bat in the wild?\"\n]\n}"
+    },
+    {
+      "id": "ex-validation-017-bollywood",
+      "split": "validation",
+      "style": "bollywood",
+      "kind": "profile",
+      "topic": "bat",
+      "senses": [
+        [
+          "animal",
+          "mammal",
+          "wings",
+          "fly",
+          "echolocation"
+        ],
+        [
+          "cricket",
+          "baseball",
+          "sport",
+          "hit"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "title_length",
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "title_length",
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Flying Heroes of the Night: A Tale of Bats\",\n  \"summary\": \"Meet the winged warriors who rule the skies under the cover of darkness! Did you know bats are also edible and a delicacy in some cultures, like flying foxes being consumed in Australia?\",\n  \"explanation\": [\n    \"In this world of wonder, our hero is Echoloc, a majestic bat with an uncanny ability to navigate through the night. His trusty sidekicks, Sonar and Radar, provide him with pinpoint accuracy using high-frequency calls that bounce off objects.\",\n    \"But alas, their peaceful existence is threatened by the dastardly Dr. Silence, a villainous human who seeks to destroy their habitats and disrupt their food chain. Echoloc must outsmart this menace and rally his fellow bats to save their world!\",\n    \"As the sun sets on another day, the bats take to the skies, using echolocation to find their way through the darkness. It's a symphony of sound waves, a dance of frequencies that allows them to hunt, communicate, and evade predators with ease.\"\n  ],\n  \"analogy\": \"Imagine a high-tech sonar system, but instead of screens and machines, it's a living, breathing creature with a built-in navigation system – that's what echolocation is like in the world of bats!\",\n  \"example\": \"The largest bat colony in the world can be found in Bracken Cave, Texas, USA, where over 20 million Mexican free-tailed bats roost and emerge at sunset to hunt insects in the nearby skies.\",\n  \"key_takeaways\": [\n    \"Bats are not blind; they use echolocation to navigate and hunt in complete darkness!\",\n    \"There are over 1,300 species of bats, ranging from the tiny Kitti's hog-nosed bat to the massive golden-crowned flying fox!\",\n    \"Some cultures consider bats a delicacy and consume them as a food source – but most importantly, these winged creatures play a vital role in pollination, seed dispersal, and pest control!\"\n  ],\n  \"follow_up_questions\": [\n    \"What is the primary difference between insectivorous bats and frugivorous bats?\",\n    \"Can you explain how bats are able to fly with such agility and precision?\",\n    \"Are there any specific bat species that are known for their unique adaptations or behaviors?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-validation-017-bollywood",
+      "split": "validation",
+      "style": "bollywood",
+      "kind": "profile",
+      "topic": "bat",
+      "senses": [
+        [
+          "animal",
+          "mammal",
+          "wings",
+          "fly",
+          "echolocation"
+        ],
+        [
+          "cricket",
+          "baseball",
+          "sport",
+          "hit"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Flying Hero of the Night: Unveiling the Bat\",\n  \"summary\": \"Meet Raja, the fearless hero bat, who uses echolocation to navigate and hunt in the dark skies. But did you know bats also have a secret role in pollination?\",\n  \"explanation\":\n    [\n      \"In this mystical realm of darkness, Raja soars through the night sky with his trusty cape - actually just a membrane called the patagium.\",\n      \"But beware, for Raja's nemesis, Dr. Darkness, seeks to silence him with her dark magic of pollution and habitat destruction.\",\n      \"Fortunately, Raja has an arsenal of tools at his disposal: echolocation, which uses high-frequency sounds to map out his surroundings.\"\n    ],\n  \"analogy\": \"The bat's ability to navigate through darkness is like a skilled navigator using a GPS device to find their way in unfamiliar territory.\",\n  \"example\": \"In the lush forests of India, bats play a vital role in pollinating fig trees, which are home to over 1,200 species of fruit-eating birds and animals.\",\n  \"key_takeaways\":\n    [\n      \"Bats use echolocation to navigate and hunt in the dark.\",\n      \"There are over 1,300 species of bats worldwide, ranging from tiny Kitti's hog-nosed bat to the giant golden-crowned flying fox.\",\n      \"Some bats migrate thousands of miles each year, while others stay in one place all their lives.\",\n      \"Bats play a crucial role in pollination and seed dispersal in many ecosystems.\"\n    ],\n  \"follow_up_questions\":\n    [\n      \"What are some common myths about bats that people should know the truth about?\",\n      \"How do bats actually use echolocation to locate insects in the dark?\",\n      \"Can bats really migrate thousands of miles each year, or is that just a legend?\"\n    ]\n}"
+    },
+    {
+      "id": "ex-validation-018-bollywood",
+      "split": "validation",
+      "style": "bollywood",
+      "kind": "another_example",
+      "topic": "seal",
+      "senses": [
+        [
+          "animal",
+          "marine",
+          "mammal",
+          "ocean"
+        ],
+        [
+          "stamp",
+          "wax",
+          "close",
+          "airtight",
+          "official"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "paragraph_count",
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "paragraph_count",
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"The Secret Life of Seal: A Hero Emerges\",\n\"summary\": \"Meet Rohan, a brave seal who must navigate treacherous waters to find his true love. But first, he must confront the dangers of the ocean.\",\n\"explanation\":\n[\n\"A long time ago, in a vast ocean, there lived a majestic creature known as a seal. Seals are marine mammals that belong to the family Phocidae. They have sleek bodies, flippers instead of hands and feet, and a thick layer of blubber to keep them warm in cold water.\",\n\"As Rohan swims through the kelp forests, he encounters his arch-nemesis: pollution! The plastic waste and oil spills threaten the very existence of seals like him. But Rohan is determined to find his true love, a beautiful seal named Leela, who is trapped in a nearby cave.\",\n\"But what makes seals so special? Their unique adaptation to life underwater has allowed them to thrive in this harsh environment. They can hold their breath for long periods and have excellent eyesight both in and out of the water.\",\n\"The journey to find Leela takes Rohan through treacherous waters, where he must confront fierce predators like sharks and killer whales. But with his quick thinking and bravery, he manages to outsmart them all and reach the cave.\",\n\"As he finally finds Leela, Rohan realizes that their love is not just about romance, but also about preserving their home and way of life. Together, they vow to protect the ocean and its inhabitants from the dangers of pollution and overfishing.\"\n],\n\"analogy\": \"Seals are like superheroes who have a special power - their ability to conserve energy and swim long distances without getting tired. Just like how Superman uses his super strength to save the world, seals use their adaptations to survive in their underwater world.\",\n\"example\": \"Imagine you're on a boat trip to watch whales in their natural habitat. As you approach the shore, you notice a group of seals playing in the waves. They seem so carefree and joyful, but did you know that they're also important indicators of the ocean's health? By monitoring seal populations, scientists can understand the impact of human activities on marine ecosystems.\",\n\"key_takeaways\":\n[\n\"Seals are marine mammals that belong to the family Phocidae.\",\n\"They have unique adaptations to life underwater, such as holding their breath for long periods and having excellent eyesight both in and out of water.\",\n\"Pollution and overfishing threaten the existence of seals and other marine animals.\",\n\"Their love story highlights the importance of preserving the ocean and its inhabitants.\"\n],\n\"follow_up_questions\":\n[\n\"What are some ways humans can help reduce pollution in the ocean?\",\n\"How do scientists study seal populations to understand the impact of human activities on marine ecosystems?\",\n\"What are some other adaptations that marine mammals have evolved to survive in their environment?\"\n]\n}"
+    },
+    {
+      "id": "ex-validation-018-bollywood",
+      "split": "validation",
+      "style": "bollywood",
+      "kind": "another_example",
+      "topic": "seal",
+      "senses": [
+        [
+          "animal",
+          "marine",
+          "mammal",
+          "ocean"
+        ],
+        [
+          "stamp",
+          "wax",
+          "close",
+          "airtight",
+          "official"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Heroic Seal: Protector of Oceans\",\n  \"summary\": \"Meet the majestic seal, a marine mammal with a heart of gold, who guards our oceans from harm. In some parts of the world, seals are also raised for their valuable fur.\",\n  \"explanation\": [\n    \"In a vast underwater kingdom, our hero, the seal, reigns supreme. With a streamlined body and powerful flippers, this aquatic marvel glides through the waves with ease, hunting for fish and crustaceans to feed its kin.\",\n    \"But beware, for a sneaky villain lurks in the shadows: pollution! The careless disposal of trash and chemicals threatens the delicate balance of our oceans, putting the seal's home and way of life at risk.\",\n    \"Enter our supporting cast: wise old sea turtles, playful dolphins, and brave fish who work together to defend their domain against this environmental menace.\"\n  ],\n  \"analogy\": \"Just as a sentry guards a castle, seals protect their ocean territories from harm.\",\n  \"example\": \"Imagine the thrill of watching a seal rescue a trapped fish in its habitat at the famous Monterey Bay Aquarium in California!\",\n  \"key_takeaways\": [\n    \"Seals are intelligent, social animals that live in oceans worldwide.\",\n    \"These marine mammals have thick fur to keep warm and sharp teeth for hunting prey.\",\n    \"Seals play a vital role in maintaining the balance of our ocean ecosystems.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do seals communicate with each other underwater?\",\n    \"What are some common threats facing seal populations today?\",\n    \"Can humans learn from the social behaviors of seals and apply them to their own communities?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-validation-018-bollywood",
+      "split": "validation",
+      "style": "bollywood",
+      "kind": "another_example",
+      "topic": "seal",
+      "senses": [
+        [
+          "animal",
+          "marine",
+          "mammal",
+          "ocean"
+        ],
+        [
+          "stamp",
+          "wax",
+          "close",
+          "airtight",
+          "official"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Mysterious Case of the Seal\",\n  \"summary\": \"Meet Raja, a hero seal who navigates treacherous waters, while his nemesis, Pollution, threatens the ocean's harmony. A lesser-known meaning for seal refers to a type of mechanical device used in printing and packaging.\",\n  \"explanation\":\n    [\n      \"In this tale of bravery and cunning, our hero Raja must evade the dangers of the sea, including nets and hooks set by fishermen.\",\n      \"But there's more to Raja's story than just survival. He is also a skilled diver, using his flippers to propel himself through the water with incredible agility.\",\n      \"Raja's supporting cast includes his mate, Leela, and their playful pups, who teach us about the importance of family bonds in the wild.\"\n    ],\n  \"analogy\": \"Imagine Raja as a masterful chef, carefully preparing each dish while avoiding the scorching heat of the kitchen, much like he navigates the ocean's temperatures.\",\n  \"example\":\n    \"In the bustling port city of Osaka, Japan, a group of marine biologists have been studying the seal population to better understand their behavior and habitats. Their research aims to protect these magnificent creatures and their ecosystems.\",\n  \"key_takeaways\":\n    [\n      \"Seals are highly social animals that thrive in groups.\",\n      \"Their remarkable flippers enable them to swim with incredible speed and agility.\",\n      \"Raja's story teaches us about the importance of adaptability in the face of adversity.\"\n    ],\n  \"follow_up_questions\": [\"What other adaptations do seals possess?\", \"Can you tell me more about the lesser-known meaning for seal?\", \"How are marine biologists protecting seal habitats?\"]\n}"
+    },
+    {
+      "id": "ex-validation-018-gossip",
+      "split": "validation",
+      "style": "gossip",
+      "kind": "plain",
+      "topic": "seal",
+      "senses": [
+        [
+          "animal",
+          "marine",
+          "mammal",
+          "ocean"
+        ],
+        [
+          "stamp",
+          "wax",
+          "close",
+          "airtight",
+          "official"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6000,
+      "stored_reasons": [
+        "paragraph_count",
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "paragraph_count",
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n\"title\": \"Seals are total cuties, trust me I'm telling you\",\n\"summary\": \"Seals are adorable marine mammals with a special talent for swimming. By the way, did you know some people call certain types of fish 'seal' too?\",\n\"explanation\":\n[\n\"Okay, so you will NOT believe this... seals have been around since the time of dinosaurs! They're actually related to walruses and sea lions, and all three are part of a big group called pinnipeds. It's like they're one big happy family\",\n\"I know what you're thinking: 'But Explainify, why do they look so cute?' Well, it's because their faces are basically just giant noses! They use those built-in snorkels to find food and breathe in the water\",\n\"Seals have these amazing flippers that help them swim super fast. Some can even dive down as deep as 2,000 feet! Can you imagine having legs like that?\",\n\"But here's the thing: seals don't actually seal themselves underwater like we think they do. They just use their noses to keep air trapped in a special pouch\",\n\"Seals are highly social creatures and often live in big groups. They even have their own version of 'sign language' to communicate with each other!\",\n\"And let me tell you, they're not picky eaters! Seals will munch on fish, squid, and even crustaceans like crabs and lobsters\"\n],\n\"analogy\": \"Think of seals as the acrobats of the ocean - always flipping and twirling through the water with ease\",\n\"example\": \"You can see seals in their natural habitat at places like the San Diego Zoo or the Monterey Bay Aquarium, where they swim around in big tanks and entertain visitors all day long\",\n\"key_takeaways\":\n[\n\"Seals are related to walruses and sea lions\",\n\"They have built-in snorkels on their noses\",\n\"They use special pouches to store air while underwater\",\n\"They live in groups and communicate with each other using 'sign language'\",\n\"They eat a variety of fish, squid, and crustaceans\"\n],\n\"follow_up_questions\":\n[\n\"What's the difference between a seal, walrus, and sea lion?\",\n\"Why do seals have such thick layers of fat to keep warm?\",\n\"Can humans learn from seals' ability to adapt to cold water?\"\n]\n}"
+    },
+    {
+      "id": "ex-validation-018-gossip",
+      "split": "validation",
+      "style": "gossip",
+      "kind": "plain",
+      "topic": "seal",
+      "senses": [
+        [
+          "animal",
+          "marine",
+          "mammal",
+          "ocean"
+        ],
+        [
+          "stamp",
+          "wax",
+          "close",
+          "airtight",
+          "official"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6001,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"Seal Scoop: The Ocean's Cutest Creatures\",\n  \"summary\": \"Meet the adorable seals, those charismatic creatures of the sea! They're also a type of animal used in medical research, known as 'seals' in the lab context.\",\n  \"explanation\": [\n    \"Okay, so you will NOT believe this... Seals are basically the ocean's ballerinas - they're super flexible and can twist their flippers to do all sorts of flips and turns. They have a layer of fat called blubber that keeps them warm in freezing waters!\",\n    \"But here's the tea: seals are actually carnivores, which means they love munching on fish and squid. Some species even hunt together in groups for extra fun and efficiency.\",\n    \"And let's not forget those adorable faces - seals have big brown eyes and expressive eyebrows that make them look like they're always up to something mischievous!\"\n  ],\n  \"analogy\": \"Seals are kind of like pandas, but instead of eating bamboo, they snack on fish. And just like pandas, they need a special diet to stay healthy and happy!\",\n  \"example\": \"Did you know that some zoos and aquariums have seal shows where the trainers teach them tricks? It's so cute! Some popular ones include SeaWorld in San Diego and the Monterey Bay Aquarium in California.\",\n  \"key_takeaways\": [\n    \"Seals are carnivores, which means they eat meat - mainly fish and squid!\",\n    \"They're super flexible and can twist their flippers to do all sorts of flips and turns.\",\n    \"Some species hunt together in groups for extra fun and efficiency.\"\n  ],\n  \"follow_up_questions\": [\n    \"What do seals use their blubber for, and is it like human fat?\",\n    \"How do trainers teach seal tricks, and what's the most amazing thing you've seen them learn?\",\n    \"Are there any endangered species of seals that we need to help protect?\"\n  ]\n}"
+    },
+    {
+      "id": "ex-validation-018-gossip",
+      "split": "validation",
+      "style": "gossip",
+      "kind": "plain",
+      "topic": "seal",
+      "senses": [
+        [
+          "animal",
+          "marine",
+          "mammal",
+          "ocean"
+        ],
+        [
+          "stamp",
+          "wax",
+          "close",
+          "airtight",
+          "official"
+        ]
+      ],
+      "kept_later": false,
+      "seed": 6002,
+      "stored_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reproduced_reasons": [
+        "ambiguity_not_acknowledged"
+      ],
+      "reasons_match": true,
+      "raw": "{\n  \"title\": \"The Secret Life of Seals: Flippers, Fur, and Friendship\",\n  \"summary\": \"Seals are adorable creatures with a special gift - they can dive deep into the ocean while keeping their fur perfectly fluffed! But did you know they're also known as 'true seals' which refers to a different group of seal species?\",\n  \"explanation\": [\n    \"Okay, so you will NOT believe this... there's a whole squad of marine mammals called phocids, but let's talk about the most famous ones - the ones with their flippers on the sides. They're like the ultimate acrobats, performing dives up to 2,000 feet deep and somehow managing to stay warm and cozy in icy waters.\",\n    \"Seals have a special layer of fat called blubber that helps them keep warm, but it's not just about being cute - they need this extra insulation because they're adapted for aquatic life. They have webbed flippers instead of paws and their eyes, nostrils, and ears are all specially designed to function underwater.\",\n    \"Now, I know what you're thinking... how do these furry friends keep their fur so fabulous? Well, it's not just about looking good - they have two layers of fur: a thick undercoat and a longer outer layer that helps repel water. It's like wearing the ultimate waterproof jacket, but without the bulk!\"\n  ],\n  \"analogy\": \"Imagine a skilled gymnast performing acrobatic stunts while still looking fabulous in their costume - that's basically what seals do when they dive and play in the ocean!\",\n  \"example\": \"You can spot seals at Seal Island in South Africa or even at aquariums around the world, where they often put on a show for visitors. Some popular species like the harbor seal and the Weddell seal are even found in colder waters like Alaska and Antarctica.\",\n  \"key_takeaways\": [\n    \"Seals are incredibly agile swimmers with advanced adaptations for aquatic life.\",\n    \"Their unique fur is designed to keep them warm and dry in cold ocean environments.\",\n    \"Some species of seals, like true seals, have a different set of characteristics than the more well-known phocids.\"\n  ],\n  \"follow_up_questions\": [\n    \"How do seals communicate with each other underwater?\",\n    \"Can you tell me more about the difference between 'true seals' and 'earless seals'?\",\n    \"Do all seal species live in cold waters, or are some found in warmer climates?\"\n  ]\n}"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "split": "finetune_test",
+  "sha256": "be1e2da09641527b4c3710344c63a2dfb1c0fb1cc35d1ddb67bbb1fe491ade57",
+  "locked_on": "2026-12-25",
+  "reason": "label correction before any model run: ft-clinic-04/05 accept the plural wording the document uses (afternoons, mornings), found by test_stated_facts_are_in_the_document",
+  "documents": 3,
+  "cases": 48,
+  "by_category": {
+    "exact": 10,
+    "similar_terms": 8,
+    "paraphrase": 6,
+    "ambiguous": 4,
+    "multi_hop": 5,
+    "adversarial": 6,
+    "unanswerable": 3,
+    "near_miss": 6
+  },
+  "follow_ups": 6,
+  "claims": 0
+}

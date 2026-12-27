@@ -1,0 +1,33 @@
+# Stage 6 main experiment: LoRA on the bf16 Llama-3.2-1B-Instruct weights (frozen), MLX-LM.
+# Paths are relative to backend/. Every value here is recorded in experiments/<name>/metrics.json.
+name: lora-r16-bf16
+model: training/models/llama32-1b-explainify        # bf16 weights + Ollama-equivalent chat template
+data: training/datasets/sft                          # train.jsonl / valid.jsonl from scripts/prepare.py
+fine_tune_type: lora
+seed: 6
+num_layers: 16             # LoRA in all 16 transformer blocks
+batch_size: 1
+grad_accumulation_steps: 8 # effective batch 8 examples per optimizer step (micro-batch 1: peak memory)
+iters: 1376                # micro-batches: 3 x 460 weighted draws per epoch = 1380, rounded down to a multiple of 8 (172 optimizer steps)
+learning_rate: 2.0e-4
+lr_schedule:
+  name: cosine_decay
+  warmup: 8                # optimizer steps
+  warmup_init: 1.0e-6
+  arguments: [2.0e-4, 164, 2.0e-5]   # cosine over the remaining 164 optimizer steps, down to 10%
+optimizer: adamw
+optimizer_config:
+  adamw:
+    weight_decay: 0.0
+max_seq_length: 2048
+mask_prompt: true          # loss on the assistant tokens only
+grad_checkpoint: false
+steps_per_report: 20
+steps_per_eval: 100        # validation loss every 100 micro-batches (approved 2026-12-27), plus the first and last
+val_batches: -1            # the whole validation set every time
+save_every: 100            # a checkpoint at every validation point (and the final one): selection uses validation loss
+lora_parameters:
+  keys: [self_attn.q_proj, self_attn.k_proj, self_attn.v_proj, self_attn.o_proj, mlp.gate_proj, mlp.up_proj, mlp.down_proj]
+  rank: 16
+  scale: 2.0               # mlx-lm's scale = alpha / rank (alpha 32)
+  dropout: 0.05

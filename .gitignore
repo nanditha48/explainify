@@ -23,3 +23,9 @@ backend/data/
 
 # Tooling created by a VS Code extension, not part of Explainify
 .github/modernize/
+
+# Phase 5 Stage 6 fine-tuning: model weights, fused models and adapter weights stay local
+backend/training/models/
+backend/training/experiments/*/adapters/*.safetensors
+backend/training/experiments/*/fused/
+*.safetensors

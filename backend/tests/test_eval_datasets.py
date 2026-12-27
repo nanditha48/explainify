@@ -54,7 +54,7 @@ def test_every_claim_anchor_is_in_a_chunk(name, chunks_by_split):
             assert any(anchor in c for c in chunks_by_split[name][claim.document]), f"{claim.claim!r}: {anchor!r}"
 
 
-@pytest.mark.parametrize("name", ["validation", "test"])
+@pytest.mark.parametrize("name", ["validation", "test", "finetune_test"])
 def test_stated_facts_are_in_the_document(name):
     """A fact the document states (not a computed one) must be findable in its words."""
     split = splits.get(name)
@@ -81,7 +81,8 @@ def test_ids_are_unique_and_labels_complete(name):
 
 def test_splits_do_not_share_questions_or_test_documents():
     found = splits.overlaps()
-    assert found == {"exact": [], "near_duplicates": [], "test_documents_shared_with_dev": []}
+    assert found == {"exact": [], "near_duplicates": [], "test_documents_shared_with_dev": [],
+                     "finetune_test_documents_shared": []}
 
 
 def test_the_required_categories_are_all_in_the_test_set():
@@ -98,6 +99,20 @@ def test_the_test_set_matches_its_lock():
     assert status["locked"], "evaluation/test_set/LOCK.json is missing"
     assert status["matches"], "the test set changed after it was locked"
     assert splits.require_locked_test_set()["sha256"] == splits.get("test").sha256()
+
+
+def test_the_finetune_test_split_matches_its_lock():
+    status = splits.lock_status("finetune_test")
+    assert status["locked"], "training/datasets/LOCK.json is missing"
+    assert status["matches"], "the Stage 6 test split changed after it was locked"
+    assert splits.require_lock("finetune_test")["sha256"] == splits.get("finetune_test").sha256()
+    assert splits.require_lock("validation") is None  # only locked splits have a lock
+
+
+def test_a_changed_finetune_test_split_is_refused(monkeypatch):
+    monkeypatch.setattr(splits, "lock_status", lambda name="test": {"locked": True, "matches": False})
+    with pytest.raises(splits.TestSetChanged):
+        splits.require_lock("finetune_test")
 
 
 def test_a_changed_test_set_is_refused(monkeypatch):
