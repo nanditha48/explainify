@@ -18,8 +18,10 @@ from dataclasses import asdict, dataclass
 from typing import TypeVar
 
 import httpx
+import pydantic_core
 from pydantic import BaseModel, ValidationError
 
+from app.core import tracing
 from app.core.errors import AppError
 from app.core.observability import record_llm_call
 
@@ -137,20 +139,57 @@ class OllamaClient:
         """
         schema = output_model.model_json_schema()
         attempts = self._max_retries + 1
-        for attempt in range(1, attempts + 1):
+        # Traced requests (core/tracing.py) record each attempt and what happened inside it:
+        # llm.inference → response.parsing → output.validation. Untraced, span() does nothing.
+        with tracing.span("llm.generate_structured", code_ref=f"{__name__}:OllamaClient.generate_structured",
+                          model=self.model, contract=output_model.__name__, max_attempts=attempts) as call:
+            for attempt in range(1, attempts + 1):
+                with tracing.span("llm.attempt", code_ref=f"{__name__}:OllamaClient.generate_structured",
+                                  attempt=attempt, of=attempts) as step:
+                    try:
+                        raw = await self._chat_json(prompt, schema)
+                        result = self._parse(raw, output_model)
+                        call.annotate(attempts_used=attempt)
+                        return result
+                    except ValidationError as exc:
+                        errors = exc.errors(include_url=False, include_input=False)
+                        step.fail("invalid_output", retried=attempt < attempts)
+                        logger.warning(
+                            "Attempt %d/%d: model output failed validation: %s", attempt, attempts, errors[:3],
+                        )
+                    except LLMResponseError as exc:
+                        step.fail(exc.code, retried=attempt < attempts)
+                        logger.warning("Attempt %d/%d: %s", attempt, attempts, exc.message)
+            call.annotate(attempts_used=attempts)
+            raise LLMResponseError(
+                "The model's answer was incomplete or in the wrong format. Please try again."
+            )
+
+    @staticmethod
+    def _parse(raw: str, output_model: type[T]) -> T:
+        """`output_model.model_validate_json(raw)`. When traced, parsing (is it JSON?) and validation
+        (does it match the contract?) are recorded as two stages; pydantic's own JSON parser is used
+        for the first, so both stages agree with the single call made when untraced."""
+        if not tracing.active():
+            return output_model.model_validate_json(raw)
+        with tracing.span("response.parsing", code_ref="pydantic_core:from_json", chars=len(raw)) as parsing:
             try:
-                raw = await self._chat_json(prompt, schema)
+                pydantic_core.from_json(raw)
+                parsed = True
+            except ValueError:
+                parsing.fail("json_invalid")
+                parsed = False
+        if not parsed:
+            return output_model.model_validate_json(raw)  # raises the same ValidationError as untraced
+        with tracing.span("output.validation", code_ref=f"{output_model.__module__}:{output_model.__qualname__}",
+                          contract=output_model.__name__) as validation:
+            try:
                 return output_model.model_validate_json(raw)
             except ValidationError as exc:
-                logger.warning(
-                    "Attempt %d/%d: model output failed validation: %s",
-                    attempt, attempts, exc.errors(include_url=False, include_input=False)[:3],
-                )
-            except LLMResponseError as exc:
-                logger.warning("Attempt %d/%d: %s", attempt, attempts, exc.message)
-        raise LLMResponseError(
-            "The model's answer was incomplete or in the wrong format. Please try again."
-        )
+                errors = exc.errors(include_url=False, include_input=False)
+                validation.annotate(error_count=len(errors),
+                                    error_types=sorted({str(e.get("type")) for e in errors})[:10])
+                raise
 
     async def _chat_json(self, prompt: Prompt, schema: dict) -> str:
         payload = {
@@ -171,6 +210,15 @@ class OllamaClient:
             },
         }
 
+        with tracing.span(
+            "llm.inference", code_ref=f"{__name__}:OllamaClient._chat_json", model=self.model,
+            structured_output=True, temperature=prompt.options.temperature, top_p=prompt.options.top_p,
+            num_ctx=self._num_ctx, max_tokens=self._max_tokens, seeded=self._seed is not None,
+            timeout_seconds=self._timeout.read,
+        ) as inference:
+            return await self._chat_json_call(payload, inference)
+
+    async def _chat_json_call(self, payload: dict, inference: "tracing.Span | tracing._NoSpan") -> str:
         started = time.perf_counter()
         try:
             response = await self._http.post("/api/chat", json=payload, timeout=self._timeout)
@@ -198,10 +246,14 @@ class OllamaClient:
             raise LLMResponseError("Ollama's reply was not valid JSON.") from exc
 
         content = (data.get("message") or {}).get("content") if isinstance(data, dict) else None
+        if isinstance(data, dict):
+            inference.annotate(**_trace_metrics(data))
         if not isinstance(content, str) or not content.strip():
+            inference.annotate(failure="empty_reply")
             raise LLMResponseError("The model returned an empty answer.")
         if data.get("done_reason") == "length":
             # Hit num_predict before finishing: the JSON is cut off mid-way.
+            inference.annotate(failure="cut_off")
             raise LLMResponseError("The model's answer was cut off before it finished.")
 
         _log_metrics(data, time.perf_counter() - started)
@@ -219,6 +271,28 @@ def _ollama_error_text(response: httpx.Response) -> str:
         return str(response.json().get("error", response.text))
     except ValueError:
         return response.text or f"HTTP {response.status_code}"
+
+
+def _trace_metrics(data: dict) -> dict:
+    """What Ollama measured for one call, for a trace: tokens and its own timings (nanoseconds →
+    ms). Model loading shows up as load_ms on the first call after the model was unloaded."""
+
+    def ms(key: str) -> float | None:
+        value = data.get(key)
+        return round(value / 1e6, 1) if isinstance(value, (int, float)) else None
+
+    tokens = data.get("eval_count")
+    eval_ns = data.get("eval_duration")
+    return {
+        "served_by": str(data.get("model") or "-"),
+        "prompt_tokens": data.get("prompt_eval_count") if isinstance(data.get("prompt_eval_count"), int) else None,
+        "output_tokens": tokens if isinstance(tokens, int) else None,
+        "done_reason": str(data.get("done_reason") or "-"),
+        "load_ms": ms("load_duration"), "prompt_eval_ms": ms("prompt_eval_duration"),
+        "eval_ms": ms("eval_duration"), "ollama_total_ms": ms("total_duration"),
+        "tokens_per_second": round(tokens / (eval_ns / 1e9), 1)
+        if isinstance(tokens, int) and isinstance(eval_ns, (int, float)) and eval_ns else None,
+    }
 
 
 def _log_metrics(data: dict, wall_seconds: float) -> None:

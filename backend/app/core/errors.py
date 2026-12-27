@@ -150,3 +150,14 @@ class VerifierError(AppError):
 
     status_code = 503
     code = "verifier_unavailable"
+
+
+# --- Execution traces (Part 2) ------------------------------------------------------------------
+
+
+class TraceNotFoundError(AppError):
+    """No such trace for this browser: never recorded, expired, evicted, or another session's.
+    One error for all of these, so the answer reveals nothing about other traces."""
+
+    status_code = 404
+    code = "trace_not_found"

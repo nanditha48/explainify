@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.deps import LLM, AppSettings, Memory, SessionToken
+from app.core import tracing
 from app.schemas.common import ErrorResponse
 from app.schemas.explanation import ExplainRequest, Explanation
 from app.services.memory.explain import explain_with_memory
@@ -24,4 +25,7 @@ async def explain(
     that conversation; with the X-Explainify-Session header and memory on, saved preferences shape
     the explanation. With neither, this is the request it always was.
     """
+    # Reaching this line means FastAPI parsed and validated the body (traced requests only).
+    tracing.record_since_start("request.validation", code_ref="app.schemas.explanation:ExplainRequest",
+                               fields_provided=sorted(body.model_fields_set))
     return await explain_with_memory(llm, body, memory, settings, session_token)

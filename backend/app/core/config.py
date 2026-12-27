@@ -167,6 +167,13 @@ class Settings(BaseSettings):
     # The most one tool call may take, model calls included (a quiz without text makes two).
     mcp_tool_timeout_seconds: float = Field(default=300.0, gt=0)
 
+    # --- Execution traces (Part 2: Under the Hood; app/core/tracing.py) ------------------------
+    # A request is traced only when it sends X-Explainify-Trace: 1. Traces are sanitised and kept
+    # in memory only (lost on restart): at most trace_store_size, each for trace_ttl_minutes.
+    tracing_enabled: bool = True
+    trace_store_size: int = Field(default=200, ge=1, le=1000)
+    trace_ttl_minutes: float = Field(default=30.0, gt=0, le=240)
+
     @model_validator(mode="after")
     def _check_chunking(self) -> "Settings":
         if not 0 <= self.chunk_overlap < self.chunk_size:

@@ -480,6 +480,26 @@ preferences, document text or session tokens, and errors by code only. `EXPLAINI
 one JSON object per line. With `diagnostics: true`, the trace also includes `requestId` and LLM token
 counts. Details: [docs/phase5-stage5-evaluation-observability.md](docs/phase5-stage5-evaluation-observability.md).
 
+### Execution traces (Part 2: Under the Hood, in progress)
+
+Send `X-Explainify-Trace: 1` with `POST /api/explain` or `POST /api/quiz`. The response then carries
+`X-Explainify-Trace-Id`, and `GET /api/traces/{id}` returns what actually ran, stage by stage:
+- each stage's name, parent stage, start and end time, duration and status
+- the stage's error code, if it failed
+- safe measurements such as token counts, Ollama's own timings, attempt numbers and prompt sizes
+- a reference to the code that ran
+
+Without the header, nothing is recorded and the request is unchanged.
+
+Traces never contain prompts, answers, topics, document text, preference values, session tokens,
+credentials or URLs.
+
+Traces are kept in memory only: at most 200, each for 30 minutes, and all are lost on restart. A
+trace made with a learner session header can only be read with the same header.
+
+A trace id is not authentication. Explainify has no accounts and is meant to run on localhost. The
+design is described in `backend/app/core/tracing.py`.
+
 ## Tests
 
 ```bash
