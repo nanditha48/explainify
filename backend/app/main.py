@@ -68,7 +68,7 @@ def create_app() -> FastAPI:
         with RequestScope(accept_request_id(request.headers.get(REQUEST_ID_HEADER))) as scope:
             trace = _start_trace(request, scope.request_id, settings)
             scoped = tracing.trace_scope(trace, code_ref="app.main:create_app", method=request.method,
-                                         route=request.url.path) if trace else nullcontext()
+                                         route=trace.route_template) if trace else nullcontext()
             with scoped:
                 status = 500
                 try:
@@ -134,12 +134,14 @@ def _route_template(request: Request) -> str:
 
 def _start_trace(request: Request, request_id: str, settings: Settings) -> tracing.Trace | None:
     """A trace only for a traceable route that asked for one (X-Explainify-Trace: 1)."""
-    operation = tracing.TRACED_ROUTES.get(request.url.path)
-    if not (settings.tracing_enabled and operation and request.method == "POST"
+    route = tracing.traced_route(request.url.path)
+    if not (settings.tracing_enabled and route and request.method == "POST"
             and request.headers.get(tracing.TRACE_HEADER, "").strip() == "1"):
         return None
     token = (request.headers.get(SESSION_HEADER) or "").strip()
-    return tracing.Trace(operation, request_id, hash_token(token) if token else None)
+    trace = tracing.Trace(route[1], request_id, hash_token(token) if token else None)
+    trace.route_template = route[0]
+    return trace
 
 
 def _finish_trace(request: Request, trace: tracing.Trace, status: int) -> None:

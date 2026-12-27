@@ -6,6 +6,7 @@ lives in app/services.
 from fastapi import APIRouter, BackgroundTasks, File, Request, UploadFile, status
 
 from app.api.deps import LLM, AppSettings, BM25Cache, Embedder, Memory, Repo, Retrieval, SessionToken, Verifier
+from app.core import tracing
 from app.core.errors import DocumentNotFoundError, FileTooLargeError
 from app.schemas.common import ErrorResponse
 from app.schemas.documents import AskRequest, AskResponse, DocumentOut, SearchRequest, SearchResponse
@@ -76,11 +77,15 @@ async def ask_document(
     every statement against its cited passages. Follow-ups are rewritten from `conversationId`'s
     stored turns (Stage 4) or, as before, from `history` sent by the client; `diagnostics` adds
     the full trace (for the retrieval lab)."""
+    tracing.record_since_start("request.validation", code_ref="app.schemas.documents:AskRequest",
+                               fields_provided=sorted(body.model_fields_set))
     conversation = None
     if body.conversation_id is not None:
-        session = await memory.optional_session(session_token)
-        conversation = await memory.open_conversation(
-            body.conversation_id, session, kind="document", document_id=document_id)
+        with tracing.span("memory.conversation.open",
+                          code_ref="app.services.memory.service:MemoryService.open_conversation"):
+            session = await memory.optional_session(session_token)
+            conversation = await memory.open_conversation(
+                body.conversation_id, session, kind="document", document_id=document_id)
     return await answer_question(
         repo=repo, retrieval=retrieval, llm=llm, settings=settings,
         document_id=document_id, question=body.question, mode=body.retrieval_mode,
@@ -96,6 +101,8 @@ async def search_document(
     document_id: int, body: SearchRequest, repo: Repo, retrieval: Retrieval, settings: AppSettings
 ) -> SearchResponse:
     """Retrieval only (no LLM): compare what each retrieval mode finds for a question."""
+    tracing.record_since_start("request.validation", code_ref="app.schemas.documents:SearchRequest",
+                               fields_provided=sorted(body.model_fields_set))
     return await compare_retrieval(
         repo=repo, retrieval=retrieval, settings=settings, document_id=document_id,
         question=body.question, modes=body.modes, top_k=body.top_k,

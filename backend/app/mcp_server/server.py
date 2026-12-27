@@ -22,8 +22,8 @@ import json
 import logging
 import sys
 import time
-from collections.abc import AsyncIterator, Awaitable, Callable
-from contextlib import AbstractAsyncContextManager, asynccontextmanager
+from collections.abc import AsyncIterator, Awaitable, Callable, Sequence
+from contextlib import AbstractAsyncContextManager, asynccontextmanager, nullcontext
 from typing import Annotated, Literal, TypeVar
 
 from mcp.server import MCPServer
@@ -31,6 +31,7 @@ from mcp.server.mcpserver import Context
 from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import BaseModel, Field, ValidationError
 
+from app.core import tracing
 from app.core.config import get_settings
 from app.core.errors import AppError, validation_message
 from app.core.observability import RequestScope, configure_logging, emit
@@ -78,9 +79,14 @@ NewConversation = Annotated[bool, Field(
 )]
 
 
-def build_server(services: ServicesFactory | None = None) -> MCPServer:
+def build_server(services: ServicesFactory | None = None, *,
+                 trace_store: tracing.TraceStore | None = None) -> MCPServer:
     """`services` builds what the tools use; by default the real ones, from the environment.
-    Tests pass their own (fake LLM, test database)."""
+    Tests pass their own (fake LLM, test database).
+
+    `trace_store` (Part 2): an IN-PROCESS server (the web app's MCP Lab) records every tool call as
+    an execution trace there, and returns its id in the result's _meta ("explainify/traceId").
+    The stdio and HTTP server processes are built without one: their tool calls are not traced."""
 
     @asynccontextmanager
     async def lifespan(_: MCPServer) -> AsyncIterator[AppServices]:
@@ -126,7 +132,9 @@ def build_server(services: ServicesFactory | None = None) -> MCPServer:
         new_conversation: NewConversation = False,
     ) -> Annotated[CallToolResult, Explanation]:
         return await _run(ctx, "explain_topic", lambda s: tools.explain_topic(
-            s, topic, style, conversation_id=conversation_id, new_conversation=new_conversation))
+            s, topic, style, conversation_id=conversation_id, new_conversation=new_conversation),
+            trace_store=trace_store, arguments=_provided(topic=topic, style=style, conversation_id=conversation_id,
+                                                         new_conversation=new_conversation))
 
     @mcp.tool(
         name="generate_quiz",
@@ -160,7 +168,9 @@ def build_server(services: ServicesFactory | None = None) -> MCPServer:
     ) -> Annotated[CallToolResult, tools.QuizResult]:
         return await _run(ctx, "generate_quiz", lambda s: tools.generate_quiz(
             s, topic, difficulty=difficulty, number_of_questions=number_of_questions, explanation=explanation,
-        ))
+        ), trace_store=trace_store, arguments=_provided(topic=topic, difficulty=difficulty,
+                                                        number_of_questions=number_of_questions,
+                                                        explanation=explanation))
 
     @mcp.tool(
         name="ask_document",
@@ -197,10 +207,17 @@ def build_server(services: ServicesFactory | None = None) -> MCPServer:
             ctx, "ask_document",
             lambda s: tools.ask_document(s, question, document_id=document_id, diagnostics=diagnostics,
                                          conversation_id=conversation_id, new_conversation=new_conversation),
-            fingerprint=question_fingerprint(question),
+            fingerprint=question_fingerprint(question), trace_store=trace_store,
+            arguments=_provided(question=question, document_id=document_id, diagnostics=diagnostics,
+                                conversation_id=conversation_id, new_conversation=new_conversation),
         )
 
     return mcp
+
+
+def _provided(**arguments: object) -> list[str]:
+    """The NAMES of the arguments a call set (not None, not False), for a trace. Never the values."""
+    return sorted(name for name, value in arguments.items() if value is not None and value is not False)
 
 
 async def _run(
@@ -208,37 +225,76 @@ async def _run(
     tool: str,
     call: Callable[[AppServices], Awaitable[Result]],
     fingerprint: str | None = None,
+    *,
+    trace_store: tracing.TraceStore | None = None,
+    arguments: Sequence[str] = (),
 ) -> CallToolResult:
     """Run one tool call with the configured time limit, and turn its result or error into a tool
     result. The only place errors are mapped, so every tool reports them the same way."""
     services: AppServices = ctx.request_context.lifespan_context
     limit = services.settings.mcp_tool_timeout_seconds
     with RequestScope() as scope:  # its own request id and LLM counters, like an HTTP request
-        started = time.perf_counter()
-        outcome = "ok"
-        try:
-            async with asyncio.timeout(limit):
-                result = await call(services)
-            return _success(result)
-        except ValidationError as exc:
-            outcome = "invalid_request"
-            return _failure(outcome, validation_message(exc.errors()))
-        except AppError as exc:  # LLM, document, database and model errors: messages written for users
-            outcome = exc.code
-            return _failure(exc.code, exc.message)
-        except TimeoutError:
-            outcome = "tool_timeout"
-            return _failure(
-                outcome, f"Explainify didn't finish within {limit:g} seconds. Try again, or ask something simpler."
-            )
-        except Exception:
-            outcome = "internal_error"
-            logger.exception("MCP tool %s failed unexpectedly", tool)
-            return _failure(outcome, "Something went wrong in Explainify. Please try again.")
-        finally:
-            emit(logger, "mcp_tool", label="MCP", tool=tool, outcome=outcome,
-                 ms=round((time.perf_counter() - started) * 1000), question=fingerprint,
-                 **scope.stats.summary())
+        trace = tracing.Trace("mcp_tool", scope.request_id, tracing.current_owner()) \
+            if trace_store is not None and services.settings.tracing_enabled else None
+        with (tracing.trace_scope(trace, "mcp.tool_call", code_ref=f"{__name__}:_run", tool=tool,
+                                  arguments=list(arguments), transport="in_process", timeout_seconds=limit)
+              if trace is not None else nullcontext()):
+            result = await _run_call(services, tool, call, limit, scope, fingerprint)
+        if trace is not None:
+            _finish_trace(trace, result, trace_store)  # type: ignore[arg-type]
+        return result
+
+
+async def _run_call(services: AppServices, tool: str, call: Callable[[AppServices], Awaitable[Result]],
+                    limit: float, scope: RequestScope, fingerprint: str | None) -> CallToolResult:
+    """The call itself, with its errors mapped to tool results, and the `mcp_tool` log event."""
+    started = time.perf_counter()
+    outcome = "ok"
+    try:
+        async with asyncio.timeout(limit):
+            result = await call(services)
+        return _success(result)
+    except ValidationError as exc:
+        outcome = "invalid_request"
+        return _failure(outcome, validation_message(exc.errors()))
+    except AppError as exc:  # LLM, document, database and model errors: messages written for users
+        outcome = exc.code
+        return _failure(exc.code, exc.message)
+    except TimeoutError:
+        outcome = "tool_timeout"
+        return _failure(
+            outcome, f"Explainify didn't finish within {limit:g} seconds. Try again, or ask something simpler."
+        )
+    except Exception:
+        outcome = "internal_error"
+        logger.exception("MCP tool %s failed unexpectedly", tool)
+        return _failure(outcome, "Something went wrong in Explainify. Please try again.")
+    finally:
+        emit(logger, "mcp_tool", label="MCP", tool=tool, outcome=outcome,
+             ms=round((time.perf_counter() - started) * 1000), question=fingerprint,
+             **scope.stats.summary())
+
+
+def _finish_trace(trace: tracing.Trace, result: CallToolResult, store: tracing.TraceStore) -> None:
+    """Close the tool call's trace with its outcome (the error code, never the message), store it,
+    and tell the caller where to find it."""
+    error = (result.structured_content or {}).get("error") if result.is_error else None
+    code = error.get("code") if isinstance(error, dict) else None
+    root = trace.root()
+    if root is not None:
+        root.end = trace.now()
+        root.annotate(is_error=bool(result.is_error))
+        if code:
+            trace.error_code = code if tracing.code_allowed(code) else "internal_error"
+            root.fail(trace.error_code)
+        else:
+            root.status = "ok"
+    trace.finish(None)
+    store.put(trace)
+    result.meta = {**(result.meta or {}), TRACE_META_KEY: trace.trace_id}
+
+
+TRACE_META_KEY = "explainify/traceId"
 
 
 def _success(result: BaseModel) -> CallToolResult:

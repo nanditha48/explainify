@@ -11,6 +11,7 @@ import logging
 import time
 from collections.abc import Sequence
 
+from app.core import tracing
 from app.core.config import Settings
 from app.core.errors import DatabaseUnavailableError, DocumentNotFoundError, DocumentNotReadyError
 from app.core.observability import current_request_id, current_stats, emit
@@ -72,7 +73,9 @@ async def load_history(memory: MemoryService, conversation: ConversationRow) -> 
     """The conversation's last turns as rewrite history: each earlier question as it was
     understood (its rewrite, if any), with the answer that was shown."""
     started = time.perf_counter()
-    turns = await memory.recent_turns(conversation)
+    with tracing.span("memory.turns.read", code_ref="app.services.memory.service:MemoryService.recent_turns") as read:
+        turns = await memory.recent_turns(conversation)
+        read.annotate(turns_loaded=len(turns))
     history = [HistoryTurn(question=t.standalone, answer=t.answer) for t in turns]
     return history, round((time.perf_counter() - started) * 1000, 2)
 
@@ -82,12 +85,15 @@ async def save_turn(memory: MemoryService, conversation: ConversationRow, questi
     """Store this turn. A failure here doesn't take the answer away: it is returned with
     saved=false (and the next follow-up has one turn less to go on)."""
     started = time.perf_counter()
-    try:
-        count = await memory.save_turn(conversation, question=question, resolved=response.rewritten_question,
-                                       answer=response.answer)
-    except DatabaseUnavailableError:
-        logger.warning("memory save failed conversation=%s", fingerprint(conversation.id))
-        count = 0
+    with tracing.span("memory.turn.save", code_ref="app.services.memory.service:MemoryService.save_turn") as saving:
+        try:
+            count = await memory.save_turn(conversation, question=question, resolved=response.rewritten_question,
+                                           answer=response.answer)
+            saving.annotate(saved=count > 0, turns=count)
+        except DatabaseUnavailableError as exc:
+            logger.warning("memory save failed conversation=%s", fingerprint(conversation.id))
+            saving.fail(exc.code, saved=False)
+            count = 0
     ref = ConversationRef(id=conversation.id, turns=count, saved=count > 0)
     return ref, round((time.perf_counter() - started) * 1000, 2)
 
@@ -123,18 +129,49 @@ ACCEPTED = (AnswerStatus.SUPPORTED, AnswerStatus.UNVERIFIED)  # no retry: verifi
 async def generate_draft(llm: OllamaClient, document: DocumentRow, query: str, passages: list[Candidate],
                          rejected_claims: Sequence[str], prompt_version: str = "v1") -> tuple[RagAnswerDraft, float]:
     started = time.perf_counter()
-    draft = await llm.generate_structured(
-        build_rag_prompt(document.filename, query, passages, rejected_claims=rejected_claims,
-                         version=prompt_version), RagAnswerDraft
-    )
+    with tracing.span("answer.generate", code_ref=f"{__name__}:generate_draft", passages=len(passages),
+                      is_retry=bool(rejected_claims)) as stage:
+        with tracing.span("prompt.construction", code_ref="app.prompts.rag_prompts:build_rag_prompt", template="rag",
+                          prompt_version=prompt_version, passages=len(passages),
+                          rejected_claims=len(rejected_claims), datamarked=True) as built:
+            prompt = build_rag_prompt(document.filename, query, passages, rejected_claims=rejected_claims,
+                                      version=prompt_version)
+            built.annotate(system_chars=len(prompt.system), user_chars=len(prompt.user),
+                           temperature=prompt.options.temperature, top_p=prompt.options.top_p)
+        draft = await llm.generate_structured(prompt, RagAnswerDraft)
+        stage.annotate(model_supported=draft.supported, cited_sources=list(draft.cited_sources)[:20],
+                       adds_general_knowledge=draft.general_knowledge is not None)
     return draft, round((time.perf_counter() - started) * 1000, 2)
 
 
 async def verify_draft(verifier: AnswerVerifier, draft: RagAnswerDraft, passages: list[Candidate],
                        title: str, question: str = "") -> Verification:
     """`question`: the query the draft answers (used by the verifier only to expand fragments)."""
-    return await asyncio.to_thread(verifier.verify, unmark(draft.answer), [p.content for p in passages],
-                                   document_title=title, listed_sources=draft.cited_sources, question=question)
+    with tracing.span("answer.verify", code_ref="app.services.answering.verifier:AnswerVerifier.verify",
+                      entailment_threshold=verifier.entailment_threshold,
+                      contradiction_threshold=verifier.contradiction_threshold,
+                      premise_window=verifier.premise_window, sources=len(passages)) as stage:
+        verification = await asyncio.to_thread(verifier.verify, unmark(draft.answer), [p.content for p in passages],
+                                               document_title=title, listed_sources=draft.cited_sources,
+                                               question=question)
+        stage.annotate(**_claim_outcomes(verification))
+        return verification
+
+
+def _claim_outcomes(v: Verification) -> dict:
+    """Claim-level results for a trace, one list entry per claim in answer order: the verdict, the
+    NLI scores and where its evidence came from. Never the claim text (it is the answer)."""
+    checks = v.checks[:50]
+    return {
+        "status": str(v.status), "claims": len(v.checks), "verifier_error": v.model_error is not None,
+        "supported": sum(c.verdict == Verdict.SUPPORTED for c in v.checks),
+        "verdicts": [str(c.verdict) for c in checks],
+        "entailment": [None if c.entailment is None else round(c.entailment, 4) for c in checks],
+        "contradiction": [None if c.contradiction is None else round(c.contradiction, 4) for c in checks],
+        "evidence_from": [c.evidence_from for c in checks],
+        "citations": [len(c.claim.citations) for c in checks],
+        "fabricated": [len(c.fabricated) for c in checks],
+    }
 
 
 def unverified_attempt(attempt: int, draft: RagAnswerDraft, generation_ms: float, status: str) -> AttemptTrace:
@@ -159,6 +196,8 @@ def abstention_fields(reason: AbstentionReason, *, coverage: Coverage | None, mo
                       general: str | None = None, sources: list[SourceRef] | None = None,
                       retries: int = 0) -> dict:
     missing = coverage.missing if coverage and reason == AbstentionReason.NOT_IN_DOCUMENT else []
+    tracing.mark("answer.abstain", code_ref=f"{__name__}:abstention_fields", reason=str(reason),
+                 missing_terms=len(missing), retries=retries, model_called=model is not None)
     return dict(
         answer=NOT_ENOUGH_INFORMATION, supported=False, general_knowledge=general, pages=[],
         sources=sources or [], model=model,
@@ -173,6 +212,21 @@ def answer_fields(draft: RagAnswerDraft, verification: Verification | None, pass
     The response for the draft finally used: (fields, None), or (None, why) when it is partial and
     the partial rule refuses it (the caller then abstains with failed_verification).
     """
+    with tracing.span("answer.compose", code_ref=f"{__name__}:answer_fields", retries=retries) as stage:
+        fields, rejected = _answer_fields(draft, verification, passages, settings, model, retries)
+        if fields is None:
+            stage.annotate(partial_refused=rejected)
+        else:
+            info = fields["verification"]
+            stage.annotate(status=str(info.status), claims_checked=info.claims_checked,
+                           claims_supported=info.claims_supported, claims_removed=info.claims_removed,
+                           sources=len(fields["sources"]), cited=sum(s.cited for s in fields["sources"]),
+                           pages=fields["pages"])
+        return fields, rejected
+
+
+def _answer_fields(draft: RagAnswerDraft, verification: Verification | None, passages: list[Candidate],
+                   settings: Settings, model: str, retries: int) -> tuple[dict | None, str | None]:
     answer = unmark(draft.answer)
     status = VerificationStatus.NOT_CHECKED
     removed = 0

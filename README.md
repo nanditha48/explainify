@@ -482,14 +482,28 @@ counts. Details: [docs/phase5-stage5-evaluation-observability.md](docs/phase5-st
 
 ### Execution traces (Part 2: Under the Hood, in progress)
 
-Send `X-Explainify-Trace: 1` with `POST /api/explain` or `POST /api/quiz`. The response then carries
+Send `X-Explainify-Trace: 1` with `POST /api/explain`, `POST /api/quiz`,
+`POST /api/documents/{id}/ask` or `POST /api/documents/{id}/search`. The response then carries
 `X-Explainify-Trace-Id`, and `GET /api/traces/{id}` returns what actually ran, stage by stage:
 - each stage's name, parent stage, start and end time, duration and status
 - the stage's error code, if it failed
 - safe measurements such as token counts, Ollama's own timings, attempt numbers and prompt sizes
 - a reference to the code that ran
 
-Without the header, nothing is recorded and the request is unchanged.
+For document questions, the trace also shows:
+- each LangGraph node that ran, and each conditional edge taken (`graph.route`), including verification retries
+- dense and BM25 retrieval, which run at the same time and are timed separately
+- the fusion and reranking steps, with chunk ids and scores, and the reranker fallback when it happened
+- context selection decisions and the coverage check (as counts)
+- each verification attempt with its per-claim verdicts and NLI scores
+- the abstention reason, and memory reads and writes (as counts)
+
+The in-process MCP server (`build_server(..., trace_store=...)`) records one trace per tool call. It
+returns the trace id in the result's `_meta` under `explainify/traceId`. The stdio and HTTP MCP
+servers never record traces.
+
+Without the header, nothing is recorded and the request is unchanged. The `diagnostics` trace in
+the ask response is also unchanged.
 
 Traces never contain prompts, answers, topics, document text, preference values, session tokens,
 credentials or URLs.

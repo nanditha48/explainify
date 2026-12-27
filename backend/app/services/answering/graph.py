@@ -60,6 +60,7 @@ from langgraph.errors import GraphRecursionError
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 
+from app.core import tracing
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.db.documents_repo import DocumentRow, DocumentsRepository
@@ -185,6 +186,7 @@ async def classify(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
     """Is this a follow-up that needs rewriting? (Code only: no LLM call for standalone questions.)"""
     s = runtime.context.settings
     skipped = skip_rewrite(state["question"], _history(state, s), enabled=s.rewrite_enabled)
+    tracing.annotate(rewrite_decision=skipped.decision if skipped else "needs_rewrite")
     if skipped is None:
         return {"rewrite": None}
     return {"rewrite": skipped, "query": state["question"], "timings": {**state["timings"], "rewrite": 0.0}}
@@ -378,13 +380,40 @@ NODES: dict[str, Node] = {
 
 
 def _traced(name: str, node: Node) -> Node:
-    """Record each node's name and duration in state["steps"]: the path through the graph."""
+    """Record each node's name and duration in state["steps"]: the path through the graph. A traced
+    request (core/tracing.py) also gets one span per node run, with the stages it ran inside it."""
     async def run(state: AnswerState, runtime: Runtime[AnswerContext]) -> dict:
         started = time.perf_counter()
-        update = await node(state, runtime)
+        with tracing.span(f"graph.{name}", code_ref=f"{__name__}:{node.__name__}", node=name,
+                          run=sum(s.node == name for s in state.get("steps", [])) + 1):
+            update = await node(state, runtime)
         return {**update, "steps": [*state.get("steps", []), StepTrace(node=name, ms=_ms(started))]}
     run.__name__ = name
     return run
+
+
+Router = Callable[[AnswerState], str]
+
+
+def _routed(source: str, router: Router) -> Router:
+    """The router, unchanged; a traced request also records the decision (graph.route) with the
+    state it was made from: the abstention reason, the verification status and the attempt count."""
+    def route(state: AnswerState) -> str:
+        target = router(state)
+        verification = state.get("verification")
+        draft = state.get("draft")
+        tracing.mark(
+            "graph.route", code_ref=f"{__name__}:{router.__name__}", from_node=source,
+            to_node="__end__" if target == END else target,
+            abstain_reason=str(state["abstain_reason"]) if state.get("abstain_reason") else None,
+            verification_status=str(verification.status) if verification is not None else None,
+            model_supported=draft.supported if draft is not None else None,
+            attempts=len(state.get("attempts") or []), max_attempts=state.get("max_attempts"),
+            retry=source == "verify" and target == "generate",
+        )
+        return target
+    route.__name__ = router.__name__
+    return route
 
 
 @functools.cache
@@ -394,17 +423,18 @@ def answer_graph():
     for name, node in NODES.items():
         g.add_node(name, _traced(name, node))
     g.add_edge(START, "prepare")
-    g.add_conditional_edges("prepare", route_after_prepare, ["load_memory", "classify"])
+    g.add_conditional_edges("prepare", _routed("prepare", route_after_prepare), ["load_memory", "classify"])
     g.add_edge("load_memory", "classify")
-    g.add_conditional_edges("classify", route_after_classify, ["rewrite", "retrieve"])
+    g.add_conditional_edges("classify", _routed("classify", route_after_classify), ["rewrite", "retrieve"])
     g.add_edge("rewrite", "retrieve")
     g.add_edge("retrieve", "select_context")
-    g.add_conditional_edges("select_context", route_after_context, ["abstain", "check_coverage", "generate"])
-    g.add_conditional_edges("check_coverage", route_after_coverage, ["abstain", "generate"])
-    g.add_conditional_edges("generate", route_after_generate, ["abstain", "respond", "verify"])
-    g.add_conditional_edges("verify", route_after_verify, ["abstain", "respond", "generate"])
-    g.add_conditional_edges("respond", route_after_answer, ["save_turn", END])
-    g.add_conditional_edges("abstain", route_after_answer, ["save_turn", END])
+    g.add_conditional_edges("select_context", _routed("select_context", route_after_context),
+                            ["abstain", "check_coverage", "generate"])
+    g.add_conditional_edges("check_coverage", _routed("check_coverage", route_after_coverage), ["abstain", "generate"])
+    g.add_conditional_edges("generate", _routed("generate", route_after_generate), ["abstain", "respond", "verify"])
+    g.add_conditional_edges("verify", _routed("verify", route_after_verify), ["abstain", "respond", "generate"])
+    g.add_conditional_edges("respond", _routed("respond", route_after_answer), ["save_turn", END])
+    g.add_conditional_edges("abstain", _routed("abstain", route_after_answer), ["save_turn", END])
     g.add_edge("save_turn", END)
     return g.compile()
 
@@ -437,14 +467,17 @@ async def answer_with_graph(
                             memory=memory)
     initial: AnswerState = {"document_id": document_id, "question": question, "history": history, "mode": mode,
                             "conversation": conversation, "memory_turns": None, "steps": []}
-    try:
-        state: AnswerState = await answer_graph().ainvoke(
-            initial, context=context,
-            config={"recursion_limit": recursion_limit(common.max_attempts(settings, verifier is not None),
-                                                       memory=conversation is not None)},
-        )
-    except GraphRecursionError as exc:
-        raise WorkflowError("The answer workflow ran more steps than allowed.") from exc
+    limit = recursion_limit(common.max_attempts(settings, verifier is not None), memory=conversation is not None)
+    with tracing.span("graph.run", code_ref=f"{__name__}:answer_graph", recursion_limit=limit,
+                      max_attempts=common.max_attempts(settings, verifier is not None),
+                      in_conversation=conversation is not None) as run:
+        try:
+            state: AnswerState = await answer_graph().ainvoke(initial, context=context,
+                                                              config={"recursion_limit": limit})
+        except GraphRecursionError as exc:
+            run.fail("workflow_error")
+            raise WorkflowError("The answer workflow ran more steps than allowed.") from exc
+        run.annotate(path=[s.node for s in state["steps"]], steps=len(state["steps"]))
 
     response = state["response"]
     timings = {**state["timings"], "total": _ms(started)}

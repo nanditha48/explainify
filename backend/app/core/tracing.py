@@ -31,6 +31,7 @@ the request carried a learner session header, the trace is bound to it (its hash
 session can read it; Explainify still has no accounts and listens on localhost only.
 """
 
+import asyncio
 import math
 import re
 import secrets
@@ -48,9 +49,22 @@ TRACE_HEADER = "X-Explainify-Trace"
 TRACE_ID_HEADER = "X-Explainify-Trace-Id"
 TRACE_ID_PATTERN = re.compile(r"[0-9a-f]{32}")
 
-# The routes that can be traced, and the operation each one is (Milestone 1: explanations and
-# quizzes). Exact paths: every other route ignores the header.
-TRACED_ROUTES = {"/api/explain": "explain", "/api/quiz": "quiz"}
+# The routes that can be traced: (POST path pattern, route template, operation). Every other route
+# ignores the header. The template, never the raw path, is what a trace records.
+TRACED_ROUTES: tuple[tuple[re.Pattern[str], str, str], ...] = (
+    (re.compile(r"/api/explain"), "/api/explain", "explain"),
+    (re.compile(r"/api/quiz"), "/api/quiz", "quiz"),
+    (re.compile(r"/api/documents/\d{1,18}/ask"), "/api/documents/{document_id}/ask", "ask"),
+    (re.compile(r"/api/documents/\d{1,18}/search"), "/api/documents/{document_id}/search", "search"),
+)
+
+
+def traced_route(path: str) -> tuple[str, str] | None:
+    """(route template, operation) for a traceable path, else None."""
+    for pattern, template, operation in TRACED_ROUTES:
+        if pattern.fullmatch(path):
+            return template, operation
+    return None
 
 REDACTED = "<redacted>"
 MAX_LIST_ITEMS = 50
@@ -58,7 +72,7 @@ MAX_STRING_CHARS = 64
 MAX_SPANS = 500  # a guard rail: a runaway loop can't grow a trace without bound
 
 _KEY = re.compile(r"[a-z][a-z0-9_]{0,47}")
-_SAFE_STRING = re.compile(r"[A-Za-z0-9_.:+\-/]*")
+_SAFE_STRING = re.compile(r"[A-Za-z0-9_.:+\-/{}]*")
 _URL_CREDENTIALS = re.compile(r"://[^/\s:@]*:[^@\s]*@")
 # Words that name content or secrets. A key containing one as a word is never recorded, whatever
 # its value: `prompt_tokens` is fine (the word is "tokens"), `token` or `session_id` is not.
@@ -125,6 +139,8 @@ def error_code(exc: BaseException) -> str:
         return "invalid_output"
     if isinstance(exc, TimeoutError):
         return "timeout"
+    if isinstance(exc, asyncio.CancelledError):  # stopped from outside (a time limit), not a fault
+        return "cancelled"
     return "internal_error"
 
 
@@ -180,6 +196,7 @@ class Trace:
         self.http_status: int | None = None
         self.error_code: str | None = None
         self.finished_at: float | None = None  # perf_counter
+        self.route_template: str | None = None
         self._lock = threading.Lock()
 
     def now(self) -> float:
@@ -198,7 +215,8 @@ class Trace:
     def root(self) -> Span | None:
         return self.spans[0] if self.spans else None
 
-    def finish(self, http_status: int) -> None:
+    def finish(self, http_status: int | None) -> None:
+        """`http_status`: None for a trace that is not an HTTP request (an MCP tool call)."""
         self.http_status = http_status
         self.finished_at = self.now()
         for s in self.spans:
@@ -225,7 +243,8 @@ class Trace:
             "started_at": self.started_at.isoformat(timespec="milliseconds"),
             "duration_ms": ms(end),
             "outcome": {
-                "status": "ok" if self.http_status is not None and self.http_status < 400 else "error",
+                "status": "ok" if self.error_code is None and (self.http_status is None or self.http_status < 400)
+                else "error",
                 "http_status": self.http_status,
                 "error_code": self.error_code,
             },
@@ -241,6 +260,14 @@ class Trace:
                 for s in self.spans
             ],
         }
+
+
+def ranking(candidates: Any, method: str, limit: int = 20) -> dict[str, Any]:
+    """A ranked list as a trace records it: how many, and the chunk ids with this method's scores,
+    in rank order (numbers only: never the passages)."""
+    items = list(candidates)
+    return {"hits": len(items), "chunk_ids": [c.chunk_id for c in items[:limit]],
+            "scores": [round(float(c.scores[method]), 4) for c in items[:limit] if method in c.scores]}
 
 
 # --- The current trace and span ---------------------------------------------------------------
@@ -298,6 +325,17 @@ def span(name: str, *, code_ref: str | None = None, **meta: Any) -> Iterator[Spa
         _span.reset(token)
 
 
+def annotate(**meta: Any) -> None:
+    """Add measurements to the innermost open span, if traced."""
+    trace, span_id = _trace.get(), _span.get()
+    if trace is None or span_id is None:
+        return
+    for s in reversed(trace.spans):
+        if s.id == span_id:
+            s.annotate(**meta)
+            return
+
+
 def mark(name: str, *, code_ref: str | None = None, **meta: Any) -> None:
     """Record a decision made at this moment (a span of ~zero duration), if traced."""
     with span(name, code_ref=code_ref, **meta):
@@ -323,6 +361,26 @@ def record_error(code: str) -> None:
     trace = _trace.get()
     if trace is not None and code_allowed(code):
         trace.error_code = code
+
+
+# --- Owners of traces that don't start with an HTTP request -----------------------------------
+
+_owner: ContextVar[str | None] = ContextVar("explainify_trace_owner", default=None)
+
+
+@contextmanager
+def owned_by(session_hash: str | None) -> Iterator[None]:
+    """Traces started inside this block (the in-process MCP server's tool calls) are bound to
+    `session_hash`, as an HTTP request's are bound to its session header."""
+    token = _owner.set(session_hash)
+    try:
+        yield
+    finally:
+        _owner.reset(token)
+
+
+def current_owner() -> str | None:
+    return _owner.get()
 
 
 # --- Storage ------------------------------------------------------------------------------------

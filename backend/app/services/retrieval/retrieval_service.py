@@ -26,6 +26,7 @@ import time
 
 import numpy as np
 
+from app.core import tracing
 from app.core.config import Settings
 from app.core.errors import RerankerError
 from app.db.documents_repo import DocumentsRepository
@@ -81,6 +82,18 @@ class RetrievalService:
         s = self._settings
         mode = RetrievalMode(mode or s.retrieval_mode)
         top_k = top_k or s.top_k
+        with tracing.span("retrieval", code_ref=f"{__name__}:RetrievalService.retrieve", requested_mode=mode.value,
+                          top_k=top_k) as overall:
+            result = await self._retrieve(document_id, question, mode, top_k)
+            overall.annotate(mode=result.mode.value, fallback=result.fallback is not None,
+                             candidates=len(result.candidates), relevant=sum(result.relevant),
+                             relevant_flags=list(result.relevant), chunk_ids=[c.chunk_id for c in result.candidates],
+                             min_similarity=s.min_similarity, min_bm25_score=s.min_bm25_score,
+                             min_rerank_score=s.min_rerank_score)
+            return result
+
+    async def _retrieve(self, document_id: int, question: str, mode: RetrievalMode, top_k: int) -> RetrievalResult:
+        s = self._settings
         timer = _Timer()
         fallback = None
         query_vector: np.ndarray | None = None
@@ -109,19 +122,32 @@ class RetrievalService:
                     stages[Method.FUSION] = stage(candidates, Method.FUSION)
 
             if mode == RetrievalMode.HYBRID_WITH_RERANKING:
-                with timer("rerank"):
+                with timer("rerank"), tracing.span(
+                    "retrieval.rerank", code_ref="app.services.retrieval.reranker:CrossEncoderReranker.score",
+                    model=getattr(self._reranker, "model_name", None), candidates=len(candidates),
+                ) as reranking:
                     try:
+                        before = [c.chunk_id for c in candidates]
                         candidates = await self._rerank(question, candidates)
                         stages[Method.RERANK] = stage(candidates, Method.RERANK)
+                        reranking.annotate(order_before=before[:20], **tracing.ranking(candidates, Method.RERANK))
                     except RerankerError as exc:
                         logger.warning("Reranking skipped: %s", exc.message)
                         fallback = f"{exc.message} Showing hybrid results without reranking."
                         mode = RetrievalMode.HYBRID
+                        reranking.fail(exc.code)
+                if fallback:
+                    tracing.mark("retrieval.fallback", code_ref=f"{__name__}:RetrievalService.retrieve",
+                                 from_mode=RetrievalMode.HYBRID_WITH_RERANKING.value, to_mode=mode.value,
+                                 reason="reranker_unavailable")
                 candidates = candidates[:top_k]
 
             if mode == RetrievalMode.HYBRID and query_vector is not None:
                 # Chunks found only by BM25 have no cosine score yet; the relevance check needs it.
-                with timer("similarity_lookup"):
+                with timer("similarity_lookup"), tracing.span(
+                    "retrieval.similarity_lookup", code_ref=f"{__name__}:RetrievalService._fill_similarities",
+                    looked_up=sum(Method.DENSE not in c.scores for c in candidates),
+                ):
                     await self._fill_similarities(document_id, query_vector, candidates)
 
         relevant = [self.is_relevant(c, mode) for c in candidates]

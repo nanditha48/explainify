@@ -18,6 +18,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from app.core import tracing
 from app.services.retrieval.bm25_retriever import BM25Retriever
 from app.services.retrieval.dense_retriever import DenseRetriever
 from app.services.retrieval.rrf import normalised_score_fusion, reciprocal_rank_fusion
@@ -61,6 +62,8 @@ class HybridRetriever:
         query_vector: np.ndarray | None = None,
     ) -> HybridSearch:
         n = max(top_k, candidates_per_method)
+        # The two searches run concurrently; each records its own span (retrieval.dense and
+        # retrieval.bm25), so a trace shows them side by side, overlapping, as they ran.
         dense_hits, bm25_hits = await asyncio.gather(
             self._dense.retrieve(document_id, question, n, query_vector),
             self._bm25.retrieve(document_id, question, n),
@@ -68,6 +71,16 @@ class HybridRetriever:
         return HybridSearch(self.fuse(dense_hits, bm25_hits)[:top_k], dense_hits, bm25_hits)
 
     def fuse(self, dense_hits: list[Candidate], bm25_hits: list[Candidate]) -> list[Candidate]:
+        with tracing.span("retrieval.fusion", code_ref=(f"{__name__}:HybridRetriever.fuse"),
+                          method=self.fusion, rrf_k=self._rrf_k if self.fusion == "rrf" else None,
+                          dense_weight=self._weights[Method.DENSE], bm25_weight=self._weights[Method.BM25],
+                          dense_in=len(dense_hits), bm25_in=len(bm25_hits)) as stage:
+            fused = self._fuse(dense_hits, bm25_hits)
+            both = {c.chunk_id for c in dense_hits} & {c.chunk_id for c in bm25_hits}
+            stage.annotate(found_by_both=len(both), **tracing.ranking(fused, Method.FUSION))
+            return fused
+
+    def _fuse(self, dense_hits: list[Candidate], bm25_hits: list[Candidate]) -> list[Candidate]:
         # Merge by chunk id: one Candidate per chunk, carrying the scores/ranks from both lists.
         merged: dict[int, Candidate] = {}
         for hit in [*dense_hits, *bm25_hits]:

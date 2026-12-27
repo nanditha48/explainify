@@ -16,6 +16,7 @@ The passages stay in rank order, and each keeps its page number, so citations st
 
 from dataclasses import dataclass, field
 
+from app.core import tracing
 from app.services.retrieval.tokenizer import tokenize
 from app.services.retrieval.types import Candidate
 
@@ -40,6 +41,18 @@ def select_context(
     max_chars: int,
     duplicate_threshold: float = 0.8,
 ) -> ContextSelection:
+    with tracing.span("context.selection", code_ref=f"{__name__}:select_context", candidates=len(candidates),
+                      relevant=sum(relevant), max_chars=max_chars, duplicate_threshold=duplicate_threshold) as stage:
+        selection = _select(candidates, relevant, max_chars=max_chars, duplicate_threshold=duplicate_threshold)
+        stage.annotate(selected=len(selection.passages), dropped_duplicates=selection.dropped_duplicates,
+                       dropped_for_budget=selection.dropped_for_budget, decisions=selection.decisions,
+                       context_chars=sum(len(p.content) for p in selection.passages),
+                       selected_chunk_ids=[p.chunk_id for p in selection.passages])
+        return selection
+
+
+def _select(candidates: list[Candidate], relevant: list[bool], *, max_chars: int,
+            duplicate_threshold: float) -> ContextSelection:
     selection = ContextSelection([])
     kept_terms: list[set[str]] = []
     used = 0

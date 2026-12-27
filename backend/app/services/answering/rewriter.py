@@ -37,6 +37,7 @@ from typing import Protocol
 
 from pydantic import BaseModel, Field
 
+from app.core import tracing
 from app.prompts.rag_prompts import datamark, unmark
 from app.services.answering.coverage import normalise_term, specific_terms
 from app.services.llm_service import GenerationOptions, LLMError, OllamaClient, Prompt
@@ -233,6 +234,18 @@ def skip_rewrite(question: str, history: Sequence[Turn], *, enabled: bool = True
 
 
 async def rewrite_question(
+    llm: OllamaClient, question: str, history: Sequence[Turn], *, enabled: bool = True
+) -> Rewrite:
+    with tracing.span("rewrite", code_ref=f"{__name__}:rewrite_question", history_turns=len(history)) as stage:
+        result = await _rewrite_question(llm, question, history, enabled=enabled)
+        # Decisions and counts only: the question, the proposal and the terms are text.
+        stage.annotate(decision=result.decision, trigger=result.trigger, rejected_for=result.rejected_for,
+                       new_terms=len(result.new_terms), dropped_terms=len(result.dropped_terms),
+                       rewritten=result.decision == "rewritten")
+        return result
+
+
+async def _rewrite_question(
     llm: OllamaClient, question: str, history: Sequence[Turn], *, enabled: bool = True
 ) -> Rewrite:
     skipped = skip_rewrite(question, history, enabled=enabled)

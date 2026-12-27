@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+from app.core import tracing
 from app.db.documents_repo import ChunkRow, DocumentsRepository
 from app.services.retrieval.tokenizer import tokenize
 from app.services.retrieval.types import Candidate, Method
@@ -123,5 +124,10 @@ class BM25Retriever:
         return await self._cache.get(self._repo, document_id)
 
     async def retrieve(self, document_id: int, question: str, top_k: int) -> list[Candidate]:
-        index = await self.index(document_id)
-        return await asyncio.to_thread(index.search, question, top_k)
+        with tracing.span("retrieval.bm25", code_ref=f"{__name__}:BM25Index.search", limit=top_k,
+                          index_cached=document_id in self._cache) as stage:
+            index = await self.index(document_id)
+            hits = await asyncio.to_thread(index.search, question, top_k)
+            stage.annotate(query_terms=len(tokenize(question)), chunks_indexed=len(index.chunks),
+                           **tracing.ranking(hits, Method.BM25))
+            return hits

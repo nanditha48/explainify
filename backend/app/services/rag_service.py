@@ -26,6 +26,7 @@ Both share every content decision (answering/common.py).
 
 from collections.abc import Sequence
 
+from app.core import tracing
 from app.core.config import Settings
 from app.db.documents_repo import DocumentsRepository
 from app.db.memory_repo import ConversationRow
@@ -69,11 +70,14 @@ async def answer_question(
 ) -> AskResponse:
     """With `conversation` (Stage 4), its stored turns replace `history`, and this turn is saved."""
     run = answer_sequential if settings.answer_orchestrator == "sequential" else answer_with_graph
-    return await run(
-        repo=repo, retrieval=retrieval, llm=llm, settings=settings, document_id=document_id,
-        question=question, mode=mode, history=history, verifier=verifier, diagnostics=diagnostics,
-        memory=memory, conversation=conversation,
-    )
+    with tracing.span("answer.workflow", code_ref=f"{__name__}:answer_question",
+                      orchestrator=settings.answer_orchestrator, diagnostics=diagnostics,
+                      in_conversation=conversation is not None, verifier_configured=verifier is not None):
+        return await run(
+            repo=repo, retrieval=retrieval, llm=llm, settings=settings, document_id=document_id,
+            question=question, mode=mode, history=history, verifier=verifier, diagnostics=diagnostics,
+            memory=memory, conversation=conversation,
+        )
 
 
 async def compare_retrieval(

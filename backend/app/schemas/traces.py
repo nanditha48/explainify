@@ -40,7 +40,7 @@ class TraceOutcome(ApiModel):
 class TraceOut(ApiModel):
     trace_id: str
     request_id: str
-    operation: str = Field(description="explain | quiz")
+    operation: str = Field(description="explain | quiz | ask | search | mcp_tool")
     started_at: str
     duration_ms: float
     outcome: TraceOutcome

@@ -27,6 +27,7 @@ missing, so the learner can rephrase.
 import re
 from dataclasses import dataclass, field
 
+from app.core import tracing
 from app.services.retrieval.tokenizer import tokenize
 
 # Words before a number that describe the document's structure or quantities, not named things.
@@ -116,5 +117,9 @@ def _mentioned(term: str, document: DocumentTerms) -> bool:
 
 
 def check_coverage(question: str, document: DocumentTerms) -> Coverage:
-    terms = specific_terms(question)
-    return Coverage(terms, [t for t in terms if not _mentioned(t, document)])
+    with tracing.span("coverage.check", code_ref=f"{__name__}:check_coverage") as stage:
+        terms = specific_terms(question)
+        coverage = Coverage(terms, [t for t in terms if not _mentioned(t, document)])
+        # Counts only: the terms are words from the question.
+        stage.annotate(specific_terms=len(coverage.terms), missing_terms=len(coverage.missing))
+        return coverage
