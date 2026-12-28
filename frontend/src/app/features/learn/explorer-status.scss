@@ -1,0 +1,26 @@
+/* The chips floating over the top of the map: what the map is showing, and the overlay's legend. */
+.status { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+.chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-2);
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-sm);
+}
+.chip.warn { border-color: var(--warning-ink); background: var(--warning-soft); }
+.legend { list-style: none; font-size: var(--text-xs); color: var(--ink-muted); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); }
+.sw.ran { border: 2px solid var(--success); background: var(--success-soft); }
+.sw.not_run { opacity: 0.45; }
+.sw.not_traced { border: 1px dashed var(--ink-muted); }
+.ln { width: 22px; height: 0; border-top: 3px solid var(--success); }
+.ln.both { border-top-style: dashed; border-top-width: 2px; }
+

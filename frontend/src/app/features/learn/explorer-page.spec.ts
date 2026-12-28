@@ -91,7 +91,11 @@ describe('ExplorerPage', () => {
     const tour = map.tours.find((t) => t.id === 'general')!;
     const lit = [...el.querySelectorAll<SVGGElement>('g.node.focus')].map((n) => n.dataset['component']).sort();
     expect(lit).toEqual([...tour.steps[4].components].sort());
-    expect(el.querySelectorAll('g.node.dim').length).toBe(map.components.length - lit.length);
+    // Earlier steps stay half-lit; everything else is dimmed.
+    const trail = new Set(tour.steps.slice(0, 4).flatMap((s) => s.components).filter((id) => !lit.includes(id)));
+    const half = [...el.querySelectorAll<SVGGElement>('g.node.trail')].map((n) => n.dataset['component']).sort();
+    expect(half).toEqual([...trail].sort());
+    expect(el.querySelectorAll('g.node.dim').length).toBe(map.components.length - lit.length - trail.size);
   });
 
   it('lights exactly the components whose spans are in the overlaid trace', async () => {
@@ -106,7 +110,7 @@ describe('ExplorerPage', () => {
     expect(stateOf(el, 'reranker')).toBe('ran');
     expect(stateOf(el, 'explanation-service')).toBe('not_run');
     expect(stateOf(el, 'pgvector')).toBe('not_traced');
-    expect(el.querySelector('.overlay app-provenance')!.textContent).toContain('Ran for you');
+    expect(el.querySelector('.status app-provenance')!.textContent).toContain('Ran for you');
     expect(el.querySelector('.unmatched')).toBeNull();
     expect(el.querySelector('.legend')!.textContent).toContain('Both ran, call not recorded');
   });
@@ -155,14 +159,14 @@ describe('ExplorerPage', () => {
       .expectOne(`/api/traces/${'f'.repeat(32)}`)
       .flush({ error: { code: 'trace_not_found', message: 'gone' } }, { status: 404, statusText: 'Not Found' });
     await settle(page.fixture);
-    expect(page.el.querySelector('.overlay [role="alert"]')!.textContent).toContain('isn’t available');
+    expect(page.el.querySelector('.status [role="alert"]')!.textContent).toContain('isn’t available');
     expect(nodes(page.el).every((c) => !c.dataset['state'])).toBe(true);
   });
 
   it('never asks for a trace whose id is malformed', async () => {
     const { el } = await open({ overlay: '../../etc/passwd' });
     http.expectNone(() => true);
-    expect(el.querySelector('.overlay [role="alert"]')!.textContent).toContain('isn’t available');
+    expect(el.querySelector('.status [role="alert"]')!.textContent).toContain('isn’t available');
   });
 
   it('offers this tab’s recorded requests to lay over the map', async () => {
@@ -215,6 +219,28 @@ describe('ExplorerPage', () => {
   it('says a selected component didn’t run when none of its spans is in the trace', async () => {
     const { el } = await overlay(ASK_SUPPORTED, 'explanation-service');
     expect(el.querySelector('app-node-panel .run')!.textContent).toContain('didn’t run in your request');
+  });
+
+  it('keeps the map, the panel and the walkthrough together in one workspace', async () => {
+    const { el } = await open({ component: 'reranker' });
+    const ws = el.querySelector('.workspace')!;
+    expect(ws.classList.contains('with-panel')).toBe(true);
+    expect(ws.querySelector('app-map-canvas')).not.toBeNull();
+    expect(ws.querySelector('app-node-panel')).not.toBeNull();
+    expect(ws.querySelector('.dock app-question-journey')).not.toBeNull();
+    // The panel's levels use progressive disclosure, code last.
+    expect([...ws.querySelectorAll('app-node-panel .levels button')].map((b) => b.textContent!.replace(/\d/, '').trim()))
+      .toEqual(['What is it?', 'See it', 'How it works in Explainify', 'Explore the code']);
+    // Secondary material is tucked away, closed by default.
+    expect(el.querySelector<HTMLDetailsElement>('details.more')!.open).toBe(false);
+  });
+
+  it('shows a short how-to on the map only while nothing is selected or playing', async () => {
+    const { fixture, el } = await open();
+    expect(el.querySelector('.status .intro')!.textContent).toContain('Click a part to explore it');
+    el.querySelector<HTMLButtonElement>('.dots li:nth-child(2) button')!.click();
+    await settle(fixture);
+    expect(el.querySelector('.status .intro')).toBeNull();
   });
 
   it('reports an unknown component instead of guessing', async () => {

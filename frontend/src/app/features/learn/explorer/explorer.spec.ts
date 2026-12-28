@@ -7,12 +7,12 @@ import { journey } from '../../under-the-hood/journey';
 import {
   ANSWER_GRAPH, ASK_ABSTAIN, ASK_RETRY, ASK_SUPPORTED, EXPLAIN_RETRY,
 } from '../../under-the-hood/testing/trace-fixtures';
-import { componentRun } from '../catalogue';
+import { componentRun, executedEdges } from '../catalogue';
 import { SystemMap } from '../catalogue.model';
 import { loadSystemMap } from '../content';
 import { ICONS } from './icons';
-import { NODE_H, NODE_W, POSITIONS, WORLD, placeAll } from './layout';
-import { MapCanvas } from './map-canvas';
+import { POSITIONS, bounds, edgePath, placeAll } from './layout';
+import { EdgeState, MapCanvas, Spotlight } from './map-canvas';
 import { DEMOS, NodePanel } from './node-panel';
 import { QuestionJourney, realSteps } from './question-journey';
 
@@ -36,19 +36,36 @@ describe('map layout and icons', () => {
     const pos = placeAll(map.components.map((c) => c.id));
     const all = [...pos.entries()];
     for (const [id, p] of all) {
-      expect(p.x - NODE_W / 2, id).toBeGreaterThanOrEqual(0);
-      expect(p.x + NODE_W / 2, id).toBeLessThanOrEqual(WORLD.width);
-      expect(p.y - NODE_H / 2, id).toBeGreaterThanOrEqual(0);
-      expect(p.y + NODE_H / 2, id).toBeLessThanOrEqual(WORLD.height);
+      expect(p.x - p.w / 2, id).toBeGreaterThanOrEqual(0);
+      expect(p.y - p.h / 2, id).toBeGreaterThanOrEqual(0);
     }
     for (let i = 0; i < all.length; i++) {
       for (let j = i + 1; j < all.length; j++) {
         const [a, p] = all[i];
         const [b, q] = all[j];
-        const apart = Math.abs(p.x - q.x) >= NODE_W || Math.abs(p.y - q.y) >= NODE_H;
-        expect(apart, `${a} overlaps ${b}`).toBe(true);
+        // At least 30 world units of space between any two parts, for the arrows.
+        const apart = Math.abs(p.x - q.x) >= (p.w + q.w) / 2 + 30 || Math.abs(p.y - q.y) >= (p.h + q.h) / 2 + 30;
+        expect(apart, `${a} is too close to ${b}`).toBe(true);
       }
     }
+  });
+
+  it('makes the central parts prominent and the cross-cutting ones small', () => {
+    const pos = placeAll(map.components.map((c) => c.id));
+    for (const id of ['ollama', 'rag-answering', 'explanation-service', 'retrieval-service']) expect(pos.get(id)!.size, id).toBe('hero');
+    for (const id of ['observability', 'evaluation', 'lora-experiment']) expect(pos.get(id)!.size, id).toBe('small');
+  });
+
+  it('routes arrows between columns from side to side, and within a column from top to bottom', () => {
+    const pos = placeAll(['angular-app', 'fastapi', 'learner-preferences']);
+    const a = pos.get('angular-app')!;
+    const f = pos.get('fastapi')!;
+    const p = pos.get('learner-preferences')!;
+    expect(edgePath(a, f).startsWith(`M${a.x + a.w / 2},${a.y}`)).toBe(true);
+    expect(edgePath(a, f).endsWith(`${f.x - f.w / 2},${f.y}`)).toBe(true);
+    expect(edgePath(f, p).startsWith(`M${f.x},${f.y - f.h / 2}`)).toBe(true);
+    // A two-way pair is drawn side by side, not on top of each other.
+    expect(edgePath(a, f, -9)).not.toBe(edgePath(a, f, 9));
   });
 
   it('places a component the layout doesn’t know yet instead of dropping it', () => {
@@ -75,7 +92,7 @@ describe('MapCanvas', () => {
     fixture.componentRef.setInput('mode', inputs.mode ?? 'beginner');
     fixture.componentRef.setInput('runs', new Map());
     fixture.componentRef.setInput('edgeStates', null);
-    fixture.componentRef.setInput('focus', null);
+    fixture.componentRef.setInput('spot', null);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     const picked: (string | null)[] = [];
@@ -118,6 +135,37 @@ describe('MapCanvas', () => {
     expect(picked.slice(2)).toEqual([null, null]);
   });
 
+  const inView = (el: HTMLElement, b: { x: number; y: number; w: number; h: number }) => {
+    const [x, y, w, h] = viewBox(el);
+    return b.x - b.w / 2 >= x && b.x + b.w / 2 <= x + w && b.y - b.h / 2 >= y && b.y + b.h / 2 <= y + h;
+  };
+
+  it('starts fitted to the whole map, with nothing outside the view', () => {
+    const { el } = make();
+    const pos = placeAll(map.components.map((c) => c.id));
+    for (const [id, b] of pos) expect(inView(el, b), id).toBe(true);
+    // Fitted, not lost in empty space: the map spans the view's width or height.
+    const [, , w, h] = viewBox(el);
+    const all = bounds([...pos.values()]);
+    expect(all.w / w > 0.85 || all.h / h > 0.7).toBe(true);
+  });
+
+  it('keeps a selected part and its neighbours clear of the panel', () => {
+    const { fixture, el } = make();
+    fixture.componentRef.setInput('insets', { top: 0, right: 420, bottom: 0, left: 0 });
+    fixture.componentRef.setInput('selectedId', 'hybrid-rrf');
+    fixture.detectChanges();
+    const [x, , w] = viewBox(el);
+    // The fallback canvas is 1600px wide; the panel covers the right 420px of it.
+    const visibleRight = x + (w * (1600 - 420)) / 1600;
+    const pos = placeAll(map.components.map((c) => c.id));
+    for (const id of ['hybrid-rrf', 'dense-retrieval', 'bm25', 'retrieval-service']) {
+      const b = pos.get(id)!;
+      expect(b.x + b.w / 2, id).toBeLessThanOrEqual(visibleRight + 1);
+      expect(inView(el, b), id).toBe(true);
+    }
+  });
+
   it('zooms in and out with the buttons and the keyboard, and resets to the whole map', () => {
     const { fixture, el } = make();
     const full = viewBox(el);
@@ -145,7 +193,7 @@ describe('MapCanvas', () => {
     expect(after[1]).toBe(before[1]);
     for (let i = 0; i < 40; i++) el.querySelector<HTMLButtonElement>('button[aria-label="Zoom in"]')!.click();
     fixture.detectChanges();
-    expect(viewBox(el)[2]).toBeGreaterThanOrEqual(400);
+    expect(viewBox(el)[2]).toBeGreaterThanOrEqual(360);
   });
 
   it('brings a chosen part into view', () => {
@@ -160,18 +208,28 @@ describe('MapCanvas', () => {
     expect(p.y).toBeLessThan(y + h);
   });
 
-  it('spotlights the walkthrough’s parts and dims the rest, only while given a focus', () => {
+  it('spotlights the walkthrough’s step, keeps earlier steps half-lit, and animates the arrows travelled', () => {
     const { fixture, el } = make();
-    fixture.componentRef.setInput('focus', new Set(['ollama', 'prompts']));
+    fixture.componentRef.setInput('spot', {
+      active: new Set(['ollama']),
+      trail: new Set(['explanation-service', 'prompts']),
+      edges: new Set(['explanation-service>ollama']),
+    });
     fixture.detectChanges();
-    const focused = [...el.querySelectorAll<SVGGElement>('g.node.focus')].map((n) => n.dataset['component']).sort();
-    expect(focused).toEqual(['ollama', 'prompts']);
-    expect(el.querySelectorAll('g.node.dim').length).toBe(map.components.length - 2);
-    const edge = el.querySelector('[data-edge="explanation-service>ollama"]');
-    expect(edge?.classList.contains('dim')).toBe(true);
-    fixture.componentRef.setInput('focus', null);
+    const ids = (sel: string) => [...el.querySelectorAll<SVGGElement>(sel)].map((n) => n.dataset['component']).sort();
+    expect(ids('g.node.focus')).toEqual(['ollama']);
+    expect(ids('g.node.trail')).toEqual(['explanation-service', 'prompts']);
+    expect(el.querySelectorAll('g.node.dim').length).toBe(map.components.length - 3);
+    const travelled = el.querySelector('[data-edge="explanation-service>ollama"]')!;
+    expect(travelled.classList.contains('travel')).toBe(true);
+    expect(travelled.getAttribute('marker-end')).toBe('url(#arrow-hot)');
+    expect(el.querySelectorAll('path.flow.travel').length).toBe(1);
+    expect(el.querySelector('[data-edge="rag-answering>ollama"]')!.classList.contains('dim')).toBe(true);
+    // The camera moves to the step.
+    expect(inView(el, placeAll(['ollama']).get('ollama')!)).toBe(true);
+    fixture.componentRef.setInput('spot', null);
     fixture.detectChanges();
-    expect(el.querySelectorAll('g.node.dim, g.node.focus').length).toBe(0);
+    expect(el.querySelectorAll('g.node.dim, g.node.focus, g.node.trail, path.flow').length).toBe(0);
   });
 
   it('shows only the run states it is given, never inventing one', () => {
@@ -193,8 +251,8 @@ describe('QuestionJourney', () => {
     const fixture = TestBed.createComponent(QuestionJourney);
     fixture.componentRef.setInput('map', map);
     fixture.componentRef.setInput('trace', trace);
-    const focus: Set<string>[] = [];
-    fixture.componentInstance.focus.subscribe((f) => focus.push(f));
+    const focus: (Spotlight | null)[] = [];
+    fixture.componentInstance.spot.subscribe((f) => focus.push(f));
     fixture.detectChanges();
     return { fixture, el: fixture.nativeElement as HTMLElement, focus };
   }
@@ -220,12 +278,63 @@ describe('QuestionJourney', () => {
   it('spotlights nothing until used, then the current step’s parts', async () => {
     const { fixture, el, focus } = make();
     await settle(fixture);
-    expect(focus.at(-1)!.size).toBe(0);
+    expect(focus.at(-1)).toBeNull();
     el.querySelector<HTMLButtonElement>('.dots li:nth-child(4) button')!.click();
     await settle(fixture);
     const tour = map.tours.find((t) => t.id === 'general')!;
-    expect([...focus.at(-1)!].sort()).toEqual([...tour.steps[3].components].sort());
+    const spot = focus.at(-1)!;
+    expect([...spot.active].sort()).toEqual([...tour.steps[3].components].sort());
+    expect([...spot.trail].sort()).toEqual([...new Set(tour.steps.slice(0, 3).flatMap((s) => s.components))].sort());
+    // Only the catalogue's arrows from the previous step (or within this one) into this step.
+    const keys = new Set(map.components.flatMap((c) => c.dependsOn.map((d) => `${c.id}>${d.to}`)));
+    const prev = new Set(tour.steps[2].components);
+    for (const e of spot.edges) {
+      const [a, b] = e.split('>');
+      expect(keys.has(e), e).toBe(true);
+      expect(spot.active.has(b), e).toBe(true);
+      expect(prev.has(a) || spot.active.has(a), e).toBe(true);
+    }
     expect(el.querySelector('.caption')!.textContent).toContain(textOf(tour.steps[3].say as [string, string][]));
+  });
+
+  it('leaves the walkthrough on request, giving the whole map back', async () => {
+    const { fixture, el, focus } = make();
+    el.querySelector<HTMLButtonElement>('.dots li:nth-child(2) button')!.click();
+    await settle(fixture);
+    expect(focus.at(-1)).not.toBeNull();
+    el.querySelector<HTMLButtonElement>('button.exit')!.click();
+    await settle(fixture);
+    expect(focus.at(-1)).toBeNull();
+    expect(el.querySelector('button.exit')).toBeNull();
+  });
+
+  it('for a recorded request, travels only arrows the recording supports', async () => {
+    const { fixture, el, focus } = make(ASK_SUPPORTED);
+    const traced = executedEdges(map, ASK_SUPPORTED);
+    const runs = new Map(map.components.map((c) => [c.id, componentRun(c, ASK_SUPPORTED).state]));
+    const states = new Map<string, EdgeState>();
+    for (const c of map.components) for (const d of c.dependsOn) {
+      const k = `${c.id}>${d.to}`;
+      states.set(k, traced.has(k) ? 'traced' : runs.get(c.id) === 'ran' && runs.get(d.to) === 'ran' ? 'both' : 'idle');
+    }
+    fixture.componentRef.setInput('edgeStates', states);
+    const n = journey(ASK_SUPPORTED).steps.length;
+    const seen = new Set<string>();
+    for (let i = 1; i <= n; i++) {
+      el.querySelector<HTMLButtonElement>(`.dots li:nth-child(${i}) button`)!.click();
+      await settle(fixture);
+      for (const e of focus.at(-1)!.edges) seen.add(e);
+    }
+    expect(seen.size).toBeGreaterThan(0);
+    for (const e of seen) expect(['traced', 'both'], e).toContain(states.get(e));
+  });
+
+  it('marks a parallel step on the caption', async () => {
+    const { fixture, el } = make(ASK_SUPPORTED);
+    const i = realSteps(map, ASK_SUPPORTED, 'beginner').findIndex((s) => s.parallel);
+    el.querySelector<HTMLButtonElement>(`.dots li:nth-child(${i + 1}) button`)!.click();
+    await settle(fixture);
+    expect(el.querySelector('.chip.parallel')!.textContent).toContain('At the same time');
   });
 
   it('offers your recorded request, with its provenance and a link to the full journey', async () => {
@@ -353,9 +462,9 @@ describe('NodePanel', () => {
     expect(demo.textContent).not.toContain('__start__');
   });
 
-  it('lists every link with the code that proves it under “How it’s built”', async () => {
+  it('lists every link with the code that proves it under “How it works in Explainify”', async () => {
     const { el, level } = make('retrieval-service', 'technical');
-    await level('How it’s built');
+    await level('How it works in Explainify');
     const c = map.components.find((x) => x.id === 'retrieval-service')!;
     for (const d of c.dependsOn) {
       expect(el.querySelector(`a[href="/under-the-hood/code/${d.evidence.entry}"]`), d.to).not.toBeNull();
@@ -366,7 +475,7 @@ describe('NodePanel', () => {
 
   it('keeps the code collapsed until opened, then shows the exact committed lines', async () => {
     const { fixture, el, level } = make('reranker');
-    await level('The code');
+    await level('Explore the code');
     const c = map.components.find((x) => x.id === 'reranker')!;
     const details = [...el.querySelectorAll<HTMLDetailsElement>('details.entry')];
     expect(details.length).toBe(c.codeEntries.length);

@@ -1,29 +1,58 @@
-import { Component, ElementRef, afterNextRender, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, output, signal, untracked,
+} from '@angular/core';
 import { ExplainMode } from '../../under-the-hood/stage-catalogue';
 import { ComponentRun } from '../catalogue';
 import { SystemMap } from '../catalogue.model';
 import { LAYER_HUE, iconFor } from './icons';
-import { NODE_H, NODE_W, WORLD, edgePath, placeAll } from './layout';
+import { Box, COLUMNS, COLUMN_LABEL_Y, GROUPS, bounds, edgePath, placeAll } from './layout';
 
 /** How an edge looks with a recorded request laid over the map. */
 export type EdgeState = 'traced' | 'both' | 'idle';
 
-interface ViewBox {
+/** What the walkthrough is showing: the current step's parts, earlier steps, and arrows travelled. */
+export interface Spotlight {
+  active: Set<string>;
+  trail: Set<string>;
+  /** "from>to" keys of the catalogue's arrows the walkthrough is moving along. */
+  edges: Set<string>;
+}
+
+/** Screen space (px) covered by things floating over the canvas: the camera keeps parts clear of it. */
+export interface Insets {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
+export interface ViewBox {
   x: number;
   y: number;
   w: number;
   h: number;
 }
 
-const FULL: ViewBox = { x: -20, y: -10, w: WORLD.width + 40, h: WORLD.height + 20 };
-const MIN_W = 420;
-const MAX_W = FULL.w * 1.6;
+export const NO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
+/** Canvas size assumed before (or without) layout, e.g. in unit tests. */
+const FALLBACK = { w: 1600, h: 800 };
+/** How far in the camera goes on its own (screen px per world unit). */
+const AUTO_MAX_SCALE = 1;
+/** On a narrow canvas, a whole-map fit smaller than this starts on the request path instead. */
+const MIN_READABLE_SCALE = 0.5;
+/** Where a narrow screen starts: the first steps of every request. */
+const START_PATH = ['angular-app', 'fastapi'];
+/** On a narrow screen the camera never shows parts smaller than this (screen px per world unit). */
+const NARROW_MIN_SCALE = 0.62;
+const CAMERA_MS = 560;
+const MIN_VIEW_W = 360;
 
 /**
- * The architecture as a connected map: one node per component, one curved arrow per dependency
- * (each backed by a line of code in the catalogue). Zoom with the buttons, the mouse wheel or + / −;
- * pan by dragging or with the arrow keys; 0 resets. Selecting a node highlights what it uses
- * (outgoing) and what uses it (incoming).
+ * The architecture as a connected map: one tile per component, one arrow per dependency (each backed
+ * by a line of code in the catalogue). Zoom with the buttons, the mouse wheel, a pinch or + / −; pan
+ * by dragging or with the arrow keys; 0 fits the whole map again. Selecting a tile highlights what it
+ * uses and what uses it, and the camera brings them into the visible area; the walkthrough does the
+ * same for each step.
  *
  * Run state is drawn only from what the page passes in, which comes from a real trace: without one,
  * the map shows no run state at all.
@@ -36,7 +65,7 @@ const MAX_W = FULL.w * 1.6;
       tabindex="0"
       role="application"
       aria-roledescription="architecture map"
-      aria-label="Architecture map. Use plus and minus to zoom, arrow keys to move, 0 to reset; Tab moves between parts."
+      aria-label="Architecture map. Use plus and minus to zoom, arrow keys to move, 0 to fit the whole map; Tab moves between parts."
       (keydown)="onKey($event)"
     >
       <svg
@@ -51,13 +80,26 @@ const MAX_W = FULL.w * 1.6;
         [class.dragging]="dragging()"
       >
         <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
           </marker>
-          <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="arrow-hot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" class="arrow-head hot" />
           </marker>
+          <marker id="arrow-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrow-head ok" />
+          </marker>
         </defs>
+
+        <g class="backdrop" aria-hidden="true">
+          @for (c of columns; track c.x) {
+            <text class="col-label" [attr.x]="c.x" [attr.y]="colY" text-anchor="middle">{{ mode() === 'beginner' ? c.beginner : c.technical }}</text>
+          }
+          @for (g of groups(); track g.label) {
+            <rect class="group" [attr.x]="g.x" [attr.y]="g.y" [attr.width]="g.w" [attr.height]="g.h" rx="26" />
+            <text class="group-label" [attr.x]="g.x + g.w / 2" [attr.y]="g.y + g.h + 20" text-anchor="middle">{{ g.label }}</text>
+          }
+        </g>
 
         <g class="edges">
           @for (e of edges(); track e.key) {
@@ -67,14 +109,15 @@ const MAX_W = FULL.w * 1.6;
               [attr.data-edge]="e.key"
               [attr.data-state]="e.state"
               [class.related]="e.related"
+              [class.travel]="e.travel"
               [class.dim]="e.dim"
               [class.traced]="e.state === 'traced'"
               [class.both]="e.state === 'both'"
               [class.idle]="e.state === 'idle'"
-              [attr.marker-end]="e.related || e.state === 'traced' ? 'url(#arrow-hot)' : 'url(#arrow)'"
+              [attr.marker-end]="e.marker"
             />
-            @if (e.state === 'traced') {
-              <path class="flow" [attr.d]="e.d" aria-hidden="true" />
+            @if (e.state === 'traced' || e.travel) {
+              <path class="flow" [class.travel]="e.travel" [class.dim]="e.dim" [attr.d]="e.d" aria-hidden="true" />
             }
           }
         </g>
@@ -82,14 +125,15 @@ const MAX_W = FULL.w * 1.6;
         <g class="nodes">
           @for (n of nodes(); track n.id) {
             <g
-              class="node"
-              [attr.transform]="'translate(' + (n.x - w / 2) + ',' + (n.y - h / 2) + ')'"
+              [class]="'node size-' + n.size"
+              [attr.transform]="'translate(' + (n.x - n.w / 2) + ',' + (n.y - n.h / 2) + ')'"
               [attr.data-component]="n.id"
               [attr.data-state]="n.state"
               [class.selected]="n.id === selectedId()"
               [class.related]="n.related"
               [class.dim]="n.dim"
-              [class.focus]="n.focus"
+              [class.focus]="n.active"
+              [class.trail]="n.trail"
               [class.state-ran]="n.state === 'ran'"
               [class.state-not_run]="n.state === 'not_run'"
               [class.state-not_traced]="n.state === 'not_traced'"
@@ -103,21 +147,21 @@ const MAX_W = FULL.w * 1.6;
               (keydown.enter)="pick(n.id, $event)"
               (keydown.space)="pick(n.id, $event)"
             >
-              <rect class="halo" [attr.x]="-6" [attr.y]="-6" [attr.width]="w + 12" [attr.height]="h + 12" rx="18" />
-              <rect class="box" [attr.width]="w" [attr.height]="h" rx="14" />
-              <rect class="stripe" [attr.width]="6" [attr.height]="h - 20" x="0" y="10" rx="3" />
-              <circle class="disc" cx="32" [attr.cy]="h / 2" r="20" />
-              <text class="icon" x="32" [attr.y]="h / 2 + 7" text-anchor="middle" aria-hidden="true">{{ n.icon }}</text>
-              <foreignObject x="56" y="4" [attr.width]="w - 60" [attr.height]="h - 8">
+              <rect class="halo" x="-7" y="-7" [attr.width]="n.w + 14" [attr.height]="n.h + 14" [attr.rx]="n.h / 2 + 7" />
+              <rect class="box" [attr.width]="n.w" [attr.height]="n.h" [attr.rx]="n.h / 2" />
+              <circle class="disc" [attr.cx]="n.h * 0.46" [attr.cy]="n.h / 2" [attr.r]="n.h * 0.3" />
+              <text class="icon" [attr.x]="n.h * 0.46" [attr.y]="n.h / 2 + 1" text-anchor="middle" dominant-baseline="central"
+                    [style.font-size.px]="n.h * 0.32" aria-hidden="true">{{ n.icon }}</text>
+              <foreignObject [attr.x]="n.h * 0.84" y="2" [attr.width]="n.w - n.h * 0.84 - 14" [attr.height]="n.h - 4">
                 <div class="label" xmlns="http://www.w3.org/1999/xhtml">
                   <span class="friendly">{{ mode() === 'beginner' ? n.friendly : n.name }}</span>
                   <span class="tech">{{ mode() === 'beginner' ? n.name : n.friendly }}</span>
                 </div>
               </foreignObject>
               @if (n.state === 'ran') {
-                <g class="badge" [attr.transform]="'translate(' + (w - 10) + ',-6)'" aria-hidden="true">
+                <g class="badge" [attr.transform]="'translate(' + (n.w - n.h * 0.32) + ',4)'" aria-hidden="true">
                   <circle r="11" />
-                  <text y="4" text-anchor="middle">✓</text>
+                  <text text-anchor="middle" dominant-baseline="central">✓</text>
                 </g>
               }
             </g>
@@ -125,25 +169,29 @@ const MAX_W = FULL.w * 1.6;
         </g>
       </svg>
 
-      <div class="controls" role="group" aria-label="Zoom">
+      <div class="controls" role="group" aria-label="Zoom" [style.right.px]="insets().right + 12">
         <button type="button" (click)="zoom(0.8)" aria-label="Zoom in" title="Zoom in (+)">+</button>
         <button type="button" (click)="zoom(1.25)" aria-label="Zoom out" title="Zoom out (−)">−</button>
-        <button type="button" (click)="reset()" aria-label="Reset the view" title="Reset (0)">⤢</button>
+        <button type="button" (click)="reset()" aria-label="Reset the view" title="Fit the whole map (0)">⤢</button>
       </div>
 
-      <svg class="minimap" [attr.viewBox]="fullAttr" aria-hidden="true" (click)="onMinimap($event)">
+      @if (!spot()) {
+      <svg class="minimap" [attr.viewBox]="worldAttr()" aria-hidden="true" (click)="onMinimap($event)"
+           [style.right.px]="insets().right + 12" [style.bottom.px]="insets().bottom + 12">
         @for (n of nodes(); track n.id) {
-          <rect [attr.x]="n.x - w / 2" [attr.y]="n.y - h / 2" [attr.width]="w" [attr.height]="h" rx="12"
-                [class.on]="n.state === 'ran' || n.focus || n.id === selectedId()" [style.--hue]="n.hue" />
+          <rect [attr.x]="n.x - n.w / 2" [attr.y]="n.y - n.h / 2" [attr.width]="n.w" [attr.height]="n.h" [attr.rx]="n.h / 2"
+                [class.on]="n.state === 'ran' || n.active || n.id === selectedId()" [style.--hue]="n.hue" />
         }
         <rect class="view" [attr.x]="vb().x" [attr.y]="vb().y" [attr.width]="vb().w" [attr.height]="vb().h" />
       </svg>
+      }
     </div>
   `,
-  styleUrl: './map-canvas.scss',
+  styleUrls: ['./map-canvas.scss', './map-nodes.scss'],
 })
 export class MapCanvas {
   private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly map = input.required<SystemMap>();
   readonly selectedId = input<string | null>(null);
@@ -152,34 +200,48 @@ export class MapCanvas {
   readonly runs = input<Map<string, ComponentRun>>(new Map());
   /** Each edge's state ("from>to") in the overlaid request; null without one. */
   readonly edgeStates = input<Map<string, EdgeState> | null>(null);
-  /** Components to spotlight (the current step of a walkthrough), or null. */
-  readonly focus = input<Set<string> | null>(null);
+  /** What the walkthrough is showing, or null when it isn't being used. */
+  readonly spot = input<Spotlight | null>(null);
+  /** Screen space covered by the panel and the walkthrough dock. */
+  readonly insets = input<Insets>(NO_INSETS);
 
   readonly select = output<string | null>();
 
-  protected readonly w = NODE_W;
-  protected readonly h = NODE_H;
-  protected readonly fullAttr = `${FULL.x} ${FULL.y} ${FULL.w} ${FULL.h}`;
+  protected readonly columns = COLUMNS;
+  protected readonly colY = COLUMN_LABEL_Y;
 
-  readonly vb = signal<ViewBox>({ ...FULL });
+  /** The canvas's size in screen pixels (measured; null before layout). */
+  private readonly size = signal<{ w: number; h: number } | null>(null);
+  readonly vb = signal<ViewBox>({ x: 0, y: 0, w: FALLBACK.w, h: FALLBACK.h });
   protected readonly vbAttr = computed(() => {
     const v = this.vb();
     return `${round(v.x)} ${round(v.y)} ${round(v.w)} ${round(v.h)}`;
   });
   protected readonly dragging = signal(false);
   private drag: { px: number; py: number; vb: ViewBox; moved: boolean } | null = null;
+  private readonly pointers = new Map<number, { x: number; y: number }>();
+  private pinch: { d: number; vb: ViewBox } | null = null;
   private suppressClick = false;
+  private raf: number | null = null;
 
-  private readonly positions = computed(() => placeAll(this.map().components.map((c) => c.id)));
+  protected readonly boxes = computed(() => placeAll(this.map().components.map((c) => c.id)));
+  /** The whole drawing (parts, headings, groups), for fitting and the minimap. */
+  readonly world = computed(() => {
+    const b = bounds([...this.boxes().values()], 24);
+    const top = Math.min(b.y, COLUMN_LABEL_Y - 24);
+    return { x: b.x, y: top, w: b.w, h: b.y + b.h - top + 28 };
+  });
+  protected readonly worldAttr = computed(() => {
+    const w = this.world();
+    return `${w.x} ${w.y} ${w.w} ${w.h}`;
+  });
 
-  constructor() {
-    // On a narrow screen the whole map would be too small to read: start zoomed in on the
-    // beginning of the path (the web page and the front door) and let the learner pan.
-    afterNextRender(() => {
-      const width = this.host.nativeElement.getBoundingClientRect().width;
-      if (width > 0 && width < 700) this.vb.set({ x: FULL.x, y: 380, w: 620, h: (620 * FULL.h) / FULL.w });
-    });
-  }
+  protected readonly groups = computed(() =>
+    GROUPS.map((g) => {
+      const members = g.ids.map((id) => this.boxes().get(id)).filter((b): b is Box => !!b);
+      return { ...bounds(members, 14), label: this.mode() === 'beginner' ? g.beginner : g.technical, n: members.length };
+    }).filter((g) => g.n > 0),
+  );
 
   /** Components linked to the selected one: what it uses and what uses it. */
   private readonly neighbours = computed(() => {
@@ -196,52 +258,109 @@ export class MapCanvas {
   });
 
   protected readonly nodes = computed(() => {
-    const pos = this.positions();
+    const boxes = this.boxes();
     const sel = this.selectedId();
     const near = this.neighbours();
-    const focus = this.focus();
+    const spot = this.spot();
     return this.map().components.map((c) => {
-      const p = pos.get(c.id)!;
+      const b = boxes.get(c.id)!;
       const state = this.runs().get(c.id)?.state ?? null;
       const stateText = state === 'ran' ? ', ran in this request' : state === 'not_run' ? ', did not run in this request'
         : state === 'not_traced' ? ', not traced' : '';
+      const active = !!spot?.active.has(c.id);
+      const trail = !active && !!spot?.trail.has(c.id);
       return {
         id: c.id,
-        x: p.x,
-        y: p.y,
+        ...b,
         name: c.name,
         friendly: c.learn.friendly,
         icon: iconFor(c.learn.icon),
         hue: LAYER_HUE[c.layer] ?? 220,
         inProduction: c.inProduction,
         state,
-        related: near.has(c.id),
-        focus: !!focus?.has(c.id),
-        dim: (!!sel && sel !== c.id && !near.has(c.id)) || (!!focus && !focus.has(c.id)),
+        related: !spot && near.has(c.id),
+        active,
+        trail,
+        dim: spot ? !active && !trail : !!sel && sel !== c.id && !near.has(c.id),
         aria: `${c.learn.friendly} (${c.name})${stateText}`,
       };
     });
   });
 
   protected readonly edges = computed(() => {
-    const pos = this.positions();
+    const boxes = this.boxes();
     const sel = this.selectedId();
     const states = this.edgeStates();
-    const focus = this.focus();
+    const spot = this.spot();
+    const keys = new Set(this.map().components.flatMap((c) => c.dependsOn.map((d) => `${c.id}>${d.to}`)));
     return this.map().components.flatMap((c) =>
       c.dependsOn.map((d) => {
         const key = `${c.id}>${d.to}`;
-        const related = !!sel && (c.id === sel || d.to === sel);
+        const related = !spot && !!sel && (c.id === sel || d.to === sel);
+        const travel = !!spot?.edges.has(key);
+        const state = states ? (states.get(key) ?? 'idle') : null;
+        // The two arrows of a two-way pair sit side by side.
+        const offset = keys.has(`${d.to}>${c.id}`) ? (c.id < d.to ? -9 : 9) : 0;
         return {
           key,
-          d: edgePath(pos.get(c.id)!, pos.get(d.to)!),
-          state: states ? (states.get(key) ?? 'idle') : null,
+          d: edgePath(boxes.get(c.id)!, boxes.get(d.to)!, offset),
+          state,
           related,
-          dim: (!!sel && !related) || (!!focus && !(focus.has(c.id) && focus.has(d.to))),
+          travel,
+          dim: spot ? !travel : !!sel && !related,
+          marker: related || travel ? 'url(#arrow-hot)' : state === 'traced' || state === 'both' ? 'url(#arrow-ok)' : 'url(#arrow)',
         };
       }),
     );
   });
+
+  /** What the camera should frame: the walkthrough step (and where it came from), else the selection. */
+  private readonly target = computed<string[] | null>(() => {
+    const spot = this.spot();
+    if (spot) {
+      const from = [...spot.edges].map((k) => k.split('>')[0]).filter((id) => !spot.active.has(id));
+      const ids = [...spot.active, ...new Set(from)];
+      return ids.length ? ids : null;
+    }
+    const sel = this.selectedId();
+    return sel ? [sel, ...this.neighbours()] : null;
+  });
+
+  constructor() {
+    afterNextRender(() => {
+      const el = this.host.nativeElement as HTMLElement;
+      const measure = () => {
+        const r = el.querySelector('.canvas')?.getBoundingClientRect();
+        if (r && r.width > 0 && r.height > 0) this.size.set({ w: Math.round(r.width), h: Math.round(r.height) });
+      };
+      measure();
+      if (typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(measure);
+        ro.observe(el);
+        this.destroyRef.onDestroy(() => ro.disconnect());
+      }
+    });
+    this.destroyRef.onDestroy(() => this.cancelTween());
+
+    // Frame the right thing whenever it changes, or when the canvas or the floating panels change
+    // size: the whole map, or what the walkthrough step or the selection is about.
+    let last = '';
+    effect(() => {
+      const ids = this.target();
+      const size = this.size();
+      const ins = this.insets();
+      this.world();
+      const key = JSON.stringify([ids, size, ins]);
+      if (key === last) return;
+      const animate = !!last && !!size;
+      last = key;
+      untracked(() => (ids ? this.frameIds(ids, animate) : this.fitAll(animate)));
+    });
+  }
+
+  private sz(): { w: number; h: number } {
+    return this.size() ?? FALLBACK;
+  }
 
   protected pick(id: string, event: Event): void {
     event.preventDefault();
@@ -252,8 +371,9 @@ export class MapCanvas {
 
   /** Zoom by `factor` (< 1 zooms in) around a world point (the centre by default). */
   zoom(factor: number, at?: { x: number; y: number }): void {
+    this.cancelTween();
     const v = this.vb();
-    const w = clamp(v.w * factor, MIN_W, MAX_W);
+    const w = clamp(v.w * factor, MIN_VIEW_W, this.world().w * 2.2);
     const f = w / v.w;
     const h = v.h * f;
     const cx = at?.x ?? v.x + v.w / 2;
@@ -261,35 +381,96 @@ export class MapCanvas {
     this.vb.set({ x: cx - (cx - v.x) * f, y: cy - (cy - v.y) * f, w, h });
   }
 
+  /** Fit the whole map (on a narrow screen: the start of the request path, at a readable size). */
   reset(): void {
-    this.vb.set({ ...FULL });
+    this.fitAll(!!this.size());
   }
 
   /** Move the view by a fraction of its size. */
   pan(fx: number, fy: number): void {
+    this.cancelTween();
     const v = this.vb();
     this.vb.set({ ...v, x: v.x + v.w * fx, y: v.y + v.h * fy });
   }
 
-  /**
-   * Bring a component into a comfortable view, left of centre so a panel open on the right
-   * doesn't cover it.
-   */
+  /** Bring a component into the visible area. */
   focusOn(id: string): void {
-    const p = this.positions().get(id);
-    if (!p) return;
-    const v = this.vb();
-    const w = Math.min(v.w, 1180);
-    const h = (v.h * w) / v.w;
-    this.vb.set({ x: p.x - w * 0.32, y: p.y - h / 2, w, h });
+    if (this.boxes().has(id)) this.frameIds([id], !!this.size());
   }
 
-  /** Centre the view on a component (used when a walkthrough step or a link selects it). */
-  centreOn(id: string): void {
-    const p = this.positions().get(id);
-    if (!p) return;
-    const v = this.vb();
-    this.vb.set({ ...v, x: p.x - v.w / 2, y: p.y - v.h / 2 });
+  private fitAll(animate: boolean): void {
+    const all = this.world();
+    if (this.scaleFor(all) < MIN_READABLE_SCALE) {
+      const path = START_PATH.map((id) => this.boxes().get(id)).filter((b): b is Box => !!b);
+      if (path.length) return this.frame(bounds(path, 24), animate, 0.8);
+    }
+    this.frame(all, animate);
+  }
+
+  /** Frame some parts; the first one matters most (on a narrow screen it may be all that fits). */
+  private frameIds(ids: string[], animate: boolean): void {
+    const boxes = ids.map((id) => this.boxes().get(id)).filter((b): b is Box => !!b);
+    if (!boxes.length) return;
+    if (this.avail().w < 700) {
+      const all = bounds(boxes, 40);
+      const one = this.scaleFor(all) >= NARROW_MIN_SCALE ? all : bounds([boxes[0]], 40);
+      return this.frame(one, animate, 0.9, NARROW_MIN_SCALE);
+    }
+    // Never zoom out further than the whole map needs, and never closer than comfortable.
+    const fitAll = this.scaleFor(this.world());
+    const r = bounds(boxes, 56);
+    const s = Math.max(Math.min(this.scaleFor(r), AUTO_MAX_SCALE), Math.min(fitAll, AUTO_MAX_SCALE));
+    this.frame(r, animate, s, s);
+  }
+
+  private avail(): { w: number; h: number } {
+    const ins = this.insets();
+    const { w, h } = this.sz();
+    return { w: Math.max(w - ins.left - ins.right, 120), h: Math.max(h - ins.top - ins.bottom, 120) };
+  }
+
+  private scaleFor(r: { w: number; h: number }): number {
+    const a = this.avail();
+    return Math.min(a.w / r.w, a.h / r.h);
+  }
+
+  /** Point the camera so `r` is centred in the area the floating panels don't cover. */
+  private frame(r: { x: number; y: number; w: number; h: number }, animate: boolean, maxScale = Infinity, minScale = 0): void {
+    const ins = this.insets();
+    const { w, h } = this.sz();
+    const a = this.avail();
+    const s = Math.max(Math.min(this.scaleFor(r), maxScale), minScale);
+    const cx = r.x + r.w / 2;
+    const cy = r.y + r.h / 2;
+    this.moveTo({ x: cx - (ins.left + a.w / 2) / s, y: cy - (ins.top + a.h / 2) / s, w: w / s, h: h / s }, animate);
+  }
+
+  private moveTo(target: ViewBox, animate: boolean): void {
+    this.cancelTween();
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animate || reduce || typeof requestAnimationFrame !== 'function') {
+      this.vb.set(target);
+      return;
+    }
+    const from = this.vb();
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / CAMERA_MS);
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      this.vb.set({
+        x: from.x + (target.x - from.x) * e,
+        y: from.y + (target.y - from.y) * e,
+        w: from.w + (target.w - from.w) * e,
+        h: from.h + (target.h - from.h) * e,
+      });
+      this.raf = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+
+  private cancelTween(): void {
+    if (this.raf !== null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.raf);
+    this.raf = null;
   }
 
   protected onKey(e: KeyboardEvent): void {
@@ -317,12 +498,35 @@ export class MapCanvas {
   }
 
   protected onDown(e: PointerEvent): void {
+    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.pointers.size === 2) {
+      const [a, b] = [...this.pointers.values()];
+      this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), vb: this.vb() };
+      this.drag = null;
+      this.dragging.set(false);
+      return;
+    }
     if ((e.target as Element | null)?.closest?.('.node')) return;
+    this.cancelTween();
     this.drag = { px: e.clientX, py: e.clientY, vb: this.vb(), moved: false };
     (e.currentTarget as Element | null)?.setPointerCapture?.(e.pointerId);
   }
 
   protected onMove(e: PointerEvent): void {
+    if (this.pointers.has(e.pointerId)) this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.pinch && this.pointers.size === 2) {
+      const [a, b] = [...this.pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > 0) {
+        const v = this.pinch.vb;
+        const f = clamp(this.pinch.d / d, MIN_VIEW_W / v.w, (this.world().w * 2.2) / v.w);
+        const cx = v.x + v.w / 2;
+        const cy = v.y + v.h / 2;
+        this.vb.set({ x: cx - (v.w * f) / 2, y: cy - (v.h * f) / 2, w: v.w * f, h: v.h * f });
+        this.suppressClick = true;
+      }
+      return;
+    }
     if (!this.drag) return;
     const k = this.scale();
     const dx = (e.clientX - this.drag.px) * k;
@@ -335,6 +539,14 @@ export class MapCanvas {
   }
 
   protected onUp(e: PointerEvent): void {
+    this.pointers.delete(e.pointerId);
+    if (this.pinch) {
+      if (this.pointers.size < 2) {
+        this.pinch = null;
+        setTimeout(() => (this.suppressClick = false));
+      }
+      return;
+    }
     if (!this.drag) return;
     const moved = this.drag.moved;
     this.drag = null;
@@ -351,9 +563,14 @@ export class MapCanvas {
     const svg = e.currentTarget as SVGSVGElement;
     const r = svg.getBoundingClientRect();
     if (!r.width) return;
-    const x = FULL.x + ((e.clientX - r.left) / r.width) * FULL.w;
-    const y = FULL.y + ((e.clientY - r.top) / r.height) * FULL.h;
+    const world = this.world();
+    const k = Math.max(world.w / r.width, world.h / r.height);
+    const ox = (r.width - world.w / k) / 2;
+    const oy = (r.height - world.h / k) / 2;
+    const x = world.x + (e.clientX - r.left - ox) * k;
+    const y = world.y + (e.clientY - r.top - oy) * k;
     const v = this.vb();
+    this.cancelTween();
     this.vb.set({ ...v, x: x - v.w / 2, y: y - v.h / 2 });
   }
 
@@ -372,7 +589,6 @@ export class MapCanvas {
     if (!r?.width || !r.height) return undefined;
     const v = this.vb();
     const k = this.scale();
-    // preserveAspectRatio meet: the world is centred in the box.
     const ox = (r.width - v.w / k) / 2;
     const oy = (r.height - v.h / k) / 2;
     return { x: v.x + (cx - r.left - ox) * k, y: v.y + (cy - r.top - oy) * k };

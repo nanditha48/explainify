@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { catchError, from, map, of, startWith, switchMap } from 'rxjs';
@@ -12,7 +12,7 @@ import { HoodMode } from '../under-the-hood/hood-mode';
 import { ExplainMode, OPERATION_LABELS } from '../under-the-hood/stage-catalogue';
 import { Catalogue, ComponentRun, componentRun, executedEdges, unmatchedSpans } from './catalogue';
 import { SystemComponent, SystemMap } from './catalogue.model';
-import { EdgeState, MapCanvas } from './explorer/map-canvas';
+import { EdgeState, Insets, MapCanvas, NO_INSETS, Spotlight } from './explorer/map-canvas';
 import { NodePanel } from './explorer/node-panel';
 import { QuestionJourney } from './explorer/question-journey';
 
@@ -38,7 +38,7 @@ type OverlayState =
   selector: 'app-explorer-page',
   imports: [RouterLink, Provenance, MapCanvas, NodePanel, QuestionJourney],
   templateUrl: './explorer-page.html',
-  styleUrl: './explorer-page.scss',
+  styleUrls: ['./explorer-page.scss', './explorer-status.scss'],
 })
 export class ExplorerPage {
   private readonly catalogue = inject(Catalogue);
@@ -55,8 +55,13 @@ export class ExplorerPage {
   readonly overlay = input<string | undefined>();
 
   private readonly canvas = viewChild(MapCanvas);
-  /** The parts the walkthrough's current step is about. */
-  protected readonly focus = signal<Set<string> | null>(null);
+  private readonly dock = viewChild<ElementRef<HTMLElement>>('dock');
+  private readonly destroyRef = inject(DestroyRef);
+  /** What the walkthrough is showing on the map, or null while it isn't in use. */
+  protected readonly spot = signal<Spotlight | null>(null);
+  /** Wide screens: the panel and the walkthrough float over the map; narrow ones stack them. */
+  protected readonly wide = signal(matchWide());
+  private readonly dockHeight = signal(150);
 
   protected readonly mapState = toSignal(
     from(this.catalogue.loadMap()).pipe(
@@ -135,24 +140,62 @@ export class ExplorerPage {
     const c = this.selected();
     return c ? (this.runs().get(c.id) ?? null) : null;
   });
+  /** Screen space the floating panel and walkthrough cover, so the camera keeps parts clear of them. */
+  protected readonly insets = computed<Insets>(() => {
+    if (!this.wide()) return NO_INSETS;
+    return { top: 64, right: this.selected() ? PANEL_W + 28 : 0, bottom: this.dockHeight() + 28, left: 0 };
+  });
+
   protected readonly unknownComponent = computed(() => !!this.component() && !!this.sysMap() && !this.selected());
 
   protected setMode(mode: ExplainMode): void {
     this.hoodMode.set(mode);
   }
 
+  constructor() {
+    afterNextRender(() => {
+      if (typeof matchMedia === 'function') {
+        const mq = matchMedia(WIDE_QUERY);
+        const update = () => this.wide.set(mq.matches);
+        mq.addEventListener?.('change', update);
+        this.destroyRef.onDestroy(() => mq.removeEventListener?.('change', update));
+      }
+    });
+  }
+
+  /** Keeps the camera's idea of the walkthrough dock's height current. */
+  private readonly watchDock = (() => {
+    if (typeof ResizeObserver !== 'function') return null;
+    const ro = new ResizeObserver((entries) => {
+      const h = entries[0]?.contentRect.height;
+      if (h) this.dockHeight.set(Math.round(h));
+    });
+    let watched: HTMLElement | null = null;
+    effect(() => {
+      const el = this.dock()?.nativeElement ?? null;
+      if (el === watched) return;
+      if (watched) ro.unobserve(watched);
+      if (el) ro.observe(el);
+      watched = el;
+    });
+    this.destroyRef.onDestroy(() => ro.disconnect());
+    return ro;
+  })();
+
   protected onSelect(id: string | null): void {
     void this.router.navigate([], { queryParams: { component: id }, queryParamsHandling: 'merge', replaceUrl: true });
-    if (id && this.wide()) this.canvas()?.focusOn(id);
+    // On a narrow screen the panel sits under the map: bring it into view.
+    if (id && !this.wide()) {
+      setTimeout(() => document.querySelector('app-explorer-page .side')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }));
+    }
   }
 
-  /** Whether the panel floats over the map (wide screens) rather than sitting below it. */
-  private wide(): boolean {
-    return typeof matchMedia === 'function' && matchMedia('(min-width: 1100px)').matches;
+  protected onSpot(s: Spotlight | null): void {
+    this.spot.set(s);
   }
 
-  protected onFocus(ids: Set<string>): void {
-    this.focus.set(ids.size ? ids : null);
+  protected fitAll(): void {
+    this.canvas()?.reset();
   }
 
   protected conceptTitle(id: string): string {
@@ -170,4 +213,11 @@ export class ExplorerPage {
   protected chooseOverlay(id: string): void {
     void this.router.navigate([], { queryParams: { overlay: id || null }, queryParamsHandling: 'merge' });
   }
+}
+
+const PANEL_W = 420;
+const WIDE_QUERY = '(min-width: 900px)';
+
+function matchWide(): boolean {
+  return typeof matchMedia !== 'function' || matchMedia(WIDE_QUERY).matches;
 }

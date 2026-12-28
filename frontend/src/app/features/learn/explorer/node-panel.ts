@@ -18,14 +18,14 @@ import { TokensDemo } from './demos/tokens-demo';
 import { VerifyDemo } from './demos/verify-demo';
 import { WordsDemo } from './demos/words-demo';
 import { EdgeState } from './map-canvas';
-import { iconFor } from './icons';
+import { LAYER_HUE, iconFor } from './icons';
 
 export type PanelLevel = 'understand' | 'see' | 'built' | 'code';
 export const LEVELS: { id: PanelLevel; label: string }[] = [
-  { id: 'understand', label: '1 · What is it?' },
-  { id: 'see', label: '2 · See it' },
-  { id: 'built', label: '3 · How it’s built' },
-  { id: 'code', label: '4 · The code' },
+  { id: 'understand', label: 'What is it?' },
+  { id: 'see', label: 'See it' },
+  { id: 'built', label: 'How it works in Explainify' },
+  { id: 'code', label: 'Explore the code' },
 ];
 
 /** Which small demonstration explains each part (parts without one show their input → output). */
@@ -56,7 +56,7 @@ export const DEMOS: Record<string, string> = {
   imports: [RouterLink, Provenance, Parts, RichText, CodePanel,
     TokensDemo, ChunksDemo, MeaningDemo, WordsDemo, FusionDemo, RerankDemo, ContextDemo, VerifyDemo, GraphDemo, McpDemo],
   templateUrl: './node-panel.html',
-  styleUrl: './node-panel.scss',
+  styleUrls: ['./node-panel.scss', './node-panel-head.scss'],
 })
 export class NodePanel {
   private readonly catalogue = inject(Catalogue);
@@ -77,6 +77,7 @@ export class NodePanel {
   protected readonly fmt = fmtMs;
 
   protected readonly icon = computed(() => iconFor(this.component().learn.icon));
+  protected readonly hue = computed(() => LAYER_HUE[this.component().layer] ?? 220);
   protected readonly demo = computed(() => DEMOS[this.component().id] ?? null);
   protected readonly uses = computed(() =>
     this.component().dependsOn.map((d) => ({ ...d, target: this.find(d.to) })),

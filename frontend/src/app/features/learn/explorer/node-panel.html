@@ -1,20 +1,26 @@
 @let c = component();
-<article class="panel" [attr.aria-labelledby]="'node-' + c.id">
+<article class="panel" [attr.aria-labelledby]="'node-' + c.id" [style.--hue]="hue()">
   <header class="top">
     <span class="icon" aria-hidden="true">{{ icon() }}</span>
-    <div>
-      <h2 [id]="'node-' + c.id">{{ c.learn.friendly }}</h2>
-      <p class="tech">Technical name: <strong>{{ c.name }}</strong> · {{ layers[c.layer].technical }}</p>
+    <div class="names">
+      <h2 [id]="'node-' + c.id">{{ mode() === 'beginner' ? c.learn.friendly : c.name }}</h2>
+      <p class="tech">
+        @if (mode() === 'beginner') { Technical name: <strong>{{ c.name }}</strong> } @else { <strong>{{ c.learn.friendly }}</strong> }
+        · {{ mode() === 'beginner' ? layers[c.layer].beginner : layers[c.layer].technical }}
+      </p>
     </div>
     <button type="button" class="close" (click)="select.emit(null)" aria-label="Close">×</button>
   </header>
 
   <nav class="levels" aria-label="How deep to go">
-    @for (l of levels; track l.id) {
-      <button type="button" [class.active]="level() === l.id" [attr.aria-pressed]="level() === l.id" (click)="setLevel(l.id)">{{ l.label }}</button>
+    @for (l of levels; track l.id; let i = $index) {
+      <button type="button" [class.active]="level() === l.id" [attr.aria-pressed]="level() === l.id" (click)="setLevel(l.id)">
+        <span class="step" aria-hidden="true">{{ i + 1 }}</span>{{ l.label }}
+      </button>
     }
   </nav>
 
+  <div class="body">
   @if (run(); as r) {
     <div class="run" [class]="'run state-' + r.state">
       <app-provenance kind="live" detail="your recorded request" />
@@ -174,4 +180,5 @@
       </section>
     }
   }
+  </div>
 </article>
