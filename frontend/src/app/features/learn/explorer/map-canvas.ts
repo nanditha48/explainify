@@ -116,11 +116,27 @@ const MIN_VIEW_W = 360;
               [class.idle]="e.state === 'idle'"
               [attr.marker-end]="e.marker"
             />
-            @if (e.state === 'traced' || e.travel) {
-              <path class="flow" [class.travel]="e.travel" [class.dim]="e.dim" [attr.d]="e.d" aria-hidden="true" />
+            @if (e.state === 'traced' && !e.travel) {
+              <path class="flow" [class.dim]="e.dim" [attr.d]="e.d" aria-hidden="true" />
             }
           }
         </g>
+
+        <!-- Work travelling along the walkthrough's arrows: an arrow-shaped particle pointing the way. -->
+        @if (!reduceMotion()) {
+          <g class="particles" aria-hidden="true">
+            @for (e of travelling(); track e.key) {
+              @for (delay of particleDelays; track delay) {
+                <g class="particle">
+                  <circle class="glow" r="9" />
+                  <path class="chevron" d="M-6,-5 L6,0 L-6,5 L-3,0 z" />
+                  <animateMotion [attr.path]="e.d" dur="1.8s" [attr.begin]="delay" repeatCount="indefinite" rotate="auto" calcMode="spline"
+                                 keyTimes="0;1" keySplines="0.4 0 0.6 1" />
+                </g>
+              }
+            }
+          </g>
+        }
 
         <g class="nodes">
           @for (n of nodes(); track n.id) {
@@ -138,6 +154,7 @@ const MIN_VIEW_W = 360;
               [class.state-not_run]="n.state === 'not_run'"
               [class.state-not_traced]="n.state === 'not_traced'"
               [class.experiment]="!n.inProduction"
+              [class.hovered]="n.id === hoverId()"
               [style.--hue]="n.hue"
               tabindex="0"
               role="button"
@@ -147,6 +164,8 @@ const MIN_VIEW_W = 360;
               (keydown.enter)="pick(n.id, $event)"
               (keydown.space)="pick(n.id, $event)"
             >
+              <title>{{ n.friendly }} · {{ n.name }}</title>
+              <g class="tile">
               <rect class="halo" x="-7" y="-7" [attr.width]="n.w + 14" [attr.height]="n.h + 14" [attr.rx]="n.h / 2 + 7" />
               <rect class="box" [attr.width]="n.w" [attr.height]="n.h" [attr.rx]="n.h / 2" />
               <circle class="disc" [attr.cx]="n.h * 0.46" [attr.cy]="n.h / 2" [attr.r]="n.h * 0.3" />
@@ -158,12 +177,19 @@ const MIN_VIEW_W = 360;
                   <span class="tech">{{ mode() === 'beginner' ? n.name : n.friendly }}</span>
                 </div>
               </foreignObject>
+              @if (n.active) {
+                <g class="now" [attr.transform]="'translate(' + n.w / 2 + ',-16)'" aria-hidden="true">
+                  <rect x="-24" y="-11" width="48" height="22" rx="11" />
+                  <text text-anchor="middle" dominant-baseline="central">Now</text>
+                </g>
+              }
               @if (n.state === 'ran') {
                 <g class="badge" [attr.transform]="'translate(' + (n.w - n.h * 0.32) + ',4)'" aria-hidden="true">
                   <circle r="11" />
                   <text text-anchor="middle" dominant-baseline="central">✓</text>
                 </g>
               }
+              </g>
             </g>
           }
         </g>
@@ -202,12 +228,17 @@ export class MapCanvas {
   readonly edgeStates = input<Map<string, EdgeState> | null>(null);
   /** What the walkthrough is showing, or null when it isn't being used. */
   readonly spot = input<Spotlight | null>(null);
+  /** A part to point out (e.g. while the panel's link to it is hovered). */
+  readonly hoverId = input<string | null>(null);
   /** Screen space covered by the panel and the walkthrough dock. */
   readonly insets = input<Insets>(NO_INSETS);
 
   readonly select = output<string | null>();
 
   protected readonly columns = COLUMNS;
+  protected readonly particleDelays = ['0s', '0.9s'];
+  /** Reduced motion: no travelling particles (the arrow is still highlighted). */
+  protected readonly reduceMotion = signal(prefersReducedMotion());
   protected readonly colY = COLUMN_LABEL_Y;
 
   /** The canvas's size in screen pixels (measured; null before layout). */
@@ -314,6 +345,9 @@ export class MapCanvas {
     );
   });
 
+  /** The walkthrough's arrows, in the direction the work travels. */
+  protected readonly travelling = computed(() => this.edges().filter((e) => e.travel));
+
   /** What the camera should frame: the walkthrough step (and where it came from), else the selection. */
   private readonly target = computed<string[] | null>(() => {
     const spot = this.spot();
@@ -341,6 +375,12 @@ export class MapCanvas {
       }
     });
     this.destroyRef.onDestroy(() => this.cancelTween());
+    if (typeof matchMedia === 'function') {
+      const mq = matchMedia('(prefers-reduced-motion: reduce)');
+      const update = () => this.reduceMotion.set(mq.matches);
+      mq.addEventListener?.('change', update);
+      this.destroyRef.onDestroy(() => mq.removeEventListener?.('change', update));
+    }
 
     // Frame the right thing whenever it changes, or when the canvas or the floating panels change
     // size: the whole map, or what the walkthrough step or the selection is about.
@@ -593,6 +633,10 @@ export class MapCanvas {
     const oy = (r.height - v.h / k) / 2;
     return { x: v.x + (cx - r.left - ox) * k, y: v.y + (cy - r.top - oy) * k };
   }
+}
+
+function prefersReducedMotion(): boolean {
+  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function clamp(v: number, lo: number, hi: number): number {

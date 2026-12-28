@@ -21,8 +21,8 @@ export interface Box {
 
 export const SIZES: Record<NodeSize, { w: number; h: number }> = {
   hero: { w: 228, h: 88 },
-  normal: { w: 204, h: 72 },
-  small: { w: 184, h: 58 },
+  normal: { w: 214, h: 72 },
+  small: { w: 184, h: 62 },
 };
 
 /** Kept for callers that need one representative size. */

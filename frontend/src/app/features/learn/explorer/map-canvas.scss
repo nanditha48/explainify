@@ -105,6 +105,15 @@
     stroke-dashoffset: -18;
   }
 }
+.particle .glow {
+  fill: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.particle .chevron {
+  fill: #fff;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
 .arrow-head {
   fill: color-mix(in srgb, var(--ink-muted) 80%, transparent);
   &.hot {

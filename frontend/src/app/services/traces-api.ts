@@ -38,6 +38,11 @@ export class TracesApi {
     );
   }
 
+  /** True when this tab kept a copy of the trace (so it can still be shown after the server forgets it). */
+  hasSavedCopy(traceId: string): boolean {
+    return savedCopy(traceId) !== null;
+  }
+
   /** True when `trace` is this tab's saved copy (the server no longer had it). */
   isSavedCopy(trace: Trace): boolean {
     return this.fromSaved.has(trace);

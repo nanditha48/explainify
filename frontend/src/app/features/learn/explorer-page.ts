@@ -15,6 +15,7 @@ import { SystemComponent, SystemMap } from './catalogue.model';
 import { EdgeState, Insets, MapCanvas, NO_INSETS, Spotlight } from './explorer/map-canvas';
 import { NodePanel } from './explorer/node-panel';
 import { QuestionJourney } from './explorer/question-journey';
+import { ViewPicker } from './explorer/view-picker';
 
 type MapState = { status: 'loading' } | { status: 'ready'; map: SystemMap } | { status: 'error' };
 type OverlayState =
@@ -36,9 +37,9 @@ type OverlayState =
  */
 @Component({
   selector: 'app-explorer-page',
-  imports: [RouterLink, Provenance, MapCanvas, NodePanel, QuestionJourney],
+  imports: [RouterLink, Provenance, MapCanvas, NodePanel, QuestionJourney, ViewPicker],
   templateUrl: './explorer-page.html',
-  styleUrls: ['./explorer-page.scss', './explorer-status.scss'],
+  styleUrls: ['./explorer-page.scss', './explorer-bar.scss', './explorer-status.scss'],
 })
 export class ExplorerPage {
   private readonly catalogue = inject(Catalogue);
@@ -59,6 +60,8 @@ export class ExplorerPage {
   private readonly destroyRef = inject(DestroyRef);
   /** What the walkthrough is showing on the map, or null while it isn't in use. */
   protected readonly spot = signal<Spotlight | null>(null);
+  /** A part the panel is pointing at (a hovered connection). */
+  protected readonly hoverId = signal<string | null>(null);
   /** Wide screens: the panel and the walkthrough float over the map; narrow ones stack them. */
   protected readonly wide = signal(matchWide());
   private readonly dockHeight = signal(150);
@@ -99,6 +102,13 @@ export class ExplorerPage {
     const s = this.overlayState();
     return s.status === 'ready' ? s.trace : null;
   });
+
+  /** True when the overlaid trace is this tab's saved copy (the server no longer had it). */
+  protected readonly savedCopy = computed(() => {
+    const t = this.trace();
+    return !!t && this.api.isSavedCopy(t);
+  });
+  protected readonly hasSavedCopy = (id: string) => this.api.hasSavedCopy(id);
 
   protected readonly runs = computed(() => {
     const m = this.sysMap();
@@ -183,6 +193,7 @@ export class ExplorerPage {
   })();
 
   protected onSelect(id: string | null): void {
+    this.hoverId.set(null);
     void this.router.navigate([], { queryParams: { component: id }, queryParamsHandling: 'merge', replaceUrl: true });
     // On a narrow screen the panel sits under the map: bring it into view.
     if (id && !this.wide()) {
@@ -206,9 +217,6 @@ export class ExplorerPage {
     return OPERATION_LABELS[op] ?? op;
   }
 
-  protected time(at: number): string {
-    return new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  }
 
   protected chooseOverlay(id: string): void {
     void this.router.navigate([], { queryParams: { overlay: id || null }, queryParamsHandling: 'merge' });

@@ -223,13 +223,56 @@ describe('MapCanvas', () => {
     const travelled = el.querySelector('[data-edge="explanation-service>ollama"]')!;
     expect(travelled.classList.contains('travel')).toBe(true);
     expect(travelled.getAttribute('marker-end')).toBe('url(#arrow-hot)');
-    expect(el.querySelectorAll('path.flow.travel').length).toBe(1);
+    // Work travels along the real arrow: particles follow that edge's own path, in its direction,
+    // instead of marching dashes.
+    const motions = [...el.querySelectorAll('g.particles g.particle animateMotion')];
+    expect(motions.length).toBe(2);
+    expect(motions.every((m) => m.getAttribute('path') === travelled.getAttribute('d'))).toBe(true);
+    expect(motions.every((m) => m.getAttribute('rotate') === 'auto')).toBe(true);
+    expect(el.querySelectorAll('path.flow').length).toBe(0);
+    // The current part is tagged "Now"; earlier parts aren't.
+    expect([...el.querySelectorAll('g.node .now')].map((g) => g.closest<SVGGElement>('g.node')!.dataset['component'])).toEqual(['ollama']);
     expect(el.querySelector('[data-edge="rag-answering>ollama"]')!.classList.contains('dim')).toBe(true);
     // The camera moves to the step.
     expect(inView(el, placeAll(['ollama']).get('ollama')!)).toBe(true);
     fixture.componentRef.setInput('spot', null);
     fixture.detectChanges();
-    expect(el.querySelectorAll('g.node.dim, g.node.focus, g.node.trail, path.flow').length).toBe(0);
+    expect(el.querySelectorAll('g.node.dim, g.node.focus, g.node.trail, path.flow, g.particle, g.node .now').length).toBe(0);
+  });
+
+  it('with reduced motion, highlights the travelled arrow but sends nothing moving along it', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('prefers-reduced-motion'), media: q,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+    }));
+    try {
+      const { fixture, el } = make();
+      fixture.componentRef.setInput('spot', { active: new Set(['ollama']), trail: new Set(), edges: new Set(['explanation-service>ollama']) });
+      fixture.detectChanges();
+      expect(el.querySelector('[data-edge="explanation-service>ollama"]')!.classList.contains('travel')).toBe(true);
+      expect(el.querySelectorAll('g.particle, animateMotion').length).toBe(0);
+      expect(el.querySelector('g.node .now')).not.toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('gives every node its full names as a tooltip', () => {
+    const { el } = make();
+    for (const c of map.components) {
+      const node = el.querySelector<SVGGElement>(`g.node[data-component="${c.id}"]`)!;
+      expect(node.querySelector('title')!.textContent, c.id).toBe(`${c.learn.friendly} · ${c.name}`);
+    }
+  });
+
+  it('marks the part a panel connection points at', () => {
+    const { fixture, el } = make({ selectedId: 'reranker' });
+    fixture.componentRef.setInput('hoverId', 'retrieval-service');
+    fixture.detectChanges();
+    expect([...el.querySelectorAll<SVGGElement>('g.node.hovered')].map((n) => n.dataset['component'])).toEqual(['retrieval-service']);
+    fixture.componentRef.setInput('hoverId', null);
+    fixture.detectChanges();
+    expect(el.querySelectorAll('g.node.hovered').length).toBe(0);
   });
 
   it('shows only the run states it is given, never inventing one', () => {
@@ -486,6 +529,29 @@ describe('NodePanel', () => {
     for (let i = 0; i < 20 && !el.querySelector('app-code-panel table'); i++) await settle(fixture);
     const rows = el.querySelectorAll('app-code-panel tr');
     expect(rows.length).toBe(c.codeEntries[0].endLine - c.codeEntries[0].startLine + 1);
+  });
+
+  it('points at a connection on the map while it is hovered or focused, and moves on with “Next”', async () => {
+    const { fixture, el } = make('reranker');
+    const hovered: (string | null)[] = [];
+    fixture.componentInstance.hover.subscribe((id) => hovered.push(id));
+    const chip = el.querySelector<HTMLElement>('.chips .chip')!;
+    chip.dispatchEvent(new MouseEvent('mouseenter'));
+    chip.dispatchEvent(new MouseEvent('mouseleave'));
+    chip.dispatchEvent(new FocusEvent('focus'));
+    chip.dispatchEvent(new FocusEvent('blur'));
+    const c = map.components.find((x) => x.id === 'reranker')!;
+    const neighbours = new Set([...c.dependsOn.map((d) => d.to), ...map.components.filter((x) => x.dependsOn.some((d) => d.to === c.id)).map((x) => x.id)]);
+    expect(hovered.length).toBe(4);
+    expect(neighbours.has(hovered[0]!)).toBe(true);
+    expect(hovered).toEqual([hovered[0], null, hovered[0], null]);
+    // The panel leads on one step at a time.
+    const next = () => el.querySelector<HTMLButtonElement>('.next')!;
+    expect(next().textContent).toContain('See it in action');
+    next().click();
+    await settle(fixture);
+    expect(el.querySelector('.levels button[aria-pressed="true"]')!.textContent).toContain('See it');
+    expect(next().textContent).toContain('How it works in Explainify');
   });
 
   it('says plainly when a part isn’t used to answer questions', () => {

@@ -26,13 +26,16 @@
       <app-provenance kind="live" detail="your recorded request" />
       @switch (r.state) {
         @case ('ran') {
-          <p>
-            <strong>This ran in your request</strong>:
-            @for (s of r.spans; track s.name; let last = $last) {
-              @if (mode() === 'technical') {<code>{{ s.name }}</code>} @else {a step}
-              {{ s.count > 1 ? '×' + s.count : '' }} ({{ fmt(s.totalMs) }}{{ s.failed ? ', ' + s.failed + ' failed' : '' }}){{ last ? '.' : ', ' }}
-            }
-          </p>
+          @if (mode() === 'technical') {
+            <p>
+              <strong>✓ Ran in your request</strong>:
+              @for (s of r.spans; track s.name; let last = $last) {
+                <code>{{ s.name }}</code>{{ s.count > 1 ? ' ×' + s.count : '' }} ({{ fmt(s.totalMs) }}{{ s.failed ? ', ' + s.failed + ' failed' : '' }}){{ last ? '.' : ', ' }}
+              }
+            </p>
+          } @else {
+            <p><strong>✓ This part ran in your request</strong> · {{ runSteps(r) }} {{ runSteps(r) === 1 ? 'recorded step' : 'recorded steps' }}{{ runFailed(r) ? ', ' + runFailed(r) + ' failed' : '' }}. Switch to Technical for each step’s timing.</p>
+          }
         }
         @case ('not_run') { <p>This didn’t run in your request: none of its steps is in the recording.</p> }
         @default { <p>This part doesn’t record its steps, so your recording can’t show whether it was involved.</p> }
@@ -44,7 +47,7 @@
     @case ('understand') {
       <section class="level">
         <p class="lead"><app-parts [parts]="c.learn.what" /></p>
-        <p><strong>Why it exists:</strong>&ngsp;<app-parts [parts]="c.learn.why" /></p>
+        <p class="why"><span class="why-k" aria-hidden="true">💡</span><span><strong>Why it exists:</strong>&ngsp;<app-parts [parts]="c.learn.why" /></span></p>
         <div class="io" aria-label="What goes in and what comes out">
           <div class="io-box in"><span class="k">Goes in</span><app-parts [parts]="c.learn.takes" /></div>
           <span class="io-arrow" aria-hidden="true">→ {{ icon() }} →</span>
@@ -57,7 +60,7 @@
                 <p class="k">Gets work from</p>
                 <ul class="chips">
                   @for (u of usedByList(); track u.from.id) {
-                    <li><button type="button" class="chip" (click)="select.emit(u.from.id)">{{ u.from.learn.friendly }}</button></li>
+                    <li><button type="button" class="chip" (click)="select.emit(u.from.id)" (mouseenter)="hover.emit(u.from.id)" (mouseleave)="hover.emit(null)" (focus)="hover.emit(u.from.id)" (blur)="hover.emit(null)">← {{ u.from.learn.friendly }}</button></li>
                   }
                 </ul>
               </div>
@@ -67,7 +70,7 @@
                 <p class="k">Passes work to</p>
                 <ul class="chips">
                   @for (u of uses(); track u.to) {
-                    <li><button type="button" class="chip" (click)="select.emit(u.to)">{{ u.target?.learn?.friendly ?? u.to }}</button></li>
+                    <li><button type="button" class="chip" (click)="select.emit(u.to)" (mouseenter)="hover.emit(u.to)" (mouseleave)="hover.emit(null)" (focus)="hover.emit(u.to)" (blur)="hover.emit(null)">{{ u.target?.learn?.friendly ?? u.to }} →</button></li>
                   }
                 </ul>
               </div>
@@ -77,6 +80,8 @@
         @if (!c.inProduction) {
           <p class="tag">Not used to answer your questions</p>
         }
+        <p class="hint">Its connections are highlighted on the map. Pick one to go there.</p>
+        <button type="button" class="next" (click)="setLevel('see')">See it in action →</button>
       </section>
     }
 
@@ -110,6 +115,7 @@
             }
           </p>
         }
+        <button type="button" class="next" (click)="setLevel('built')">How it works in Explainify →</button>
       </section>
     }
 
@@ -151,6 +157,7 @@
         } @else {
           <p class="muted small">None: this part isn’t traced.</p>
         }
+        <button type="button" class="next" (click)="setLevel('code')">Explore the code →</button>
       </section>
     }
 

@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { Trace } from '../../models/trace.model';
 import { TRACE_PREF_KEY, TraceRegistry } from '../../services/trace-registry';
 import { ASK_SUPPORTED, EXPLAIN_RETRY } from '../under-the-hood/testing/trace-fixtures';
@@ -78,9 +78,15 @@ describe('ExplorerPage', () => {
   });
 
   it('says recording is off, rather than showing a run, when this tab has no requests', async () => {
-    const { el } = await open();
-    expect(el.querySelector('.overlay')!.textContent).toContain('Recording is off');
-    expect(el.querySelector('select')).toBeNull();
+    const { fixture, el } = await open();
+    const radios = [...el.querySelectorAll<HTMLButtonElement>('app-view-picker [role="radio"]')];
+    expect(radios.map((r) => r.getAttribute('aria-checked'))).toEqual(['true', 'false']);
+    expect(el.querySelector('app-view-picker')!.textContent).toContain('Every part that exists');
+    radios[1].click();
+    await settle(fixture);
+    expect(el.querySelector('app-view-picker')!.textContent).toContain('Recording is off');
+    expect(el.querySelector('[role="listbox"], select')).toBeNull();
+    http.expectNone(() => true);
   });
 
   it('does not dim or spotlight anything until the learner uses the walkthrough', async () => {
@@ -170,11 +176,21 @@ describe('ExplorerPage', () => {
   });
 
   it('offers this tab’s recorded requests to lay over the map', async () => {
-    const { el } = await open({}, () => {
+    const { fixture, el } = await open({}, () => {
       TestBed.inject(TraceRegistry).record({}, ASK_SUPPORTED.traceId, 'ask', true);
     });
-    const options = [...el.querySelectorAll('select option')];
-    expect(options.map((o) => o.getAttribute('value'))).toEqual(['', ASK_SUPPORTED.traceId]);
+    expect(el.querySelector('app-explorer-page select, select')).toBeNull();
+    el.querySelectorAll<HTMLButtonElement>('app-view-picker [role="radio"]')[1].click();
+    await settle(fixture);
+    const options = [...el.querySelectorAll<HTMLElement>('app-view-picker [role="option"]')];
+    expect(options.map((o) => o.id)).toEqual([`vp-${ASK_SUPPORTED.traceId}`]);
+    expect(options[0].textContent).toContain('Ready to show.');
+    // Choosing it lays that recording over the map, through the URL like any other link.
+    const router = TestBed.inject(Router);
+    const nav = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    options[0].click();
+    expect(nav).toHaveBeenCalledWith([], { queryParams: { overlay: ASK_SUPPORTED.traceId }, queryParamsHandling: 'merge' });
+    http.expectNone(() => true);
   });
 
   it('opens a selected component in the side panel and highlights its connections', async () => {
@@ -207,8 +223,13 @@ describe('ExplorerPage', () => {
   it('says how a selected component took part in the overlaid request', async () => {
     const { el } = await overlay(ASK_SUPPORTED, 'reranker');
     const run = el.querySelector('app-node-panel .run')!;
-    expect(run.textContent).toContain('This ran in your request');
+    expect(run.textContent).toContain('This part ran in your request');
     expect(run.textContent).toContain('Ran for you');
+    // Beginners get a count of recorded steps, never a summed time (nested steps would be counted twice).
+    const steps = componentRun(map.components.find((c) => c.id === 'reranker')!, ASK_SUPPORTED)
+      .spans.reduce((n, s) => n + s.count, 0);
+    expect(run.textContent).toContain(`${steps} recorded step`);
+    expect(run.textContent).not.toMatch(/\d+(\.\d+)?\s?(ms|s)\b/);
   });
 
   it('says a selected untraced component can’t be shown as run or not', async () => {
@@ -247,6 +268,21 @@ describe('ExplorerPage', () => {
     const { el } = await open({ component: 'flux-capacitor' });
     expect(el.textContent).toContain('There’s no part called “flux-capacitor”');
     expect(el.querySelector('app-node-panel')).toBeNull();
+  });
+
+  it('the recording picker returns to the architecture, clearing the overlay', async () => {
+    const page = await overlay(ASK_SUPPORTED);
+    const radios = [...page.el.querySelectorAll<HTMLButtonElement>('app-view-picker [role="radio"]')];
+    expect(radios.map((r) => r.getAttribute('aria-checked'))).toEqual(['false', 'true']);
+    const nav = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    radios[0].click();
+    expect(nav).toHaveBeenCalledWith([], { queryParams: { overlay: null }, queryParamsHandling: 'merge' });
+  });
+
+  it('says whether the overlay came from the server or this tab’s saved copy', async () => {
+    const { el } = await overlay(ASK_SUPPORTED);
+    expect(el.querySelector('.status')!.textContent).toContain('from this request’s trace');
+    expect(el.querySelector('.status')!.textContent).not.toContain('saved copy');
   });
 
   it('swaps friendly and technical names on the nodes with the explanation level', async () => {

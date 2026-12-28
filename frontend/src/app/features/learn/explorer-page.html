@@ -8,32 +8,6 @@
       <a routerLink="/under-the-hood" aria-current="page">The map</a>
       <a routerLink="/under-the-hood/journey">Request journeys</a>
     </nav>
-
-    <section class="overlay" aria-labelledby="h-overlay">
-      <h2 id="h-overlay" class="visually-hidden">Show a real request on the map</h2>
-      @if (registry.recent().length) {
-        <label class="pick">
-          <span>Light up a real request</span>
-          <select [value]="overlay() ?? ''" (change)="chooseOverlay($any($event.target).value)">
-            <option value="">None: show what exists</option>
-            @for (r of registry.recent(); track r.id) {
-              <option [value]="r.id" [selected]="r.id === overlay()">{{ opLabel(r.operation) }} · {{ time(r.at) }}{{ r.ok ? '' : ' · failed' }}</option>
-            }
-          </select>
-        </label>
-      } @else {
-        <p class="rec small muted">
-          <span class="dot" aria-hidden="true"></span>
-          @if (!registry.enabled()) {
-            <span>Recording is off (it’s off by default). Turn it on in
-            <a routerLink="/under-the-hood/journey">Request journeys</a> to see your own question on the map.</span>
-          } @else {
-            <span>Recording is on. Ask a question, then come back to see it light up the map.</span>
-          }
-        </p>
-      }
-    </section>
-
     <div class="mode" role="group" aria-label="Explanation level">
       <button type="button" [class.active]="mode() === 'beginner'" [attr.aria-pressed]="mode() === 'beginner'" (click)="setMode('beginner')">Beginner</button>
       <button type="button" [class.active]="mode() === 'technical'" [attr.aria-pressed]="mode() === 'technical'" (click)="setMode('technical')">Technical</button>
@@ -51,6 +25,16 @@
   } @else {
     @let m = ms.map;
     <div class="workspace" [class.wide]="wide()" [class.with-panel]="!!selected()">
+      <section class="toolbar overlay" aria-labelledby="h-overlay">
+        <h2 id="h-overlay" class="visually-hidden">What the map shows</h2>
+        <app-view-picker
+          [recent]="registry.recent()"
+          [selected]="overlay() ?? null"
+          [recordingOn]="registry.enabled()"
+          [hasSavedCopy]="hasSavedCopy"
+          (choose)="chooseOverlay($event ?? '')"
+        />
+      </section>
       <div class="map-area">
         <app-map-canvas
           [map]="m"
@@ -59,6 +43,7 @@
           [runs]="runs()"
           [edgeStates]="edgeStates()"
           [spot]="spot()"
+          [hoverId]="hoverId()"
           [insets]="insets()"
           (select)="onSelect($event)"
         />
@@ -73,7 +58,7 @@
             @case ('error') { <p class="chip warn" role="alert">Couldn’t load the trace: {{ os.message }}</p> }
             @case ('ready') {
               <div class="chip overlay-summary">
-                <app-provenance kind="live" detail="from this request’s trace" />
+                <app-provenance kind="live" [detail]="savedCopy() ? 'this tab’s saved copy (the server’s has expired)' : 'from this request’s trace'" />
                 <span><strong>{{ ranCount() }}</strong> {{ ranCount() === 1 ? 'part' : 'parts' }} ran · {{ opLabel(os.trace.operation) }} · {{ fmt(os.trace.durationMs) }}</span>
               </div>
               <ul class="chip legend" aria-label="Legend">
@@ -115,6 +100,7 @@
           [run]="selectedRun()"
           [edgeStates]="edgeStates()"
           (select)="onSelect($event)"
+          (hover)="hoverId.set($event)"
         />
       }
     </div>

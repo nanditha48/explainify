@@ -69,6 +69,8 @@ export class NodePanel {
   readonly edgeStates = input<Map<string, EdgeState> | null>(null);
 
   readonly select = output<string | null>();
+  /** A part this panel points at (a connection being hovered or focused), for the map to mark. */
+  readonly hover = output<string | null>();
 
   protected readonly levels = LEVELS;
   /** Back to level 1 whenever another part is selected. */
@@ -86,6 +88,14 @@ export class NodePanel {
 
   /** Code entries the learner opened (loaded on demand). */
   protected readonly opened = signal(new Map<string, CodeEntry | 'loading' | 'missing'>());
+
+  protected runSteps(r: ComponentRun): number {
+    return r.spans.reduce((n, s) => n + s.count, 0);
+  }
+
+  protected runFailed(r: ComponentRun): number {
+    return r.spans.reduce((n, s) => n + s.failed, 0);
+  }
 
   protected setLevel(l: PanelLevel): void {
     this.level.set(l);
