@@ -194,6 +194,7 @@
                     @case ('error') {
                       <div class="inline-error" role="alert">
                         <p>{{ t.error }}</p>
+                        <app-trace-link [traceId]="t.traceId" label="See what went wrong" />
                         <button
                           type="button"
                           class="btn btn-secondary"

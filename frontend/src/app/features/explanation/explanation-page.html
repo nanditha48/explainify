@@ -29,6 +29,7 @@
         <button type="button" class="btn btn-primary" (click)="retry()">Try again</button>
         <a routerLink="/" class="btn btn-secondary">New topic</a>
       </app-state-message>
+      <p class="trace-row"><app-trace-link [traceId]="s.traceId" label="See what went wrong" /></p>
     }
 
     @case ('loading') {
@@ -72,6 +73,7 @@
         } @else {
           <app-ai-notice [model]="e.model" />
         }
+        <p class="trace-row"><app-trace-link [result]="e" /></p>
 
         <div class="grid">
           <section class="card wide" aria-labelledby="h-explanation">
@@ -118,10 +120,12 @@
             @switch (q.status) {
               @case ('success') {
                 <app-quiz [questions]="q.questions" />
+                <p class="trace-row"><app-trace-link [traceId]="q.traceId" label="See how this quiz was made" /></p>
               }
               @case ('error') {
                 <div class="quiz-error" role="alert">
                   <p>{{ q.message }}</p>
+                  <app-trace-link [traceId]="q.traceId" label="See what went wrong" />
                   <button type="button" class="btn btn-secondary" (click)="retryQuiz()">
                     Try again
                   </button>

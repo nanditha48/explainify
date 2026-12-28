@@ -1,0 +1,300 @@
+<div class="container page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Under the Hood</p>
+      <h1>What actually happened</h1>
+      <p class="lead">
+        Every explanation, quiz and document answer can be traced: each step Explainify ran, how
+        long it took, and what it decided. Nothing here is a mock-up — it is read from the
+        request’s own recorded trace.
+      </p>
+    </div>
+    <div class="mode" role="group" aria-label="Explanation level">
+      <button
+        type="button"
+        [class.active]="mode() === 'beginner'"
+        [attr.aria-pressed]="mode() === 'beginner'"
+        (click)="setMode('beginner')"
+      >
+        Beginner
+      </button>
+      <button
+        type="button"
+        [class.active]="mode() === 'technical'"
+        [attr.aria-pressed]="mode() === 'technical'"
+        (click)="setMode('technical')"
+      >
+        Technical
+      </button>
+    </div>
+  </header>
+
+  @let s = state();
+  @switch (s.status) {
+    @case ('idle') {
+      <section class="card">
+        <h2 class="card-eyebrow">Recent requests in this tab</h2>
+        @if (registry.recent().length) {
+          <ul class="recent">
+            @for (r of registry.recent(); track r.id) {
+              <li>
+                <a routerLink="/under-the-hood" [queryParams]="{ trace: r.id }">
+                  {{ opLabel(r.operation) }}
+                </a>
+                <span class="muted">{{ time(r.at) }}{{ r.ok ? '' : ' · failed' }}</span>
+              </li>
+            }
+          </ul>
+          <button type="button" class="btn btn-ghost" (click)="registry.clearRecent()">Clear this list</button>
+        } @else {
+          <p class="muted">
+            Nothing yet.
+            @if (!registry.enabled()) {
+              Recording is off, so nothing is traced. Switch it on below, then ask
+            } @else {
+              Ask
+            }
+            for an explanation, take a quiz or ask a question about a document, then
+            use <strong>“See how this was made”</strong> next to the result.
+          </p>
+          <p class="actions">
+            <a routerLink="/" class="btn btn-primary">Explain something</a>
+            <a routerLink="/documents" class="btn btn-secondary">Ask a document</a>
+          </p>
+        }
+      </section>
+
+      <section class="card">
+        <h2 class="card-eyebrow">Recording traces</h2>
+        <label class="switch">
+          <input type="checkbox" [checked]="registry.enabled()" (change)="toggleTracing()" />
+          Record how my requests are handled
+        </label>
+        <p class="muted small">
+          Off by default. While it is on, explanations, quizzes and document answers are recorded
+          and get a “See how this was made” link; while it is off, nothing is recorded.
+        </p>
+        <p class="muted small">
+          Traces hold stage names, timings, counts, scores and error codes — never your topics,
+          questions, documents, answers, preferences or session token. The server keeps them in
+          memory for 30 minutes (at most 200, gone on restart), and only this browser can open them.
+          A trace link is not a password: Explainify is meant to run on your own computer.
+        </p>
+      </section>
+    }
+
+    @case ('loading') {
+      <div class="card" aria-busy="true">
+        <p class="muted" role="status">Loading the trace…</p>
+      </div>
+    }
+
+    @case ('not_found') {
+      <section class="card" role="alert">
+        <h2>This trace isn’t available</h2>
+        <p>
+          Traces last 30 minutes, are cleared when the server restarts, and can only be opened in the
+          browser that made the request.
+        </p>
+        <a routerLink="/under-the-hood" class="btn btn-secondary">See recent requests</a>
+      </section>
+    }
+
+    @case ('error') {
+      <section class="card" role="alert">
+        <h2>Couldn’t load the trace</h2>
+        <p>{{ s.message }}</p>
+        <a routerLink="/under-the-hood" class="btn btn-secondary">See recent requests</a>
+      </section>
+    }
+
+    @case ('ready') {
+      @let t = s.trace;
+      @let sum = summary()!;
+      <section class="summary card" aria-label="Summary">
+        <div>
+          <p class="op">{{ opLabel(t.operation) }}</p>
+          <p class="big">{{ fmt(t.durationMs) }}</p>
+          <p class="muted small">{{ t.startedAt }}</p>
+        </div>
+        <dl>
+          <div>
+            <dt>Request</dt>
+            <dd [class.bad]="t.outcome.status === 'error'">
+              {{ t.outcome.status === 'ok' ? 'Succeeded' : 'Failed' }}
+              @if (t.outcome.errorCode) {
+                · {{ mode() === 'technical' ? t.outcome.errorCode : errorText(t.outcome.errorCode) }}
+              }
+            </dd>
+          </div>
+          @if (answerResult(); as a) {
+            <div>
+              <dt>Answer</dt>
+              <dd [attr.title]="a.declined ? abstainText(a.reason) : null">
+                @if (a.declined) {
+                  {{ mode() === 'technical' ? 'abstained · ' + a.reason : 'Declined to answer' }}
+                } @else {
+                  {{ mode() === 'technical' ? a.reason : 'Answered (' + a.reason + ')' }}
+                }
+              </dd>
+            </div>
+          }
+          <div>
+            <dt>Steps recorded</dt>
+            <dd>{{ sum.stages }}{{ sum.failedStages ? ' (' + sum.failedStages + ' failed)' : '' }}</dd>
+          </div>
+          <div>
+            <dt>AI model calls</dt>
+            <dd>{{ sum.modelCalls }}</dd>
+          </div>
+          @if (sum.promptTokens !== null) {
+            <div>
+              <dt>Tokens read / written</dt>
+              <dd>{{ num(sum.promptTokens) }} / {{ num(sum.outputTokens) }}</dd>
+            </div>
+          }
+          @if (mode() === 'technical') {
+            <div>
+              <dt>request id</dt>
+              <dd><code>{{ t.requestId }}</code></dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      @let g = graph();
+      @if (g.status === 'ready') {
+        <section class="card" aria-labelledby="h-graph">
+          <h2 id="h-graph" class="card-eyebrow">The answer workflow (LangGraph)</h2>
+          <p class="muted small">
+            {{
+              mode() === 'beginner'
+                ? 'Every box is a step the workflow can take; the highlighted ones ran for this request, along the highlighted arrows. Select a step to learn what it does.'
+                : 'Nodes and edges from the compiled graph (GET /api/workflows/answer-graph); highlighted: the graph.* node spans that ran and the edges between consecutive runs.'
+            }}
+          </p>
+          <app-workflow-graph [graph]="g.graph" [trace]="t" [mode]="mode()" />
+        </section>
+      } @else if (g.status === 'error') {
+        <p class="muted small">The workflow diagram couldn’t be loaded; the steps are all in the timeline below.</p>
+      }
+
+      @for (r of retrievals(); track r.id) {
+        <section class="card" [attr.aria-labelledby]="'h-ret-' + $index">
+          <h2 [id]="'h-ret-' + $index" class="card-eyebrow">
+            Finding passages{{ retrievals().length > 1 ? ' · ' + (r.meta['requested_mode'] ?? '') : '' }}
+          </h2>
+          <app-retrieval-branches [trace]="t" [span]="r" [mode]="mode()" />
+        </section>
+      }
+
+      @if (hasAttemptsView()) {
+        <section class="card" aria-labelledby="h-attempts">
+          <h2 id="h-attempts" class="card-eyebrow">Retries and decisions</h2>
+          <app-attempts-panel [trace]="t" [mode]="mode()" />
+        </section>
+      }
+
+      @if (ollama().length || localModels().length) {
+        <section class="card" aria-labelledby="h-models">
+          <h2 id="h-models" class="card-eyebrow">Models: loading vs. working</h2>
+          @for (o of ollama(); track o.span.id) {
+            <div class="ollama">
+              <p class="model-name">
+                {{ o.span.meta['served_by'] ?? o.span.meta['model'] }}
+                <span class="muted small">via Ollama · call {{ $index + 1 }}</span>
+              </p>
+              @if (reported(o)) {
+                @let base = ollamaBase(o);
+                <div class="stack" aria-hidden="true">
+                  <span class="seg load" [style.width.%]="share(o.loadMs, base)"></span>
+                  <span class="seg prompt" [style.width.%]="share(o.promptEvalMs, base)"></span>
+                  <span class="seg eval" [style.width.%]="share(o.evalMs, base)"></span>
+                </div>
+                <ul class="segs">
+                  <li><span class="key load"></span> {{ mode() === 'beginner' ? 'Loading the model' : 'load_duration' }}: {{ timing(o.loadMs) }}</li>
+                  <li><span class="key prompt"></span> {{ mode() === 'beginner' ? 'Reading the instructions' : 'prompt_eval_duration' }}: {{ timing(o.promptEvalMs) }}</li>
+                  <li><span class="key eval"></span> {{ mode() === 'beginner' ? 'Writing the reply' : 'eval_duration' }}: {{ timing(o.evalMs) }}</li>
+                  <li>{{ mode() === 'beginner' ? 'Total inside Ollama' : 'total_duration' }}: {{ timing(o.totalMs) }}</li>
+                </ul>
+              } @else {
+                <p class="muted small">
+                  {{ o.span.status === 'error' ? 'This call failed before Ollama reported its timings.' : 'Ollama didn’t report timings for this call.' }}
+                </p>
+              }
+            </div>
+          }
+          @if (ollama().length) {
+            <p class="muted small">
+              These are Ollama’s own measurements for each call. Loading time is usually small when the
+              model was already in memory from an earlier request.
+            </p>
+          }
+          @if (localModels().length) {
+            <table class="local">
+              <caption class="visually-hidden">Local models used by this request</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Before this request</th>
+                  <th scope="col">Loading</th>
+                  <th scope="col">{{ mode() === 'beginner' ? 'Working' : 'predict / encode' }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (m of localModels(); track m.model + m.purpose) {
+                  <tr>
+                    <td>
+                      {{ m.purpose }}
+                      @if (mode() === 'technical') {
+                        <br /><code>{{ m.model }}</code>
+                      }
+                    </td>
+                    <td>
+                      @if (m.wasLoaded === true) {
+                        Already in memory
+                      } @else if (m.wasLoaded === false) {
+                        Not loaded yet
+                      } @else {
+                        Not reported
+                      }
+                    </td>
+                    <td>
+                      @if (m.loadMs === null) {
+                        —
+                      } @else if (m.loadedHere === false) {
+                        Waited {{ fmt(m.loadMs) }} for another request’s load
+                      } @else {
+                        {{ fmt(m.loadMs) }}
+                      }
+                    </td>
+                    <td>{{ fmt(m.useMs) }}{{ m.calls > 1 ? ' (' + m.calls + ' calls)' : '' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </section>
+      }
+
+      <section class="card" aria-labelledby="h-timeline">
+        <h2 id="h-timeline" class="card-eyebrow">Every step, in time</h2>
+        <p class="muted small">
+          {{
+            mode() === 'beginner'
+              ? 'Each row is a step; its bar shows when it started and how long it took. Select a step for details.'
+              : 'Spans in tree order; bars on the request’s time axis. Select a span for its meta, timings and code reference.'
+          }}
+        </p>
+        <app-execution-timeline [trace]="t" [mode]="mode()" />
+      </section>
+
+      <p class="footnote">
+        Every value on this page comes from this request’s trace. Step descriptions explain what that
+        kind of step does in general. Chunk numbers and sentence numbers stand in for text: traces
+        never include your topics, questions, documents or answers.
+        <a routerLink="/under-the-hood">Recent requests</a>
+      </p>
+    }
+  }
+</div>

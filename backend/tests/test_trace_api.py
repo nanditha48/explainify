@@ -76,6 +76,13 @@ def test_without_the_header_nothing_is_traced_and_the_response_is_unchanged(make
     assert traced.json() == plain.json()
 
 
+def test_a_quiz_without_the_header_is_not_traced(make_client):
+    client = make_client(FakeOllama(chat_reply(VALID_QUIZ)))
+    r = client.post("/api/quiz", json={"topic": "Gravity", "explanation": "Gravity pulls things down."})
+    assert r.status_code == 200 and "X-Explainify-Trace-Id" not in r.headers
+    assert len(client.app.state.trace_store) == 0
+
+
 @pytest.mark.parametrize("value", ["0", "true", "yes", ""])
 def test_only_the_value_1_turns_tracing_on(make_client, value):
     client = make_client(FakeOllama(chat_reply(VALID_EXPLANATION)))
@@ -391,3 +398,21 @@ def test_nothing_sensitive_ever_reaches_a_trace(db_client, monkeypatch):
         for span in r.json()["spans"]:
             for key, value in span["meta"].items():
                 assert not isinstance(value, str) or (" " not in value and len(value) <= 64), (key, value)
+
+
+# --- The workflow's structure (Milestone 3: drawn by Under the Hood) ---------------------------------
+
+
+def test_the_answer_graph_is_served_from_the_compiled_workflow(make_client):
+    from app.services.answering.graph import NODES
+
+    client = make_client(FakeOllama(chat_reply(VALID_EXPLANATION)))
+    r = client.get("/api/workflows/answer-graph")
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body["nodes"]) == {*NODES, "__start__", "__end__"}
+    edges = {(e["source"], e["target"]): e["conditional"] for e in body["edges"]}
+    assert edges[("__start__", "prepare")] is False
+    assert edges[("verify", "generate")] is True  # the retry loop
+    assert edges[("retrieve", "select_context")] is False
+    assert all(e["source"] in body["nodes"] and e["target"] in body["nodes"] for e in body["edges"])

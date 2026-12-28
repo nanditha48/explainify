@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { Explanation, ExplanationRequest, Quiz, QuizRequest } from '../models/explanation.model';
+import { TRACE_ID_HEADER } from '../models/trace.model';
 import { ExplanationApi } from './explanation-api';
 
 /**
@@ -41,6 +42,8 @@ export class ApiError extends Error {
     readonly code?: string,
     /** The backend's X-Request-ID for this request (Stage 5): finds its line in the server log. */
     readonly requestId?: string,
+    /** The execution trace of the failed request (Part 2), when one was recorded. */
+    readonly traceId?: string,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -52,6 +55,11 @@ export const REQUEST_ID_HEADER = 'X-Request-ID';
 
 export function errorCode(err: unknown): string | undefined {
   return err instanceof ApiError ? err.code : undefined;
+}
+
+/** The trace of a failed request, if it was traced. */
+export function errorTraceId(err: unknown): string | undefined {
+  return err instanceof ApiError ? err.traceId : undefined;
 }
 
 /** The backend's error body: see backend/app/main.py. */
@@ -76,7 +84,13 @@ export function toUserError(err: unknown): Error {
   }
   const body = (err.error as ApiErrorBody | null)?.error;
   if (body?.message) {
-    return new ApiError(body.message, err.status, body.code, err.headers?.get(REQUEST_ID_HEADER) ?? undefined);
+    return new ApiError(
+      body.message,
+      err.status,
+      body.code,
+      err.headers?.get(REQUEST_ID_HEADER) ?? undefined,
+      err.headers?.get(TRACE_ID_HEADER) ?? undefined,
+    );
   }
   // A 5xx without our error body: typically the dev-server proxy answering for a backend that is
   // not running (it replies 500), or a crash the backend didn't handle.

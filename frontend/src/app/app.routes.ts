@@ -26,5 +26,12 @@ export const routes: Routes = [
     title: 'Your memory — Explainify',
     loadComponent: () => import('./features/memory/memory-page').then((m) => m.MemoryPage),
   },
+  {
+    // Part 2: what actually ran for a request, from its execution trace. ?trace=ID selects one.
+    path: 'under-the-hood',
+    title: 'Under the Hood — Explainify',
+    loadComponent: () =>
+      import('./features/under-the-hood/under-the-hood-page').then((m) => m.UnderTheHoodPage),
+  },
   { path: '**', redirectTo: '' },
 ];

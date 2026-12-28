@@ -14,6 +14,7 @@ import threading
 
 import numpy as np
 
+from app.core import tracing
 from app.core.errors import AppError
 
 logger = logging.getLogger(__name__)
@@ -42,9 +43,14 @@ class LazyCrossEncoder:
         """Load the model once. Raises `error_class` on failure (and retries on the next call)."""
         if self._model is not None:
             return
-        with self._lock:
+        # Traced requests see this as a `model.load` stage: loaded_here=False means another request
+        # was loading it and this one waited. (Startup warm-ups have no trace: nothing is recorded.)
+        with tracing.span("model.load", code_ref=f"{__name__}:LazyCrossEncoder.load", model=self.model_name,
+                          purpose=self.description) as stage, self._lock:
             if self._model is not None:
+                stage.annotate(loaded_here=False)
                 return
+            stage.annotate(loaded_here=True)
             try:
                 from sentence_transformers import CrossEncoder  # heavy import: only when needed
 
@@ -60,12 +66,18 @@ class LazyCrossEncoder:
 
     def _predict(self, pairs: list[tuple[str, str]]) -> np.ndarray:
         """Raw model outputs for each pair, in batches. Raises `error_class` if inference fails."""
+        was_loaded = self.loaded
         self.load()
-        try:
-            out = self._model.predict(
-                pairs, batch_size=self._batch_size, convert_to_numpy=True, show_progress_bar=False
-            )
-        except Exception as exc:
-            logger.exception("%s inference failed", self.description.capitalize())
-            raise self.error_class(f"The {self.description} model failed while scoring text.") from exc
-        return np.asarray(out, dtype=np.float32)
+        with tracing.span("model.predict", code_ref=f"{__name__}:LazyCrossEncoder._predict", model=self.model_name,
+                          purpose=self.description, pairs=len(pairs), batch_size=self._batch_size,
+                          model_was_loaded=was_loaded) as stage:
+            try:
+                out = self._model.predict(
+                    pairs, batch_size=self._batch_size, convert_to_numpy=True, show_progress_bar=False
+                )
+            except Exception as exc:
+                logger.exception("%s inference failed", self.description.capitalize())
+                error = self.error_class(f"The {self.description} model failed while scoring text.")
+                stage.fail(error.code)
+                raise error from exc
+            return np.asarray(out, dtype=np.float32)

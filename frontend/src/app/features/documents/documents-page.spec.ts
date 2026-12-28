@@ -9,6 +9,8 @@ import {
   UploadEvent,
 } from '../../models/document.model';
 import { AskOptions, DocumentsApi } from '../../services/documents-api';
+import { ApiError } from '../../services/http-explanation-api';
+import { TraceRegistry } from '../../services/trace-registry';
 import { DocumentsPage, LAB_STORAGE_KEY } from './documents-page';
 
 const doc = (over: Partial<DocumentInfo> = {}): DocumentInfo => ({
@@ -269,6 +271,26 @@ describe('DocumentsPage', () => {
       [1, 'What is inflation?'],
       [1, 'What is inflation?'],
     ]);
+  });
+
+  it('links a traced answer, and a failed question, to their own traces', async () => {
+    const env = await setup('1');
+    env.api.listResult.next([doc()]);
+    await env.stable();
+    await askOne(env);
+    const answer = { ...ANSWER };
+    TestBed.inject(TraceRegistry).record(answer, 'a'.repeat(32), 'ask', true);
+    env.api.askResult.next(answer);
+    await env.stable();
+    const link = env.el.querySelector<HTMLAnchorElement>('app-answer-card app-trace-link a');
+    expect(link?.getAttribute('href')).toBe(`/under-the-hood?trace=${'a'.repeat(32)}`);
+
+    await askOne(env, 'And viruses?');
+    env.api.askResult.error(new ApiError('The local model took too long.', 504, 'llm_timeout', 'r', 'b'.repeat(32)));
+    await env.stable();
+    const failed = env.el.querySelector<HTMLAnchorElement>('.thread [role=alert] app-trace-link a');
+    expect(failed?.textContent).toContain('See what went wrong');
+    expect(failed?.getAttribute('href')).toContain('b'.repeat(32));
   });
 
   it('validates the question', async () => {

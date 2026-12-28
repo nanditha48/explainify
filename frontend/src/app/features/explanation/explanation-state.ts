@@ -10,11 +10,12 @@ export type ExplanationState =
   | { status: 'invalid'; message: string }
   | { status: 'loading' }
   | { status: 'success'; data: Explanation }
-  | { status: 'error'; message: string };
+  /** traceId: the failed request's execution trace, when it was traced (Under the Hood). */
+  | { status: 'error'; message: string; traceId?: string };
 
 /** The quiz card's own state. It is fetched only after the explanation has arrived. */
 export type QuizState =
   | { status: 'idle' }
   | { status: 'loading' }
-  | { status: 'success'; questions: QuizQuestion[] }
-  | { status: 'error'; message: string };
+  | { status: 'success'; questions: QuizQuestion[]; traceId?: string | null }
+  | { status: 'error'; message: string; traceId?: string };

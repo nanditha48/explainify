@@ -16,10 +16,11 @@ import {
 } from '../../models/document.model';
 import { CONVERSATION_GONE, ConversationTurn } from '../../models/memory.model';
 import { DocumentsApi } from '../../services/documents-api';
-import { errorCode } from '../../services/http-explanation-api';
+import { errorCode, errorTraceId } from '../../services/http-explanation-api';
 import { conversationStore } from '../../services/learner-session';
 import { MemoryApi } from '../../services/memory-api';
 import { StateMessage } from '../../shared/components/state-message/state-message';
+import { TraceLink } from '../../shared/components/trace-link/trace-link';
 import { AnswerCard } from './answer-card';
 import { RetrievalComparison } from './retrieval-comparison';
 
@@ -38,6 +39,8 @@ export interface Turn {
   mode?: RetrievalMode;
   response?: AskResponse;
   error?: string;
+  /** The failed request's execution trace, when it was traced (Under the Hood). */
+  traceId?: string;
   comparison?: Comparison;
 }
 
@@ -55,7 +58,7 @@ export const POLL_MS = 1500;
  */
 @Component({
   selector: 'app-documents-page',
-  imports: [RouterLink, StateMessage, AnswerCard, RetrievalComparison],
+  imports: [RouterLink, StateMessage, AnswerCard, RetrievalComparison, TraceLink],
   templateUrl: './documents-page.html',
   styleUrl: './documents-page.scss',
 })
@@ -237,7 +240,7 @@ export class DocumentsPage {
   protected retry(turn: Turn): void {
     const id = this.selectedId();
     if (id === null || this.asking()) return;
-    this.runTurn(id, { ...turn, status: 'loading', error: undefined });
+    this.runTurn(id, { ...turn, status: 'loading', error: undefined, traceId: undefined });
   }
 
   private runTurn(documentId: number, turn: Turn): void {
@@ -251,7 +254,11 @@ export class DocumentsPage {
         next: (response) =>
           this.patchTurn(documentId, turn.id, { status: 'done', response, comparison: undefined }),
         error: (err: Error) =>
-          this.patchTurn(documentId, turn.id, { status: 'error', error: err.message }),
+          this.patchTurn(documentId, turn.id, {
+            status: 'error',
+            error: err.message,
+            traceId: errorTraceId(err),
+          }),
       });
   }
 

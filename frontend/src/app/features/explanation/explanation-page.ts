@@ -29,13 +29,15 @@ import {
 } from '../../models/memory.model';
 import { validateTopic } from '../../models/topic-validation';
 import { ExplanationApi } from '../../services/explanation-api';
-import { errorCode } from '../../services/http-explanation-api';
+import { errorCode, errorTraceId } from '../../services/http-explanation-api';
 import { conversationStore } from '../../services/learner-session';
 import { MemoryApi } from '../../services/memory-api';
+import { TraceRegistry } from '../../services/trace-registry';
 import { AiNotice } from '../../shared/components/ai-notice/ai-notice';
 import { SampleNotice } from '../../shared/components/sample-notice/sample-notice';
 import { StateMessage } from '../../shared/components/state-message/state-message';
 import { StylePicker } from '../../shared/components/style-picker/style-picker';
+import { TraceLink } from '../../shared/components/trace-link/trace-link';
 import { Quiz } from '../quiz/quiz';
 import { ExplanationState, QuizState } from './explanation-state';
 
@@ -60,7 +62,7 @@ import { ExplanationState, QuizState } from './explanation-state';
  */
 @Component({
   selector: 'app-explanation-page',
-  imports: [RouterLink, StylePicker, Quiz, SampleNotice, AiNotice, StateMessage],
+  imports: [RouterLink, StylePicker, Quiz, SampleNotice, AiNotice, StateMessage, TraceLink],
   templateUrl: './explanation-page.html',
   styleUrl: './explanation-page.scss',
 })
@@ -69,6 +71,7 @@ export class ExplanationPage {
   private readonly router = inject(Router);
   private readonly memory = inject(MemoryApi, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
+  private readonly traces = inject(TraceRegistry);
 
   /** Bound from query params by withComponentInputBinding(). Undefined when absent from the URL. */
   readonly topic = input<string | undefined>();
@@ -133,7 +136,7 @@ export class ExplanationPage {
           map((data) => this.succeeded(data, key)),
           startWith<ExplanationState>({ status: 'loading' }),
           catchError((err: unknown) =>
-            of<ExplanationState>({ status: 'error', message: errorMessage(err) }),
+            of<ExplanationState>({ status: 'error', message: errorMessage(err), traceId: errorTraceId(err) }),
           ),
         );
       }),
@@ -163,7 +166,7 @@ export class ExplanationPage {
         return this.api.quiz({ topic, explanation: quizSourceText(req.data) }).pipe(
           map((quiz): QuizState =>
             quiz.questions.length > 0
-              ? { status: 'success', questions: quiz.questions }
+              ? { status: 'success', questions: quiz.questions, traceId: this.traces.idFor(quiz) }
               : { status: 'error', message: 'No quiz questions came back. Try again.' },
           ),
           tap((state) => {
@@ -171,7 +174,7 @@ export class ExplanationPage {
           }),
           startWith<QuizState>({ status: 'loading' }),
           catchError((err: unknown) =>
-            of<QuizState>({ status: 'error', message: errorMessage(err) }),
+            of<QuizState>({ status: 'error', message: errorMessage(err), traceId: errorTraceId(err) }),
           ),
         );
       }),
@@ -295,7 +298,7 @@ export class ExplanationPage {
         return of<ExplanationState>(
           previous
             ? { status: 'success', data: previous.data }
-            : { status: 'error', message: errorMessage(err) },
+            : { status: 'error', message: errorMessage(err), traceId: errorTraceId(err) },
         );
       }),
     );

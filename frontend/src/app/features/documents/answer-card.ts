@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { AskResponse, retrievalModeLabel } from '../../models/document.model';
+import { TraceLink } from '../../shared/components/trace-link/trace-link';
 
 /**
  * One answer from the document, with the evidence behind it. Showing sources lets the learner
@@ -8,6 +9,7 @@ import { AskResponse, retrievalModeLabel } from '../../models/document.model';
  */
 @Component({
   selector: 'app-answer-card',
+  imports: [TraceLink],
   template: `
     @let r = response();
     <div class="answer">
@@ -97,9 +99,13 @@ import { AskResponse, retrievalModeLabel } from '../../models/document.model';
           </ol>
         </details>
       }
+      <p class="trace-row"><app-trace-link [result]="r" /></p>
     </div>
   `,
   styles: `
+    .trace-row {
+      margin: var(--space-2) 0 0;
+    }
     .answer {
       display: flex;
       flex-direction: column;

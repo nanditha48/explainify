@@ -97,6 +97,14 @@ def doc(ready_doc):
 # --- The path that ran --------------------------------------------------------------------------------
 
 
+def test_a_question_without_the_header_is_not_traced(documents_client, doc):
+    documents_client.app.state.fake_ollama = FakeOllama(chat_reply(SUPPORTED))
+    r = documents_client.post(f"/api/documents/{doc}/ask", json={"question": QUESTION})
+    assert r.status_code == 200 and r.json()["verification"]["status"] == "supported"
+    assert "X-Explainify-Trace-Id" not in r.headers
+    assert len(documents_client.app.state.trace_store) == 0
+
+
 def test_a_supported_answer_traces_each_stage_that_ran(documents_client, doc):
     r, trace = ask(documents_client, doc, {"question": QUESTION})
     assert r.status_code == 200 and r.json()["verification"]["status"] == "supported"

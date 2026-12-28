@@ -45,3 +45,16 @@ class TraceOut(ApiModel):
     duration_ms: float
     outcome: TraceOutcome
     spans: list[SpanOut] = Field(description="Only stages that ran, in the order they started.")
+
+
+class WorkflowEdge(ApiModel):
+    source: str
+    target: str
+    conditional: bool = Field(description="True when a router chooses this edge at run time.")
+
+
+class WorkflowGraph(ApiModel):
+    """The answer workflow's structure, read from the compiled LangGraph graph (not a drawing)."""
+
+    nodes: list[str] = Field(description="Node names, including __start__ and __end__.")
+    edges: list[WorkflowEdge]

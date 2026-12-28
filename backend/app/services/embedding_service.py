@@ -20,6 +20,7 @@ import threading
 
 import numpy as np
 
+from app.core import tracing
 from app.core.errors import EmbeddingModelError
 
 logger = logging.getLogger(__name__)
@@ -38,9 +39,13 @@ class EmbeddingService:
         """Load the model (downloading it on first use). Safe to call repeatedly and concurrently."""
         if self._model is not None:
             return
-        with self._lock:
+        # A traced request sees this as `model.load` (loaded_here=False: it waited for another's load).
+        with tracing.span("model.load", code_ref=f"{__name__}:EmbeddingService.load", model=self.model_name,
+                          purpose="embedding") as stage, self._lock:
             if self._model is not None:
+                stage.annotate(loaded_here=False)
                 return
+            stage.annotate(loaded_here=True)
             try:
                 from sentence_transformers import SentenceTransformer  # heavy import: only when needed
 
@@ -71,14 +76,17 @@ class EmbeddingService:
     def _encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.empty((0, self.dimension), dtype=np.float32)
+        was_loaded = self._model is not None
         self.load()
-        vectors = self._model.encode(
-            texts,
-            batch_size=self._batch_size,
-            normalize_embeddings=True,  # unit length: cosine similarity == dot product
-            convert_to_numpy=True,
-            show_progress_bar=False,
-        ).astype(np.float32)
+        with tracing.span("model.encode", code_ref=f"{__name__}:EmbeddingService._encode", model=self.model_name,
+                          purpose="embedding", texts=len(texts), model_was_loaded=was_loaded):
+            vectors = self._model.encode(
+                texts,
+                batch_size=self._batch_size,
+                normalize_embeddings=True,  # unit length: cosine similarity == dot product
+                convert_to_numpy=True,
+                show_progress_bar=False,
+            ).astype(np.float32)
         if vectors.shape != (len(texts), self.dimension):  # defensive: never store a wrong shape
             raise EmbeddingModelError(f"Unexpected embedding shape {vectors.shape}.")
         return vectors

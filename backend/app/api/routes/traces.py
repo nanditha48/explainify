@@ -5,7 +5,8 @@ from fastapi import APIRouter, Request, Response
 from app.api.deps import SessionToken
 from app.core.errors import TraceNotFoundError
 from app.schemas.common import ErrorResponse
-from app.schemas.traces import TraceOut
+from app.schemas.traces import TraceOut, WorkflowEdge, WorkflowGraph
+from app.services.answering.graph import answer_graph
 from app.services.memory.service import hash_token
 
 router = APIRouter(tags=["traces"])
@@ -25,3 +26,14 @@ async def get_trace(trace_id: str, request: Request, response: Response, session
                                  "that made the request.")
     response.headers["Cache-Control"] = "no-store"
     return trace.to_public()
+
+
+@router.get("/workflows/answer-graph", response_model=WorkflowGraph)
+async def get_answer_graph() -> WorkflowGraph:
+    """The document-answer workflow's nodes and edges, as LangGraph compiled them. Under the Hood
+    draws this and highlights the path a trace actually took. It holds no request data."""
+    graph = answer_graph().get_graph()
+    return WorkflowGraph(
+        nodes=list(graph.nodes),
+        edges=[WorkflowEdge(source=e.source, target=e.target, conditional=e.conditional) for e in graph.edges],
+    )

@@ -505,6 +505,28 @@ servers never record traces.
 Without the header, nothing is recorded and the request is unchanged. The `diagnostics` trace in
 the ask response is also unchanged.
 
+The reranker, verifier and embedding models load lazily. A trace shows `model.load` only when that
+request loaded the model, or waited for another request to finish loading it (`loaded_here`). The
+scoring itself is a separate `model.predict` or `model.encode` stage, with `model_was_loaded`.
+Loading behaviour is unchanged. `GET /api/workflows/answer-graph` returns the compiled LangGraph
+workflow's nodes and edges.
+
+**Under the Hood page** (`/under-the-hood`). Recording is opt-in and off by default. Once you
+switch on "Record how my requests are handled" on that page, explanations, quizzes and document
+answers in the browser link to their own trace ("See how this was made"; "See what went wrong" for a failure).
+The page shows:
+- the LangGraph workflow, with the path that ran highlighted and retried nodes marked ×2
+- dense and BM25 retrieval as parallel lanes, with their measured overlap and each method's
+  top-ranked chunks and scores
+- each answer attempt, with per-sentence verification scores against the real thresholds
+- abstention reasons
+- Ollama's own load, prompt and generation timings, and which local models were already loaded
+- a full expandable timeline
+
+It has a beginner mode and a technical mode. Only while recording is on does the browser send
+`X-Explainify-Trace: 1` with those three requests; while it is off nothing is traced and no
+result shows a trace link.
+
 Traces never contain prompts, answers, topics, document text, preference values, session tokens,
 credentials or URLs.
 

@@ -4,6 +4,8 @@ import { Subject } from 'rxjs';
 import { Explanation, ExplanationRequest, Quiz, QuizRequest } from '../../models/explanation.model';
 import { ExplanationApi } from '../../services/explanation-api';
 import { featuredSample, sampleQuiz } from '../../services/sample-data/sample-explanations';
+import { ApiError } from '../../services/http-explanation-api';
+import { TraceRegistry } from '../../services/trace-registry';
 import { ExplanationPage } from './explanation-page';
 
 /** A controllable fake: the test decides when (and whether) each response arrives. */
@@ -125,5 +127,44 @@ describe('ExplanationPage', () => {
     button(el, 'Try again')!.click();
     await fixture.whenStable();
     expect(api.calls.length).toBe(2);
+  });
+
+  // --- Under the Hood entry links (Part 2) -------------------------------------------------------
+
+  const TRACE_ID = 'abcdefabcdefabcdefabcdefabcdef12';
+  const traceHref = (el: HTMLElement, label: string) =>
+    [...el.querySelectorAll<HTMLAnchorElement>('app-trace-link a')]
+      .find((a) => a.textContent?.includes(label))
+      ?.getAttribute('href');
+
+  it('links a traced explanation and its quiz to their own traces', async () => {
+    const { fixture, el, api } = await setup('How neural networks learn', 'simple');
+    const registry = TestBed.inject(TraceRegistry);
+    const explanation = { ...LLM_EXPLANATION };
+    registry.record(explanation, TRACE_ID, 'explain', true);
+    api.response.next(explanation);
+    await fixture.whenStable();
+    expect(traceHref(el, 'See how this was made')).toBe(`/under-the-hood?trace=${TRACE_ID}`);
+
+    const quiz = { ...sampleQuiz('How neural networks learn') };
+    const quizTrace = 'f'.repeat(32);
+    registry.record(quiz, quizTrace, 'quiz', true);
+    api.quizResponse.next(quiz);
+    await fixture.whenStable();
+    expect(traceHref(el, 'See how this quiz was made')).toBe(`/under-the-hood?trace=${quizTrace}`);
+  });
+
+  it('shows no trace link for a result that was not traced', async () => {
+    const { fixture, el, api } = await setup('How neural networks learn', 'simple');
+    api.response.next(LLM_EXPLANATION);
+    await fixture.whenStable();
+    expect(el.querySelector('app-trace-link a')).toBeNull();
+  });
+
+  it('links a failed explanation to the trace of what went wrong', async () => {
+    const { fixture, el, api } = await setup('How neural networks learn', 'simple');
+    api.response.error(new ApiError('Ollama is not running.', 503, 'llm_unavailable', 'req', TRACE_ID));
+    await fixture.whenStable();
+    expect(traceHref(el, 'See what went wrong')).toBe(`/under-the-hood?trace=${TRACE_ID}`);
   });
 });

@@ -7,6 +7,7 @@ import { ExplanationApi } from './services/explanation-api';
 import { HttpExplanationApi } from './services/http-explanation-api';
 import { HttpMemoryApi, MemoryApi } from './services/memory-api';
 import { sessionInterceptor } from './services/session-interceptor';
+import { traceInterceptor } from './services/trace-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,7 +22,9 @@ export const appConfig: ApplicationConfig = {
     // HttpClient on its default XHR backend. (withFetch() would use fetch(), which can't report
     // upload progress, and the PDF upload shows a progress bar.)
     // Phase 5, Stage 4: the interceptor adds the anonymous learner session header to /api calls.
-    provideHttpClient(withInterceptors([sessionInterceptor])),
+    // Part 2: the trace interceptor asks for execution traces of explanations, quizzes and document
+    // answers (unless switched off on Under the Hood) and links each response to its trace.
+    provideHttpClient(withInterceptors([sessionInterceptor, traceInterceptor])),
 
     // THE swap point: every component asks for ExplanationApi and gets the backend-backed one.
     // For an offline demo with Phase 1 sample data, use instead:
