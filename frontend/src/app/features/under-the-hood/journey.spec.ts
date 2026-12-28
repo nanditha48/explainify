@@ -1,5 +1,6 @@
 import { Trace, TraceSpan } from '../../models/trace.model';
 import { journey, ran } from './journey';
+import { stationLabel } from './journey-text';
 import { EVEN_STEP_MS, REAL_MAX_MS, REAL_MIN_MS, replayPlan, speedLabel, stationAt, stepAt } from './replay';
 import {
   ASK_ABSTAIN,
@@ -148,6 +149,21 @@ describe('journey: only what ran', () => {
     const j = journey({ ...QUIZ, spans: [...QUIZ.spans, extra] });
     const s = j.stations.find((x) => x.name === 'future.stage')!;
     expect(s.kind).toBe('other');
+  });
+
+  it('shows a stage it has no description for under its real name, never dropped or renamed', () => {
+    // Derived from a fixture: one extra span with a name the catalogue doesn't know.
+    const root = QUIZ.spans.find((s) => s.parentId === null)!;
+    const last = QUIZ.spans.reduce((a, b) => (b.endMs > a.endMs ? b : a));
+    const odd: TraceSpan = { ...last, id: 'odd00000', parentId: root.id, name: 'cache.lookup_v2',
+      startMs: last.endMs + 0.1, endMs: last.endMs + 0.3, durationMs: 0.2, meta: {}, codeRef: null };
+    const j = journey({ ...QUIZ, spans: [...QUIZ.spans, odd] });
+    const station = j.stations.find((s) => s.name === 'cache.lookup_v2')!;
+    expect(station).toBeDefined();
+    expect(station.kind).toBe('other');
+    expect(stationLabel(station, 'beginner')).toBe('cache.lookup_v2');
+    expect(stationLabel(station, 'technical')).toBe('cache.lookup_v2');
+    expect(j.stations).toHaveLength(journey(QUIZ).stations.length + 1);
   });
 });
 
