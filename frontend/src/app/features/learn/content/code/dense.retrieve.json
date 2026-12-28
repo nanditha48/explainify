@@ -1,0 +1,1058 @@
+{
+ "id": "dense.retrieve",
+ "title": "DenseRetriever.retrieve",
+ "language": "python",
+ "file": "backend/app/services/retrieval/dense_retriever.py",
+ "symbol": "DenseRetriever.retrieve",
+ "startLine": 34,
+ "endLine": 50,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "ef276264de7255ae37ad6f9d37e3423ab5636f8a",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "retrieve"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "query_vector"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"retrieval.dense\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ":DenseRetriever.retrieve\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                          "
+   ],
+   [
+    "n",
+    "metric"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"cosine\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "limit"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "query_vector"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "query_vector"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "embed"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "rows"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_repo"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "search"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "query_vector"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "hits"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "                    "
+   ],
+   [
+    "n",
+    "r"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunk_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "r"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunk_index"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "r"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "page_number"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "r"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "content"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                    "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "DENSE"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "float"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "r"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "similarity"
+   ],
+   [
+    "p",
+    ")},"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ranks"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "DENSE"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rank"
+   ],
+   [
+    "p",
+    "},"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rank"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "r"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "enumerate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "rows"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "annotate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "o",
+    "**"
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ranking"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "hits"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "DENSE"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "hits"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 40,
+   "anchor": "query_vector = await self.embed(question)",
+   "beginner": [
+    [
+     "t",
+     "The question is embedded only if that hasn't happened yet."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "The retrieval service embeds once and passes the vector in, so hybrid search doesn't embed twice."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 41,
+   "anchor": "await self._repo.search(document_id, query_vector, top_k)",
+   "beginner": [
+    [
+     "t",
+     "The database finds the closest chunks (see Embeddings)."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "pgvector cosine search, scoped to this document."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The document id, the question, how many chunks, and the question's vector if already computed."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Candidates with their cosine similarity and dense rank."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "HybridRetriever.search",
+   "file": "backend/app/services/retrieval/hybrid_retriever.py",
+   "line": 68,
+   "how": "static",
+   "entry": "hybrid.search"
+  },
+  {
+   "symbol": "RetrievalService._retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 109,
+   "how": "static",
+   "entry": "retrieval.internal"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  },
+  {
+   "entry": "dense.embed",
+   "symbol": "DenseRetriever.embed"
+  },
+  {
+   "entry": "db.search",
+   "symbol": "DocumentsRepository.search"
+  }
+ ],
+ "codeRefs": [
+  "app.services.retrieval.dense_retriever:DenseRetriever.retrieve"
+ ],
+ "usedBy": {
+  "components": [
+   "dense-retrieval"
+  ],
+  "concepts": [
+   "bm25-dense"
+  ]
+ }
+}

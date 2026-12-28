@@ -34,21 +34,34 @@ export const routes: Routes = [
     loadComponent: () => import('./features/memory/memory-page').then((m) => m.MemoryPage),
   },
   {
-    // Part 2: this tab's recorded requests and the recording switch. Links from Milestone 3
+    // Part 2, Milestone 5: the Architecture Explorer (?component=ID selects a part, ?overlay=ID
+    // lays one of this tab's recorded requests over the map). Links from Milestone 3
     // (/under-the-hood?trace=ID) are sent on to the journey page, so they keep working.
     path: 'under-the-hood',
     pathMatch: 'full',
     title: 'Under the Hood — Explainify',
     canActivate: [legacyTraceLink],
-    loadComponent: () =>
-      import('./features/under-the-hood/under-the-hood-page').then((m) => m.UnderTheHoodPage),
+    loadComponent: () => import('./features/learn/explorer-page').then((m) => m.ExplorerPage),
   },
   {
-    // Part 2, Milestone 4: one request's journey, from its execution trace (?trace=ID).
+    // Part 2, Milestone 4: one request's journey, from its execution trace (?trace=ID); without
+    // a trace, this tab's recorded requests and the recording switch.
     path: 'under-the-hood/journey',
     title: 'Request journey — Explainify',
     loadComponent: () =>
       import('./features/under-the-hood/under-the-hood-page').then((m) => m.UnderTheHoodPage),
+  },
+  {
+    // Part 2, Milestone 5: a concept in three layers (?layer=understand|visualise|code).
+    path: 'under-the-hood/concepts/:conceptId',
+    title: 'Concept — Explainify',
+    loadComponent: () => import('./features/learn/concept-page').then((m) => m.ConceptPage),
+  },
+  {
+    // Part 2, Milestone 5: one catalogued piece of source code, with its commit and blob hash.
+    path: 'under-the-hood/code/:entryId',
+    title: 'In our code — Explainify',
+    loadComponent: () => import('./features/learn/code-page').then((m) => m.CodePage),
   },
   { path: '**', redirectTo: '' },
 ];

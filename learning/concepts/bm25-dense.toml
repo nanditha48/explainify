@@ -1,0 +1,193 @@
+id = "bm25-dense"
+title = "BM25 and dense retrieval"
+path = 2
+order = 3
+implemented = "yes"
+components = ["bm25", "dense-retrieval"]
+
+[summary]
+beginner = """
+There are two very different ways to find the right chunk: by matching words (BM25) or by matching
+meaning (dense search). Each catches things the other misses.
+"""
+technical = """
+BM25 scores lexical overlap with IDF weighting, term-frequency saturation and length normalisation,
+over an in-memory index per document. Dense retrieval ranks by cosine similarity of MiniLM embeddings
+in pgvector. Both return candidates with their own rank and score.
+"""
+
+[understand]
+analogy = """
+BM25 is a librarian who matches the exact words on your request slip and knows which words are rare.
+Dense search is a librarian who understands what you mean even when you use different words.
+"""
+beginner = """
+**Keyword search (BM25)** looks for the question's words in each chunk. It doesn't just count them:
+
+- a word that appears in almost every chunk counts for little, and a rare word counts for a lot,
+- saying a word ten times isn't ten times better than saying it twice,
+- and long chunks don't win just by being long.
+
+Before matching, the question and the chunks are turned into terms in exactly the same way:
+lowercased, split into words and numbers, common words like "the" dropped, and endings trimmed, so
+"vaccines" and "vaccination" both become "vaccin".
+
+**Dense search** compares meanings instead (see Embeddings). It understands paraphrases and
+synonyms, but blurs exact codes and rare names.
+
+So they fail in different ways. BM25 misses "collapsed star" when the text says "black hole"; dense
+search can confuse "E-271" with "E-217". Explainify runs both.
+"""
+technical = """
+BM25 for a query Q and a chunk D sums, over the query terms, IDF(q) · tf · (k1 + 1) / (tf + k1 ·
+(1 − b + b · |D| / avgdl)). `k1` controls how quickly repeated terms saturate and `b` how strongly
+chunk length is normalised. The classic IDF goes negative for terms in more than half the chunks,
+which happens often in a per-document index, so `LuceneBM25` overrides it with Lucene's
+always-positive `log(1 + (N − n + 0.5) / (n + 0.5))`.
+
+The index is built on first use from the chunks already in PostgreSQL and cached per document (LRU).
+Documents don't change after processing, so a cached index can't go stale. `BM25Index.search`
+returns no chunk that shares no term with the question. `tokenize` is the single tokenizer for
+indexing and querying: NFKC normalisation and lowercasing, runs of letters and runs of digits
+("E-271" → `e`, `271`), stopwords removed, Snowball stems.
+
+`DenseRetriever.retrieve` embeds the question unless the retrieval service already did, and asks
+pgvector for the top k by cosine. Each method records its own span (`retrieval.bm25`,
+`retrieval.dense`) with the chunk ids, ranks and scores it produced.
+"""
+example = """
+The tokenizer's own comment works through "Error E-271: the DHCP leases were exhausted". It becomes
+the terms `error`, `e`, `271`, `dhcp`, `leas`, `exhaust`. A question about "error e271" produces
+`error`, `e`, `271`, so it matches; so does a question about "exhausted leases", through the stems.
+"""
+limits = """
+- BM25 can't see synonyms or paraphrase, and a question made only of common words has no terms left once stopwords are removed.
+- BM25 scores grow with the number of matching terms, so they aren't comparable between questions, and a fixed BM25 threshold is crude.
+- Dense search blurs exact identifiers and has no reliable meaning for words the model never saw.
+- Neither method knows whether a chunk actually answers the question. Reranking and verification add that.
+"""
+
+[[understand.check]]
+question = "Why does a rare word count for more than a common one in BM25?"
+answer = """
+That's IDF. A word found in almost every chunk can't tell chunks apart, while a word found in one
+chunk is a strong signal of which chunk the question is about.
+"""
+
+[[understand.check]]
+question = "Why must the same tokenize function process both the chunks and the question?"
+answer = """
+If indexing produced "vaccin" but the query looked up "vaccines", nothing would match. Identical
+processing on both sides is the keyword-search version of using the same embedding model.
+"""
+
+[[understand.check]]
+question = "Give one question where BM25 beats dense search, and one where dense search wins."
+answer = """
+BM25: an exact code such as "E-271", which dense search may confuse with "E-217". Dense: a paraphrase
+such as "collapsed star" when the document says "black hole".
+"""
+
+[[visualise]]
+kind = "illustration"
+title = "Two ways to rank the same chunks"
+caption = """
+The two methods side by side, from the same question to two separate rankings.
+"""
+stages = [["Your question"], ["Terms: lowercase, split, drop stopwords, stem", "One vector for the question"],
+          ["A BM25 score per chunk", "A cosine similarity per chunk"], ["Keyword ranking", "Meaning ranking"]]
+
+[[visualise]]
+kind = "your-run"
+title = "Both rankings for your question"
+caption = """
+From your most recent recorded document question in this tab: the chunks each method found, with its
+own scores. Chunks are shown by number, never by their text.
+"""
+spans = ["retrieval.bm25", "retrieval.dense"]
+view = "retrieval"
+
+[[decision]]
+text = """
+Lucene's always-positive IDF instead of the classic one, because Explainify indexes one document at a
+time and common terms are often in more than half of its chunks.
+"""
+source = "docs/phase4-retrieval.md#an-idf-detail-that-matters-for-us"
+
+[[decision]]
+text = """
+The BM25 index lives in memory, one per document, built from the chunks already stored. PostgreSQL's
+built-in `ts_rank` wasn't used because it isn't BM25: it has no IDF and no saturation.
+"""
+source = "docs/phase4-retrieval.md#where-the-index-lives"
+
+[[code]]
+id = "bm25.tokenize"
+source = "backend/app/services/retrieval/tokenizer.py::tokenize"
+inputs = "Any text: a chunk at indexing time, or the question."
+outputs = "Its terms, in order, duplicates kept (BM25 counts them)."
+
+[[code.note]]
+anchor = "unicodedata.normalize(\"NFKC\", text).lower()"
+beginner = "Normalise and lowercase, so different ways of writing the same characters match."
+technical = "NFKC folds compatibility forms (e.g. full-width letters) before lowercasing."
+
+[[code.note]]
+anchor = "if w not in STOPWORDS"
+beginner = "Very common words that say nothing about the topic are dropped."
+technical = "A fixed English stopword list; a question of only stopwords yields no terms."
+
+[[code.note]]
+anchor = "_stemmer().stemWords(words)"
+beginner = "Word endings are trimmed, so different forms of a word match."
+technical = "Snowball (English); one stemmer per thread, because stemmer objects keep internal state."
+
+[[code]]
+id = "bm25.lucene-idf"
+source = "backend/app/services/retrieval/bm25_retriever.py::LuceneBM25._calc_idf"
+
+[[code.note]]
+anchor = "math.log(1 + (self.corpus_size - n + 0.5) / (n + 0.5))"
+beginner = "How rare a term is, as a weight that is never negative, so matching a common word never lowers a score."
+technical = "Lucene's IDF replaces rank_bm25's classic IDF and its arbitrary floor for negative values."
+
+[[code]]
+id = "bm25.index-search"
+source = "backend/app/services/retrieval/bm25_retriever.py::BM25Index.search"
+inputs = "The question and how many chunks to return."
+outputs = "Up to top_k chunks with a positive BM25 score, best first."
+
+[[code.note]]
+anchor = "np.argsort(-scores, kind=\"stable\")"
+beginner = "Highest score first; equal scores keep the document's order."
+technical = "A stable sort makes the ranking deterministic."
+
+[[code.note]]
+anchor = "if scores[i] <= 0:"
+beginner = "A chunk that shares no term with the question isn't a match at all, so the list stops here."
+technical = "With Lucene's IDF, a score of 0 means no shared term."
+
+[[code]]
+id = "bm25.retrieve"
+source = "backend/app/services/retrieval/bm25_retriever.py::BM25Retriever.retrieve"
+
+[[code.note]]
+anchor = "index_cached=document_id in self._cache"
+beginner = "The recording notes whether this document's index was already built."
+technical = "The first search of a document builds its index from the stored chunks."
+
+[[code]]
+id = "dense.retrieve"
+source = "backend/app/services/retrieval/dense_retriever.py::DenseRetriever.retrieve"
+inputs = "The document id, the question, how many chunks, and the question's vector if already computed."
+outputs = "Candidates with their cosine similarity and dense rank."
+
+[[code.note]]
+anchor = "query_vector = await self.embed(question)"
+beginner = "The question is embedded only if that hasn't happened yet."
+technical = "The retrieval service embeds once and passes the vector in, so hybrid search doesn't embed twice."
+
+[[code.note]]
+anchor = "await self._repo.search(document_id, query_vector, top_k)"
+beginner = "The database finds the closest chunks (see Embeddings)."
+technical = "pgvector cosine search, scoped to this document."

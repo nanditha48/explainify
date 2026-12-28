@@ -1,0 +1,971 @@
+{
+ "id": "models.encode",
+ "title": "EmbeddingService._encode",
+ "language": "python",
+ "file": "backend/app/services/embedding_service.py",
+ "symbol": "EmbeddingService._encode",
+ "startLine": 76,
+ "endLine": 92,
+ "commit": "c48a18fefade30776e1f649803df07111f7bb6de",
+ "blobSha": "d482db4d7d6a111f1e6f100cf1bbe48ed8a40dda",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "_encode"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "texts"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "])"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "texts"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "empty"
+   ],
+   [
+    "p",
+    "(("
+   ],
+   [
+    "mi",
+    "0"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "dimension"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dtype"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "float32"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "was_loaded"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_model"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "load"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"model.encode\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ":EmbeddingService._encode\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "model_name"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                          "
+   ],
+   [
+    "n",
+    "purpose"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"embedding\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "texts"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "texts"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "model_was_loaded"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "was_loaded"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "vectors"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_model"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "encode"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "texts"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "batch_size"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_batch_size"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "normalize_embeddings"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# unit length: cosine similarity == dot product"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "convert_to_numpy"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "show_progress_bar"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "False"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "astype"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "float32"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "vectors"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "shape"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "!="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "texts"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "dimension"
+   ],
+   [
+    "p",
+    "):"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# defensive: never store a wrong shape"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "raise"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "EmbeddingModelError"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\"Unexpected embedding shape "
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "n",
+    "vectors"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "shape"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ".\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "vectors"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 79,
+   "anchor": "was_loaded = self._model is not None",
+   "beginner": [
+    [
+     "t",
+     "Notes whether the model was already in memory, so a recording can tell loading time from working time."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Recorded on "
+    ],
+    [
+     "c",
+     "model.encode"
+    ],
+    [
+     "t",
+     " as "
+    ],
+    [
+     "c",
+     "model_was_loaded"
+    ],
+    [
+     "t",
+     "; a load, if any, is its own "
+    ],
+    [
+     "c",
+     "model.load"
+    ],
+    [
+     "t",
+     " span."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 86,
+   "anchor": "normalize_embeddings=True",
+   "beginner": [
+    [
+     "t",
+     "Every vector is scaled to length 1, so comparing two vectors compares only their direction."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "With unit vectors, cosine similarity equals the dot product."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 90,
+   "anchor": "if vectors.shape != (len(texts), self.dimension):",
+   "beginner": [
+    [
+     "t",
+     "A safety check: a vector of the wrong size is never stored."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "The database column would reject it anyway; failing here gives a clear error."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "A list of texts (chunks at upload, or one question)."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "One unit-length float32 vector per text."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "EmbeddingService.embed_documents",
+   "file": "backend/app/services/embedding_service.py",
+   "line": 71,
+   "how": "static",
+   "entry": "models.embed-documents"
+  },
+  {
+   "symbol": "EmbeddingService.embed_query",
+   "file": "backend/app/services/embedding_service.py",
+   "line": 74,
+   "how": "static",
+   "entry": "models.embed-query"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  }
+ ],
+ "codeRefs": [
+  "app.services.embedding_service:EmbeddingService._encode"
+ ],
+ "usedBy": {
+  "components": [
+   "local-models"
+  ],
+  "concepts": [
+   "embeddings"
+  ]
+ }
+}

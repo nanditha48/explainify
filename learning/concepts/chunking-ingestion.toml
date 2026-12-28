@@ -1,0 +1,192 @@
+id = "chunking-ingestion"
+title = "Chunking and document ingestion"
+path = 2
+order = 1
+implemented = "yes"
+components = ["ingestion", "pgvector"]
+
+[summary]
+beginner = """
+Before Explainify can search a PDF, it pulls out the text and cuts it into small, overlapping pieces
+called chunks. Each chunk is searched on its own and keeps its page number, so an answer can say
+where it came from.
+"""
+technical = """
+Ingestion is a background job: extract the page text, `chunk_pages` into fixed-size windows with
+overlap (cut at sentence ends, never across pages), embed every chunk with the same model that later
+embeds questions, and store text, page and vector in PostgreSQL.
+"""
+
+[understand]
+analogy = """
+Like cutting a long article into index cards, where each card repeats the last sentence of the card
+before it and has the page number written on it.
+"""
+beginner = """
+Imagine searching a whole book for one fact while only being able to judge whole pages. Every page
+mentions a bit of everything, so nothing stands out. Cutting the text into short pieces lets a piece
+be clearly about one thing.
+
+When you upload a PDF, Explainify:
+
+- checks that the file really is a PDF it can read,
+- pulls the text out page by page,
+- cuts each page into pieces of roughly the same size, preferring to cut at the end of a sentence,
+- repeats a little text at the start of each piece (the overlap), so a sentence on a cut line is whole in at least one piece,
+- and stores every piece with its page number.
+
+The slow part runs in the background, so the page can tell you when the document is ready.
+"""
+technical = """
+`accept_upload` does only the fast checks (type, size, a readable PDF) and the route returns
+202 Accepted. `process_document` then runs as a background task: pages are extracted in a worker
+thread (`asyncio.to_thread`), pages without text are skipped, and if nothing is left the document is
+marked failed with a clear message (scanned PDFs aren't read with OCR).
+
+`split_text` moves a window of `chunk_size` characters across each page. `_best_cut` moves the cut
+back to the last sentence end (`. `, `? `, `! ` or a newline) in the second half of the window, else
+to the last space, else cuts one enormous word hard. The next window starts `chunk_overlap`
+characters before the cut, moved forward to the start of a word, and always makes progress.
+Fragments shorter than `MIN_CHUNK_CHARS` (a lone page number, a running header) are dropped.
+
+`chunk_pages` numbers chunks across the whole document but never lets one cross a page, so every
+chunk has exactly one page number to cite. All chunks are then embedded together, in batches, and
+saved with their vectors; the uploaded PDF file is deleted afterwards.
+"""
+example = """
+A window ends in the middle of "The router restarts. Then the lights blink". The cut moves back to
+just after "restarts.", so the first sentence stays whole. The next chunk starts a little before the
+cut (the overlap), at the start of a word, so "The router restarts." appears in both chunks.
+"""
+limits = """
+- Fixed-size chunks ignore the document's structure: a heading can end up in a different chunk from the section it introduces.
+- PDF text extraction can't always recover reading order, for example in tables or multi-column layouts.
+- Scanned (image-only) PDFs have no extractable text and fail with a message; there is no OCR.
+- A chunk never crosses a page, so a paragraph split across two pages becomes two chunks.
+"""
+
+[[understand.check]]
+question = "Why does Explainify search chunks instead of whole pages?"
+answer = """
+A whole page usually covers several topics, so a single embedding of it is a blur that matches
+nothing strongly. A chunk is short enough to be about one thing, and only the best few chunks need to
+go into the AI's prompt.
+"""
+
+[[understand.check]]
+question = "What problem does the overlap solve?"
+answer = """
+A sentence that straddles a cut would be split in half, and neither half might match the question.
+Repeating the end of one chunk at the start of the next keeps every sentence whole in at least one
+chunk.
+"""
+
+[[understand.check]]
+question = "Why can every chunk cite exactly one page?"
+answer = """
+`chunk_pages` splits each page separately, so no chunk ever crosses a page boundary.
+"""
+
+[[visualise]]
+kind = "illustration"
+title = "From PDF to searchable chunks"
+caption = """
+The steps of `accept_upload` and `process_document`, in order. Uploads aren't recorded in traces,
+so there is no run of yours to replay for this concept.
+"""
+stages = [["Your PDF"], ["Checks: PDF type, size, readable"], ["Text, page by page"],
+          ["Overlapping chunks"], ["One vector per chunk"], ["Stored: text, page, vector"]]
+
+[[decision]]
+text = """
+Fixed-size windows with overlap, cut at sentence ends and never across pages, were chosen as the
+measured baseline. Recursive and semantic chunking were considered and not implemented.
+"""
+source = "docs/phase3-rag.md#3-chunking"
+
+[[code]]
+id = "ingestion.process-document"
+source = "backend/app/services/document_service.py::process_document"
+inputs = "The new document's id, the temporary PDF path, the repository, the embedding service and the settings."
+outputs = "Nothing: the document ends as 'ready' (chunks and vectors stored) or 'failed' (with a message)."
+
+[[code.note]]
+anchor = "chunk_pages(pages_with_text, settings.chunk_size, settings.chunk_overlap)"
+beginner = "The text is cut into chunks here, using the size and overlap from the settings."
+technical = "Only pages that have text are chunked; `chunk_size` and `chunk_overlap` come from `Settings`."
+
+[[code.note]]
+anchor = "embedder.embed_documents"
+beginner = "All the chunks are turned into vectors at once, in batches."
+technical = "In a worker thread (`asyncio.to_thread`), so the event loop keeps serving other requests."
+
+[[code.note]]
+anchor = "path.unlink(missing_ok=True)"
+beginner = "The uploaded PDF file is deleted when processing ends. Only the text and vectors are kept."
+technical = "In `finally`: the file is removed whether processing succeeded or failed."
+
+[[code]]
+id = "chunking.split-text"
+source = "backend/app/services/chunking.py::split_text"
+inputs = "One page's text, the window size and the overlap (in characters)."
+outputs = "The page's pieces, in order."
+
+[[code.note]]
+anchor = "end = _best_cut(text, start, end)"
+beginner = "If the window doesn't reach the end of the text, the cut moves back to a better place."
+technical = "`_best_cut` looks for a sentence end, then a space, in the second half of the window."
+
+[[code.note]]
+anchor = "next_start = end - overlap"
+beginner = "Step back by the overlap, so the end of this piece is repeated at the start of the next."
+technical = "Then forward to the next space, so the next chunk never starts mid-word."
+
+[[code.note]]
+anchor = "start = max(next_start, start + 1)"
+beginner = "Always move forward, so the loop can't get stuck on unusual text."
+technical = "Guarantees progress even when the overlap would step back past the previous start."
+
+[[code]]
+id = "chunking.best-cut"
+source = "backend/app/services/chunking.py::_best_cut"
+
+[[code.note]]
+anchor = "halfway = start + (end - start) // 2"
+beginner = "Only cut points in the second half of the window count, so pieces don't come out tiny."
+technical = "`rfind` from `halfway` to `end`: the last occurrence in the second half."
+
+[[code.note]]
+anchor = "for boundary in"
+beginner = "Sentence ends are tried first, then a line break."
+technical = "Tried in this order; the first kind found anywhere in the second half wins."
+
+[[code.note]]
+anchor = "return cut if cut != -1 else end"
+beginner = "With no space at all (one enormous word), the text is cut exactly at the window's end."
+technical = "The hard cut is the last resort, after sentence ends and spaces."
+
+[[code]]
+id = "chunking.chunk-pages"
+source = "backend/app/services/chunking.py::chunk_pages"
+inputs = "The pages that have text, and the size and overlap."
+outputs = "Chunks, each with a document-wide index, its page number and its text."
+
+[[code.note]]
+anchor = "if len(piece) >= MIN_CHUNK_CHARS:"
+beginner = "Tiny fragments, such as a lone page number, are dropped."
+technical = "Pieces shorter than `MIN_CHUNK_CHARS` would only add noise to search."
+
+[[code.note]]
+anchor = "chunk_index=len(chunks)"
+beginner = "Chunks are numbered across the whole document, in reading order."
+technical = "The index is unique per document (`UNIQUE (document_id, chunk_index)` in the schema)."
+
+[[code]]
+id = "config.chunk-size"
+source = "backend/app/core/config.py::Settings.chunk_size"
+title = "Settings.chunk_size"
+
+[[code]]
+id = "config.chunk-overlap"
+source = "backend/app/core/config.py::Settings.chunk_overlap"
+title = "Settings.chunk_overlap"

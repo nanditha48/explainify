@@ -1,0 +1,702 @@
+{
+ "id": "memory.rewrite-question",
+ "title": "rewrite_question",
+ "language": "python",
+ "file": "backend/app/services/answering/rewriter.py",
+ "symbol": "rewrite_question",
+ "startLine": 236,
+ "endLine": 245,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "d877489f8d0f40c891c1e6bf5aac6c4a9b010252",
+ "lines": [
+  [
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "rewrite_question"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "llm"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "OllamaClient"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "history"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Sequence"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Turn"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "*"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "enabled"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "bool"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "True"
+   ]
+  ],
+  [
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Rewrite"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"rewrite\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ":rewrite_question\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "history_turns"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "history"
+   ],
+   [
+    "p",
+    "))"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_rewrite_question"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "llm"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "history"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "enabled"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "enabled"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "c1",
+    "# Decisions and counts only: the question, the proposal and the terms are text."
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "annotate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "decision"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "decision"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "trigger"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "trigger"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rejected_for"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "rejected_for"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                       "
+   ],
+   [
+    "n",
+    "new_terms"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "new_terms"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dropped_terms"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "dropped_terms"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "                       "
+   ],
+   [
+    "n",
+    "rewritten"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "decision"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "=="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"rewritten\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "result"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "rewrite",
+   "file": "backend/app/services/answering/graph.py",
+   "line": 198,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "answer_sequential",
+   "file": "backend/app/services/answering/sequential.py",
+   "line": 71,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "_maybe_reference",
+   "file": "backend/app/services/memory/followups.py",
+   "line": 153,
+   "how": "static",
+   "entry": null
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  }
+ ],
+ "codeRefs": [
+  "app.services.answering.rewriter:rewrite_question"
+ ],
+ "usedBy": {
+  "components": [
+   "conversation-memory"
+  ],
+  "concepts": []
+ }
+}

@@ -1,0 +1,168 @@
+id = "hybrid-rrf"
+title = "Hybrid search and RRF"
+path = 2
+order = 4
+implemented = "yes"
+components = ["hybrid-rrf"]
+
+[summary]
+beginner = """
+Hybrid search runs keyword search and meaning search at the same time and merges their two ranked
+lists into one. Merging by position in the lists, rather than by score, is called Reciprocal Rank
+Fusion (RRF).
+"""
+technical = """
+`HybridRetriever.search` gathers dense and BM25 candidates concurrently; `reciprocal_rank_fusion`
+gives each chunk Σ wᵢ / (k + rankᵢ) over the lists that contain it, with deterministic tie-breaking.
+Raw scores are never added together.
+"""
+
+[understand]
+analogy = """
+Two judges rank the same contestants on scorecards that use different scales. Instead of adding
+incompatible scores, you award points by placing, and a contestant both judges placed high wins.
+"""
+beginner = """
+Keyword search and meaning search each produce a ranked list. To merge them you might add their
+scores, but the scores are on completely different scales: BM25 scores can be large numbers, while
+similarity scores sit between −1 and 1. Adding them would let BM25 decide everything.
+
+RRF ignores the scores and uses only positions. A chunk gets a small amount for being first in a
+list, slightly less for being second, and so on, and it collects that from every list it appears in.
+A chunk both methods found near the top collects from both lists and rises. A chunk only one method
+found still takes part, just lower.
+
+Explainify runs the two searches at the same time, which is why they appear side by side,
+overlapping, in a recorded journey.
+"""
+technical = """
+RRF(d) = Σᵢ wᵢ / (k + rankᵢ(d)), summed over the lists that contain d (the weights default to 1).
+`k` damps the advantage of the very top ranks: with a large k, rank 1 and rank 10 are close, so
+agreement between lists matters more than either list's exact order. A chunk missing from a list gets
+nothing from it, and a chunk repeated within one list counts once, at its best rank. Ties break by
+the best single rank, then by first appearance, so the order is deterministic.
+
+Each method nominates `candidates_per_method` chunks, more than the final top k, so it can contribute
+passages the other ranked low. `_fuse` merges candidates by chunk id and keeps both methods' ranks and
+scores, for the trace and for the relevance check. `rrf.py` also offers `normalised_score_fusion`
+(min-max scaled scores) for comparison.
+
+RRF scores aren't used as a relevance threshold. They reflect position, not relevance: the best chunk
+for an unrelated question still gets rank 1.
+"""
+example = """
+The worked example in `rrf.py`'s own docstring, with k = 60: BM25 ranks [A, B, C] and dense ranks
+[C, A, D]. A gets 1/61 + 1/62 = 0.03252 (high in both lists), C gets 1/63 + 1/61 = 0.03226, B gets
+1/62 = 0.01613 and D gets 1/63 = 0.01587. The fused order is A, C, B, D.
+"""
+limits = """
+- RRF throws the scores away: a chunk one method found overwhelmingly relevant gains no more than one that only just came first.
+- A chunk both methods rank modestly can outrank a strong hit from only one method.
+- The fused score says nothing about whether any chunk is relevant at all.
+- `k` and the weights are fixed settings, not tuned for your document.
+"""
+
+[[understand.check]]
+question = "Why doesn't Explainify simply add the BM25 score and the cosine similarity?"
+answer = """
+They're on different scales (BM25 is unbounded, cosine sits between −1 and 1), so the bigger numbers
+would dominate. RRF uses ranks, which are on the same scale for every method.
+"""
+
+[[understand.check]]
+question = "What happens to a chunk that only one of the two methods found?"
+answer = """
+It gets the contribution from that one list only. It still competes, but ranks below chunks that
+both methods found at similar positions.
+"""
+
+[[understand.check]]
+question = "Why can't the fused score decide whether a chunk is relevant?"
+answer = """
+It reflects positions in the lists, not relevance: for an unrelated question, the best of a bad lot
+still comes first. Relevance is judged on each method's own score instead.
+"""
+
+[[visualise]]
+kind = "illustration"
+title = "Two lists become one"
+caption = """
+`HybridRetriever.search`: the two searches run concurrently, then their lists are merged by rank.
+"""
+stages = [["Your question"], ["BM25 candidates", "Dense candidates"], ["Merged by chunk id"],
+          ["RRF: Σ w / (k + rank)"], ["One fused list"]]
+
+[[visualise]]
+kind = "your-run"
+title = "The fusion of your question"
+caption = """
+From your most recent recorded document question in this tab: each method's ranking and the fused
+order RRF produced, with the real scores. Chunks are shown by number, never by their text.
+"""
+spans = ["retrieval.fusion", "retrieval.bm25", "retrieval.dense"]
+view = "retrieval"
+
+[[decision]]
+text = """
+Adding raw scores was measured and rejected: BM25's large numbers decided everything and dense
+search's preference disappeared.
+"""
+source = "docs/phase4-retrieval.md#why-not-add-the-scores"
+
+[[decision]]
+text = """
+Fuse by rank with RRF, using k = 60 from the original paper, with merged duplicates and deterministic
+tie-breaking.
+"""
+source = "docs/phase4-retrieval.md#rrf-fuse-by-rank"
+
+[[code]]
+id = "hybrid.search"
+source = "backend/app/services/retrieval/hybrid_retriever.py::HybridRetriever.search"
+inputs = "The document, the question, the final top k, candidates per method, and the question's vector."
+outputs = "The fused list (cut to top k), plus each method's own list for the trace."
+
+[[code.note]]
+anchor = "n = max(top_k, candidates_per_method)"
+beginner = "Each method suggests more chunks than the final answer needs."
+technical = "So a passage one method ranks low can still be nominated by the other."
+
+[[code.note]]
+anchor = "await asyncio.gather("
+beginner = "Both searches start at once and run at the same time."
+technical = "In a trace, `retrieval.dense` and `retrieval.bm25` overlap: they really ran concurrently."
+
+[[code]]
+id = "hybrid.fuse"
+source = "backend/app/services/retrieval/hybrid_retriever.py::HybridRetriever.fuse"
+
+[[code.note]]
+anchor = "found_by_both=len(both)"
+beginner = "The recording notes how many chunks both methods found."
+technical = "Plus the fused ranking itself (`tracing.ranking`): chunk ids, ranks and scores only."
+
+[[code]]
+id = "rrf.reciprocal-rank-fusion"
+source = "backend/app/services/retrieval/rrf.py::reciprocal_rank_fusion"
+inputs = "Named ranked lists of ids (best first), k, and optional weights per list."
+outputs = "(id, fused score) pairs, best first."
+
+[[code.note]]
+anchor = "if key in seen_here:"
+beginner = "A chunk listed twice in the same list counts once, at its best position."
+technical = "Duplicates within one list shouldn't happen; this keeps the formula well defined if they do."
+
+[[code.note]]
+anchor = "weight / (k + rank)"
+beginner = "The whole idea in one line: points by position, added up across the lists."
+technical = "Σ wᵢ / (k + rankᵢ); ranks start at 1."
+
+[[code.note]]
+anchor = "best_rank[kv[0]], first_seen[kv[0]]"
+beginner = "Equal totals are ordered by the best single position, then by which came first."
+technical = "Deterministic tie-breaking, so the same inputs always give the same order."
+
+[[code]]
+id = "config.rrf-k"
+source = "backend/app/core/config.py::Settings.rrf_k"
+title = "Settings.rrf_k"

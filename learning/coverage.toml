@@ -1,0 +1,61 @@
+# How the catalogue covers what the backend can record in a trace.
+#
+# Every `code_ref` that backend/app passes to a span must either be explained by a catalogue entry
+# (found automatically: the entry whose module:qualname contains it), or be listed below. The
+# generator fails if one is missing, or if a listed one no longer exists or is already explained,
+# so this file always says honestly what has no walkthrough yet.
+
+# Library code a span points at. There's nothing of ours to show.
+external = [
+  "fastapi.exceptions:RequestValidationError",
+  "pydantic_core:from_json",
+]
+
+# Explainify code that traces point at but that has no walkthrough yet (Milestone 6 writes the
+# remaining learning paths). A station whose code_ref is here says "no walkthrough yet".
+not_yet_explained = [
+  "app.main:create_app",
+  "app.prompts.quiz_prompts:build_quiz_prompt",
+  "app.schemas.documents:AskRequest",
+  "app.schemas.documents:SearchRequest",
+  "app.schemas.explanation:ExplainRequest",
+  "app.schemas.quiz:QuizRequest",
+  "app.services.answering.common:abstention_fields",
+  "app.services.answering.common:answer_fields",
+  "app.services.container:build_llm",
+  "app.services.cross_encoder:LazyCrossEncoder.load",
+  "app.services.embedding_service:EmbeddingService.load",
+  "app.services.explanation_service:_shuffled",
+  "app.services.explanation_service:generate_quiz",
+  "app.services.llm_service:OllamaClient._chat_json",
+  "app.services.memory.explain:soft_profile",
+  "app.services.memory.followups:resolve_follow_up",
+  "app.services.memory.service:MemoryService.open_conversation",
+  "app.services.memory.service:MemoryService.profile",
+  "app.services.memory.service:MemoryService.recent_turns",
+  "app.services.retrieval.retrieval_service:RetrievalService._fill_similarities",
+]
+
+# Span names built at run time. The generator expands them from the code itself: the keys of the
+# named module-level dict literal.
+[[dynamic_span]]
+file = "backend/app/services/answering/graph.py"
+prefix = "graph."
+names_from = "NODES"
+
+# code_refs built at run time. They can't be listed statically, so they are reported as such (and,
+# having no fixed value, have no walkthrough).
+[[dynamic_code_ref]]
+file = "backend/app/services/answering/graph.py"
+expression = "f'{__name__}:{node.__name__}'"
+why = "Each LangGraph node's span points at the node function that ran (one of NODES)."
+
+[[dynamic_code_ref]]
+file = "backend/app/services/answering/graph.py"
+expression = "f'{__name__}:{router.__name__}'"
+why = "Each routing decision points at the route_after_* function that made it."
+
+[[dynamic_code_ref]]
+file = "backend/app/services/llm_service.py"
+expression = "f'{output_model.__module__}:{output_model.__qualname__}'"
+why = "Output validation points at the Pydantic schema the reply was checked against, which depends on the request."

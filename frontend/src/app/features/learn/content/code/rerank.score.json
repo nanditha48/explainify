@@ -1,0 +1,625 @@
+{
+ "id": "rerank.score",
+ "title": "CrossEncoderReranker.score",
+ "language": "python",
+ "file": "backend/app/services/retrieval/reranker.py",
+ "symbol": "CrossEncoderReranker.score",
+ "startLine": 37,
+ "endLine": 44,
+ "commit": "b152f2586bf2d88bb8669b0df1a308d54a2d9078",
+ "blobSha": "4ba5f4c998e575ba21d76eb35e7ddbbf10c166e7",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "score"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "])"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "        "
+   ],
+   [
+    "sd",
+    "\"\"\"One relevance logit per passage (higher = more relevant). Runs in batches.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "empty"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "mi",
+    "0"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dtype"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "float32"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_predict"
+   ],
+   [
+    "p",
+    "([("
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "p"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "p"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    "])"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "reshape"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "shape"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "!="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    "),)"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "or"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "all"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "isfinite"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "p",
+    ")):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "raise"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RerankerError"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"The reranking model returned unexpected scores.\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "scores"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 41,
+   "anchor": "self._predict([(question, p) for p in passages])",
+   "beginner": [
+    [
+     "t",
+     "Every (question, passage) pair goes through the model together."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Batched; recorded as "
+    ],
+    [
+     "c",
+     "model.predict"
+    ],
+    [
+     "t",
+     " with "
+    ],
+    [
+     "c",
+     "purpose"
+    ],
+    [
+     "t",
+     " reranking."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 42,
+   "anchor": "np.all(np.isfinite(scores))",
+   "beginner": [
+    [
+     "t",
+     "Exactly one real number per passage, or it's an error: never a silently wrong order."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "A wrong shape or NaN/inf raises "
+    ],
+    [
+     "c",
+     "RerankerError"
+    ],
+    [
+     "t",
+     ", which triggers the fallback."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The question and the candidate passages' text."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "One relevance logit per passage (higher is more relevant)."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "RetrievalService._rerank",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 163,
+   "how": "static",
+   "entry": "retrieval.rerank-step"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "models.predict",
+   "symbol": "LazyCrossEncoder._predict"
+  }
+ ],
+ "codeRefs": [
+  "app.services.retrieval.reranker:CrossEncoderReranker.score"
+ ],
+ "usedBy": {
+  "components": [
+   "reranker"
+  ],
+  "concepts": [
+   "reranking"
+  ]
+ }
+}

@@ -1,0 +1,1118 @@
+{
+ "id": "retrieval.retrieve",
+ "title": "RetrievalService.retrieve",
+ "language": "python",
+ "file": "backend/app/services/retrieval/retrieval_service.py",
+ "symbol": "RetrievalService.retrieve",
+ "startLine": 79,
+ "endLine": 93,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "55dfde453aba92bb171f12e1c75ef5d2a3b008e8",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "retrieve"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalResult"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_settings"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "or"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "retrieval_mode"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "or"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "top_k"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"retrieval\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ":RetrievalService.retrieve\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "requested_mode"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "value"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                          "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "overall"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_retrieve"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "overall"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "annotate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "value"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "fallback"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "fallback"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                             "
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "relevant"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "sum"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "relevant"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "                             "
+   ],
+   [
+    "n",
+    "relevant_flags"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "relevant"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "chunk_ids"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunk_id"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    "],"
+   ]
+  ],
+  [
+   [
+    "",
+    "                             "
+   ],
+   [
+    "n",
+    "min_similarity"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "min_similarity"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "min_bm25_score"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "min_bm25_score"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                             "
+   ],
+   [
+    "n",
+    "min_rerank_score"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "min_rerank_score"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "result"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 83,
+   "anchor": "mode = RetrievalMode(mode or s.retrieval_mode)",
+   "beginner": [
+    [
+     "t",
+     "A request may choose the kind of search; otherwise the configured default is used."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "dense, bm25, hybrid or hybrid_with_reranking."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 90,
+   "anchor": "relevant_flags=list(result.relevant)",
+   "beginner": [
+    [
+     "t",
+     "The recording keeps which results passed the relevance check."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "With the thresholds used, so a journey can show why a passage was or wasn't used."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The document, the question, an optional retrieval mode and top k."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Candidates, a relevance flag for each, the mode used, any fallback and timings."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "answer_sequential",
+   "file": "backend/app/services/answering/sequential.py",
+   "line": 79,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "compare_retrieval",
+   "file": "backend/app/services/rag_service.py",
+   "line": 99,
+   "how": "static",
+   "entry": null
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  },
+  {
+   "entry": "retrieval.internal",
+   "symbol": "RetrievalService._retrieve"
+  }
+ ],
+ "codeRefs": [
+  "app.services.retrieval.retrieval_service:RetrievalService.retrieve"
+ ],
+ "usedBy": {
+  "components": [
+   "retrieval-service"
+  ],
+  "concepts": [
+   "rag"
+  ]
+ }
+}

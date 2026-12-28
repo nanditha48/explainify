@@ -1,0 +1,858 @@
+{
+ "id": "retrieval.is-relevant",
+ "title": "RetrievalService.is_relevant",
+ "language": "python",
+ "file": "backend/app/services/retrieval/retrieval_service.py",
+ "symbol": "RetrievalService.is_relevant",
+ "startLine": 181,
+ "endLine": 194,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "55dfde453aba92bb171f12e1c75ef5d2a3b008e8",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "is_relevant"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "bool"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_settings"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "dense"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "DENSE"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "bm25"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "BM25"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "dense_ok"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dense"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "and"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dense"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "min_similarity"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "bm25_ok"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "bm25"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "and"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "bm25"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "min_bm25_score"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "=="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "DENSE"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dense_ok"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "=="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "BM25"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "bm25_ok"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "=="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "HYBRID"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dense_ok"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "or"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "bm25_ok"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "rerank"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "RERANK"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rerank"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "and"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rerank"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "min_rerank_score"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 192,
+   "anchor": "return dense_ok or bm25_ok",
+   "beginner": [
+    [
+     "t",
+     "Hybrid: relevant if either method's own score passes that method's own threshold."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Each score is compared only with a threshold on its own scale."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 194,
+   "anchor": "return rerank is not None and rerank >= s.min_rerank_score",
+   "beginner": [
+    [
+     "t",
+     "With reranking, only the cross-encoder's score decides."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Its logit has a stable meaning across questions, unlike BM25 scores."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "RetrievalService._retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 153,
+   "how": "static",
+   "entry": "retrieval.internal"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "retrieval-service"
+  ],
+  "concepts": [
+   "rag"
+  ]
+ }
+}

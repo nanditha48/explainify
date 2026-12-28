@@ -1,0 +1,1215 @@
+{
+ "id": "tracing.span",
+ "title": "span",
+ "language": "python",
+ "file": "backend/app/core/tracing.py",
+ "symbol": "span",
+ "startLine": 301,
+ "endLine": 325,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "9a03e3c3b0695c4306ecd5bd8d3fcd820f44444c",
+ "lines": [
+  [
+   [
+    "nd",
+    "@contextmanager"
+   ]
+  ],
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "name"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "*"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "**"
+   ],
+   [
+    "n",
+    "meta"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Any"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Iterator"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Span"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_NoSpan"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"Record one stage, if the request is traced. The span is `ok` when the block finishes,"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    `error` (with a code) when it raises; the exception is never swallowed.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "trace"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_trace"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "trace"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "yield"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NO_SPAN"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "trace"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "open"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "name"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_span"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "(),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "meta"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "yield"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NO_SPAN"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "token"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_span"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "set"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "id"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "try"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "yield"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "except"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ne",
+    "BaseException"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "exc"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "status"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "!="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"error\""
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "status"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "error"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"error\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "error_code"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "exc"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "raise"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "else"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "status"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "=="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"running\""
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "status"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"ok\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "finally"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "s"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "trace"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "now"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "_span"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "reset"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "token"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "ask_document",
+   "file": "backend/app/api/routes/documents.py",
+   "line": 84,
+   "how": "static",
+   "entry": "api.ask-document"
+  },
+  {
+   "symbol": "mark",
+   "file": "backend/app/core/tracing.py",
+   "line": 341,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "load_history",
+   "file": "backend/app/services/answering/common.py",
+   "line": 76,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "save_turn",
+   "file": "backend/app/services/answering/common.py",
+   "line": 88,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "generate_draft",
+   "file": "backend/app/services/answering/common.py",
+   "line": 132,
+   "how": "static",
+   "entry": "rag.generate-draft"
+  },
+  {
+   "symbol": "generate_draft",
+   "file": "backend/app/services/answering/common.py",
+   "line": 134,
+   "how": "static",
+   "entry": "rag.generate-draft"
+  },
+  {
+   "symbol": "verify_draft",
+   "file": "backend/app/services/answering/common.py",
+   "line": 150,
+   "how": "static",
+   "entry": "rag.verify-draft"
+  },
+  {
+   "symbol": "answer_fields",
+   "file": "backend/app/services/answering/common.py",
+   "line": 215,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "check_coverage",
+   "file": "backend/app/services/answering/coverage.py",
+   "line": 120,
+   "how": "static",
+   "entry": "verify.check-coverage"
+  },
+  {
+   "symbol": "_traced.run",
+   "file": "backend/app/services/answering/graph.py",
+   "line": 387,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "answer_with_graph",
+   "file": "backend/app/services/answering/graph.py",
+   "line": 471,
+   "how": "static",
+   "entry": "graph.answer-with-graph"
+  },
+  {
+   "symbol": "rewrite_question",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 239,
+   "how": "static",
+   "entry": "memory.rewrite-question"
+  },
+  {
+   "symbol": "LazyCrossEncoder.load",
+   "file": "backend/app/services/cross_encoder.py",
+   "line": 48,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "LazyCrossEncoder._predict",
+   "file": "backend/app/services/cross_encoder.py",
+   "line": 71,
+   "how": "static",
+   "entry": "models.predict"
+  },
+  {
+   "symbol": "EmbeddingService.load",
+   "file": "backend/app/services/embedding_service.py",
+   "line": 43,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "EmbeddingService._encode",
+   "file": "backend/app/services/embedding_service.py",
+   "line": 81,
+   "how": "static",
+   "entry": "models.encode"
+  },
+  {
+   "symbol": "generate_explanation",
+   "file": "backend/app/services/explanation_service.py",
+   "line": 25,
+   "how": "static",
+   "entry": "explanation.generate"
+  },
+  {
+   "symbol": "generate_explanation",
+   "file": "backend/app/services/explanation_service.py",
+   "line": 34,
+   "how": "static",
+   "entry": "explanation.generate"
+  },
+  {
+   "symbol": "generate_quiz",
+   "file": "backend/app/services/explanation_service.py",
+   "line": 50,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "generate_quiz",
+   "file": "backend/app/services/explanation_service.py",
+   "line": 60,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "generate_quiz",
+   "file": "backend/app/services/explanation_service.py",
+   "line": 65,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "OllamaClient.generate_structured",
+   "file": "backend/app/services/llm_service.py",
+   "line": 144,
+   "how": "static",
+   "entry": "llm.generate-structured"
+  },
+  {
+   "symbol": "OllamaClient.generate_structured",
+   "file": "backend/app/services/llm_service.py",
+   "line": 147,
+   "how": "static",
+   "entry": "llm.generate-structured"
+  },
+  {
+   "symbol": "OllamaClient._parse",
+   "file": "backend/app/services/llm_service.py",
+   "line": 175,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "OllamaClient._parse",
+   "file": "backend/app/services/llm_service.py",
+   "line": 184,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "OllamaClient._chat_json",
+   "file": "backend/app/services/llm_service.py",
+   "line": 213,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "soft_profile",
+   "file": "backend/app/services/memory/explain.py",
+   "line": 44,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "explain_with_memory",
+   "file": "backend/app/services/memory/explain.py",
+   "line": 78,
+   "how": "static",
+   "entry": "memory.explain-with-memory"
+  },
+  {
+   "symbol": "explain_with_memory",
+   "file": "backend/app/services/memory/explain.py",
+   "line": 90,
+   "how": "static",
+   "entry": "memory.explain-with-memory"
+  },
+  {
+   "symbol": "explain_with_memory",
+   "file": "backend/app/services/memory/explain.py",
+   "line": 93,
+   "how": "static",
+   "entry": "memory.explain-with-memory"
+  },
+  {
+   "symbol": "_profile_or_none",
+   "file": "backend/app/services/memory/explain.py",
+   "line": 144,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "_save",
+   "file": "backend/app/services/memory/explain.py",
+   "line": 157,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "answer_question",
+   "file": "backend/app/services/rag_service.py",
+   "line": 73,
+   "how": "static",
+   "entry": "rag.answer-question"
+  },
+  {
+   "symbol": "BM25Retriever.retrieve",
+   "file": "backend/app/services/retrieval/bm25_retriever.py",
+   "line": 127,
+   "how": "static",
+   "entry": "bm25.retrieve"
+  },
+  {
+   "symbol": "select_context",
+   "file": "backend/app/services/retrieval/context.py",
+   "line": 44,
+   "how": "static",
+   "entry": "rag.select-context"
+  },
+  {
+   "symbol": "DenseRetriever.embed",
+   "file": "backend/app/services/retrieval/dense_retriever.py",
+   "line": 29,
+   "how": "static",
+   "entry": "dense.embed"
+  },
+  {
+   "symbol": "DenseRetriever.retrieve",
+   "file": "backend/app/services/retrieval/dense_retriever.py",
+   "line": 37,
+   "how": "static",
+   "entry": "dense.retrieve"
+  },
+  {
+   "symbol": "HybridRetriever.fuse",
+   "file": "backend/app/services/retrieval/hybrid_retriever.py",
+   "line": 74,
+   "how": "static",
+   "entry": "hybrid.fuse"
+  },
+  {
+   "symbol": "RetrievalService.retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 85,
+   "how": "static",
+   "entry": "retrieval.retrieve"
+  },
+  {
+   "symbol": "RetrievalService._retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 125,
+   "how": "static",
+   "entry": "retrieval.internal"
+  },
+  {
+   "symbol": "RetrievalService._retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 147,
+   "how": "static",
+   "entry": "retrieval.internal"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "observability"
+  ],
+  "concepts": []
+ }
+}

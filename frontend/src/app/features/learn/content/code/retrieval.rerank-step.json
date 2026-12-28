@@ -1,0 +1,809 @@
+{
+ "id": "retrieval.rerank-step",
+ "title": "RetrievalService._rerank",
+ "language": "python",
+ "file": "backend/app/services/retrieval/retrieval_service.py",
+ "symbol": "RetrievalService._rerank",
+ "startLine": 160,
+ "endLine": 170,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "55dfde453aba92bb171f12e1c75ef5d2a3b008e8",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "_rerank"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "])"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidates"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "asyncio"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "to_thread"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_reranker"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "score"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "content"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    "])"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "score"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "zip"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "strict"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "RERANK"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "float"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "score"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "c1",
+    "# sorted() is stable: equal reranker scores keep their hybrid order."
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "reranked"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "sorted"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "key"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "k",
+    "lambda"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "RERANK"
+   ],
+   [
+    "p",
+    "])"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rank"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "enumerate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "reranked"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ranks"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "RERANK"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rank"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "reranked"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 163,
+   "anchor": "await asyncio.to_thread(self._reranker.score",
+   "beginner": [
+    [
+     "t",
+     "The model runs in a worker thread."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "So the event loop isn't blocked during inference."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 167,
+   "anchor": "reranked = sorted(candidates, key=lambda c: -c.scores[Method.RERANK])",
+   "beginner": [
+    [
+     "t",
+     "Sort by the cross-encoder's score; equal scores keep their earlier order."
+    ]
+   ],
+   "technical": [
+    [
+     "c",
+     "sorted"
+    ],
+    [
+     "t",
+     " is stable, so ties keep the hybrid order."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "RetrievalService._retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 131,
+   "how": "static",
+   "entry": "retrieval.internal"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "rerank.score",
+   "symbol": "CrossEncoderReranker.score"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "retrieval-service"
+  ],
+  "concepts": [
+   "reranking"
+  ]
+ }
+}

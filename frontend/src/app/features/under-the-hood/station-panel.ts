@@ -1,5 +1,7 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MetaValue, TraceSpan } from '../../models/trace.model';
+import { Catalogue, entryForCodeRef } from '../learn/catalogue';
 import { beginnerFacts, fmtMeta, fmtMs } from './format';
 import { Journey, Station } from './journey';
 import { KIND_LABEL, ordinal, stationInfo, stationLabel } from './journey-text';
@@ -12,6 +14,7 @@ import { ExplainMode, errorText, stageLabel } from './stage-catalogue';
  */
 @Component({
   selector: 'app-station-panel',
+  imports: [RouterLink],
   template: `
     @let s = station();
     @if (s) {
@@ -68,6 +71,17 @@ import { ExplainMode, errorText, stageLabel } from './stage-catalogue';
             }
           }
 
+          @if (s.span!.codeRef) {
+            @if (codeEntry(); as id) {
+              <p class="code-link">
+                <a [routerLink]="['/under-the-hood/code', id]">In our code</a>:
+                {{ mode() === 'beginner' ? 'the function that ran for this stage' : 'walkthrough of ' + s.span!.codeRef }}
+              </p>
+            } @else if (catalogue.map()) {
+              <p class="code-link muted">No code walkthrough for this stage yet.</p>
+            }
+          }
+
           @if (s.inner.length) {
             <h4>Inside this stage</h4>
             <ul class="inner">
@@ -104,6 +118,8 @@ import { ExplainMode, errorText, stageLabel } from './stage-catalogue';
     .meta td { padding: 2px 0; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .code { margin: var(--space-3) 0 0; font-size: var(--text-xs); overflow-wrap: anywhere; }
     .hint { margin: 0; font-size: var(--text-sm); }
+    .code-link { margin: var(--space-3) 0 0; font-size: var(--text-sm); overflow-wrap: anywhere; }
+    .muted { color: var(--ink-muted); }
   `,
 })
 export class StationPanel {
@@ -111,6 +127,7 @@ export class StationPanel {
   readonly station = input<Station | null>(null);
   readonly mode = input<ExplainMode>('beginner');
 
+  protected readonly catalogue = inject(Catalogue);
   protected readonly kindLabel = KIND_LABEL;
   protected readonly ordinal = ordinal;
   protected readonly fmt = fmtMs;
@@ -125,6 +142,17 @@ export class StationPanel {
     const s = this.station();
     return s ? stationInfo(s) : null;
   });
+  /** The catalogue entry for the code this stage's span names (its code_ref), if there is one. */
+  protected readonly codeEntry = computed(() => {
+    const map = this.catalogue.map();
+    const ref = this.station()?.span?.codeRef ?? null;
+    return map ? entryForCodeRef(map, ref) : null;
+  });
+
+  constructor() {
+    void this.catalogue.loadMap().catch(() => undefined);
+  }
+
   protected readonly failedTries = computed(() => this.station()?.tries.filter((t) => t.status === 'error').length ?? 0);
 
   /** Plain sentences from the station's span and the spans inside it, without repeats. */

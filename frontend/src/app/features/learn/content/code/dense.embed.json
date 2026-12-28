@@ -1,0 +1,423 @@
+{
+ "id": "dense.embed",
+ "title": "DenseRetriever.embed",
+ "language": "python",
+ "file": "backend/app/services/retrieval/dense_retriever.py",
+ "symbol": "DenseRetriever.embed",
+ "startLine": 28,
+ "endLine": 32,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "ef276264de7255ae37ad6f9d37e3423ab5636f8a",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "embed"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"retrieval.embed_query\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"app.services.embedding_service:EmbeddingService.embed_query\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                          "
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "getattr"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_embedder"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"model_name\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "                          "
+   ],
+   [
+    "n",
+    "dimensions"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "getattr"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_embedder"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"dimension\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ")):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "asyncio"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "to_thread"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_embedder"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "embed_query"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 32,
+   "anchor": "asyncio.to_thread(self._embedder.embed_query, question)",
+   "beginner": [
+    [
+     "t",
+     "The model runs in a worker thread, so the server keeps handling other requests meanwhile."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Recorded as "
+    ],
+    [
+     "c",
+     "retrieval.embed_query"
+    ],
+    [
+     "t",
+     ", with the model name and the vector size."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "DenseRetriever.retrieve",
+   "file": "backend/app/services/retrieval/dense_retriever.py",
+   "line": 40,
+   "how": "static",
+   "entry": "dense.retrieve"
+  },
+  {
+   "symbol": "RetrievalService._retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 105,
+   "how": "static",
+   "entry": "retrieval.internal"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  },
+  {
+   "entry": "models.embed-query",
+   "symbol": "EmbeddingService.embed_query"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "dense-retrieval"
+  ],
+  "concepts": [
+   "embeddings"
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "id": "config.chunk-overlap",
+ "title": "Settings.chunk_overlap",
+ "language": "python",
+ "file": "backend/app/core/config.py",
+ "symbol": "Settings.chunk_overlap",
+ "startLine": 58,
+ "endLine": 58,
+ "commit": "4965a44549c49a347294015f626b8771070c0aec",
+ "blobSha": "471f93044436ec7dfcf596c5f39d9a1e893dd7e3",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "chunk_overlap"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "120"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "ingestion"
+  ],
+  "concepts": [
+   "chunking-ingestion"
+  ]
+ }
+}

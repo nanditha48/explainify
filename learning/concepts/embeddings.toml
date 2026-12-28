@@ -1,0 +1,193 @@
+id = "embeddings"
+title = "Embeddings and vector search"
+path = 2
+order = 2
+implemented = "yes"
+components = ["local-models", "dense-retrieval", "pgvector"]
+
+[summary]
+beginner = """
+An embedding turns a piece of text into a long list of numbers that captures its meaning. Texts about
+similar things get similar lists, so the database can find the chunks whose meaning is closest to your
+question.
+"""
+technical = """
+A MiniLM sentence-transformers model maps text to a fixed-length, normalised vector. Chunks are
+embedded at upload and the question at ask time, with the same model. pgvector orders this
+document's chunks by cosine distance (`<=>`) and returns the top k.
+"""
+
+[understand]
+analogy = """
+A map of meanings: every chunk is a pin on a huge map, placed so that pins about similar things sit
+close together. Your question gets a pin too, and searching means finding the nearest pins.
+"""
+beginner = """
+A computer can't compare meanings directly, but it can compare numbers. An embedding model reads a
+piece of text and produces a list of numbers, called a vector. It was trained on very many pairs of
+related sentences, so texts that mean similar things end up with vectors that point in similar
+directions, even when they share no words ("collapsed star" and "black hole").
+
+Explainify embeds every chunk once, when you upload the PDF, and stores the vectors in the database.
+When you ask a question, only the question needs embedding. The database then compares the
+question's vector with each chunk's vector and returns the closest ones.
+
+The chunks and the question must go through the same model: vectors from different models live in
+different spaces and can't be compared.
+"""
+technical = """
+`EmbeddingService._encode` calls `SentenceTransformer.encode` with `normalize_embeddings=True`, so
+every vector has length 1 and cosine similarity equals the dot product. The model is loaded lazily,
+once, behind a lock. Its output size is checked against `embedding_dimension`, which is also the size
+of the database column, so a different model can't silently store mismatched vectors.
+
+The question is embedded in a worker thread (`asyncio.to_thread`) so the event loop stays free.
+`DocumentsRepository.search` runs `ORDER BY embedding <=> query LIMIT k` for one document: `<=>` is
+pgvector's cosine distance (1 − similarity), and the method returns `1 − distance` as the
+similarity. Because each search covers one document's chunks, PostgreSQL computes exact distances,
+using the index on `document_id`; no approximate (HNSW) index is needed at this size.
+
+In a trace, `retrieval.embed_query` is the question's embedding (with `model.encode` inside it, and
+`model.load` the first time the model is needed) and `retrieval.dense` is the database search.
+"""
+example = """
+"What happens to a collapsed star?" and a chunk about black holes share almost no words, but their
+vectors point in nearly the same direction, so dense search finds the chunk. The reverse also
+happens: chunks about error "E-271" and error "E-217" get nearly the same vector, which is why exact
+codes are better found by keyword search.
+"""
+limits = """
+- Similar vectors mean related topics, not a correct answer. The closest chunk to an unrelated question still comes first, which is why relevance thresholds exist.
+- Exact strings blur: codes, part numbers and rare names may get almost the same vector as a near-miss.
+- The model reads only the start of a long text and ignores the rest, one reason chunks are kept short.
+- Changing the embedding model means embedding every document again.
+"""
+
+[[understand.check]]
+question = "Why must the question and the chunks use the same embedding model?"
+answer = """
+Each model arranges its own space of vectors. Numbers from two different models aren't comparable,
+so the nearest-vector search would be meaningless.
+"""
+
+[[understand.check]]
+question = "Why are the vectors normalised to length 1?"
+answer = """
+For unit-length vectors, cosine similarity is simply the dot product, so the distance pgvector
+computes compares only the directions of the two vectors.
+"""
+
+[[understand.check]]
+question = "Why doesn't Explainify use an approximate vector index (HNSW)?"
+answer = """
+Every search is limited to one document's chunks, so PostgreSQL can compute the exact distance to
+each of them quickly. An approximate index pays off only when searching many thousands of chunks at
+once.
+"""
+
+[[visualise]]
+kind = "illustration"
+title = "Two moments: upload and question"
+caption = """
+Both paths go through the same model. The chunk vectors are computed once, at upload; the question's
+vector is computed each time you ask.
+"""
+stages = [["Each chunk (at upload)", "Your question (when you ask)"], ["The same embedding model"],
+          ["Chunk vectors in pgvector", "Question vector"], ["Nearest chunks by cosine distance"]]
+
+[[visualise]]
+kind = "your-run"
+title = "Embedding your question, for real"
+caption = """
+From your most recent recorded document question in this tab: how long embedding the question took,
+whether the model was already loaded, and the dense search that followed.
+"""
+spans = ["retrieval.embed_query", "retrieval.dense"]
+view = "stations"
+
+[[decision]]
+text = """
+Exact search within one document instead of an approximate HNSW index: every search is scoped to one
+document, so exact distances are fast and fully accurate. The HNSW statement is kept in the schema as
+a comment for when search spans many documents.
+"""
+source = "docs/phase3-rag.md#4-pgvector-and-the-schema"
+
+[[code]]
+id = "models.encode"
+source = "backend/app/services/embedding_service.py::EmbeddingService._encode"
+inputs = "A list of texts (chunks at upload, or one question)."
+outputs = "One unit-length float32 vector per text."
+
+[[code.note]]
+anchor = "was_loaded = self._model is not None"
+beginner = "Notes whether the model was already in memory, so a recording can tell loading time from working time."
+technical = "Recorded on `model.encode` as `model_was_loaded`; a load, if any, is its own `model.load` span."
+
+[[code.note]]
+anchor = "normalize_embeddings=True"
+beginner = "Every vector is scaled to length 1, so comparing two vectors compares only their direction."
+technical = "With unit vectors, cosine similarity equals the dot product."
+
+[[code.note]]
+anchor = "if vectors.shape != (len(texts), self.dimension):"
+beginner = "A safety check: a vector of the wrong size is never stored."
+technical = "The database column would reject it anyway; failing here gives a clear error."
+
+[[code]]
+id = "models.embed-query"
+source = "backend/app/services/embedding_service.py::EmbeddingService.embed_query"
+
+[[code]]
+id = "models.embed-documents"
+source = "backend/app/services/embedding_service.py::EmbeddingService.embed_documents"
+
+[[code]]
+id = "dense.embed"
+source = "backend/app/services/retrieval/dense_retriever.py::DenseRetriever.embed"
+
+[[code.note]]
+anchor = "asyncio.to_thread(self._embedder.embed_query, question)"
+beginner = "The model runs in a worker thread, so the server keeps handling other requests meanwhile."
+technical = "Recorded as `retrieval.embed_query`, with the model name and the vector size."
+
+[[code]]
+id = "db.search"
+source = "backend/app/db/documents_repo.py::DocumentsRepository.search"
+inputs = "The document id, the question's vector and how many chunks to return."
+outputs = "The closest chunks, each with its similarity (1 − cosine distance)."
+
+[[code.note]]
+anchor = "1 - (embedding <=> %(q)s) AS similarity"
+beginner = "`<=>` measures how far apart two vectors point; one minus it is the similarity (higher is closer)."
+technical = "pgvector's cosine distance: 0 = same direction, 1 = unrelated, 2 = opposite."
+
+[[code.note]]
+anchor = "WHERE document_id = %(doc)s"
+beginner = "Only this document's chunks are searched."
+technical = "The B-tree index from `UNIQUE (document_id, chunk_index)` narrows the scan; distances are exact."
+
+[[code.note]]
+anchor = "ORDER BY embedding"
+beginner = "Closest first, then only the first few are returned."
+technical = "Every value is a query parameter, including the vector (the pgvector adapter sends the NumPy array)."
+
+[[code]]
+id = "db.document-chunks"
+source = "backend/app/db/schema.sql::document_chunks"
+title = "Table document_chunks"
+
+[[code.note]]
+anchor = "REFERENCES documents (id) ON DELETE CASCADE"
+beginner = "Deleting a document deletes its chunks too."
+technical = "In the same statement, by the database."
+
+[[code.note]]
+anchor = "vector({dimension})"
+beginner = "The vector column has a fixed size; the database refuses a vector of any other size."
+technical = "`{dimension}` is filled in from `EXPLAINIFY_EMBEDDING_DIMENSION` when the schema is applied."
+
+[[code]]
+id = "config.embedding-model"
+source = "backend/app/core/config.py::Settings.embedding_model"
+title = "Settings.embedding_model"

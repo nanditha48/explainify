@@ -1,0 +1,1528 @@
+{
+ "id": "ingestion.process-document",
+ "title": "process_document",
+ "language": "python",
+ "file": "backend/app/services/document_service.py",
+ "symbol": "process_document",
+ "startLine": 61,
+ "endLine": 95,
+ "commit": "54a606f1eb7f5b94083649660e008f885fcc74cf",
+ "blobSha": "6e5b1d261c86ffb5da137aaf2c67c65792eeef14",
+ "lines": [
+  [
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "process_document"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "path"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Path"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "DocumentsRepository"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "embedder"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "EmbeddingService"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Settings"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"The background job. Never raises: every outcome ends as status 'ready' or 'failed'.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "try"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "pages"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "asyncio"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "to_thread"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "extract_pages"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "path"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "pages_with_text"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "p"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "p"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pages"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "p"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pages_with_text"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "mark_failed"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NO_TEXT_MESSAGE"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "chunk_pages"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "pages_with_text"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunk_size"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunk_overlap"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "mark_failed"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NO_TEXT_MESSAGE"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "embeddings"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "asyncio"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "to_thread"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "embedder"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "embed_documents"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    "])"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "stored"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "save_chunks"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "embeddings"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "pages_with_text"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "stored"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "logger"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "info"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"Document "
+   ],
+   [
+    "si",
+    "%d"
+   ],
+   [
+    "s2",
+    " ready: "
+   ],
+   [
+    "si",
+    "%d"
+   ],
+   [
+    "s2",
+    "/"
+   ],
+   [
+    "si",
+    "%d"
+   ],
+   [
+    "s2",
+    " pages with text, "
+   ],
+   [
+    "si",
+    "%d"
+   ],
+   [
+    "s2",
+    " chunks.\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "pages_with_text"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "pages"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "except"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AppError"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "exc"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "logger"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "warning"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"Document "
+   ],
+   [
+    "si",
+    "%d"
+   ],
+   [
+    "s2",
+    " failed: "
+   ],
+   [
+    "si",
+    "%s"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "exc"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "message"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_try_mark_failed"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "exc"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "message"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "except"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ne",
+    "Exception"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "logger"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "exception"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"Document "
+   ],
+   [
+    "si",
+    "%d"
+   ],
+   [
+    "s2",
+    " failed unexpectedly\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_try_mark_failed"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"Something went wrong while processing this PDF.\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "finally"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "path"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "unlink"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "missing_ok"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# the text and vectors are in the database; the PDF isn't kept"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 76,
+   "anchor": "chunk_pages(pages_with_text, settings.chunk_size, settings.chunk_overlap)",
+   "beginner": [
+    [
+     "t",
+     "The text is cut into chunks here, using the size and overlap from the settings."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Only pages that have text are chunked; "
+    ],
+    [
+     "c",
+     "chunk_size"
+    ],
+    [
+     "t",
+     " and "
+    ],
+    [
+     "c",
+     "chunk_overlap"
+    ],
+    [
+     "t",
+     " come from "
+    ],
+    [
+     "c",
+     "Settings"
+    ],
+    [
+     "t",
+     "."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 81,
+   "anchor": "embedder.embed_documents",
+   "beginner": [
+    [
+     "t",
+     "All the chunks are turned into vectors at once, in batches."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "In a worker thread ("
+    ],
+    [
+     "c",
+     "asyncio.to_thread"
+    ],
+    [
+     "t",
+     "), so the event loop keeps serving other requests."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 95,
+   "anchor": "path.unlink(missing_ok=True)",
+   "beginner": [
+    [
+     "t",
+     "The uploaded PDF file is deleted when processing ends. Only the text and vectors are kept."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "In "
+    ],
+    [
+     "c",
+     "finally"
+    ],
+    [
+     "t",
+     ": the file is removed whether processing succeeded or failed."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The new document's id, the temporary PDF path, the repository, the embedding service and the settings."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Nothing: the document ends as 'ready' (chunks and vectors stored) or 'failed' (with a message)."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [
+  {
+   "entry": "db.save-chunks",
+   "symbol": "DocumentsRepository.save_chunks"
+  },
+  {
+   "entry": "chunking.chunk-pages",
+   "symbol": "chunk_pages"
+  },
+  {
+   "entry": "models.embed-documents",
+   "symbol": "EmbeddingService.embed_documents"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "ingestion"
+  ],
+  "concepts": [
+   "chunking-ingestion"
+  ]
+ }
+}

@@ -1,0 +1,721 @@
+{
+ "id": "rag.verify-draft",
+ "title": "verify_draft",
+ "language": "python",
+ "file": "backend/app/services/answering/common.py",
+ "symbol": "verify_draft",
+ "startLine": 147,
+ "endLine": 158,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "5a899d01dba6aa93182513148575affbc3a395fd",
+ "lines": [
+  [
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "verify_draft"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AnswerVerifier"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "draft"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RagAnswerDraft"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "],"
+   ]
+  ],
+  [
+   [
+    "",
+    "                       "
+   ],
+   [
+    "n",
+    "title"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"\""
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Verification"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"`question`: the query the draft answers (used by the verifier only to expand fragments).\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"answer.verify\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"app.services.answering.verifier:AnswerVerifier.verify\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                      "
+   ],
+   [
+    "n",
+    "entailment_threshold"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "entailment_threshold"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                      "
+   ],
+   [
+    "n",
+    "contradiction_threshold"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "contradiction_threshold"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                      "
+   ],
+   [
+    "n",
+    "premise_window"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "premise_window"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "sources"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    "))"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "verification"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "asyncio"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "to_thread"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "verify"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "unmark"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "draft"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "answer"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "p"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "content"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "p"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    "],"
+   ]
+  ],
+  [
+   [
+    "",
+    "                                               "
+   ],
+   [
+    "n",
+    "document_title"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "title"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "listed_sources"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "draft"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "cited_sources"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                                               "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "annotate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "o",
+    "**"
+   ],
+   [
+    "n",
+    "_claim_outcomes"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "verification"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "verification"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "verify",
+   "file": "backend/app/services/answering/graph.py",
+   "line": 269,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "answer_sequential",
+   "file": "backend/app/services/answering/sequential.py",
+   "line": 148,
+   "how": "static",
+   "entry": null
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  },
+  {
+   "entry": "verify.answer-verifier",
+   "symbol": "AnswerVerifier.verify"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "rag-answering"
+  ],
+  "concepts": []
+ }
+}

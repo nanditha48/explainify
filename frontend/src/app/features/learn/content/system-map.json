@@ -1,0 +1,3072 @@
+{
+ "layers": [
+  "interface",
+  "api",
+  "orchestration",
+  "retrieval",
+  "models",
+  "quality",
+  "memory",
+  "training"
+ ],
+ "components": [
+  {
+   "id": "angular-app",
+   "layer": "interface",
+   "name": "Angular app",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The web page you use. It sends your question to Explainify's server and shows the answer it gets back."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Angular 21 (standalone components, signals). "
+       ],
+       [
+        "c",
+        "DocumentsApi.ask"
+       ],
+       [
+        "t",
+        " posts to the FastAPI "
+       ],
+       [
+        "c",
+        "/ask"
+       ],
+       [
+        "t",
+        " route. The browser isn't part of a server trace; its own send and receive times are measured in the tab and never sent to the server."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [],
+   "codeEntries": [
+    {
+     "id": "frontend.documents-api-ask",
+     "title": "DocumentsApi.ask (Angular)",
+     "language": "typescript",
+     "file": "frontend/src/app/services/documents-api.ts",
+     "symbol": "DocumentsApi.ask",
+     "startLine": 63,
+     "endLine": 76
+    },
+    {
+     "id": "frontend.explain-api",
+     "title": "HttpExplanationApi.explain",
+     "language": "typescript",
+     "file": "frontend/src/app/services/http-explanation-api.ts",
+     "symbol": "HttpExplanationApi.explain",
+     "startLine": 20,
+     "endLine": 24
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [
+    {
+     "to": "fastapi",
+     "evidence": {
+      "kind": "text",
+      "value": "/ask",
+      "entry": "frontend.documents-api-ask",
+      "file": "frontend/src/app/services/documents-api.ts",
+      "line": 74,
+      "matchedIn": "api.ask-document"
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Web Page",
+    "icon": "screen",
+    "what": [
+     [
+      "t",
+      "The page you are using: where you type a question and read the answer."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "You need somewhere to ask and to see the result. The page itself does no AI."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "What you type and click"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Your question, sent to the server"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fastapi",
+   "layer": "api",
+   "name": "FastAPI server",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The front door of the server. It checks that a request is well formed, then hands it to the right part of Explainify."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "FastAPI routes with Pydantic request models (validation happens before the route function runs, recorded as "
+       ],
+       [
+        "c",
+        "request.validation"
+       ],
+       [
+        "t",
+        "). The "
+       ],
+       [
+        "c",
+        "request"
+       ],
+       [
+        "t",
+        " span is the root of every trace."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "request",
+    "request.validation"
+   ],
+   "codeEntries": [
+    {
+     "id": "api.ask-document",
+     "title": "POST /api/documents/{id}/ask",
+     "language": "python",
+     "file": "backend/app/api/routes/documents.py",
+     "symbol": "ask_document",
+     "startLine": 69,
+     "endLine": 94
+    },
+    {
+     "id": "api.explain",
+     "title": "explain",
+     "language": "python",
+     "file": "backend/app/api/routes/explain.py",
+     "symbol": "explain",
+     "startLine": 14,
+     "endLine": 31
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [
+    {
+     "to": "rag-answering",
+     "evidence": {
+      "kind": "identifier",
+      "value": "answer_question",
+      "entry": "api.ask-document",
+      "file": "backend/app/api/routes/documents.py",
+      "line": 89
+     }
+    },
+    {
+     "to": "learner-preferences",
+     "evidence": {
+      "kind": "identifier",
+      "value": "explain_with_memory",
+      "entry": "api.explain",
+      "file": "backend/app/api/routes/explain.py",
+      "line": 31
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Front Door",
+    "icon": "door",
+    "what": [
+     [
+      "t",
+      "Receives every request from the page, checks it is complete and sensible, then hands it to the right part of Explainify."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "So that broken or oversized requests are turned away before any work starts."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your question, as a web request"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "A checked request, and later the reply for the page"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "explanation-service",
+   "layer": "orchestration",
+   "name": "Explanation and quiz service",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Writes explanations and quizzes: it prepares instructions for the AI, asks it, and puts the reply into the shape the page shows."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "generate_explanation"
+       ],
+       [
+        "t",
+        " and "
+       ],
+       [
+        "c",
+        "generate_quiz"
+       ],
+       [
+        "t",
+        ": build the prompt, call "
+       ],
+       [
+        "c",
+        "OllamaClient.generate_structured"
+       ],
+       [
+        "t",
+        " with a Pydantic output model, then assemble the response (quiz options are shuffled server-side)."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "response.assembly",
+    "quiz.shuffle",
+    "model.selection"
+   ],
+   "codeEntries": [
+    {
+     "id": "explanation.generate",
+     "title": "generate_explanation",
+     "language": "python",
+     "file": "backend/app/services/explanation_service.py",
+     "symbol": "generate_explanation",
+     "startLine": 20,
+     "endLine": 42
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [
+    {
+     "to": "ollama",
+     "evidence": {
+      "kind": "identifier",
+      "value": "generate_structured",
+      "entry": "explanation.generate",
+      "file": "backend/app/services/explanation_service.py",
+      "line": 32
+     }
+    },
+    {
+     "to": "prompts",
+     "evidence": {
+      "kind": "identifier",
+      "value": "build_explanation_prompt",
+      "entry": "explanation.generate",
+      "file": "backend/app/services/explanation_service.py",
+      "line": 29
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Explainer",
+    "icon": "spark",
+    "what": [
+     [
+      "t",
+      "Turns a topic into an explanation or a quiz by asking the AI and tidying up its reply."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "General questions don't need your documents, only a well-instructed AI."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "A topic and a style"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "An explanation or a quiz, in a fixed shape"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rag-answering",
+   "layer": "orchestration",
+   "name": "Document answering (RAG)",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Answers questions about your document: it finds the right passages, asks the AI to answer only from them, and checks the answer before you see it."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "answer_question"
+       ],
+       [
+        "t",
+        " runs the answer workflow (LangGraph by default). The shared steps live in "
+       ],
+       [
+        "c",
+        "answering/common.py"
+       ],
+       [
+        "t",
+        ": context selection, one draft per attempt, verification, and composing or abstaining."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "answer.workflow",
+    "context.selection",
+    "answer.generate",
+    "answer.compose",
+    "answer.abstain"
+   ],
+   "codeEntries": [
+    {
+     "id": "rag.answer-question",
+     "title": "answer_question",
+     "language": "python",
+     "file": "backend/app/services/rag_service.py",
+     "symbol": "answer_question",
+     "startLine": 56,
+     "endLine": 80
+    },
+    {
+     "id": "rag.select-context",
+     "title": "select_context",
+     "language": "python",
+     "file": "backend/app/services/retrieval/context.py",
+     "symbol": "select_context",
+     "startLine": 37,
+     "endLine": 51
+    },
+    {
+     "id": "rag.select",
+     "title": "_select",
+     "language": "python",
+     "file": "backend/app/services/retrieval/context.py",
+     "symbol": "_select",
+     "startLine": 54,
+     "endLine": 77
+    },
+    {
+     "id": "rag.generate-draft",
+     "title": "generate_draft",
+     "language": "python",
+     "file": "backend/app/services/answering/common.py",
+     "symbol": "generate_draft",
+     "startLine": 129,
+     "endLine": 144
+    },
+    {
+     "id": "rag.verify-draft",
+     "title": "verify_draft",
+     "language": "python",
+     "file": "backend/app/services/answering/common.py",
+     "symbol": "verify_draft",
+     "startLine": 147,
+     "endLine": 158
+    }
+   ],
+   "concepts": [
+    "rag"
+   ],
+   "dependsOn": [
+    {
+     "to": "langgraph",
+     "evidence": {
+      "kind": "identifier",
+      "value": "answer_with_graph",
+      "entry": "rag.answer-question",
+      "file": "backend/app/services/rag_service.py",
+      "line": 72
+     }
+    },
+    {
+     "to": "prompts",
+     "evidence": {
+      "kind": "identifier",
+      "value": "build_rag_prompt",
+      "entry": "rag.generate-draft",
+      "file": "backend/app/services/answering/common.py",
+      "line": 137
+     }
+    },
+    {
+     "to": "ollama",
+     "evidence": {
+      "kind": "identifier",
+      "value": "generate_structured",
+      "entry": "rag.generate-draft",
+      "file": "backend/app/services/answering/common.py",
+      "line": 141
+     }
+    },
+    {
+     "to": "verification",
+     "evidence": {
+      "kind": "identifier",
+      "value": "verify",
+      "entry": "rag.verify-draft",
+      "file": "backend/app/services/answering/common.py",
+      "line": 154
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Document Answerer",
+    "icon": "answer",
+    "what": [
+     [
+      "t",
+      "Answers questions about your PDF: it gathers the right passages, has the AI answer from only those, and has the answer checked."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "An AI doesn't know your document. It can only use the passages it is shown."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your question and a document"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "An answer with page numbers, or an honest “the document doesn't say”"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "langgraph",
+   "layer": "orchestration",
+   "name": "LangGraph answer workflow",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The flowchart a document question follows: which step comes next, and when to try again or stop."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A compiled LangGraph "
+       ],
+       [
+        "c",
+        "StateGraph"
+       ],
+       [
+        "t",
+        ": one node per step, with "
+       ],
+       [
+        "c",
+        "route_after_*"
+       ],
+       [
+        "t",
+        " functions choosing the next node (e.g. verify → generate for the single retry, or → abstain)."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "graph.run",
+    "graph.route",
+    "graph.prepare",
+    "graph.load_memory",
+    "graph.classify",
+    "graph.rewrite",
+    "graph.retrieve",
+    "graph.select_context",
+    "graph.check_coverage",
+    "graph.generate",
+    "graph.verify",
+    "graph.respond",
+    "graph.abstain",
+    "graph.save_turn"
+   ],
+   "codeEntries": [
+    {
+     "id": "graph.answer-graph",
+     "title": "answer_graph",
+     "language": "python",
+     "file": "backend/app/services/answering/graph.py",
+     "symbol": "answer_graph",
+     "startLine": 419,
+     "endLine": 439
+    },
+    {
+     "id": "graph.answer-with-graph",
+     "title": "answer_with_graph",
+     "language": "python",
+     "file": "backend/app/services/answering/graph.py",
+     "symbol": "answer_with_graph",
+     "startLine": 450,
+     "endLine": 493
+    },
+    {
+     "id": "graph.node-retrieve",
+     "title": "retrieve (graph node)",
+     "language": "python",
+     "file": "backend/app/services/answering/graph.py",
+     "symbol": "retrieve",
+     "startLine": 204,
+     "endLine": 211
+    },
+    {
+     "id": "graph.node-generate",
+     "title": "generate (graph node)",
+     "language": "python",
+     "file": "backend/app/services/answering/graph.py",
+     "symbol": "generate",
+     "startLine": 243,
+     "endLine": 262
+    },
+    {
+     "id": "graph.route-after-verify",
+     "title": "route_after_verify",
+     "language": "python",
+     "file": "backend/app/services/answering/graph.py",
+     "symbol": "route_after_verify",
+     "startLine": 364,
+     "endLine": 372
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [
+    {
+     "to": "retrieval-service",
+     "evidence": {
+      "kind": "identifier",
+      "value": "retrieve",
+      "entry": "graph.node-retrieve",
+      "file": "backend/app/services/answering/graph.py",
+      "line": 209
+     }
+    },
+    {
+     "to": "rag-answering",
+     "evidence": {
+      "kind": "identifier",
+      "value": "generate_draft",
+      "entry": "graph.node-generate",
+      "file": "backend/app/services/answering/graph.py",
+      "line": 247
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Workflow Manager",
+    "icon": "flow",
+    "what": [
+     [
+      "t",
+      "Decides which step comes next (find passages, write, check, retry once or decline), like a flowchart that runs itself."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Answering has branches. Drawing them as a graph makes every decision visible and testable."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "The question and what is known so far"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "The next step to run"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "prompts",
+   "layer": "orchestration",
+   "name": "Prompt templates",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The written instructions Explainify gives the AI, with your question and (for documents) the passages filled in."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "app/prompts/"
+       ],
+       [
+        "t",
+        ": system and user templates per task. Document passages are datamarked and fenced so text inside a PDF is treated as data, not as instructions."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "prompt.construction"
+   ],
+   "codeEntries": [
+    {
+     "id": "prompts.build-rag-prompt",
+     "title": "build_rag_prompt",
+     "language": "python",
+     "file": "backend/app/prompts/rag_prompts.py",
+     "symbol": "build_rag_prompt",
+     "startLine": 122,
+     "endLine": 138
+    },
+    {
+     "id": "prompts.build-explanation-prompt",
+     "title": "build_explanation_prompt",
+     "language": "python",
+     "file": "backend/app/prompts/explanation_prompts.py",
+     "symbol": "build_explanation_prompt",
+     "startLine": 123,
+     "endLine": 139
+    }
+   ],
+   "concepts": [
+    "rag"
+   ],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Instructions",
+    "icon": "scroll",
+    "what": [
+     [
+      "t",
+      "Writes the instructions the AI receives: the rules, your question and, for documents, the numbered passages."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "An AI only does what its instructions describe. Clear instructions give dependable answers."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your question (and passages)"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "One instruction text for the AI"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mcp",
+   "layer": "orchestration",
+   "name": "MCP server",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Lets other AI tools use Explainify's document features through a standard plug (the Model Context Protocol)."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "An MCP server over the same Explainify services as the API. Each tool call gets its own request scope with a time limit and, when tracing is enabled for the MCP server, its own trace rooted at "
+       ],
+       [
+        "c",
+        "mcp.tool_call"
+       ],
+       [
+        "t",
+        "."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "mcp.tool_call"
+   ],
+   "codeEntries": [
+    {
+     "id": "mcp.run",
+     "title": "_run",
+     "language": "python",
+     "file": "backend/app/mcp_server/server.py",
+     "symbol": "_run",
+     "startLine": 223,
+     "endLine": 245
+    },
+    {
+     "id": "mcp.ask-document",
+     "title": "ask_document",
+     "language": "python",
+     "file": "backend/app/mcp_server/tools.py",
+     "symbol": "ask_document",
+     "startLine": 122,
+     "endLine": 153
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [
+    {
+     "to": "rag-answering",
+     "evidence": {
+      "kind": "identifier",
+      "value": "answer_question",
+      "entry": "mcp.ask-document",
+      "file": "backend/app/mcp_server/tools.py",
+      "line": 141
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Tool Connector",
+    "icon": "plug",
+    "what": [
+     [
+      "t",
+      "Lets other AI apps use Explainify's abilities (explain, quiz, ask a document) through a standard plug called MCP."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "With one standard interface, any compatible AI assistant can use these tools."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "A tool request from another AI app"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "The tool's result"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ingestion",
+   "layer": "retrieval",
+   "name": "Ingestion and chunking",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "When you upload a PDF, its text is pulled out and cut into overlapping pieces, so each piece can be searched on its own."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A background task: extract page text, "
+       ],
+       [
+        "c",
+        "chunk_pages"
+       ],
+       [
+        "t",
+        " (fixed-size windows cut at sentence ends, never across pages), embed every chunk, store them. Uploads aren't traced, so this component never shows as \"ran\" on a journey."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [],
+   "codeEntries": [
+    {
+     "id": "ingestion.process-document",
+     "title": "process_document",
+     "language": "python",
+     "file": "backend/app/services/document_service.py",
+     "symbol": "process_document",
+     "startLine": 61,
+     "endLine": 95
+    },
+    {
+     "id": "chunking.split-text",
+     "title": "split_text",
+     "language": "python",
+     "file": "backend/app/services/chunking.py",
+     "symbol": "split_text",
+     "startLine": 34,
+     "endLine": 56
+    },
+    {
+     "id": "chunking.best-cut",
+     "title": "_best_cut",
+     "language": "python",
+     "file": "backend/app/services/chunking.py",
+     "symbol": "_best_cut",
+     "startLine": 59,
+     "endLine": 66
+    },
+    {
+     "id": "chunking.chunk-pages",
+     "title": "chunk_pages",
+     "language": "python",
+     "file": "backend/app/services/chunking.py",
+     "symbol": "chunk_pages",
+     "startLine": 69,
+     "endLine": 75
+    },
+    {
+     "id": "config.chunk-size",
+     "title": "Settings.chunk_size",
+     "language": "python",
+     "file": "backend/app/core/config.py",
+     "symbol": "Settings.chunk_size",
+     "startLine": 57,
+     "endLine": 57
+    },
+    {
+     "id": "config.chunk-overlap",
+     "title": "Settings.chunk_overlap",
+     "language": "python",
+     "file": "backend/app/core/config.py",
+     "symbol": "Settings.chunk_overlap",
+     "startLine": 58,
+     "endLine": 58
+    }
+   ],
+   "concepts": [
+    "chunking-ingestion"
+   ],
+   "dependsOn": [
+    {
+     "to": "local-models",
+     "evidence": {
+      "kind": "identifier",
+      "value": "embed_documents",
+      "entry": "ingestion.process-document",
+      "file": "backend/app/services/document_service.py",
+      "line": 81
+     }
+    },
+    {
+     "to": "pgvector",
+     "evidence": {
+      "kind": "identifier",
+      "value": "save_chunks",
+      "entry": "ingestion.process-document",
+      "file": "backend/app/services/document_service.py",
+      "line": 82
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Page Cutter",
+    "icon": "scissors",
+    "what": [
+     [
+      "t",
+      "When you upload a PDF, it reads the text and cuts it into small overlapping pieces called chunks."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Small pieces can be searched precisely and fit into the AI's instructions."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your PDF"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Chunks of text with their page numbers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pgvector",
+   "layer": "retrieval",
+   "name": "PostgreSQL + pgvector",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The database. It stores every piece of your document together with its list of numbers (its embedding), and can find the pieces closest to a question."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "document_chunks.embedding vector(n)"
+       ],
+       [
+        "t",
+        "; dense search is "
+       ],
+       [
+        "c",
+        "ORDER BY embedding <=> query LIMIT k"
+       ],
+       [
+        "t",
+        " (cosine distance), exact within one document. Its work shows up inside the "
+       ],
+       [
+        "c",
+        "retrieval.dense"
+       ],
+       [
+        "t",
+        " span; it has no span of its own."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [],
+   "codeEntries": [
+    {
+     "id": "db.document-chunks",
+     "title": "Table document_chunks",
+     "language": "sql",
+     "file": "backend/app/db/schema.sql",
+     "symbol": "document_chunks",
+     "startLine": 25,
+     "endLine": 36
+    },
+    {
+     "id": "db.search",
+     "title": "DocumentsRepository.search",
+     "language": "python",
+     "file": "backend/app/db/documents_repo.py",
+     "symbol": "DocumentsRepository.search",
+     "startLine": 128,
+     "endLine": 147
+    },
+    {
+     "id": "db.save-chunks",
+     "title": "DocumentsRepository.save_chunks",
+     "language": "python",
+     "file": "backend/app/db/documents_repo.py",
+     "symbol": "DocumentsRepository.save_chunks",
+     "startLine": 99,
+     "endLine": 126
+    }
+   ],
+   "concepts": [
+    "embeddings"
+   ],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Knowledge Library",
+    "icon": "library",
+    "what": [
+     [
+      "t",
+      "The database that stores every chunk with its meaning-numbers, and finds the chunks whose meaning is closest to a question."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Searching by meaning needs a store that can compare those numbers quickly."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Chunks to store; a question's numbers to search with"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "The closest chunks"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dense-retrieval",
+   "layer": "retrieval",
+   "name": "Dense (vector) search",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Search by meaning: the question becomes a list of numbers, and the pieces whose numbers point the same way are found."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "DenseRetriever"
+       ],
+       [
+        "t",
+        ": embed the query with the same MiniLM model as the chunks, then pgvector cosine top-k for this document."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "retrieval.embed_query",
+    "retrieval.dense"
+   ],
+   "codeEntries": [
+    {
+     "id": "dense.embed",
+     "title": "DenseRetriever.embed",
+     "language": "python",
+     "file": "backend/app/services/retrieval/dense_retriever.py",
+     "symbol": "DenseRetriever.embed",
+     "startLine": 28,
+     "endLine": 32
+    },
+    {
+     "id": "dense.retrieve",
+     "title": "DenseRetriever.retrieve",
+     "language": "python",
+     "file": "backend/app/services/retrieval/dense_retriever.py",
+     "symbol": "DenseRetriever.retrieve",
+     "startLine": 34,
+     "endLine": 50
+    }
+   ],
+   "concepts": [
+    "embeddings",
+    "bm25-dense"
+   ],
+   "dependsOn": [
+    {
+     "to": "local-models",
+     "evidence": {
+      "kind": "identifier",
+      "value": "embed_query",
+      "entry": "dense.embed",
+      "file": "backend/app/services/retrieval/dense_retriever.py",
+      "line": 32
+     }
+    },
+    {
+     "to": "pgvector",
+     "evidence": {
+      "kind": "identifier",
+      "value": "search",
+      "entry": "dense.retrieve",
+      "file": "backend/app/services/retrieval/dense_retriever.py",
+      "line": 41
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "Finding Similar Meaning",
+    "icon": "compass",
+    "what": [
+     [
+      "t",
+      "Turns your question into a list of numbers that captures its meaning, then finds chunks with similar numbers."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "It finds passages that mean the same thing even when they use different words."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your question"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Chunks ranked by closeness of meaning"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bm25",
+   "layer": "retrieval",
+   "name": "BM25 keyword search",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Search by words: pieces that share the question's rarer words, a sensible number of times, rank highest."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "In-memory BM25 per document ("
+       ],
+       [
+        "c",
+        "rank_bm25"
+       ],
+       [
+        "t",
+        " with Lucene's always-positive IDF), over terms from one shared tokenizer (normalise, split, drop stopwords, Snowball stem)."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "retrieval.bm25"
+   ],
+   "codeEntries": [
+    {
+     "id": "bm25.tokenize",
+     "title": "tokenize",
+     "language": "python",
+     "file": "backend/app/services/retrieval/tokenizer.py",
+     "symbol": "tokenize",
+     "startLine": 46,
+     "endLine": 50
+    },
+    {
+     "id": "bm25.lucene-idf",
+     "title": "LuceneBM25._calc_idf",
+     "language": "python",
+     "file": "backend/app/services/retrieval/bm25_retriever.py",
+     "symbol": "LuceneBM25._calc_idf",
+     "startLine": 48,
+     "endLine": 50
+    },
+    {
+     "id": "bm25.index-search",
+     "title": "BM25Index.search",
+     "language": "python",
+     "file": "backend/app/services/retrieval/bm25_retriever.py",
+     "symbol": "BM25Index.search",
+     "startLine": 68,
+     "endLine": 84
+    },
+    {
+     "id": "bm25.retrieve",
+     "title": "BM25Retriever.retrieve",
+     "language": "python",
+     "file": "backend/app/services/retrieval/bm25_retriever.py",
+     "symbol": "BM25Retriever.retrieve",
+     "startLine": 126,
+     "endLine": 133
+    }
+   ],
+   "concepts": [
+    "bm25-dense"
+   ],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "Finding Matching Words",
+    "icon": "search",
+    "what": [
+     [
+      "t",
+      "Looks for chunks that contain your question's words, giving rare words more weight than common ones."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Exact names, codes and terms are found reliably by their words."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your question's words"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Chunks ranked by word match"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hybrid-rrf",
+   "layer": "retrieval",
+   "name": "Hybrid search (RRF)",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Runs both searches at the same time and merges their lists, so a piece either search found can win, and pieces both found rise to the top."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "HybridRetriever.search"
+       ],
+       [
+        "t",
+        " gathers dense and BM25 concurrently, then "
+       ],
+       [
+        "c",
+        "reciprocal_rank_fusion"
+       ],
+       [
+        "t",
+        " merges them by rank (Σ w / (k + rank)), never by raw scores."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "retrieval.fusion"
+   ],
+   "codeEntries": [
+    {
+     "id": "hybrid.search",
+     "title": "HybridRetriever.search",
+     "language": "python",
+     "file": "backend/app/services/retrieval/hybrid_retriever.py",
+     "symbol": "HybridRetriever.search",
+     "startLine": 60,
+     "endLine": 71
+    },
+    {
+     "id": "hybrid.fuse",
+     "title": "HybridRetriever.fuse",
+     "language": "python",
+     "file": "backend/app/services/retrieval/hybrid_retriever.py",
+     "symbol": "HybridRetriever.fuse",
+     "startLine": 73,
+     "endLine": 81
+    },
+    {
+     "id": "rrf.reciprocal-rank-fusion",
+     "title": "reciprocal_rank_fusion",
+     "language": "python",
+     "file": "backend/app/services/retrieval/rrf.py",
+     "symbol": "reciprocal_rank_fusion",
+     "startLine": 38,
+     "endLine": 61
+    },
+    {
+     "id": "config.rrf-k",
+     "title": "Settings.rrf_k",
+     "language": "python",
+     "file": "backend/app/core/config.py",
+     "symbol": "Settings.rrf_k",
+     "startLine": 72,
+     "endLine": 72
+    }
+   ],
+   "concepts": [
+    "hybrid-rrf"
+   ],
+   "dependsOn": [
+    {
+     "to": "dense-retrieval",
+     "evidence": {
+      "kind": "identifier",
+      "value": "retrieve",
+      "entry": "hybrid.search",
+      "file": "backend/app/services/retrieval/hybrid_retriever.py",
+      "line": 68
+     }
+    },
+    {
+     "to": "bm25",
+     "evidence": {
+      "kind": "identifier",
+      "value": "retrieve",
+      "entry": "hybrid.search",
+      "file": "backend/app/services/retrieval/hybrid_retriever.py",
+      "line": 68
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "Combining Search Results",
+    "icon": "merge",
+    "what": [
+     [
+      "t",
+      "Merges the meaning search and the word search into one list, using each chunk's place in the two lists."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Each search catches things the other misses. Places can be combined fairly where scores can't."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Two ranked lists"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "One combined list"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "reranker",
+   "layer": "retrieval",
+   "name": "Cross-encoder reranker",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A second, more careful reader: it looks at the question and each shortlisted piece together and puts them in a better order."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "CrossEncoderReranker.score"
+       ],
+       [
+        "t",
+        " (ms-marco MiniLM cross-encoder): one logit per (question, passage) pair, used for order and a relevance threshold. If it fails, retrieval falls back to the hybrid order."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "retrieval.rerank"
+   ],
+   "codeEntries": [
+    {
+     "id": "rerank.score",
+     "title": "CrossEncoderReranker.score",
+     "language": "python",
+     "file": "backend/app/services/retrieval/reranker.py",
+     "symbol": "CrossEncoderReranker.score",
+     "startLine": 37,
+     "endLine": 44
+    },
+    {
+     "id": "config.rerank-candidates",
+     "title": "Settings.rerank_candidates",
+     "language": "python",
+     "file": "backend/app/core/config.py",
+     "symbol": "Settings.rerank_candidates",
+     "startLine": 86,
+     "endLine": 86
+    }
+   ],
+   "concepts": [
+    "reranking"
+   ],
+   "dependsOn": [
+    {
+     "to": "local-models",
+     "evidence": {
+      "kind": "identifier",
+      "value": "_predict",
+      "entry": "rerank.score",
+      "file": "backend/app/services/retrieval/reranker.py",
+      "line": 41
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "Choosing the Best Information",
+    "icon": "podium",
+    "what": [
+     [
+      "t",
+      "A careful model reads your question with each shortlisted chunk and reorders them by how well they answer it."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Fast searches are rough. A careful second read of a short list puts the best passages first."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "The shortlist and your question"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "The same shortlist, in a better order"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "retrieval-service",
+   "layer": "retrieval",
+   "name": "Retrieval service",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The coordinator for finding passages: it runs the chosen kind of search and marks which results are relevant enough to use."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "RetrievalService.retrieve"
+       ],
+       [
+        "t",
+        ": one entry point for dense, bm25, hybrid and hybrid_with_reranking, shared by /ask, /search and the evaluation harness. Relevance uses one threshold per signal, never mixed."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "retrieval",
+    "retrieval.fallback",
+    "retrieval.similarity_lookup"
+   ],
+   "codeEntries": [
+    {
+     "id": "retrieval.retrieve",
+     "title": "RetrievalService.retrieve",
+     "language": "python",
+     "file": "backend/app/services/retrieval/retrieval_service.py",
+     "symbol": "RetrievalService.retrieve",
+     "startLine": 79,
+     "endLine": 93
+    },
+    {
+     "id": "retrieval.internal",
+     "title": "RetrievalService._retrieve",
+     "language": "python",
+     "file": "backend/app/services/retrieval/retrieval_service.py",
+     "symbol": "RetrievalService._retrieve",
+     "startLine": 95,
+     "endLine": 154
+    },
+    {
+     "id": "retrieval.rerank-step",
+     "title": "RetrievalService._rerank",
+     "language": "python",
+     "file": "backend/app/services/retrieval/retrieval_service.py",
+     "symbol": "RetrievalService._rerank",
+     "startLine": 160,
+     "endLine": 170
+    },
+    {
+     "id": "retrieval.is-relevant",
+     "title": "RetrievalService.is_relevant",
+     "language": "python",
+     "file": "backend/app/services/retrieval/retrieval_service.py",
+     "symbol": "RetrievalService.is_relevant",
+     "startLine": 181,
+     "endLine": 194
+    }
+   ],
+   "concepts": [
+    "rag",
+    "reranking"
+   ],
+   "dependsOn": [
+    {
+     "to": "dense-retrieval",
+     "evidence": {
+      "kind": "identifier",
+      "value": "embed",
+      "entry": "retrieval.internal",
+      "file": "backend/app/services/retrieval/retrieval_service.py",
+      "line": 105
+     }
+    },
+    {
+     "to": "hybrid-rrf",
+     "evidence": {
+      "kind": "identifier",
+      "value": "search",
+      "entry": "retrieval.internal",
+      "file": "backend/app/services/retrieval/retrieval_service.py",
+      "line": 116
+     }
+    },
+    {
+     "to": "reranker",
+     "evidence": {
+      "kind": "identifier",
+      "value": "score",
+      "entry": "retrieval.rerank-step",
+      "file": "backend/app/services/retrieval/retrieval_service.py",
+      "line": 163
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "The Researcher",
+    "icon": "magnifier",
+    "what": [
+     [
+      "t",
+      "Runs the searches your question needs, decides which results are relevant enough, and falls back safely if a step fails."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "It keeps the search steps and the relevance rules together in one place."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your question and a document"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Ranked passages, each marked relevant or not"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "local-models",
+   "layer": "models",
+   "name": "Local transformer models",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Three small AI models that run on this computer: one turns text into numbers, one judges how well a passage answers a question, and one checks whether a passage backs up a claim."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "sentence-transformers models, loaded lazily and shared: the MiniLM bi-encoder ("
+       ],
+       [
+        "c",
+        "EmbeddingService"
+       ],
+       [
+        "t",
+        "), and two cross-encoders on "
+       ],
+       [
+        "c",
+        "LazyCrossEncoder"
+       ],
+       [
+        "t",
+        " (the reranker and the NLI verifier). A span's "
+       ],
+       [
+        "c",
+        "purpose"
+       ],
+       [
+        "t",
+        " says which one ran."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "model.load",
+    "model.encode",
+    "model.predict"
+   ],
+   "codeEntries": [
+    {
+     "id": "models.encode",
+     "title": "EmbeddingService._encode",
+     "language": "python",
+     "file": "backend/app/services/embedding_service.py",
+     "symbol": "EmbeddingService._encode",
+     "startLine": 76,
+     "endLine": 92
+    },
+    {
+     "id": "models.embed-query",
+     "title": "EmbeddingService.embed_query",
+     "language": "python",
+     "file": "backend/app/services/embedding_service.py",
+     "symbol": "EmbeddingService.embed_query",
+     "startLine": 73,
+     "endLine": 74
+    },
+    {
+     "id": "models.embed-documents",
+     "title": "EmbeddingService.embed_documents",
+     "language": "python",
+     "file": "backend/app/services/embedding_service.py",
+     "symbol": "EmbeddingService.embed_documents",
+     "startLine": 69,
+     "endLine": 71
+    },
+    {
+     "id": "models.predict",
+     "title": "LazyCrossEncoder._predict",
+     "language": "python",
+     "file": "backend/app/services/cross_encoder.py",
+     "symbol": "LazyCrossEncoder._predict",
+     "startLine": 67,
+     "endLine": 83
+    },
+    {
+     "id": "config.embedding-model",
+     "title": "Settings.embedding_model",
+     "language": "python",
+     "file": "backend/app/core/config.py",
+     "symbol": "Settings.embedding_model",
+     "startLine": 49,
+     "endLine": 49
+    }
+   ],
+   "concepts": [
+    "embeddings",
+    "reranking"
+   ],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Small Helper Models",
+    "icon": "chip",
+    "what": [
+     [
+      "t",
+      "Small AI models running on this computer: one turns text into meaning-numbers, others judge passages and check claims."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "These jobs need speed rather than conversation, so small specialised models do them."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Text"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Meaning-numbers or scores"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ollama",
+   "layer": "models",
+   "name": "Ollama · llama3.1",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The large language model that writes explanations and answers. It runs locally through Ollama."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "OllamaClient.generate_structured"
+       ],
+       [
+        "t",
+        ": a JSON-schema-constrained chat call, parsed and validated with Pydantic, retried on invalid output. Ollama's own load, prompt and generation timings are recorded in "
+       ],
+       [
+        "c",
+        "llm.inference"
+       ],
+       [
+        "t",
+        "."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "llm.generate_structured",
+    "llm.attempt",
+    "llm.inference",
+    "response.parsing",
+    "output.validation"
+   ],
+   "codeEntries": [
+    {
+     "id": "llm.generate-structured",
+     "title": "OllamaClient.generate_structured",
+     "language": "python",
+     "file": "backend/app/services/llm_service.py",
+     "symbol": "OllamaClient.generate_structured",
+     "startLine": 132,
+     "endLine": 166
+    }
+   ],
+   "concepts": [
+    "rag"
+   ],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Brain",
+    "icon": "brain",
+    "what": [
+     [
+      "t",
+      "The large language model (llama3.1) that writes explanations and answers. It runs on this computer through Ollama."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Writing fluent, well-structured text is what a language model is for."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "The instructions"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "A reply in a fixed structure, checked before it is used"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "verification",
+   "layer": "quality",
+   "name": "Claim verification",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Checks the answer before you see it: does the document mention what you asked about, and does each sentence match the passage it cites?"
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Coverage: are the specific names and codes the question uses anywhere in the document (if not, abstain without calling the model)? Then "
+       ],
+       [
+        "c",
+        "AnswerVerifier.verify"
+       ],
+       [
+        "t",
+        ": per-claim NLI entailment and contradiction scores against the cited passages, plus exact checks."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "answer.verify",
+    "coverage.check"
+   ],
+   "codeEntries": [
+    {
+     "id": "verify.answer-verifier",
+     "title": "AnswerVerifier.verify",
+     "language": "python",
+     "file": "backend/app/services/answering/verifier.py",
+     "symbol": "AnswerVerifier.verify",
+     "startLine": 188,
+     "endLine": 238
+    },
+    {
+     "id": "verify.check-coverage",
+     "title": "check_coverage",
+     "language": "python",
+     "file": "backend/app/services/answering/coverage.py",
+     "symbol": "check_coverage",
+     "startLine": 119,
+     "endLine": 125
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Fact Checker",
+    "icon": "check",
+    "what": [
+     [
+      "t",
+      "Checks each sentence of a document answer against the passage it cites, and checks that names in your question appear in the document."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Language models can state things their sources don't say. Checking catches that before you see it."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "The draft answer and its passages"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Each claim marked supported, unsupported or contradicted"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "observability",
+   "layer": "quality",
+   "name": "Tracing and observability",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Explainify's flight recorder. When you switch recording on, it notes which steps ran and how long they took, never your text."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Opt-in ("
+       ],
+       [
+        "c",
+        "X-Explainify-Trace: 1"
+       ],
+       [
+        "t",
+        ", sent only when the learner enables it). Spans hold sanitised metadata only; traces live in memory for 30 minutes, bound to the browser session. It records the other components; it has no span of its own."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [],
+   "codeEntries": [
+    {
+     "id": "tracing.span",
+     "title": "span",
+     "language": "python",
+     "file": "backend/app/core/tracing.py",
+     "symbol": "span",
+     "startLine": 301,
+     "endLine": 325
+    },
+    {
+     "id": "frontend.trace-interceptor",
+     "title": "traceInterceptor (Angular)",
+     "language": "typescript",
+     "file": "frontend/src/app/services/trace-interceptor.ts",
+     "symbol": "traceInterceptor",
+     "startLine": 20,
+     "endLine": 45
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Flight Recorder",
+    "icon": "recorder",
+    "what": [
+     [
+      "t",
+      "When you switch recording on, it notes each step, its timing and its decisions (never your text), so you can see what happened."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "You can't learn from, or fix, what you can't see."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Steps as they happen"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "A trace you can replay"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "evaluation",
+   "layer": "quality",
+   "name": "Evaluation harness",
+   "inProduction": false,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Tests Explainify's search and answers against questions with known answers, run by developers, not during your request."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "backend/evaluation/"
+       ],
+       [
+        "t",
+        ": offline retrieval and answer evaluation (MRR, nDCG, recall@k and more) over fixed datasets; results are committed under "
+       ],
+       [
+        "c",
+        "evaluation/results/"
+       ],
+       [
+        "t",
+        "."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [],
+   "codeEntries": [
+    {
+     "id": "eval.reciprocal-rank",
+     "title": "reciprocal_rank",
+     "language": "python",
+     "file": "backend/evaluation/metrics.py",
+     "symbol": "reciprocal_rank",
+     "startLine": 34,
+     "endLine": 35
+    },
+    {
+     "id": "eval.ndcg",
+     "title": "ndcg_at_k",
+     "language": "python",
+     "file": "backend/evaluation/metrics.py",
+     "symbol": "ndcg_at_k",
+     "startLine": 42,
+     "endLine": 45
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Exam Board",
+    "icon": "grade",
+    "what": [
+     [
+      "t",
+      "Measures, on test questions with known answers, how well searching and answering work."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "A change is kept only when the measurements show that it helps."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Test questions with known answers"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Scores"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "conversation-memory",
+   "layer": "memory",
+   "name": "Conversation memory",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Remembers the earlier turns of a conversation, so a follow-up like \"and why?\" can be understood."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Stored turns per conversation (opt-in memory). Follow-ups are rewritten into standalone questions using only words from the conversation before retrieval."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "memory.conversation.open",
+    "memory.turns.read",
+    "memory.turn.save",
+    "follow_up.resolve",
+    "rewrite"
+   ],
+   "codeEntries": [
+    {
+     "id": "memory.rewrite-question",
+     "title": "rewrite_question",
+     "language": "python",
+     "file": "backend/app/services/answering/rewriter.py",
+     "symbol": "rewrite_question",
+     "startLine": 236,
+     "endLine": 245
+    },
+    {
+     "id": "memory.save-turn",
+     "title": "MemoryService.save_turn",
+     "language": "python",
+     "file": "backend/app/services/memory/service.py",
+     "symbol": "MemoryService.save_turn",
+     "startLine": 272,
+     "endLine": 279
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Conversation Notebook",
+    "icon": "notebook",
+    "what": [
+     [
+      "t",
+      "Remembers the earlier turns of a conversation, so that follow-ups like “and why?” make sense."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Follow-ups refer back to earlier turns. Without memory they would be ambiguous."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Earlier turns"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "A follow-up rewritten to stand on its own"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "learner-preferences",
+   "layer": "memory",
+   "name": "Learner preferences",
+   "inProduction": true,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Remembers how you like things explained (if you allow it) and uses that when writing explanations."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Opt-in learner profile; "
+       ],
+       [
+        "c",
+        "profile_lines"
+       ],
+       [
+        "t",
+        " turns relevant preferences into fenced prompt lines, and the explanation style comes from the request, a follow-up, a saved preference or the default (recorded as "
+       ],
+       [
+        "c",
+        "style.selection"
+       ],
+       [
+        "t",
+        ")."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [
+    "memory.preferences.read",
+    "memory.personalisation",
+    "style.selection"
+   ],
+   "codeEntries": [
+    {
+     "id": "prefs.profile-lines",
+     "title": "profile_lines",
+     "language": "python",
+     "file": "backend/app/services/memory/personalise.py",
+     "symbol": "profile_lines",
+     "startLine": 31,
+     "endLine": 53
+    },
+    {
+     "id": "memory.explain-with-memory",
+     "title": "explain_with_memory",
+     "language": "python",
+     "file": "backend/app/services/memory/explain.py",
+     "symbol": "explain_with_memory",
+     "startLine": 70,
+     "endLine": 124
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [
+    {
+     "to": "explanation-service",
+     "evidence": {
+      "kind": "identifier",
+      "value": "generate_explanation",
+      "entry": "memory.explain-with-memory",
+      "file": "backend/app/services/memory/explain.py",
+      "line": 111
+     }
+    }
+   ],
+   "learn": {
+    "friendly": "Your Preferences",
+    "icon": "person",
+    "what": [
+     [
+      "t",
+      "Remembers how you like explanations (only if you allow it) and shapes new ones to match."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "Explanations land better in a style that suits you."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Your saved preferences, if any"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "Extra instructions and a chosen style"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lora-experiment",
+   "layer": "training",
+   "name": "LoRA fine-tuning experiment",
+   "inProduction": false,
+   "summary": {
+    "beginner": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "An experiment in teaching a small model Explainify's style. It's not used in the app: llama3.1 answers your requests."
+       ]
+      ]
+     }
+    ],
+    "technical": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Stage 6: LoRA on Llama-3.2-1B with locked datasets and evaluation; the fine-tuned model is never enabled automatically, and its results were mixed (recorded in the Stage 6 docs)."
+       ]
+      ]
+     }
+    ]
+   },
+   "spanNames": [],
+   "codeEntries": [
+    {
+     "id": "training.per-task-val-loss",
+     "title": "per_task_val_loss",
+     "language": "python",
+     "file": "backend/training/scripts/train.py",
+     "symbol": "per_task_val_loss",
+     "startLine": 78,
+     "endLine": 85
+    }
+   ],
+   "concepts": [],
+   "dependsOn": [],
+   "learn": {
+    "friendly": "The Training Experiment",
+    "icon": "flask",
+    "what": [
+     [
+      "t",
+      "An experiment in teaching a model Explainify's style. It isn't used to answer you."
+     ]
+    ],
+    "why": [
+     [
+      "t",
+      "To measure whether fine-tuning does better than good instructions."
+     ]
+    ],
+    "takes": [
+     [
+      "t",
+      "Training examples"
+     ]
+    ],
+    "gives": [
+     [
+      "t",
+      "A measured result"
+     ]
+    ]
+   }
+  }
+ ],
+ "tours": [
+  {
+   "id": "general",
+   "title": "A general question",
+   "question": "Explain why the sky is blue",
+   "steps": [
+    {
+     "components": [
+      "angular-app"
+     ],
+     "spans": [],
+     "say": [
+      [
+       "t",
+       "You type a topic and press Explain. The page sends it to Explainify's server."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "fastapi"
+     ],
+     "spans": [
+      "request",
+      "request.validation"
+     ],
+     "say": [
+      [
+       "t",
+       "The Front Door checks the request is complete and sensible."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "learner-preferences"
+     ],
+     "spans": [
+      "style.selection",
+      "memory.personalisation"
+     ],
+     "say": [
+      [
+       "t",
+       "The style is chosen: the one you picked, or your saved preference if you allowed Explainify to remember it."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "explanation-service",
+      "prompts"
+     ],
+     "spans": [
+      "prompt.construction"
+     ],
+     "say": [
+      [
+       "t",
+       "The Explainer writes instructions for the AI: the topic, the style and the exact shape the reply must have."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "ollama"
+     ],
+     "spans": [
+      "llm.generate_structured",
+      "llm.inference"
+     ],
+     "say": [
+      [
+       "t",
+       "The Brain (llama3.1) writes the explanation."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "ollama"
+     ],
+     "spans": [
+      "output.validation"
+     ],
+     "say": [
+      [
+       "t",
+       "Its reply is checked against the required shape. An unusable reply is asked for again; this only happens sometimes."
+      ]
+     ],
+     "when": [
+      [
+       "t",
+       "only if the first reply was unusable"
+      ]
+     ]
+    },
+    {
+     "components": [
+      "explanation-service",
+      "angular-app"
+     ],
+     "spans": [
+      "response.assembly"
+     ],
+     "say": [
+      [
+       "t",
+       "The reply is tidied into the explanation you see on the page."
+      ]
+     ],
+     "when": null
+    }
+   ]
+  },
+  {
+   "id": "document",
+   "title": "A question about your document",
+   "question": "Why do bacteria survive antibiotics?",
+   "steps": [
+    {
+     "components": [
+      "angular-app"
+     ],
+     "spans": [],
+     "say": [
+      [
+       "t",
+       "You ask a question about your PDF."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "fastapi",
+      "rag-answering"
+     ],
+     "spans": [
+      "request.validation",
+      "answer.workflow"
+     ],
+     "say": [
+      [
+       "t",
+       "The Front Door checks the request and passes it to the Document Answerer."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "langgraph"
+     ],
+     "spans": [
+      "graph.run"
+     ],
+     "say": [
+      [
+       "t",
+       "The Workflow Manager starts the answer flowchart."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "retrieval-service",
+      "dense-retrieval",
+      "bm25"
+     ],
+     "spans": [
+      "retrieval",
+      "retrieval.embed_query",
+      "retrieval.dense",
+      "retrieval.bm25"
+     ],
+     "say": [
+      [
+       "t",
+       "The Researcher searches your document two ways at the same time: by meaning and by matching words."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "hybrid-rrf"
+     ],
+     "spans": [
+      "retrieval.fusion"
+     ],
+     "say": [
+      [
+       "t",
+       "The two result lists are combined into one."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "reranker",
+      "local-models"
+     ],
+     "spans": [
+      "retrieval.rerank",
+      "model.predict"
+     ],
+     "say": [
+      [
+       "t",
+       "A careful helper model rereads the shortlist and puts the best passages first."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "rag-answering",
+      "verification"
+     ],
+     "spans": [
+      "context.selection",
+      "coverage.check"
+     ],
+     "say": [
+      [
+       "t",
+       "Only relevant passages are kept. If your question names something the document never mentions, Explainify declines here, without asking the AI."
+      ]
+     ],
+     "when": [
+      [
+       "t",
+       "declining here happens only for such questions"
+      ]
+     ]
+    },
+    {
+     "components": [
+      "prompts",
+      "ollama"
+     ],
+     "spans": [
+      "prompt.construction",
+      "llm.generate_structured"
+     ],
+     "say": [
+      [
+       "t",
+       "The Instructions number the passages, and the Brain writes an answer that cites them."
+      ]
+     ],
+     "when": null
+    },
+    {
+     "components": [
+      "verification"
+     ],
+     "spans": [
+      "answer.verify"
+     ],
+     "say": [
+      [
+       "t",
+       "The Fact Checker checks each claim against the passage it cites. A failing answer is rewritten once."
+      ]
+     ],
+     "when": [
+      [
+       "t",
+       "the rewrite happens only if a claim fails"
+      ]
+     ]
+    },
+    {
+     "components": [
+      "rag-answering",
+      "angular-app"
+     ],
+     "spans": [
+      "answer.compose",
+      "answer.abstain"
+     ],
+     "say": [
+      [
+       "t",
+       "You see the answer with its page numbers, or an honest “the document doesn't say”."
+      ]
+     ],
+     "when": null
+    }
+   ]
+  }
+ ],
+ "spanIndex": {
+  "answer.abstain": "rag-answering",
+  "answer.compose": "rag-answering",
+  "answer.generate": "rag-answering",
+  "answer.verify": "verification",
+  "answer.workflow": "rag-answering",
+  "context.selection": "rag-answering",
+  "coverage.check": "verification",
+  "follow_up.resolve": "conversation-memory",
+  "graph.abstain": "langgraph",
+  "graph.check_coverage": "langgraph",
+  "graph.classify": "langgraph",
+  "graph.generate": "langgraph",
+  "graph.load_memory": "langgraph",
+  "graph.prepare": "langgraph",
+  "graph.respond": "langgraph",
+  "graph.retrieve": "langgraph",
+  "graph.rewrite": "langgraph",
+  "graph.route": "langgraph",
+  "graph.run": "langgraph",
+  "graph.save_turn": "langgraph",
+  "graph.select_context": "langgraph",
+  "graph.verify": "langgraph",
+  "llm.attempt": "ollama",
+  "llm.generate_structured": "ollama",
+  "llm.inference": "ollama",
+  "mcp.tool_call": "mcp",
+  "memory.conversation.open": "conversation-memory",
+  "memory.personalisation": "learner-preferences",
+  "memory.preferences.read": "learner-preferences",
+  "memory.turn.save": "conversation-memory",
+  "memory.turns.read": "conversation-memory",
+  "model.encode": "local-models",
+  "model.load": "local-models",
+  "model.predict": "local-models",
+  "model.selection": "explanation-service",
+  "output.validation": "ollama",
+  "prompt.construction": "prompts",
+  "quiz.shuffle": "explanation-service",
+  "request": "fastapi",
+  "request.validation": "fastapi",
+  "response.assembly": "explanation-service",
+  "response.parsing": "ollama",
+  "retrieval": "retrieval-service",
+  "retrieval.bm25": "bm25",
+  "retrieval.dense": "dense-retrieval",
+  "retrieval.embed_query": "dense-retrieval",
+  "retrieval.fallback": "retrieval-service",
+  "retrieval.fusion": "hybrid-rrf",
+  "retrieval.rerank": "reranker",
+  "retrieval.similarity_lookup": "retrieval-service",
+  "rewrite": "conversation-memory",
+  "style.selection": "learner-preferences"
+ },
+ "codeRefIndex": {
+  "app.api.routes.documents:ask_document": "api.ask-document",
+  "app.api.routes.explain:explain": "api.explain",
+  "app.core.config:Settings.chunk_overlap": "config.chunk-overlap",
+  "app.core.config:Settings.chunk_size": "config.chunk-size",
+  "app.core.config:Settings.embedding_model": "config.embedding-model",
+  "app.core.config:Settings.rerank_candidates": "config.rerank-candidates",
+  "app.core.config:Settings.rrf_k": "config.rrf-k",
+  "app.core.tracing:span": "tracing.span",
+  "app.db.documents_repo:DocumentsRepository.save_chunks": "db.save-chunks",
+  "app.db.documents_repo:DocumentsRepository.search": "db.search",
+  "app.mcp_server.server:_run": "mcp.run",
+  "app.mcp_server.tools:ask_document": "mcp.ask-document",
+  "app.prompts.explanation_prompts:build_explanation_prompt": "prompts.build-explanation-prompt",
+  "app.prompts.rag_prompts:build_rag_prompt": "prompts.build-rag-prompt",
+  "app.services.answering.common:generate_draft": "rag.generate-draft",
+  "app.services.answering.common:verify_draft": "rag.verify-draft",
+  "app.services.answering.coverage:check_coverage": "verify.check-coverage",
+  "app.services.answering.graph:answer_graph": "graph.answer-graph",
+  "app.services.answering.graph:answer_with_graph": "graph.answer-with-graph",
+  "app.services.answering.graph:generate": "graph.node-generate",
+  "app.services.answering.graph:retrieve": "graph.node-retrieve",
+  "app.services.answering.graph:route_after_verify": "graph.route-after-verify",
+  "app.services.answering.rewriter:rewrite_question": "memory.rewrite-question",
+  "app.services.answering.verifier:AnswerVerifier.verify": "verify.answer-verifier",
+  "app.services.chunking:_best_cut": "chunking.best-cut",
+  "app.services.chunking:chunk_pages": "chunking.chunk-pages",
+  "app.services.chunking:split_text": "chunking.split-text",
+  "app.services.cross_encoder:LazyCrossEncoder._predict": "models.predict",
+  "app.services.document_service:process_document": "ingestion.process-document",
+  "app.services.embedding_service:EmbeddingService._encode": "models.encode",
+  "app.services.embedding_service:EmbeddingService.embed_documents": "models.embed-documents",
+  "app.services.embedding_service:EmbeddingService.embed_query": "models.embed-query",
+  "app.services.explanation_service:generate_explanation": "explanation.generate",
+  "app.services.llm_service:OllamaClient.generate_structured": "llm.generate-structured",
+  "app.services.memory.explain:explain_with_memory": "memory.explain-with-memory",
+  "app.services.memory.personalise:profile_lines": "prefs.profile-lines",
+  "app.services.memory.service:MemoryService.save_turn": "memory.save-turn",
+  "app.services.rag_service:answer_question": "rag.answer-question",
+  "app.services.retrieval.bm25_retriever:BM25Index.search": "bm25.index-search",
+  "app.services.retrieval.bm25_retriever:BM25Retriever.retrieve": "bm25.retrieve",
+  "app.services.retrieval.bm25_retriever:LuceneBM25._calc_idf": "bm25.lucene-idf",
+  "app.services.retrieval.context:_select": "rag.select",
+  "app.services.retrieval.context:select_context": "rag.select-context",
+  "app.services.retrieval.dense_retriever:DenseRetriever.embed": "dense.embed",
+  "app.services.retrieval.dense_retriever:DenseRetriever.retrieve": "dense.retrieve",
+  "app.services.retrieval.hybrid_retriever:HybridRetriever.fuse": "hybrid.fuse",
+  "app.services.retrieval.hybrid_retriever:HybridRetriever.search": "hybrid.search",
+  "app.services.retrieval.reranker:CrossEncoderReranker.score": "rerank.score",
+  "app.services.retrieval.retrieval_service:RetrievalService._rerank": "retrieval.rerank-step",
+  "app.services.retrieval.retrieval_service:RetrievalService._retrieve": "retrieval.internal",
+  "app.services.retrieval.retrieval_service:RetrievalService.is_relevant": "retrieval.is-relevant",
+  "app.services.retrieval.retrieval_service:RetrievalService.retrieve": "retrieval.retrieve",
+  "app.services.retrieval.rrf:reciprocal_rank_fusion": "rrf.reciprocal-rank-fusion",
+  "app.services.retrieval.tokenizer:tokenize": "bm25.tokenize",
+  "evaluation.metrics:ndcg_at_k": "eval.ndcg",
+  "evaluation.metrics:reciprocal_rank": "eval.reciprocal-rank",
+  "training.scripts.train:per_task_val_loss": "training.per-task-val-loss"
+ },
+ "coverage": {
+  "codeRefs": 45,
+  "explained": 23,
+  "notYetExplained": [
+   "app.main:create_app",
+   "app.prompts.quiz_prompts:build_quiz_prompt",
+   "app.schemas.documents:AskRequest",
+   "app.schemas.documents:SearchRequest",
+   "app.schemas.explanation:ExplainRequest",
+   "app.schemas.quiz:QuizRequest",
+   "app.services.answering.common:abstention_fields",
+   "app.services.answering.common:answer_fields",
+   "app.services.container:build_llm",
+   "app.services.cross_encoder:LazyCrossEncoder.load",
+   "app.services.embedding_service:EmbeddingService.load",
+   "app.services.explanation_service:_shuffled",
+   "app.services.explanation_service:generate_quiz",
+   "app.services.llm_service:OllamaClient._chat_json",
+   "app.services.memory.explain:soft_profile",
+   "app.services.memory.followups:resolve_follow_up",
+   "app.services.memory.service:MemoryService.open_conversation",
+   "app.services.memory.service:MemoryService.profile",
+   "app.services.memory.service:MemoryService.recent_turns",
+   "app.services.retrieval.retrieval_service:RetrievalService._fill_similarities"
+  ],
+  "external": [
+   "fastapi.exceptions:RequestValidationError",
+   "pydantic_core:from_json"
+  ],
+  "dynamic": [
+   {
+    "file": "backend/app/services/answering/graph.py",
+    "line": 387,
+    "expression": "f'{__name__}:{node.__name__}'",
+    "why": "Each LangGraph node's span points at the node function that ran (one of NODES)."
+   },
+   {
+    "file": "backend/app/services/answering/graph.py",
+    "line": 405,
+    "expression": "f'{__name__}:{router.__name__}'",
+    "why": "Each routing decision points at the route_after_* function that made it."
+   },
+   {
+    "file": "backend/app/services/llm_service.py",
+    "line": 184,
+    "expression": "f'{output_model.__module__}:{output_model.__qualname__}'",
+    "why": "Output validation points at the Pydantic schema the reply was checked against, which depends on the request."
+   }
+  ]
+ },
+ "paths": [
+  {
+   "number": 1,
+   "title": "How an LLM answers",
+   "concepts": [],
+   "planned": [
+    "LLM fundamentals and transformers",
+    "Tokens and tokenisation",
+    "Prompt engineering and structured outputs"
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Teaching it your documents",
+   "concepts": [
+    "chunking-ingestion",
+    "embeddings",
+    "bm25-dense",
+    "hybrid-rrf",
+    "reranking",
+    "rag"
+   ],
+   "planned": []
+  },
+  {
+   "number": 3,
+   "title": "Keeping answers honest",
+   "concepts": [],
+   "planned": [
+    "Claim verification and hallucination prevention",
+    "Evaluation and observability"
+   ]
+  },
+  {
+   "number": 4,
+   "title": "The application around it",
+   "concepts": [],
+   "planned": [
+    "LangGraph and workflows",
+    "Memory systems",
+    "MCP and tool integration"
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Changing the model itself",
+   "concepts": [],
+   "planned": [
+    "Fine-tuning, SFT and LoRA"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "chunking-ingestion",
+   "title": "Chunking and document ingestion",
+   "path": 2,
+   "order": 1
+  },
+  {
+   "id": "embeddings",
+   "title": "Embeddings and vector search",
+   "path": 2,
+   "order": 2
+  },
+  {
+   "id": "bm25-dense",
+   "title": "BM25 and dense retrieval",
+   "path": 2,
+   "order": 3
+  },
+  {
+   "id": "hybrid-rrf",
+   "title": "Hybrid search and RRF",
+   "path": 2,
+   "order": 4
+  },
+  {
+   "id": "reranking",
+   "title": "Cross-encoder reranking",
+   "path": 2,
+   "order": 5
+  },
+  {
+   "id": "rag",
+   "title": "RAG architecture",
+   "path": 2,
+   "order": 6
+  }
+ ]
+}

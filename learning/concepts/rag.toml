@@ -1,0 +1,225 @@
+id = "rag"
+title = "RAG architecture"
+path = 2
+order = 6
+implemented = "yes"
+components = ["rag-answering", "retrieval-service", "prompts", "ollama"]
+
+[summary]
+beginner = """
+Retrieval-Augmented Generation: first find the passages of your document that matter (retrieval),
+then ask the AI to answer using only those passages (generation), then check the answer against
+them.
+"""
+technical = """
+`answer_question` → retrieval with relevance flags → `select_context` (relevant, de-duplicated,
+within a character budget) → coverage → `generate_draft` from a datamarked, numbered-source prompt →
+verification with at most one retry → compose or abstain.
+"""
+
+[understand]
+analogy = """
+An open-book exam: the student (the model) may answer only from the pages the librarian (retrieval)
+hands over and must cite a page for each statement, and a marker (verification) checks each
+statement against that page.
+"""
+beginner = """
+A language model doesn't know your PDF. It only sees what is pasted into its instructions. RAG makes
+that work in three steps:
+
+- **Retrieval** finds the few chunks most likely to contain the answer. The large language model isn't involved.
+- **Generation**: the model receives your question and those chunks, numbered, with rules: use only these sources, cite them, and say so if they aren't enough.
+- **Checking**: before you see the answer, every sentence is checked against the chunk it cites.
+
+Keeping the steps separate makes problems easier to find. If an answer is wrong, first look at
+whether the right chunk was retrieved: the journey shows exactly which steps ran.
+
+Explainify can also decide not to answer, for example when no chunk is relevant enough, or the
+document doesn't mention what you asked about. Then the AI isn't asked at all.
+"""
+technical = """
+Retrieval marks every candidate relevant or not with the rule for its mode (`is_relevant`: cosine,
+BM25 or reranker threshold, never a mixed score). `select_context` keeps only relevant candidates,
+drops near-duplicates (Jaccard over their BM25 terms) and fills a character budget in rank order,
+always keeping the best passage. Passages keep their page numbers for citations.
+
+`generate_draft` builds the prompt with `build_rag_prompt`: system rules, then numbered
+`<source id page>` blocks whose text is datamarked (whitespace becomes `^`) and fenced (`</` is
+broken), so instructions inside a PDF are treated as data. The model must return JSON matching
+`RagAnswerDraft`, at low temperature; there is no reasoning field.
+
+If no passage is relevant, or the coverage check finds that a specific name or code in the question
+isn't in the document, the workflow abstains without a model call. Otherwise the draft is verified,
+and a failing draft gets one retry whose prompt names the rejected statements. The workflow runs as a
+LangGraph graph (or the sequential reference implementation); both share these functions.
+"""
+example = """
+You ask "Why do bacteria survive antibiotics?" about a biology guide. Retrieval picks the passages
+about resistance; context selection drops a repeated header passage; the model answers citing
+source 2; verification checks each sentence against source 2. If one sentence isn't backed by it,
+the answer is written once more with that sentence named as a problem.
+"""
+limits = """
+- The answer can only be as good as the retrieved passages: if retrieval misses the right chunk, the model never sees it.
+- A many-part question may need more passages than fit in the context budget.
+- The model can still misread a passage. That's why answers are verified, and verification has its own error rate.
+- Instructions hidden in a PDF are fenced and marked as data, which reduces but doesn't remove the risk of prompt injection.
+"""
+
+[[understand.check]]
+question = "Which steps of RAG don't involve the large language model?"
+answer = """
+Retrieval and context selection: embedding search, BM25, fusion and reranking use small local models
+and arithmetic. The coverage check doesn't call it either.
+"""
+
+[[understand.check]]
+question = "Why are passages datamarked and fenced in the prompt?"
+answer = """
+So text inside the PDF, even text that looks like instructions or tries to close a `<source>` tag, is
+treated as quoted data rather than as instructions to the model.
+"""
+
+[[understand.check]]
+question = "When does Explainify say there isn't enough information without calling the model?"
+answer = """
+When no retrieved passage passes the relevance check, or when the document doesn't mention a specific
+name or code the question uses (the coverage check).
+"""
+
+[[visualise]]
+kind = "illustration"
+title = "The RAG pipeline"
+caption = """
+The order of the steps. A recorded journey shows which of them actually ran for a question.
+"""
+stages = [["Question"], ["Retrieval"], ["Context selection"], ["Coverage check"], ["Prompt with numbered sources"],
+          ["llama3.1 draft"], ["Verification"], ["Answer with citations"]]
+
+[[visualise]]
+kind = "your-run"
+title = "The steps your question went through"
+caption = """
+From your most recent recorded document question in this tab: what context selection kept and
+dropped, each generation and each verification, with real counts and timings.
+"""
+spans = ["context.selection", "answer.generate", "answer.verify"]
+view = "stations"
+
+[[decision]]
+text = """
+Only relevant passages go into the prompt, near-duplicates are dropped, and a size budget is
+respected in rank order, always keeping the best passage.
+"""
+source = "docs/phase4-retrieval.md#5-context-selection"
+
+[[decision]]
+text = """
+Retrieval and generation are separate steps, so each can be measured on its own: if an answer is
+wrong, first check whether the right passage was retrieved.
+"""
+source = "docs/phase3-rag.md#6-rag-retrieval--generation"
+
+[[code]]
+id = "rag.answer-question"
+source = "backend/app/services/rag_service.py::answer_question"
+inputs = "The document, the question, the services (retrieval, LLM, verifier, memory) and options."
+outputs = "The answer, its sources and pages, and the verification result."
+
+[[code.note]]
+anchor = "else answer_with_graph"
+beginner = "The steps run as a LangGraph flowchart, unless the simpler sequential version is configured."
+technical = "`answer_sequential` is the Stage 1 reference the graph is tested against."
+
+[[code.note]]
+anchor = "tracing.span(\"answer.workflow\""
+beginner = "The whole workflow is one step in the recording, with every stage nested inside it."
+technical = "Meta: orchestrator, whether it's in a conversation and whether a verifier is configured."
+
+[[code]]
+id = "retrieval.retrieve"
+source = "backend/app/services/retrieval/retrieval_service.py::RetrievalService.retrieve"
+inputs = "The document, the question, an optional retrieval mode and top k."
+outputs = "Candidates, a relevance flag for each, the mode used, any fallback and timings."
+
+[[code.note]]
+anchor = "mode = RetrievalMode(mode or s.retrieval_mode)"
+beginner = "A request may choose the kind of search; otherwise the configured default is used."
+technical = "dense, bm25, hybrid or hybrid_with_reranking."
+
+[[code.note]]
+anchor = "relevant_flags=list(result.relevant)"
+beginner = "The recording keeps which results passed the relevance check."
+technical = "With the thresholds used, so a journey can show why a passage was or wasn't used."
+
+[[code]]
+id = "retrieval.is-relevant"
+source = "backend/app/services/retrieval/retrieval_service.py::RetrievalService.is_relevant"
+
+[[code.note]]
+anchor = "return dense_ok or bm25_ok"
+beginner = "Hybrid: relevant if either method's own score passes that method's own threshold."
+technical = "Each score is compared only with a threshold on its own scale."
+
+[[code.note]]
+anchor = "return rerank is not None and rerank >= s.min_rerank_score"
+beginner = "With reranking, only the cross-encoder's score decides."
+technical = "Its logit has a stable meaning across questions, unlike BM25 scores."
+
+[[code]]
+id = "rag.select-context"
+source = "backend/app/services/retrieval/context.py::select_context"
+
+[[code]]
+id = "rag.select"
+source = "backend/app/services/retrieval/context.py::_select"
+inputs = "Ranked candidates, their relevance flags, the character budget and the duplicate threshold."
+outputs = "The passages for the prompt, in rank order, with the reason for each decision."
+
+[[code.note]]
+anchor = "if not ok:"
+beginner = "Passages that failed the relevance check never reach the prompt."
+technical = "Recorded as `not_relevant` in the decision list."
+
+[[code.note]]
+anchor = "jaccard(terms, seen) >= duplicate_threshold"
+beginner = "A passage that repeats one already chosen is dropped; the higher-ranked copy stays."
+technical = "Jaccard similarity of their BM25 term sets."
+
+[[code.note]]
+anchor = "if selection.passages and used + size > max_chars:"
+beginner = "A passage that would go over the size budget is skipped, but the best passage is always kept."
+technical = "The budget keeps the prompt and the answer within the model's context window."
+
+[[code]]
+id = "rag.generate-draft"
+source = "backend/app/services/answering/common.py::generate_draft"
+
+[[code.note]]
+anchor = "build_rag_prompt(document.filename"
+beginner = "The prompt: rules, numbered sources, the question and, on a retry, the statements that failed."
+technical = "Recorded as `prompt.construction` with sizes only, never the text."
+
+[[code.note]]
+anchor = "await llm.generate_structured(prompt, RagAnswerDraft)"
+beginner = "llama3.1 must reply with JSON in a fixed shape."
+technical = "Parsed and validated against `RagAnswerDraft`; invalid output is retried."
+
+[[code]]
+id = "prompts.build-rag-prompt"
+source = "backend/app/prompts/rag_prompts.py::build_rag_prompt"
+
+[[code.note]]
+anchor = "sources=format_sources(chunks)"
+beginner = "Each passage becomes a numbered `<source>` block with its page."
+technical = "Text is datamarked and fenced so it's read as data."
+
+[[code.note]]
+anchor = "user += RETRY_TEMPLATE.format(problems=problems)"
+beginner = "On a retry, the statements that failed the check are named."
+technical = "Only on the second attempt, after verification rejected statements."
+
+[[code.note]]
+anchor = "GenerationOptions(temperature=0.1, top_p=0.9)"
+beginner = "A low temperature: stick to the sources, don't be creative."
+technical = "Sampling options sent to Ollama with this prompt."

@@ -1,0 +1,569 @@
+{
+ "id": "chunking.chunk-pages",
+ "title": "chunk_pages",
+ "language": "python",
+ "file": "backend/app/services/chunking.py",
+ "symbol": "chunk_pages",
+ "startLine": 69,
+ "endLine": 75,
+ "commit": "54a606f1eb7f5b94083649660e008f885fcc74cf",
+ "blobSha": "ce82d73989ebf1213c6f261c0e8a036a316c1ff8",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "chunk_pages"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "pages"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "PageText"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "size"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "overlap"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Chunk"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Chunk"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "[]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "page"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pages"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "piece"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "split_text"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "page"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "size"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "overlap"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "piece"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "MIN_CHUNK_CHARS"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "Chunk"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "chunk_index"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "page_number"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "page"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "page_number"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "piece"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "chunks"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 73,
+   "anchor": "if len(piece) >= MIN_CHUNK_CHARS:",
+   "beginner": [
+    [
+     "t",
+     "Tiny fragments, such as a lone page number, are dropped."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Pieces shorter than "
+    ],
+    [
+     "c",
+     "MIN_CHUNK_CHARS"
+    ],
+    [
+     "t",
+     " would only add noise to search."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 74,
+   "anchor": "chunk_index=len(chunks)",
+   "beginner": [
+    [
+     "t",
+     "Chunks are numbered across the whole document, in reading order."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "The index is unique per document ("
+    ],
+    [
+     "c",
+     "UNIQUE (document_id, chunk_index)"
+    ],
+    [
+     "t",
+     " in the schema)."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The pages that have text, and the size and overlap."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Chunks, each with a document-wide index, its page number and its text."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "process_document",
+   "file": "backend/app/services/document_service.py",
+   "line": 76,
+   "how": "static",
+   "entry": "ingestion.process-document"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "chunking.split-text",
+   "symbol": "split_text"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "ingestion"
+  ],
+  "concepts": [
+   "chunking-ingestion"
+  ]
+ }
+}

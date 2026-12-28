@@ -1,0 +1,457 @@
+{
+ "id": "graph.node-retrieve",
+ "title": "retrieve (graph node)",
+ "language": "python",
+ "file": "backend/app/services/answering/graph.py",
+ "symbol": "retrieve",
+ "startLine": 204,
+ "endLine": 211,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "afd54e311b3c8ce068a62cad1703b0d2e6ee3f17",
+ "lines": [
+  [
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "retrieve"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AnswerState"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "runtime"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Runtime"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "AnswerContext"
+   ],
+   [
+    "p",
+    "])"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "dict"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"Phase 4 retrieval, unchanged: dense + BM25 → RRF → cross-encoder reranking (with its own"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    fallback to hybrid order if the reranker fails). One node, because RetrievalService is shared"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    with /search and the evaluation harness; its internal stages are in trace.retrieval.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "ctx"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "runtime"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "context"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ctx"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "retrieval"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "retrieve"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"document_id\""
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"query\""
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"requested_mode\""
+   ],
+   [
+    "p",
+    "],"
+   ]
+  ],
+  [
+   [
+    "",
+    "                                          "
+   ],
+   [
+    "n",
+    "ctx"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "s2",
+    "\"retrieval\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"timings\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "o",
+    "**"
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"timings\""
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"retrieval\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "result"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "timings_ms"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"total\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mf",
+    "0.0"
+   ],
+   [
+    "p",
+    ")}}"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "langgraph"
+  ],
+  "concepts": []
+ }
+}

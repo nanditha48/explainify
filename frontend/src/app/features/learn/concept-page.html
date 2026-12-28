@@ -1,0 +1,189 @@
+<div class="container page">
+  @let s = state();
+  @switch (s.status) {
+    @case ('loading') {
+      <div class="card" aria-busy="true"><p class="muted" role="status">Loading…</p></div>
+    }
+    @case ('missing') {
+      <section class="card" role="alert">
+        <h1>No concept page with this name</h1>
+        <p>There’s no concept called <code>{{ conceptId() }}</code>.</p>
+        <a routerLink="/under-the-hood" class="btn btn-secondary">Back to the map</a>
+      </section>
+    }
+    @case ('error') {
+      <section class="card" role="alert"><p>Couldn’t load this concept. Reloading the page usually fixes this.</p></section>
+    }
+    @case ('ready') {
+      @let c = s.concept;
+      @let nb = neighbours();
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">
+            <a routerLink="/under-the-hood">Under the Hood</a>
+            @if (nb.path) {
+              · Path {{ nb.path.number }}: {{ nb.path.title }} · {{ c.order }} of {{ nb.path.concepts.length }}
+            }
+          </p>
+          <h1>{{ c.title }}</h1>
+          <p class="status"><span class="tag">{{ implemented[c.implemented] }}</span></p>
+          <div class="lead"><app-rich-text [blocks]="mode() === 'beginner' ? c.summary.beginner : c.summary.technical" /></div>
+        </div>
+        <div class="mode" role="group" aria-label="Explanation level">
+          <button type="button" [class.active]="mode() === 'beginner'" [attr.aria-pressed]="mode() === 'beginner'" (click)="setMode('beginner')">Beginner</button>
+          <button type="button" [class.active]="mode() === 'technical'" [attr.aria-pressed]="mode() === 'technical'" (click)="setMode('technical')">Technical</button>
+        </div>
+      </header>
+
+      <nav class="layers" aria-label="Layers">
+        @for (l of layers; track l.id) {
+          <a
+            [routerLink]="[]"
+            [queryParams]="{ layer: l.id === 'understand' ? null : l.id }"
+            [class.active]="current() === l.id"
+            [attr.aria-current]="current() === l.id ? 'page' : null"
+            >{{ l.label }}</a
+          >
+        }
+      </nav>
+
+      @switch (current()) {
+        @case ('understand') {
+          <section class="card" aria-labelledby="h-understand">
+            <div class="block-head">
+              <h2 id="h-understand" class="card-eyebrow">Understand</h2>
+              <app-provenance kind="illustration" detail="teaching text" />
+            </div>
+            <aside class="analogy">
+              <p class="label">Think of it like this</p>
+              <app-rich-text [blocks]="c.understand.analogy" />
+            </aside>
+            <app-rich-text [blocks]="mode() === 'beginner' ? c.understand.beginner : c.understand.technical" />
+            <h3>An example</h3>
+            <app-rich-text [blocks]="c.understand.example" />
+            <h3>What it can’t do</h3>
+            <app-rich-text [blocks]="c.understand.limits" />
+          </section>
+          <section class="card" aria-labelledby="h-check">
+            <h2 id="h-check" class="card-eyebrow">Check yourself</h2>
+            @for (q of c.understand.check; track $index) {
+              <details class="check">
+                <summary><app-parts [parts]="q.question" /></summary>
+                <app-rich-text [blocks]="q.answer" />
+              </details>
+            }
+          </section>
+        }
+
+        @case ('visualise') {
+          @for (v of c.visualise; track v.title) {
+            <section class="card" [attr.aria-label]="v.title">
+              @if (v.kind === 'illustration') {
+                <div class="block-head">
+                  <h2 class="card-eyebrow">{{ v.title }}</h2>
+                  <app-provenance kind="illustration" />
+                </div>
+                <app-rich-text class="caption" [blocks]="v.caption" />
+                <ol class="flow">
+                  @for (stage of v.stages; track $index) {
+                    <li>
+                      @for (label of stage; track $index) {
+                        <span class="box">{{ label }}</span>
+                      }
+                    </li>
+                  }
+                </ol>
+              } @else {
+                @let run = runOf(v);
+                <div class="block-head">
+                  <h2 class="card-eyebrow">{{ v.title }}</h2>
+                  @if (run.status === 'found') {
+                    <app-provenance kind="live" detail="from your request’s trace" />
+                  }
+                </div>
+                <app-rich-text class="caption" [blocks]="v.caption" />
+                @switch (run.status) {
+                  @case ('looking') {
+                    <p class="muted small" role="status">Looking through this tab’s recorded requests…</p>
+                  }
+                  @case ('none') {
+                    <div class="empty">
+                      <p class="small">
+                        None of this tab’s recent recorded requests ran these steps, so there’s nothing real to show
+                        here yet. Nothing is filled in instead.
+                      </p>
+                      <p class="small muted">
+                        Switch on recording under <a routerLink="/under-the-hood/journey">Request journeys</a> (it’s
+                        off by default), ask a question about a document, then come back.
+                      </p>
+                    </div>
+                  }
+                  @case ('found') {
+                    @if (v.view === 'retrieval') {
+                      @for (r of retrievalsFor(run.trace, v); track r.id) {
+                        <app-retrieval-branches [trace]="run.trace" [span]="r" [mode]="mode()" />
+                      }
+                    } @else {
+                      @let sv = stationsFor(run.trace, v)!;
+                      <div class="stations">
+                        @for (st of sv.stations; track st.id) {
+                          <app-station-panel [journey]="sv.journey" [station]="st" [mode]="mode()" />
+                        }
+                      </div>
+                    }
+                    <p class="small">
+                      <a routerLink="/under-the-hood/journey" [queryParams]="{ trace: run.trace.traceId }">See the whole journey of this request</a>
+                    </p>
+                  }
+                }
+              }
+            </section>
+          }
+        }
+
+        @case ('code') {
+          @if (c.decisions.length) {
+            <section class="card" aria-labelledby="h-decisions">
+              <div class="block-head">
+                <h2 id="h-decisions" class="card-eyebrow">Why it’s built this way</h2>
+                <app-provenance kind="code" detail="design notes in the repository" />
+              </div>
+              <ul class="decisions">
+                @for (d of c.decisions; track d.source) {
+                  <li>
+                    <app-rich-text [blocks]="d.text" />
+                    <p class="source muted">From <code>{{ d.source.split('#')[0] }}</code>, “{{ d.heading }}”</p>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+          @for (e of s.entries; track e.id) {
+            <section class="card">
+              <app-code-panel [entry]="e" [mode]="mode()" />
+            </section>
+          }
+          @if (c.components.length) {
+            <p class="small">
+              On the map:
+              @for (k of c.components; track k; let last = $last) {
+                <a routerLink="/under-the-hood" [queryParams]="{ component: k }">{{ componentName(s.map, k) }}</a>{{ last ? '' : ', ' }}
+              }
+            </p>
+          }
+        }
+      }
+
+      <nav class="pager" aria-label="This learning path">
+        @if (nb.prev; as p) {
+          <a [routerLink]="['/under-the-hood/concepts', p.id]">← {{ p.title }}</a>
+        } @else {
+          <span></span>
+        }
+        @if (nb.next; as n) {
+          <a [routerLink]="['/under-the-hood/concepts', n.id]">{{ n.title }} →</a>
+        }
+      </nav>
+    }
+  }
+</div>

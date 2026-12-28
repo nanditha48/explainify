@@ -1,0 +1,407 @@
+{
+ "id": "graph.route-after-verify",
+ "title": "route_after_verify",
+ "language": "python",
+ "file": "backend/app/services/answering/graph.py",
+ "symbol": "route_after_verify",
+ "startLine": 364,
+ "endLine": 372,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "afd54e311b3c8ce068a62cad1703b0d2e6ee3f17",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "route_after_verify"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AnswerState"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"abstain_reason\""
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"abstain\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "verification"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"verification\""
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "verification"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "and"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "verification"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "status"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "common"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ACCEPTED"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"respond\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"attempts\""
+   ],
+   [
+    "p",
+    "])"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "<"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"max_attempts\""
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"generate\""
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# the bounded retry"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"respond\""
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# out of attempts, but a partial draft was kept"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "langgraph"
+  ],
+  "concepts": []
+ }
+}

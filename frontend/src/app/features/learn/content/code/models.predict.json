@@ -1,0 +1,982 @@
+{
+ "id": "models.predict",
+ "title": "LazyCrossEncoder._predict",
+ "language": "python",
+ "file": "backend/app/services/cross_encoder.py",
+ "symbol": "LazyCrossEncoder._predict",
+ "startLine": 67,
+ "endLine": 83,
+ "commit": "c48a18fefade30776e1f649803df07111f7bb6de",
+ "blobSha": "d0dc8ab09d83678b63909589605ec08e63548237",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "_predict"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pairs"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "tuple"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]])"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "        "
+   ],
+   [
+    "sd",
+    "\"\"\"Raw model outputs for each pair, in batches. Raises `error_class` if inference fails.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "was_loaded"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "loaded"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "load"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"model.predict\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ":LazyCrossEncoder._predict\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "model_name"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                          "
+   ],
+   [
+    "n",
+    "purpose"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pairs"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "pairs"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "batch_size"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_batch_size"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                          "
+   ],
+   [
+    "n",
+    "model_was_loaded"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "was_loaded"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "try"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "out"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_model"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "predict"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "                    "
+   ],
+   [
+    "n",
+    "pairs"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "batch_size"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_batch_size"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "convert_to_numpy"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "show_progress_bar"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "False"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "except"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ne",
+    "Exception"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "exc"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "logger"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "exception"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "%s"
+   ],
+   [
+    "s2",
+    " inference failed\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "capitalize"
+   ],
+   [
+    "p",
+    "())"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "error"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "error_class"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\"The "
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    " model failed while scoring text.\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "stage"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "fail"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "error"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "code"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "k",
+    "raise"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "error"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kn",
+    "from"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nn",
+    "exc"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "asarray"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "out"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dtype"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "float32"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 73,
+   "anchor": "model_was_loaded=was_loaded",
+   "beginner": [
+    [
+     "t",
+     "The recording notes whether the model was already in memory."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Loading, if needed, is a separate "
+    ],
+    [
+     "c",
+     "model.load"
+    ],
+    [
+     "t",
+     " span before this one."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 81,
+   "anchor": "stage.fail(error.code)",
+   "beginner": [
+    [
+     "t",
+     "A failure is recorded with its error code, then reported as a clear error."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "The subclass's "
+    ],
+    [
+     "c",
+     "error_class"
+    ],
+    [
+     "t",
+     " (here "
+    ],
+    [
+     "c",
+     "RerankerError"
+    ],
+    [
+     "t",
+     ") is raised from the original exception."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "NliModel.probabilities",
+   "file": "backend/app/services/answering/verifier.py",
+   "line": 86,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "CrossEncoderReranker.score",
+   "file": "backend/app/services/retrieval/reranker.py",
+   "line": 41,
+   "how": "static",
+   "entry": "rerank.score"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  }
+ ],
+ "codeRefs": [
+  "app.services.cross_encoder:LazyCrossEncoder._predict"
+ ],
+ "usedBy": {
+  "components": [
+   "local-models"
+  ],
+  "concepts": [
+   "reranking"
+  ]
+ }
+}

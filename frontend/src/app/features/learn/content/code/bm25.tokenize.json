@@ -1,0 +1,603 @@
+{
+ "id": "bm25.tokenize",
+ "title": "tokenize",
+ "language": "python",
+ "file": "backend/app/services/retrieval/tokenizer.py",
+ "symbol": "tokenize",
+ "startLine": 46,
+ "endLine": 50,
+ "commit": "54a606f1eb7f5b94083649660e008f885fcc74cf",
+ "blobSha": "fc6c2605979546418cc30bcffdabd6789278794b",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "tokenize"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "*"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "stem"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "bool"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"Terms for BM25, in order, duplicates kept (BM25 counts how often each term occurs).\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "unicodedata"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "normalize"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"NFKC\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "lower"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "words"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "w"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "w"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_TOKEN"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "findall"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "w"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "STOPWORDS"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_stemmer"
+   ],
+   [
+    "p",
+    "()"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "stemWords"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "words"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "stem"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "else"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "words"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 48,
+   "anchor": "unicodedata.normalize(\"NFKC\", text).lower()",
+   "beginner": [
+    [
+     "t",
+     "Normalise and lowercase, so different ways of writing the same characters match."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "NFKC folds compatibility forms (e.g. full-width letters) before lowercasing."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 49,
+   "anchor": "if w not in STOPWORDS",
+   "beginner": [
+    [
+     "t",
+     "Very common words that say nothing about the topic are dropped."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "A fixed English stopword list; a question of only stopwords yields no terms."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 50,
+   "anchor": "_stemmer().stemWords(words)",
+   "beginner": [
+    [
+     "t",
+     "Word endings are trimmed, so different forms of a word match."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Snowball (English); one stemmer per thread, because stemmer objects keep internal state."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Any text: a chunk at indexing time, or the question."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Its terms, in order, duplicates kept (BM25 counts them)."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "DocumentTerms.build",
+   "file": "backend/app/services/answering/coverage.py",
+   "line": 60,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "_mentioned",
+   "file": "backend/app/services/answering/coverage.py",
+   "line": 114,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "<module>",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 68,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "<module>",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 79,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "needs_rewrite",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 134,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "_is_content",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 147,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "unsupported_terms",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 170,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "unsupported_terms",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 172,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "unsupported_terms",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 175,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "relevant",
+   "file": "backend/app/services/memory/personalise.py",
+   "line": 27,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "relevant",
+   "file": "backend/app/services/memory/personalise.py",
+   "line": 28,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "BM25Index.build",
+   "file": "backend/app/services/retrieval/bm25_retriever.py",
+   "line": 66,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "BM25Index.search",
+   "file": "backend/app/services/retrieval/bm25_retriever.py",
+   "line": 70,
+   "how": "static",
+   "entry": "bm25.index-search"
+  },
+  {
+   "symbol": "BM25Retriever.retrieve",
+   "file": "backend/app/services/retrieval/bm25_retriever.py",
+   "line": 131,
+   "how": "static",
+   "entry": "bm25.retrieve"
+  },
+  {
+   "symbol": "_select",
+   "file": "backend/app/services/retrieval/context.py",
+   "line": 63,
+   "how": "static",
+   "entry": "rag.select"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "bm25"
+  ],
+  "concepts": [
+   "bm25-dense"
+  ]
+ }
+}

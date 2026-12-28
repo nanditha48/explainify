@@ -1,0 +1,170 @@
+{
+ "id": "models.embed-query",
+ "title": "EmbeddingService.embed_query",
+ "language": "python",
+ "file": "backend/app/services/embedding_service.py",
+ "symbol": "EmbeddingService.embed_query",
+ "startLine": 73,
+ "endLine": 74,
+ "commit": "c48a18fefade30776e1f649803df07111f7bb6de",
+ "blobSha": "d482db4d7d6a111f1e6f100cf1bbe48ed8a40dda",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "embed_query"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_encode"
+   ],
+   [
+    "p",
+    "(["
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    "])["
+   ],
+   [
+    "mi",
+    "0"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "DenseRetriever.embed",
+   "file": "backend/app/services/retrieval/dense_retriever.py",
+   "line": 32,
+   "how": "static",
+   "entry": "dense.embed"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "models.encode",
+   "symbol": "EmbeddingService._encode"
+  }
+ ],
+ "codeRefs": [
+  "app.services.embedding_service:EmbeddingService.embed_query"
+ ],
+ "usedBy": {
+  "components": [
+   "local-models"
+  ],
+  "concepts": [
+   "embeddings"
+  ]
+ }
+}

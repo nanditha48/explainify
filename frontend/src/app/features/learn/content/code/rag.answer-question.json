@@ -1,0 +1,1250 @@
+{
+ "id": "rag.answer-question",
+ "title": "answer_question",
+ "language": "python",
+ "file": "backend/app/services/rag_service.py",
+ "symbol": "answer_question",
+ "startLine": 56,
+ "endLine": 80,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "51bae046a5e6f80d75fd810763e3cbfdfc083517",
+ "lines": [
+  [
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "answer_question"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "o",
+    "*"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "DocumentsRepository"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "retrieval"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalService"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "llm"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "OllamaClient"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Settings"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "history"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Sequence"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "HistoryTurn"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "(),"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AnswerVerifier"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "diagnostics"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "bool"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "False"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "memory"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "MemoryService"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "conversation"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ConversationRow"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AskResponse"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"With `conversation` (Stage 4), its stored turns replace `history`, and this turn is saved.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "run"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "answer_sequential"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "answer_orchestrator"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "=="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"sequential\""
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "else"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "answer_with_graph"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"answer.workflow\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ":answer_question\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                      "
+   ],
+   [
+    "n",
+    "orchestrator"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "answer_orchestrator"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "diagnostics"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "diagnostics"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                      "
+   ],
+   [
+    "n",
+    "in_conversation"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "conversation"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "verifier_configured"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "run"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "repo"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "retrieval"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "retrieval"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "llm"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "llm"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "history"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "history"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "verifier"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "diagnostics"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "diagnostics"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "memory"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "memory"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "conversation"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "conversation"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 72,
+   "anchor": "else answer_with_graph",
+   "beginner": [
+    [
+     "t",
+     "The steps run as a LangGraph flowchart, unless the simpler sequential version is configured."
+    ]
+   ],
+   "technical": [
+    [
+     "c",
+     "answer_sequential"
+    ],
+    [
+     "t",
+     " is the Stage 1 reference the graph is tested against."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 73,
+   "anchor": "tracing.span(\"answer.workflow\"",
+   "beginner": [
+    [
+     "t",
+     "The whole workflow is one step in the recording, with every stage nested inside it."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Meta: orchestrator, whether it's in a conversation and whether a verifier is configured."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The document, the question, the services (retrieval, LLM, verifier, memory) and options."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The answer, its sources and pages, and the verification result."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "ask_document",
+   "file": "backend/app/api/routes/documents.py",
+   "line": 89,
+   "how": "static",
+   "entry": "api.ask-document"
+  },
+  {
+   "symbol": "ask_document",
+   "file": "backend/app/mcp_server/tools.py",
+   "line": 141,
+   "how": "static",
+   "entry": "mcp.ask-document"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  }
+ ],
+ "codeRefs": [
+  "app.services.rag_service:answer_question"
+ ],
+ "usedBy": {
+  "components": [
+   "rag-answering"
+  ],
+  "concepts": [
+   "rag"
+  ]
+ }
+}

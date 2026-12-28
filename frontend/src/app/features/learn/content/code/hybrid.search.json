@@ -1,0 +1,726 @@
+{
+ "id": "hybrid.search",
+ "title": "HybridRetriever.search",
+ "language": "python",
+ "file": "backend/app/services/retrieval/hybrid_retriever.py",
+ "symbol": "HybridRetriever.search",
+ "startLine": 60,
+ "endLine": 71,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "8dbd9f68c245ac1c75d62c7015501981df549735",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "search"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidates_per_method"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "query_vector"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "HybridSearch"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "max"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidates_per_method"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "c1",
+    "# The two searches run concurrently; each records its own span (retrieval.dense and"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "c1",
+    "# retrieval.bm25), so a trace shows them side by side, overlapping, as they ran."
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "dense_hits"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "bm25_hits"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "asyncio"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "gather"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_dense"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "retrieve"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "query_vector"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_bm25"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "retrieve"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "HybridSearch"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "fuse"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "dense_hits"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "bm25_hits"
+   ],
+   [
+    "p",
+    ")[:"
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "dense_hits"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "bm25_hits"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 64,
+   "anchor": "n = max(top_k, candidates_per_method)",
+   "beginner": [
+    [
+     "t",
+     "Each method suggests more chunks than the final answer needs."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "So a passage one method ranks low can still be nominated by the other."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 67,
+   "anchor": "await asyncio.gather(",
+   "beginner": [
+    [
+     "t",
+     "Both searches start at once and run at the same time."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "In a trace, "
+    ],
+    [
+     "c",
+     "retrieval.dense"
+    ],
+    [
+     "t",
+     " and "
+    ],
+    [
+     "c",
+     "retrieval.bm25"
+    ],
+    [
+     "t",
+     " overlap: they really ran concurrently."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The document, the question, the final top k, candidates per method, and the question's vector."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The fused list (cut to top k), plus each method's own list for the trace."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "HybridRetriever.retrieve",
+   "file": "backend/app/services/retrieval/hybrid_retriever.py",
+   "line": 58,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "RetrievalService._retrieve",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "line": 116,
+   "how": "static",
+   "entry": "retrieval.internal"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "bm25.retrieve",
+   "symbol": "BM25Retriever.retrieve"
+  },
+  {
+   "entry": "dense.retrieve",
+   "symbol": "DenseRetriever.retrieve"
+  },
+  {
+   "entry": "hybrid.fuse",
+   "symbol": "HybridRetriever.fuse"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "hybrid-rrf"
+  ],
+  "concepts": [
+   "hybrid-rrf"
+  ]
+ }
+}

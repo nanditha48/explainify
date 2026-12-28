@@ -1,0 +1,935 @@
+{
+ "id": "bm25.index-search",
+ "title": "BM25Index.search",
+ "language": "python",
+ "file": "backend/app/services/retrieval/bm25_retriever.py",
+ "symbol": "BM25Index.search",
+ "startLine": 68,
+ "endLine": 84,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "13f7b4403decf774f1525360a04a22c992c5059d",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "search"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "w",
+    "        "
+   ],
+   [
+    "sd",
+    "\"\"\"The top_k chunks by BM25 score. Chunks sharing no term with the question are not returned.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "terms"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tokenize"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "or"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "terms"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "[]"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get_scores"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "terms"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "order"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "argsort"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "kind"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"stable\""
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# ties keep document order"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "results"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "[]"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rank"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "i"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "enumerate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "order"
+   ],
+   [
+    "p",
+    "[:"
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "i"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "<="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "0"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "k",
+    "break"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# no shared term: lexically, this chunk is simply not a match"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "i"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "results"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunk_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "chunk_index"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "page_number"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "content"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "BM25"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "float"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "scores"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "i"
+   ],
+   [
+    "p",
+    "])},"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ranks"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "n",
+    "Method"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "BM25"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rank"
+   ],
+   [
+    "p",
+    "},"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "results"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 74,
+   "anchor": "np.argsort(-scores, kind=\"stable\")",
+   "beginner": [
+    [
+     "t",
+     "Highest score first; equal scores keep the document's order."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "A stable sort makes the ranking deterministic."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 77,
+   "anchor": "if scores[i] <= 0:",
+   "beginner": [
+    [
+     "t",
+     "A chunk that shares no term with the question isn't a match at all, so the list stops here."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "With Lucene's IDF, a score of 0 means no shared term."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The question and how many chunks to return."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Up to top_k chunks with a positive BM25 score, best first."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [
+  {
+   "entry": "bm25.tokenize",
+   "symbol": "tokenize"
+  }
+ ],
+ "codeRefs": [
+  "app.services.retrieval.bm25_retriever:BM25Index.search"
+ ],
+ "usedBy": {
+  "components": [
+   "bm25"
+  ],
+  "concepts": [
+   "bm25-dense"
+  ]
+ }
+}

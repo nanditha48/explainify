@@ -1,0 +1,558 @@
+{
+ "id": "api.explain",
+ "title": "explain",
+ "language": "python",
+ "file": "backend/app/api/routes/explain.py",
+ "symbol": "explain",
+ "startLine": 14,
+ "endLine": 31,
+ "commit": "4965a44549c49a347294015f626b8771070c0aec",
+ "blobSha": "06457e70bc1a04c0640e63212313e43cf8e6c45c",
+ "lines": [
+  [
+   [
+    "nd",
+    "@router"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "post"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"/explain\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "response_model"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "Explanation"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "responses"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "_ERRORS"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "explain"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "body"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ExplainRequest"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "llm"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "LLM"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "memory"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Memory"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AppSettings"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "session_token"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "SessionToken"
+   ]
+  ],
+  [
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Explanation"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\""
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    Explain a topic in the chosen style using the local LLM."
+   ]
+  ],
+  [],
+  [
+   [
+    "sd",
+    "    By the time this function runs, FastAPI has already parsed the JSON body and validated it"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    against `ExplainRequest`; invalid input never reaches this line (it gets a 422 instead)."
+   ]
+  ],
+  [],
+  [
+   [
+    "sd",
+    "    Stage 4: with `conversationId`, follow-ups (\"make it simpler\", \"compare the two\") refer to"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    that conversation; with the X-Explainify-Session header and memory on, saved preferences shape"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    the explanation. With neither, this is the request it always was."
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    \"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# Reaching this line means FastAPI parsed and validated the body (traced requests only)."
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "record_since_start"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"request.validation\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"app.schemas.explanation:ExplainRequest\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                               "
+   ],
+   [
+    "n",
+    "fields_provided"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "nb",
+    "sorted"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "body"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "model_fields_set"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "explain_with_memory"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "llm"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "body"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "memory"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "settings"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "session_token"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 29,
+   "anchor": "tracing.record_since_start(\"request.validation\"",
+   "beginner": [
+    [
+     "t",
+     "By this line the request has passed its checks; the recording notes which fields were sent (names only)."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "FastAPI validated the body before the route ran; this records "
+    ],
+    [
+     "c",
+     "request.validation"
+    ],
+    [
+     "t",
+     " since the request started."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The request body, already checked against "
+    ],
+    [
+     "c",
+     "ExplainRequest"
+    ],
+    [
+     "t",
+     "."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The explanation for the page."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [
+  {
+   "entry": "memory.explain-with-memory",
+   "symbol": "explain_with_memory"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "fastapi"
+  ],
+  "concepts": []
+ }
+}

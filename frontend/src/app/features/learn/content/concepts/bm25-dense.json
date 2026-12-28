@@ -1,0 +1,551 @@
+{
+ "id": "bm25-dense",
+ "title": "BM25 and dense retrieval",
+ "path": 2,
+ "order": 3,
+ "implemented": "yes",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "There are two very different ways to find the right chunk: by matching words (BM25) or by matching meaning (dense search). Each catches things the other misses."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "BM25 scores lexical overlap with IDF weighting, term-frequency saturation and length normalisation, over an in-memory index per document. Dense retrieval ranks by cosine similarity of MiniLM embeddings in pgvector. Both return candidates with their own rank and score."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "b",
+      "Keyword search (BM25)"
+     ],
+     [
+      "t",
+      " looks for the question's words in each chunk. It doesn't just count them:"
+     ]
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "a word that appears in almost every chunk counts for little, and a rare word counts for a lot,"
+      ]
+     ],
+     [
+      [
+       "t",
+       "saying a word ten times isn't ten times better than saying it twice,"
+      ]
+     ],
+     [
+      [
+       "t",
+       "and long chunks don't win just by being long."
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Before matching, the question and the chunks are turned into terms in exactly the same way: lowercased, split into words and numbers, common words like \"the\" dropped, and endings trimmed, so \"vaccines\" and \"vaccination\" both become \"vaccin\"."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "b",
+      "Dense search"
+     ],
+     [
+      "t",
+      " compares meanings instead (see Embeddings). It understands paraphrases and synonyms, but blurs exact codes and rare names."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "So they fail in different ways. BM25 misses \"collapsed star\" when the text says \"black hole\"; dense search can confuse \"E-271\" with \"E-217\". Explainify runs both."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "BM25 for a query Q and a chunk D sums, over the query terms, IDF(q) · tf · (k1 + 1) / (tf + k1 · (1 − b + b · |D| / avgdl)). "
+     ],
+     [
+      "c",
+      "k1"
+     ],
+     [
+      "t",
+      " controls how quickly repeated terms saturate and "
+     ],
+     [
+      "c",
+      "b"
+     ],
+     [
+      "t",
+      " how strongly chunk length is normalised. The classic IDF goes negative for terms in more than half the chunks, which happens often in a per-document index, so "
+     ],
+     [
+      "c",
+      "LuceneBM25"
+     ],
+     [
+      "t",
+      " overrides it with Lucene's always-positive "
+     ],
+     [
+      "c",
+      "log(1 + (N − n + 0.5) / (n + 0.5))"
+     ],
+     [
+      "t",
+      "."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The index is built on first use from the chunks already in PostgreSQL and cached per document (LRU). Documents don't change after processing, so a cached index can't go stale. "
+     ],
+     [
+      "c",
+      "BM25Index.search"
+     ],
+     [
+      "t",
+      " returns no chunk that shares no term with the question. "
+     ],
+     [
+      "c",
+      "tokenize"
+     ],
+     [
+      "t",
+      " is the single tokenizer for indexing and querying: NFKC normalisation and lowercasing, runs of letters and runs of digits (\"E-271\" → "
+     ],
+     [
+      "c",
+      "e"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "271"
+     ],
+     [
+      "t",
+      "), stopwords removed, Snowball stems."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "DenseRetriever.retrieve"
+     ],
+     [
+      "t",
+      " embeds the question unless the retrieval service already did, and asks pgvector for the top k by cosine. Each method records its own span ("
+     ],
+     [
+      "c",
+      "retrieval.bm25"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "retrieval.dense"
+     ],
+     [
+      "t",
+      ") with the chunk ids, ranks and scores it produced."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "BM25 is a librarian who matches the exact words on your request slip and knows which words are rare. Dense search is a librarian who understands what you mean even when you use different words."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The tokenizer's own comment works through \"Error E-271: the DHCP leases were exhausted\". It becomes the terms "
+     ],
+     [
+      "c",
+      "error"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "e"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "271"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "dhcp"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "leas"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "exhaust"
+     ],
+     [
+      "t",
+      ". A question about \"error e271\" produces "
+     ],
+     [
+      "c",
+      "error"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "e"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "271"
+     ],
+     [
+      "t",
+      ", so it matches; so does a question about \"exhausted leases\", through the stems."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "BM25 can't see synonyms or paraphrase, and a question made only of common words has no terms left once stopwords are removed."
+      ]
+     ],
+     [
+      [
+       "t",
+       "BM25 scores grow with the number of matching terms, so they aren't comparable between questions, and a fixed BM25 threshold is crude."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Dense search blurs exact identifiers and has no reliable meaning for words the model never saw."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Neither method knows whether a chunk actually answers the question. Reranking and verification add that."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Why does a rare word count for more than a common one in BM25?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "That's IDF. A word found in almost every chunk can't tell chunks apart, while a word found in one chunk is a strong signal of which chunk the question is about."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why must the same tokenize function process both the chunks and the question?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "If indexing produced \"vaccin\" but the query looked up \"vaccines\", nothing would match. Identical processing on both sides is the keyword-search version of using the same embedding model."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Give one question where BM25 beats dense search, and one where dense search wins."
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "BM25: an exact code such as \"E-271\", which dense search may confuse with \"E-217\". Dense: a paraphrase such as \"collapsed star\" when the document says \"black hole\"."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "illustration",
+   "title": "Two ways to rank the same chunks",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "The two methods side by side, from the same question to two separate rankings."
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    [
+     "Your question"
+    ],
+    [
+     "Terms: lowercase, split, drop stopwords, stem",
+     "One vector for the question"
+    ],
+    [
+     "A BM25 score per chunk",
+     "A cosine similarity per chunk"
+    ],
+    [
+     "Keyword ranking",
+     "Meaning ranking"
+    ]
+   ]
+  },
+  {
+   "kind": "your-run",
+   "title": "Both rankings for your question",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded document question in this tab: the chunks each method found, with its own scores. Chunks are shown by number, never by their text."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "retrieval.bm25",
+    "retrieval.dense"
+   ],
+   "view": "retrieval"
+  }
+ ],
+ "code": [
+  "bm25.tokenize",
+  "bm25.lucene-idf",
+  "bm25.index-search",
+  "bm25.retrieve",
+  "dense.retrieve"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Lucene's always-positive IDF instead of the classic one, because Explainify indexes one document at a time and common terms are often in more than half of its chunks."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase4-retrieval.md#an-idf-detail-that-matters-for-us",
+   "heading": "An IDF detail that matters for us"
+  },
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "The BM25 index lives in memory, one per document, built from the chunks already stored. PostgreSQL's built-in "
+      ],
+      [
+       "c",
+       "ts_rank"
+      ],
+      [
+       "t",
+       " wasn't used because it isn't BM25: it has no IDF and no saturation."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase4-retrieval.md#where-the-index-lives",
+   "heading": "Where the index lives"
+  }
+ ],
+ "components": [
+  "bm25",
+  "dense-retrieval"
+ ],
+ "codeEntries": [
+  {
+   "id": "bm25.tokenize",
+   "title": "tokenize",
+   "language": "python",
+   "file": "backend/app/services/retrieval/tokenizer.py",
+   "symbol": "tokenize",
+   "startLine": 46,
+   "endLine": 50
+  },
+  {
+   "id": "bm25.lucene-idf",
+   "title": "LuceneBM25._calc_idf",
+   "language": "python",
+   "file": "backend/app/services/retrieval/bm25_retriever.py",
+   "symbol": "LuceneBM25._calc_idf",
+   "startLine": 48,
+   "endLine": 50
+  },
+  {
+   "id": "bm25.index-search",
+   "title": "BM25Index.search",
+   "language": "python",
+   "file": "backend/app/services/retrieval/bm25_retriever.py",
+   "symbol": "BM25Index.search",
+   "startLine": 68,
+   "endLine": 84
+  },
+  {
+   "id": "bm25.retrieve",
+   "title": "BM25Retriever.retrieve",
+   "language": "python",
+   "file": "backend/app/services/retrieval/bm25_retriever.py",
+   "symbol": "BM25Retriever.retrieve",
+   "startLine": 126,
+   "endLine": 133
+  },
+  {
+   "id": "dense.retrieve",
+   "title": "DenseRetriever.retrieve",
+   "language": "python",
+   "file": "backend/app/services/retrieval/dense_retriever.py",
+   "symbol": "DenseRetriever.retrieve",
+   "startLine": 34,
+   "endLine": 50
+  }
+ ]
+}

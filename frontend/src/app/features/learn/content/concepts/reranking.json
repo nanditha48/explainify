@@ -1,0 +1,434 @@
+{
+ "id": "reranking",
+ "title": "Cross-encoder reranking",
+ "path": 2,
+ "order": 5,
+ "implemented": "yes",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Reranking takes the shortlist from hybrid search and reads each chunk together with your question, using a model trained to judge \"does this passage answer this question?\". It then puts the shortlist in a better order."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A cross-encoder (ms-marco MiniLM) scores each (question, passage) pair jointly. "
+     ],
+     [
+      "c",
+      "RetrievalService._rerank"
+     ],
+     [
+      "t",
+      " sorts the hybrid candidates by that score (a stable sort), and the score also drives the relevance threshold. If reranking fails, retrieval falls back to the hybrid order and records it."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Dense search turns the question and each chunk into numbers separately, so they never \"see\" each other. That's what makes it fast, but it misses details such as a \"not\"."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A cross-encoder reads the question and one chunk together, so every word of the question can be compared with every word of the chunk. It was trained on real search questions with passages people marked as relevant, so it's a much better judge. The cost: nothing can be prepared in advance, and every (question, chunk) pair needs a full pass through the model."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "So Explainify uses it second. Cheap searches narrow the document down to a shortlist, and the careful model orders only that shortlist. If the reranking model can't run, you still get an answer, in the hybrid order, and the journey shows that it fell back."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A bi-encoder compares two separately computed vectors, and the chunk vectors are computed once at upload. A cross-encoder makes one transformer pass over "
+     ],
+     [
+      "c",
+      "[CLS] question [SEP] passage [SEP]"
+     ],
+     [
+      "t",
+      " and outputs one relevance logit; nothing can be precomputed. Its cost grows linearly with the number of candidates, so only "
+     ],
+     [
+      "c",
+      "rerank_candidates"
+     ],
+     [
+      "t",
+      " fused candidates are scored."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "CrossEncoderReranker.score"
+     ],
+     [
+      "t",
+      " batches the pairs through "
+     ],
+     [
+      "c",
+      "LazyCrossEncoder._predict"
+     ],
+     [
+      "t",
+      ", the same loading and inference code the NLI verifier uses, and rejects a result of the wrong shape or with non-finite values. "
+     ],
+     [
+      "c",
+      "_rerank"
+     ],
+     [
+      "t",
+      " writes the score into each candidate and sorts by it; "
+     ],
+     [
+      "c",
+      "sorted"
+     ],
+     [
+      "t",
+      " is stable, so equal scores keep their hybrid order. The logit is used only for order and for the "
+     ],
+     [
+      "c",
+      "min_rerank_score"
+     ],
+     [
+      "t",
+      " threshold, never combined with other methods' scores."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "On a "
+     ],
+     [
+      "c",
+      "RerankerError"
+     ],
+     [
+      "t",
+      ", the "
+     ],
+     [
+      "c",
+      "retrieval.rerank"
+     ],
+     [
+      "t",
+      " span fails with its error code, a "
+     ],
+     [
+      "c",
+      "retrieval.fallback"
+     ],
+     [
+      "t",
+      " mark records the switch to hybrid, and relevance is judged with the hybrid rule. The trace keeps "
+     ],
+     [
+      "c",
+      "order_before"
+     ],
+     [
+      "t",
+      ", so the reorder can be shown."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A screener skims hundreds of applications for keywords; then the hiring manager reads only the shortlist carefully, one application against the job description at a time."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "From the Phase 4 measurements: for \"Which antibiotics work against viruses?\", the embedding search preferred a passage saying antibiotics do not work against viruses. The cross-encoder preferred the passage that actually answers the question, about antivirals."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "It only reorders what retrieval found: a passage that never made the shortlist can't be rescued."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Its scores are raw logits on the model's own scale, so they're used only for order and one threshold."
+      ]
+     ],
+     [
+      [
+       "t",
+       "It costs one model pass per candidate on every question, which is why the shortlist is short."
+      ]
+     ],
+     [
+      [
+       "t",
+       "It was trained on web search questions, so unusual subjects can be judged less well."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Why is a cross-encoder more accurate than embedding search, and why isn't it used for everything?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "It reads the question and the passage together, so their words are compared directly. But nothing can be precomputed: every pair costs a full model pass, so it's used only on a short list."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What happens if the reranking model can't be loaded?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Retrieval falls back to the hybrid order and judges relevance with the hybrid rule. The trace records a failed "
+       ],
+       [
+        "c",
+        "retrieval.rerank"
+       ],
+       [
+        "t",
+        " and a "
+       ],
+       [
+        "c",
+        "retrieval.fallback"
+       ],
+       [
+        "t",
+        " mark, and the answer still arrives."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why are reranker scores never added to BM25 or cosine scores?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "They're unbounded logits on a different scale. Only their order, and a threshold set for this model, are meaningful."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "illustration",
+   "title": "Reading the shortlist carefully",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "c",
+       "RetrievalService._rerank"
+      ],
+      [
+       "t",
+       ", step by step."
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    [
+     "The hybrid shortlist"
+    ],
+    [
+     "(question, passage) pairs"
+    ],
+    [
+     "Cross-encoder: one score per pair"
+    ],
+    [
+     "Sorted by score (stable)"
+    ],
+    [
+     "The top passages"
+    ]
+   ]
+  },
+  {
+   "kind": "your-run",
+   "title": "How reranking reordered your shortlist",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded document question in this tab: the order before and after reranking, with the real cross-encoder scores, or the fallback if reranking failed."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "retrieval.rerank"
+   ],
+   "view": "retrieval"
+  }
+ ],
+ "code": [
+  "rerank.score",
+  "retrieval.rerank-step",
+  "models.predict",
+  "config.rerank-candidates"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Rerank only a short list of fused candidates: the cost grows linearly with the number of candidates and nothing can be cached. If the model can't load or fails, fall back to the hybrid order and say so."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase4-retrieval.md#4-cross-encoder-reranking",
+   "heading": "4. Cross-encoder reranking"
+  }
+ ],
+ "components": [
+  "reranker",
+  "retrieval-service",
+  "local-models"
+ ],
+ "codeEntries": [
+  {
+   "id": "rerank.score",
+   "title": "CrossEncoderReranker.score",
+   "language": "python",
+   "file": "backend/app/services/retrieval/reranker.py",
+   "symbol": "CrossEncoderReranker.score",
+   "startLine": 37,
+   "endLine": 44
+  },
+  {
+   "id": "retrieval.rerank-step",
+   "title": "RetrievalService._rerank",
+   "language": "python",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "symbol": "RetrievalService._rerank",
+   "startLine": 160,
+   "endLine": 170
+  },
+  {
+   "id": "models.predict",
+   "title": "LazyCrossEncoder._predict",
+   "language": "python",
+   "file": "backend/app/services/cross_encoder.py",
+   "symbol": "LazyCrossEncoder._predict",
+   "startLine": 67,
+   "endLine": 83
+  },
+  {
+   "id": "config.rerank-candidates",
+   "title": "Settings.rerank_candidates",
+   "language": "python",
+   "file": "backend/app/core/config.py",
+   "symbol": "Settings.rerank_candidates",
+   "startLine": 86,
+   "endLine": 86
+  }
+ ]
+}

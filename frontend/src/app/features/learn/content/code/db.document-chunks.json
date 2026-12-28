@@ -1,0 +1,530 @@
+{
+ "id": "db.document-chunks",
+ "title": "Table document_chunks",
+ "language": "sql",
+ "file": "backend/app/db/schema.sql",
+ "symbol": "document_chunks",
+ "startLine": 25,
+ "endLine": 36,
+ "commit": "3baed8871a957c36fa9c44961595a2d67f938148",
+ "blobSha": "e7cd555f410919c239ce47660b0f1ab2afab0ca4",
+ "lines": [
+  [
+   [
+    "k",
+    "CREATE"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "TABLE"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "IF"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NOT"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "EXISTS"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "n",
+    "document_chunks"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "n",
+    "id"
+   ],
+   [
+    "w",
+    "           "
+   ],
+   [
+    "nb",
+    "BIGINT"
+   ],
+   [
+    "w",
+    "  "
+   ],
+   [
+    "k",
+    "GENERATED"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "ALWAYS"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "AS"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "IDENTITY"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "PRIMARY"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "KEY"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "c1",
+    "-- ON DELETE CASCADE: deleting a document deletes its chunks in the same statement."
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "w",
+    "  "
+   ],
+   [
+    "nb",
+    "BIGINT"
+   ],
+   [
+    "w",
+    "  "
+   ],
+   [
+    "k",
+    "NOT"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NULL"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "REFERENCES"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "n",
+    "documents"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "id"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "ON"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "DELETE"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "CASCADE"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "n",
+    "chunk_index"
+   ],
+   [
+    "w",
+    "  "
+   ],
+   [
+    "nb",
+    "INTEGER"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NOT"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NULL"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "n",
+    "page_number"
+   ],
+   [
+    "w",
+    "  "
+   ],
+   [
+    "nb",
+    "INTEGER"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NOT"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NULL"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "k",
+    "content"
+   ],
+   [
+    "w",
+    "      "
+   ],
+   [
+    "nb",
+    "TEXT"
+   ],
+   [
+    "w",
+    "    "
+   ],
+   [
+    "k",
+    "NOT"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NULL"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "c1",
+    "-- A real vector column: fixed dimension, enforced by PostgreSQL on every insert."
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "n",
+    "embedding"
+   ],
+   [
+    "w",
+    "    "
+   ],
+   [
+    "n",
+    "vector"
+   ],
+   [
+    "p",
+    "({"
+   ],
+   [
+    "n",
+    "dimension"
+   ],
+   [
+    "p",
+    "})"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NOT"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "NULL"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "c1",
+    "-- Also creates the B-tree index that \"WHERE document_id = ...\" searches use."
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "k",
+    "UNIQUE"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "n",
+    "chunk_index"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "p",
+    ");"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 28,
+   "anchor": "REFERENCES documents (id) ON DELETE CASCADE",
+   "beginner": [
+    [
+     "t",
+     "Deleting a document deletes its chunks too."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "In the same statement, by the database."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 33,
+   "anchor": "vector({dimension})",
+   "beginner": [
+    [
+     "t",
+     "The vector column has a fixed size; the database refuses a vector of any other size."
+    ]
+   ],
+   "technical": [
+    [
+     "c",
+     "{dimension}"
+    ],
+    [
+     "t",
+     " is filled in from "
+    ],
+    [
+     "c",
+     "EXPLAINIFY_EMBEDDING_DIMENSION"
+    ],
+    [
+     "t",
+     " when the schema is applied."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "pgvector"
+  ],
+  "concepts": [
+   "embeddings"
+  ]
+ }
+}

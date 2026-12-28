@@ -29,6 +29,11 @@
     </div>
   </header>
 
+  <nav class="subnav" aria-label="Under the Hood">
+    <a routerLink="/under-the-hood">The map</a>
+    <a routerLink="/under-the-hood/journey" [attr.aria-current]="'page'">Request journeys</a>
+  </nav>
+
   @let s = state();
   @switch (s.status) {
     @case ('idle') {
@@ -96,7 +101,7 @@
           Traces last 30 minutes, are cleared when the server restarts, and can only be opened in the
           browser that made the request.
         </p>
-        <a routerLink="/under-the-hood" class="btn btn-secondary">See recent requests</a>
+        <a routerLink="/under-the-hood/journey" class="btn btn-secondary">See recent requests</a>
       </section>
     }
 
@@ -104,7 +109,7 @@
       <section class="card" role="alert">
         <h2>Couldn’t load the trace</h2>
         <p>{{ s.message }}</p>
-        <a routerLink="/under-the-hood" class="btn btn-secondary">See recent requests</a>
+        <a routerLink="/under-the-hood/journey" class="btn btn-secondary">See recent requests</a>
       </section>
     }
 
@@ -312,7 +317,8 @@
         Every value on this page comes from this request’s trace. Step descriptions explain what that
         kind of step does in general. Chunk numbers and sentence numbers stand in for text: traces
         never include your topics, questions, documents or answers.
-        <a routerLink="/under-the-hood">Recent requests</a>
+        <a routerLink="/under-the-hood/journey">Recent requests</a> ·
+        <a routerLink="/under-the-hood" [queryParams]="{ overlay: t.traceId }">Show this request on the architecture map</a>
       </p>
     }
   }

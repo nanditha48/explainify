@@ -1,0 +1,252 @@
+:host {
+  display: block;
+  --map-bg: radial-gradient(circle at 20% 10%, var(--accent-soft), transparent 45%), var(--surface);
+}
+.canvas {
+  position: relative;
+  height: clamp(420px, 68vh, 760px);
+  @media (max-width: 700px) {
+    height: clamp(360px, 60vh, 520px);
+  }
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--map-bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px), radial-gradient(circle at 20% 10%, var(--accent-soft), transparent 50%);
+  background-size: 22px 22px, 100% 100%;
+  overflow: hidden;
+  touch-action: none;
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+.world {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+  &.dragging {
+    cursor: grabbing;
+  }
+}
+
+.edge {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.6;
+  opacity: 0.45;
+  transition: opacity 0.25s, stroke 0.25s, stroke-width 0.25s;
+  &.related {
+    stroke: var(--accent);
+    stroke-width: 3;
+    opacity: 1;
+  }
+  &.traced {
+    stroke: var(--success);
+    stroke-width: 3;
+    opacity: 0.9;
+  }
+  &.both {
+    stroke: var(--success);
+    stroke-dasharray: 6 6;
+    opacity: 0.7;
+  }
+  &.idle {
+    opacity: 0.18;
+  }
+  &.dim {
+    opacity: 0.1;
+  }
+}
+.flow {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 2;
+  stroke-dasharray: 2 16;
+  stroke-linecap: round;
+  animation: flow 1.2s linear infinite;
+  pointer-events: none;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.arrow-head {
+  fill: var(--ink-muted);
+  &.hot {
+    fill: var(--accent);
+  }
+}
+
+.node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.25s;
+  .box {
+    fill: var(--surface);
+    stroke: hsl(var(--hue) 45% 60%);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 4px 10px rgb(20 18 40 / 0.1));
+    transition: stroke-width 0.2s;
+  }
+  .stripe {
+    fill: hsl(var(--hue) 60% 55%);
+  }
+  .disc {
+    fill: hsl(var(--hue) 70% 94%);
+  }
+  .icon {
+    font-size: 21px;
+  }
+  .halo {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 3;
+  }
+  .label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    gap: 1px;
+    font-family: var(--font-sans);
+    line-height: 1.15;
+    overflow: hidden;
+  }
+  .friendly {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .tech {
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  &:hover .box,
+  &:focus-visible .box {
+    stroke-width: 3;
+  }
+  &:focus-visible .halo {
+    stroke: var(--accent);
+  }
+  &.related .box {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+  &.selected .box {
+    stroke: var(--accent);
+    stroke-width: 3.5;
+  }
+  &.selected .halo {
+    stroke: var(--accent-border);
+  }
+  &.experiment .box {
+    stroke-dasharray: 5 4;
+  }
+  &.dim {
+    opacity: 0.38;
+  }
+  &.state-ran .box {
+    stroke: var(--success);
+    stroke-width: 3;
+    fill: var(--success-soft);
+  }
+  &.state-not_run {
+    opacity: 0.4;
+  }
+  &.state-not_traced .box {
+    stroke-dasharray: 3 4;
+  }
+  &.focus .halo {
+    stroke: var(--accent);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  &.focus {
+    opacity: 1;
+  }
+}
+.badge circle {
+  fill: var(--success);
+}
+.badge text {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+@keyframes pulse {
+  50% {
+    stroke-width: 7;
+    stroke: var(--accent-border);
+  }
+}
+
+.controls {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  gap: 4px;
+  button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    &:hover {
+      border-color: var(--accent);
+    }
+  }
+}
+.minimap {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  width: 168px;
+  height: 92px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  rect {
+    fill: hsl(var(--hue, 220) 30% 80%);
+    &.on {
+      fill: var(--success);
+    }
+  }
+  .view {
+    fill: var(--accent-soft);
+    fill-opacity: 0.35;
+    stroke: var(--accent);
+    stroke-width: 14;
+  }
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .node.focus .halo {
+    animation: none;
+  }
+  .edge,
+  .node,
+  .node .box {
+    transition: none;
+  }
+}

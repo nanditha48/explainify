@@ -1,0 +1,686 @@
+{
+ "id": "db.search",
+ "title": "DocumentsRepository.search",
+ "language": "python",
+ "file": "backend/app/db/documents_repo.py",
+ "symbol": "DocumentsRepository.search",
+ "startLine": 128,
+ "endLine": 147,
+ "commit": "54a606f1eb7f5b94083649660e008f885fcc74cf",
+ "blobSha": "a130e5c0caeaa21060967e9f5cbf075b4291ee4f",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "search"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "query_embedding"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "np"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "ndarray"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "RetrievedChunk"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "w",
+    "        "
+   ],
+   [
+    "sd",
+    "\"\"\""
+   ]
+  ],
+  [
+   [
+    "sd",
+    "        Exact nearest-neighbour search within one document."
+   ]
+  ],
+  [],
+  [
+   [
+    "sd",
+    "        `<=>` is pgvector's cosine DISTANCE (1 − cosine similarity): 0 = identical direction,"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "        1 = unrelated, 2 = opposite. ORDER BY distance ascending + LIMIT k gives the top-k most"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "        similar chunks. We return 1 − distance so callers work with the more intuitive similarity."
+   ]
+  ],
+  [
+   [
+    "sd",
+    "        \"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_db"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "connection"
+   ],
+   [
+    "p",
+    "()"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "conn"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "cur"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "conn"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "cursor"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "row_factory"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "class_row"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "RetrievedChunk"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "cur"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "execute"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"SELECT id AS chunk_id, chunk_index, page_number, content, \""
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"       1 - (embedding <=> "
+   ],
+   [
+    "si",
+    "%(q)s"
+   ],
+   [
+    "s2",
+    ") AS similarity \""
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"FROM document_chunks \""
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"WHERE document_id = "
+   ],
+   [
+    "si",
+    "%(doc)s"
+   ],
+   [
+    "s2",
+    " \""
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"ORDER BY embedding <=> "
+   ],
+   [
+    "si",
+    "%(q)s"
+   ],
+   [
+    "s2",
+    " \""
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"LIMIT "
+   ],
+   [
+    "si",
+    "%(k)s"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "s2",
+    "\"q\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "query_embedding"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"doc\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"k\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_k"
+   ],
+   [
+    "p",
+    "},"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "cur"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "fetchall"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 140,
+   "anchor": "1 - (embedding <=> %(q)s) AS similarity",
+   "beginner": [
+    [
+     "c",
+     "<=>"
+    ],
+    [
+     "t",
+     " measures how far apart two vectors point; one minus it is the similarity (higher is closer)."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "pgvector's cosine distance: 0 = same direction, 1 = unrelated, 2 = opposite."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 142,
+   "anchor": "WHERE document_id = %(doc)s",
+   "beginner": [
+    [
+     "t",
+     "Only this document's chunks are searched."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "The B-tree index from "
+    ],
+    [
+     "c",
+     "UNIQUE (document_id, chunk_index)"
+    ],
+    [
+     "t",
+     " narrows the scan; distances are exact."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 143,
+   "anchor": "ORDER BY embedding",
+   "beginner": [
+    [
+     "t",
+     "Closest first, then only the first few are returned."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Every value is a query parameter, including the vector (the pgvector adapter sends the NumPy array)."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The document id, the question's vector and how many chunks to return."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The closest chunks, each with its similarity (1 − cosine distance)."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "DenseRetriever.retrieve",
+   "file": "backend/app/services/retrieval/dense_retriever.py",
+   "line": 41,
+   "how": "static",
+   "entry": "dense.retrieve"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "pgvector"
+  ],
+  "concepts": [
+   "embeddings"
+  ]
+ }
+}

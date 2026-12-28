@@ -1,0 +1,782 @@
+# The Architecture Explorer's system map (Under the Hood → Overview).
+#
+# Each component lists the trace span names that prove it ran. Together they must cover every span
+# name backend/app can emit, each exactly once: the generator checks this against the code. A
+# component without span names (e.g. ingestion, which isn't traced) can never be shown as "ran".
+#
+# Edges are verified in the code: `identifier` must be a symbol of one of the target's code entries
+# that the source's code entries refer to; `text` must appear in a code entry of both.
+#
+# Code entries named here (by symbol, never by line) are the ones not already defined in a concept
+# manifest (learning/concepts/*.toml).
+
+# --- Learning paths ---------------------------------------------------------------------------------
+
+[[path]]
+number = 1
+title = "How an LLM answers"
+planned = ["LLM fundamentals and transformers", "Tokens and tokenisation", "Prompt engineering and structured outputs"]
+
+[[path]]
+number = 2
+title = "Teaching it your documents"
+concepts = ["chunking-ingestion", "embeddings", "bm25-dense", "hybrid-rrf", "reranking", "rag"]
+
+[[path]]
+number = 3
+title = "Keeping answers honest"
+planned = ["Claim verification and hallucination prevention", "Evaluation and observability"]
+
+[[path]]
+number = 4
+title = "The application around it"
+planned = ["LangGraph and workflows", "Memory systems", "MCP and tool integration"]
+
+[[path]]
+number = 5
+title = "Changing the model itself"
+planned = ["Fine-tuning, SFT and LoRA"]
+
+# --- Components --------------------------------------------------------------------------------------
+
+[[component]]
+id = "angular-app"
+layer = "interface"
+name = "Angular app"
+friendly = "The Web Page"
+icon = "screen"
+what = "The page you are using: where you type a question and read the answer."
+why = "You need somewhere to ask and to see the result. The page itself does no AI."
+takes = "What you type and click"
+gives = "Your question, sent to the server"
+in_production = true
+span_names = []
+code = ["frontend.documents-api-ask", "frontend.explain-api"]
+beginner = "The web page you use. It sends your question to Explainify's server and shows the answer it gets back."
+technical = "Angular 21 (standalone components, signals). `DocumentsApi.ask` posts to the FastAPI `/ask` route. The browser isn't part of a server trace; its own send and receive times are measured in the tab and never sent to the server."
+
+[[component]]
+id = "fastapi"
+layer = "api"
+name = "FastAPI server"
+friendly = "The Front Door"
+icon = "door"
+what = "Receives every request from the page, checks it is complete and sensible, then hands it to the right part of Explainify."
+why = "So that broken or oversized requests are turned away before any work starts."
+takes = "Your question, as a web request"
+gives = "A checked request, and later the reply for the page"
+in_production = true
+span_names = ["request", "request.validation"]
+code = ["api.ask-document", "api.explain"]
+beginner = "The front door of the server. It checks that a request is well formed, then hands it to the right part of Explainify."
+technical = "FastAPI routes with Pydantic request models (validation happens before the route function runs, recorded as `request.validation`). The `request` span is the root of every trace."
+
+[[component]]
+id = "explanation-service"
+layer = "orchestration"
+name = "Explanation and quiz service"
+friendly = "The Explainer"
+icon = "spark"
+what = "Turns a topic into an explanation or a quiz by asking the AI and tidying up its reply."
+why = "General questions don't need your documents, only a well-instructed AI."
+takes = "A topic and a style"
+gives = "An explanation or a quiz, in a fixed shape"
+in_production = true
+span_names = ["response.assembly", "quiz.shuffle", "model.selection"]
+code = ["explanation.generate"]
+beginner = "Writes explanations and quizzes: it prepares instructions for the AI, asks it, and puts the reply into the shape the page shows."
+technical = "`generate_explanation` and `generate_quiz`: build the prompt, call `OllamaClient.generate_structured` with a Pydantic output model, then assemble the response (quiz options are shuffled server-side)."
+concepts = []
+
+[[component]]
+id = "rag-answering"
+layer = "orchestration"
+name = "Document answering (RAG)"
+friendly = "The Document Answerer"
+icon = "answer"
+what = "Answers questions about your PDF: it gathers the right passages, has the AI answer from only those, and has the answer checked."
+why = "An AI doesn't know your document. It can only use the passages it is shown."
+takes = "Your question and a document"
+gives = "An answer with page numbers, or an honest “the document doesn't say”"
+in_production = true
+span_names = ["answer.workflow", "context.selection", "answer.generate", "answer.compose", "answer.abstain"]
+code = ["rag.answer-question", "rag.select-context", "rag.select", "rag.generate-draft", "rag.verify-draft"]
+beginner = "Answers questions about your document: it finds the right passages, asks the AI to answer only from them, and checks the answer before you see it."
+technical = "`answer_question` runs the answer workflow (LangGraph by default). The shared steps live in `answering/common.py`: context selection, one draft per attempt, verification, and composing or abstaining."
+concepts = ["rag"]
+
+[[component]]
+id = "langgraph"
+layer = "orchestration"
+name = "LangGraph answer workflow"
+friendly = "The Workflow Manager"
+icon = "flow"
+what = "Decides which step comes next (find passages, write, check, retry once or decline), like a flowchart that runs itself."
+why = "Answering has branches. Drawing them as a graph makes every decision visible and testable."
+takes = "The question and what is known so far"
+gives = "The next step to run"
+in_production = true
+span_names = ["graph.run", "graph.route", "graph.prepare", "graph.load_memory", "graph.classify", "graph.rewrite",
+              "graph.retrieve", "graph.select_context", "graph.check_coverage", "graph.generate", "graph.verify",
+              "graph.respond", "graph.abstain", "graph.save_turn"]
+code = ["graph.answer-graph", "graph.answer-with-graph", "graph.node-retrieve", "graph.node-generate",
+        "graph.route-after-verify"]
+beginner = "The flowchart a document question follows: which step comes next, and when to try again or stop."
+technical = "A compiled LangGraph `StateGraph`: one node per step, with `route_after_*` functions choosing the next node (e.g. verify → generate for the single retry, or → abstain)."
+concepts = []
+
+[[component]]
+id = "prompts"
+layer = "orchestration"
+name = "Prompt templates"
+friendly = "The Instructions"
+icon = "scroll"
+what = "Writes the instructions the AI receives: the rules, your question and, for documents, the numbered passages."
+why = "An AI only does what its instructions describe. Clear instructions give dependable answers."
+takes = "Your question (and passages)"
+gives = "One instruction text for the AI"
+in_production = true
+span_names = ["prompt.construction"]
+code = ["prompts.build-rag-prompt", "prompts.build-explanation-prompt"]
+beginner = "The written instructions Explainify gives the AI, with your question and (for documents) the passages filled in."
+technical = "`app/prompts/`: system and user templates per task. Document passages are datamarked and fenced so text inside a PDF is treated as data, not as instructions."
+concepts = ["rag"]
+
+[[component]]
+id = "mcp"
+layer = "orchestration"
+name = "MCP server"
+friendly = "The Tool Connector"
+icon = "plug"
+what = "Lets other AI apps use Explainify's abilities (explain, quiz, ask a document) through a standard plug called MCP."
+why = "With one standard interface, any compatible AI assistant can use these tools."
+takes = "A tool request from another AI app"
+gives = "The tool's result"
+in_production = true
+span_names = ["mcp.tool_call"]
+code = ["mcp.run", "mcp.ask-document"]
+beginner = "Lets other AI tools use Explainify's document features through a standard plug (the Model Context Protocol)."
+technical = "An MCP server over the same Explainify services as the API. Each tool call gets its own request scope with a time limit and, when tracing is enabled for the MCP server, its own trace rooted at `mcp.tool_call`."
+concepts = []
+
+[[component]]
+id = "ingestion"
+layer = "retrieval"
+name = "Ingestion and chunking"
+friendly = "The Page Cutter"
+icon = "scissors"
+what = "When you upload a PDF, it reads the text and cuts it into small overlapping pieces called chunks."
+why = "Small pieces can be searched precisely and fit into the AI's instructions."
+takes = "Your PDF"
+gives = "Chunks of text with their page numbers"
+in_production = true
+span_names = []
+code = ["ingestion.process-document", "chunking.split-text", "chunking.best-cut", "chunking.chunk-pages",
+        "config.chunk-size", "config.chunk-overlap"]
+beginner = "When you upload a PDF, its text is pulled out and cut into overlapping pieces, so each piece can be searched on its own."
+technical = "A background task: extract page text, `chunk_pages` (fixed-size windows cut at sentence ends, never across pages), embed every chunk, store them. Uploads aren't traced, so this component never shows as \"ran\" on a journey."
+concepts = ["chunking-ingestion"]
+
+[[component]]
+id = "pgvector"
+layer = "retrieval"
+name = "PostgreSQL + pgvector"
+friendly = "The Knowledge Library"
+icon = "library"
+what = "The database that stores every chunk with its meaning-numbers, and finds the chunks whose meaning is closest to a question."
+why = "Searching by meaning needs a store that can compare those numbers quickly."
+takes = "Chunks to store; a question's numbers to search with"
+gives = "The closest chunks"
+in_production = true
+span_names = []
+code = ["db.document-chunks", "db.search", "db.save-chunks"]
+beginner = "The database. It stores every piece of your document together with its list of numbers (its embedding), and can find the pieces closest to a question."
+technical = "`document_chunks.embedding vector(n)`; dense search is `ORDER BY embedding <=> query LIMIT k` (cosine distance), exact within one document. Its work shows up inside the `retrieval.dense` span; it has no span of its own."
+concepts = ["embeddings"]
+
+[[component]]
+id = "dense-retrieval"
+layer = "retrieval"
+name = "Dense (vector) search"
+friendly = "Finding Similar Meaning"
+icon = "compass"
+what = "Turns your question into a list of numbers that captures its meaning, then finds chunks with similar numbers."
+why = "It finds passages that mean the same thing even when they use different words."
+takes = "Your question"
+gives = "Chunks ranked by closeness of meaning"
+in_production = true
+span_names = ["retrieval.embed_query", "retrieval.dense"]
+code = ["dense.embed", "dense.retrieve"]
+beginner = "Search by meaning: the question becomes a list of numbers, and the pieces whose numbers point the same way are found."
+technical = "`DenseRetriever`: embed the query with the same MiniLM model as the chunks, then pgvector cosine top-k for this document."
+concepts = ["embeddings", "bm25-dense"]
+
+[[component]]
+id = "bm25"
+layer = "retrieval"
+name = "BM25 keyword search"
+friendly = "Finding Matching Words"
+icon = "search"
+what = "Looks for chunks that contain your question's words, giving rare words more weight than common ones."
+why = "Exact names, codes and terms are found reliably by their words."
+takes = "Your question's words"
+gives = "Chunks ranked by word match"
+in_production = true
+span_names = ["retrieval.bm25"]
+code = ["bm25.tokenize", "bm25.lucene-idf", "bm25.index-search", "bm25.retrieve"]
+beginner = "Search by words: pieces that share the question's rarer words, a sensible number of times, rank highest."
+technical = "In-memory BM25 per document (`rank_bm25` with Lucene's always-positive IDF), over terms from one shared tokenizer (normalise, split, drop stopwords, Snowball stem)."
+concepts = ["bm25-dense"]
+
+[[component]]
+id = "hybrid-rrf"
+layer = "retrieval"
+name = "Hybrid search (RRF)"
+friendly = "Combining Search Results"
+icon = "merge"
+what = "Merges the meaning search and the word search into one list, using each chunk's place in the two lists."
+why = "Each search catches things the other misses. Places can be combined fairly where scores can't."
+takes = "Two ranked lists"
+gives = "One combined list"
+in_production = true
+span_names = ["retrieval.fusion"]
+code = ["hybrid.search", "hybrid.fuse", "rrf.reciprocal-rank-fusion", "config.rrf-k"]
+beginner = "Runs both searches at the same time and merges their lists, so a piece either search found can win, and pieces both found rise to the top."
+technical = "`HybridRetriever.search` gathers dense and BM25 concurrently, then `reciprocal_rank_fusion` merges them by rank (Σ w / (k + rank)), never by raw scores."
+concepts = ["hybrid-rrf"]
+
+[[component]]
+id = "reranker"
+layer = "retrieval"
+name = "Cross-encoder reranker"
+friendly = "Choosing the Best Information"
+icon = "podium"
+what = "A careful model reads your question with each shortlisted chunk and reorders them by how well they answer it."
+why = "Fast searches are rough. A careful second read of a short list puts the best passages first."
+takes = "The shortlist and your question"
+gives = "The same shortlist, in a better order"
+in_production = true
+span_names = ["retrieval.rerank"]
+code = ["rerank.score", "config.rerank-candidates"]
+beginner = "A second, more careful reader: it looks at the question and each shortlisted piece together and puts them in a better order."
+technical = "`CrossEncoderReranker.score` (ms-marco MiniLM cross-encoder): one logit per (question, passage) pair, used for order and a relevance threshold. If it fails, retrieval falls back to the hybrid order."
+concepts = ["reranking"]
+
+[[component]]
+id = "retrieval-service"
+layer = "retrieval"
+name = "Retrieval service"
+friendly = "The Researcher"
+icon = "magnifier"
+what = "Runs the searches your question needs, decides which results are relevant enough, and falls back safely if a step fails."
+why = "It keeps the search steps and the relevance rules together in one place."
+takes = "Your question and a document"
+gives = "Ranked passages, each marked relevant or not"
+in_production = true
+span_names = ["retrieval", "retrieval.fallback", "retrieval.similarity_lookup"]
+code = ["retrieval.retrieve", "retrieval.internal", "retrieval.rerank-step", "retrieval.is-relevant"]
+beginner = "The coordinator for finding passages: it runs the chosen kind of search and marks which results are relevant enough to use."
+technical = "`RetrievalService.retrieve`: one entry point for dense, bm25, hybrid and hybrid_with_reranking, shared by /ask, /search and the evaluation harness. Relevance uses one threshold per signal, never mixed."
+concepts = ["rag", "reranking"]
+
+[[component]]
+id = "local-models"
+layer = "models"
+name = "Local transformer models"
+friendly = "The Small Helper Models"
+icon = "chip"
+what = "Small AI models running on this computer: one turns text into meaning-numbers, others judge passages and check claims."
+why = "These jobs need speed rather than conversation, so small specialised models do them."
+takes = "Text"
+gives = "Meaning-numbers or scores"
+in_production = true
+span_names = ["model.load", "model.encode", "model.predict"]
+code = ["models.encode", "models.embed-query", "models.embed-documents", "models.predict", "config.embedding-model"]
+beginner = "Three small AI models that run on this computer: one turns text into numbers, one judges how well a passage answers a question, and one checks whether a passage backs up a claim."
+technical = "sentence-transformers models, loaded lazily and shared: the MiniLM bi-encoder (`EmbeddingService`), and two cross-encoders on `LazyCrossEncoder` (the reranker and the NLI verifier). A span's `purpose` says which one ran."
+concepts = ["embeddings", "reranking"]
+
+[[component]]
+id = "ollama"
+layer = "models"
+name = "Ollama · llama3.1"
+friendly = "The Brain"
+icon = "brain"
+what = "The large language model (llama3.1) that writes explanations and answers. It runs on this computer through Ollama."
+why = "Writing fluent, well-structured text is what a language model is for."
+takes = "The instructions"
+gives = "A reply in a fixed structure, checked before it is used"
+in_production = true
+span_names = ["llm.generate_structured", "llm.attempt", "llm.inference", "response.parsing", "output.validation"]
+code = ["llm.generate-structured"]
+beginner = "The large language model that writes explanations and answers. It runs locally through Ollama."
+technical = "`OllamaClient.generate_structured`: a JSON-schema-constrained chat call, parsed and validated with Pydantic, retried on invalid output. Ollama's own load, prompt and generation timings are recorded in `llm.inference`."
+concepts = ["rag"]
+
+[[component]]
+id = "verification"
+layer = "quality"
+name = "Claim verification"
+friendly = "The Fact Checker"
+icon = "check"
+what = "Checks each sentence of a document answer against the passage it cites, and checks that names in your question appear in the document."
+why = "Language models can state things their sources don't say. Checking catches that before you see it."
+takes = "The draft answer and its passages"
+gives = "Each claim marked supported, unsupported or contradicted"
+in_production = true
+span_names = ["answer.verify", "coverage.check"]
+code = ["verify.answer-verifier", "verify.check-coverage"]
+beginner = "Checks the answer before you see it: does the document mention what you asked about, and does each sentence match the passage it cites?"
+technical = "Coverage: are the specific names and codes the question uses anywhere in the document (if not, abstain without calling the model)? Then `AnswerVerifier.verify`: per-claim NLI entailment and contradiction scores against the cited passages, plus exact checks."
+concepts = []
+
+[[component]]
+id = "observability"
+layer = "quality"
+name = "Tracing and observability"
+friendly = "The Flight Recorder"
+icon = "recorder"
+what = "When you switch recording on, it notes each step, its timing and its decisions (never your text), so you can see what happened."
+why = "You can't learn from, or fix, what you can't see."
+takes = "Steps as they happen"
+gives = "A trace you can replay"
+in_production = true
+span_names = []
+code = ["tracing.span", "frontend.trace-interceptor"]
+beginner = "Explainify's flight recorder. When you switch recording on, it notes which steps ran and how long they took, never your text."
+technical = "Opt-in (`X-Explainify-Trace: 1`, sent only when the learner enables it). Spans hold sanitised metadata only; traces live in memory for 30 minutes, bound to the browser session. It records the other components; it has no span of its own."
+concepts = []
+
+[[component]]
+id = "evaluation"
+layer = "quality"
+name = "Evaluation harness"
+friendly = "The Exam Board"
+icon = "grade"
+what = "Measures, on test questions with known answers, how well searching and answering work."
+why = "A change is kept only when the measurements show that it helps."
+takes = "Test questions with known answers"
+gives = "Scores"
+in_production = false
+span_names = []
+code = ["eval.reciprocal-rank", "eval.ndcg"]
+beginner = "Tests Explainify's search and answers against questions with known answers, run by developers, not during your request."
+technical = "`backend/evaluation/`: offline retrieval and answer evaluation (MRR, nDCG, recall@k and more) over fixed datasets; results are committed under `evaluation/results/`."
+concepts = []
+
+[[component]]
+id = "conversation-memory"
+layer = "memory"
+name = "Conversation memory"
+friendly = "The Conversation Notebook"
+icon = "notebook"
+what = "Remembers the earlier turns of a conversation, so that follow-ups like “and why?” make sense."
+why = "Follow-ups refer back to earlier turns. Without memory they would be ambiguous."
+takes = "Earlier turns"
+gives = "A follow-up rewritten to stand on its own"
+in_production = true
+span_names = ["memory.conversation.open", "memory.turns.read", "memory.turn.save", "follow_up.resolve", "rewrite"]
+code = ["memory.rewrite-question", "memory.save-turn"]
+beginner = "Remembers the earlier turns of a conversation, so a follow-up like \"and why?\" can be understood."
+technical = "Stored turns per conversation (opt-in memory). Follow-ups are rewritten into standalone questions using only words from the conversation before retrieval."
+concepts = []
+
+[[component]]
+id = "learner-preferences"
+layer = "memory"
+name = "Learner preferences"
+friendly = "Your Preferences"
+icon = "person"
+what = "Remembers how you like explanations (only if you allow it) and shapes new ones to match."
+why = "Explanations land better in a style that suits you."
+takes = "Your saved preferences, if any"
+gives = "Extra instructions and a chosen style"
+in_production = true
+span_names = ["memory.preferences.read", "memory.personalisation", "style.selection"]
+code = ["prefs.profile-lines", "memory.explain-with-memory"]
+beginner = "Remembers how you like things explained (if you allow it) and uses that when writing explanations."
+technical = "Opt-in learner profile; `profile_lines` turns relevant preferences into fenced prompt lines, and the explanation style comes from the request, a follow-up, a saved preference or the default (recorded as `style.selection`)."
+concepts = []
+
+[[component]]
+id = "lora-experiment"
+layer = "training"
+name = "LoRA fine-tuning experiment"
+friendly = "The Training Experiment"
+icon = "flask"
+what = "An experiment in teaching a model Explainify's style. It isn't used to answer you."
+why = "To measure whether fine-tuning does better than good instructions."
+takes = "Training examples"
+gives = "A measured result"
+in_production = false
+span_names = []
+code = ["training.per-task-val-loss"]
+beginner = "An experiment in teaching a small model Explainify's style. It's not used in the app: llama3.1 answers your requests."
+technical = "Stage 6: LoRA on Llama-3.2-1B with locked datasets and evaluation; the fine-tuned model is never enabled automatically, and its results were mixed (recorded in the Stage 6 docs)."
+concepts = []
+
+# --- Edges (verified in the code) ---------------------------------------------------------------------
+
+[[edge]]
+from = "angular-app"
+to = "fastapi"
+text = "/ask"
+
+[[edge]]
+from = "fastapi"
+to = "rag-answering"
+identifier = "answer_question"
+
+[[edge]]
+from = "rag-answering"
+to = "langgraph"
+identifier = "answer_with_graph"
+
+[[edge]]
+from = "langgraph"
+to = "retrieval-service"
+identifier = "retrieve"
+
+[[edge]]
+from = "langgraph"
+to = "rag-answering"
+identifier = "generate_draft"
+
+[[edge]]
+from = "rag-answering"
+to = "prompts"
+identifier = "build_rag_prompt"
+
+[[edge]]
+from = "rag-answering"
+to = "ollama"
+identifier = "generate_structured"
+
+[[edge]]
+from = "rag-answering"
+to = "verification"
+identifier = "verify"
+
+[[edge]]
+from = "retrieval-service"
+to = "dense-retrieval"
+identifier = "embed"
+
+[[edge]]
+from = "retrieval-service"
+to = "hybrid-rrf"
+identifier = "search"
+
+[[edge]]
+from = "retrieval-service"
+to = "reranker"
+identifier = "score"
+
+[[edge]]
+from = "hybrid-rrf"
+to = "dense-retrieval"
+identifier = "retrieve"
+
+[[edge]]
+from = "hybrid-rrf"
+to = "bm25"
+identifier = "retrieve"
+
+[[edge]]
+from = "dense-retrieval"
+to = "local-models"
+identifier = "embed_query"
+
+[[edge]]
+from = "dense-retrieval"
+to = "pgvector"
+identifier = "search"
+
+[[edge]]
+from = "reranker"
+to = "local-models"
+identifier = "_predict"
+
+[[edge]]
+from = "ingestion"
+to = "local-models"
+identifier = "embed_documents"
+
+[[edge]]
+from = "ingestion"
+to = "pgvector"
+identifier = "save_chunks"
+
+[[edge]]
+from = "explanation-service"
+to = "ollama"
+identifier = "generate_structured"
+
+[[edge]]
+from = "explanation-service"
+to = "prompts"
+identifier = "build_explanation_prompt"
+
+# --- Code entries not defined in a concept manifest -------------------------------------------------
+
+[[code]]
+id = "frontend.documents-api-ask"
+source = "frontend/src/app/services/documents-api.ts::DocumentsApi.ask"
+title = "DocumentsApi.ask (Angular)"
+inputs = "The document id, the question, and options (retrieval mode, conversation id or history)."
+outputs = "An Observable of the server's answer."
+
+[[code]]
+id = "frontend.trace-interceptor"
+source = "frontend/src/app/services/trace-interceptor.ts::traceInterceptor"
+title = "traceInterceptor (Angular)"
+
+[[code]]
+id = "api.ask-document"
+source = "backend/app/api/routes/documents.py::ask_document"
+title = "POST /api/documents/{id}/ask"
+
+[[code]]
+id = "tracing.span"
+source = "backend/app/core/tracing.py::span"
+
+[[code]]
+id = "explanation.generate"
+source = "backend/app/services/explanation_service.py::generate_explanation"
+
+[[code]]
+id = "prompts.build-explanation-prompt"
+source = "backend/app/prompts/explanation_prompts.py::build_explanation_prompt"
+
+[[code]]
+id = "llm.generate-structured"
+source = "backend/app/services/llm_service.py::OllamaClient.generate_structured"
+
+[[code]]
+id = "graph.answer-graph"
+source = "backend/app/services/answering/graph.py::answer_graph"
+
+[[code]]
+id = "graph.answer-with-graph"
+source = "backend/app/services/answering/graph.py::answer_with_graph"
+
+[[code]]
+id = "graph.node-retrieve"
+source = "backend/app/services/answering/graph.py::retrieve"
+title = "retrieve (graph node)"
+
+[[code]]
+id = "graph.node-generate"
+source = "backend/app/services/answering/graph.py::generate"
+title = "generate (graph node)"
+
+[[code]]
+id = "graph.route-after-verify"
+source = "backend/app/services/answering/graph.py::route_after_verify"
+
+[[code]]
+id = "rag.verify-draft"
+source = "backend/app/services/answering/common.py::verify_draft"
+
+[[code]]
+id = "verify.answer-verifier"
+source = "backend/app/services/answering/verifier.py::AnswerVerifier.verify"
+
+[[code]]
+id = "verify.check-coverage"
+source = "backend/app/services/answering/coverage.py::check_coverage"
+
+[[code]]
+id = "mcp.run"
+source = "backend/app/mcp_server/server.py::_run"
+
+[[code]]
+id = "retrieval.internal"
+source = "backend/app/services/retrieval/retrieval_service.py::RetrievalService._retrieve"
+
+[[code]]
+id = "db.save-chunks"
+source = "backend/app/db/documents_repo.py::DocumentsRepository.save_chunks"
+
+[[code]]
+id = "memory.rewrite-question"
+source = "backend/app/services/answering/rewriter.py::rewrite_question"
+
+[[code]]
+id = "memory.save-turn"
+source = "backend/app/services/memory/service.py::MemoryService.save_turn"
+
+[[code]]
+id = "prefs.profile-lines"
+source = "backend/app/services/memory/personalise.py::profile_lines"
+
+[[code]]
+id = "eval.reciprocal-rank"
+source = "backend/evaluation/metrics.py::reciprocal_rank"
+
+[[code]]
+id = "eval.ndcg"
+source = "backend/evaluation/metrics.py::ndcg_at_k"
+
+[[code]]
+id = "training.per-task-val-loss"
+source = "backend/training/scripts/train.py::per_task_val_loss"
+
+# --- The explanation path and the MCP tools (Milestone 5 map) ------------------------------------
+
+[[code]]
+id = "frontend.explain-api"
+source = "frontend/src/app/services/http-explanation-api.ts::HttpExplanationApi.explain"
+inputs = "The topic and style you chose."
+outputs = "The explanation, once the server replies."
+
+[[code]]
+id = "api.explain"
+source = "backend/app/api/routes/explain.py::explain"
+inputs = "The request body, already checked against `ExplainRequest`."
+outputs = "The explanation for the page."
+
+[[code.note]]
+anchor = "tracing.record_since_start(\"request.validation\""
+beginner = "By this line the request has passed its checks; the recording notes which fields were sent (names only)."
+technical = "FastAPI validated the body before the route ran; this records `request.validation` since the request started."
+
+[[code]]
+id = "memory.explain-with-memory"
+source = "backend/app/services/memory/explain.py::explain_with_memory"
+inputs = "The request, the memory service and the browser's anonymous session token, if any."
+outputs = "The explanation, personalised only if saved preferences were used."
+
+[[code.note]]
+anchor = "default = profile.style if profile and profile.style else ExplanationStyle.SIMPLE"
+beginner = "A style you chose always wins; otherwise your saved one; otherwise “simple”."
+technical = "The style source is recorded in `style.selection` (request, follow_up, saved or default), never the saved value."
+
+[[code.note]]
+anchor = "explanation = await generate_explanation("
+beginner = "Then the Explainer writes the explanation."
+technical = "Extra prompt lines: a follow-up instruction and profile lines, if any."
+
+[[code]]
+id = "mcp.ask-document"
+source = "backend/app/mcp_server/tools.py::ask_document"
+inputs = "A document id and a question, from another AI app."
+outputs = "The same answer the web page gets, as a tool result."
+
+[[edge]]
+from = "fastapi"
+to = "learner-preferences"
+identifier = "explain_with_memory"
+
+[[edge]]
+from = "learner-preferences"
+to = "explanation-service"
+identifier = "generate_explanation"
+
+[[edge]]
+from = "mcp"
+to = "rag-answering"
+identifier = "answer_question"
+
+# --- "What happens when I ask?" -------------------------------------------------------------------
+# Illustrated walkthroughs of the two real pipelines. Each step names the components involved and
+# the trace spans that show it happening (checked: each span belongs to one of the step's
+# components). Steps marked `when` happen only in some requests, and say so.
+
+[[tour]]
+id = "general"
+title = "A general question"
+question = "Explain why the sky is blue"
+
+[[tour.step]]
+components = ["angular-app"]
+spans = []
+say = "You type a topic and press Explain. The page sends it to Explainify's server."
+
+[[tour.step]]
+components = ["fastapi"]
+spans = ["request", "request.validation"]
+say = "The Front Door checks the request is complete and sensible."
+
+[[tour.step]]
+components = ["learner-preferences"]
+spans = ["style.selection", "memory.personalisation"]
+say = "The style is chosen: the one you picked, or your saved preference if you allowed Explainify to remember it."
+
+[[tour.step]]
+components = ["explanation-service", "prompts"]
+spans = ["prompt.construction"]
+say = "The Explainer writes instructions for the AI: the topic, the style and the exact shape the reply must have."
+
+[[tour.step]]
+components = ["ollama"]
+spans = ["llm.generate_structured", "llm.inference"]
+say = "The Brain (llama3.1) writes the explanation."
+
+[[tour.step]]
+components = ["ollama"]
+spans = ["output.validation"]
+say = "Its reply is checked against the required shape. An unusable reply is asked for again; this only happens sometimes."
+when = "only if the first reply was unusable"
+
+[[tour.step]]
+components = ["explanation-service", "angular-app"]
+spans = ["response.assembly"]
+say = "The reply is tidied into the explanation you see on the page."
+
+[[tour]]
+id = "document"
+title = "A question about your document"
+question = "Why do bacteria survive antibiotics?"
+
+[[tour.step]]
+components = ["angular-app"]
+spans = []
+say = "You ask a question about your PDF."
+
+[[tour.step]]
+components = ["fastapi", "rag-answering"]
+spans = ["request.validation", "answer.workflow"]
+say = "The Front Door checks the request and passes it to the Document Answerer."
+
+[[tour.step]]
+components = ["langgraph"]
+spans = ["graph.run"]
+say = "The Workflow Manager starts the answer flowchart."
+
+[[tour.step]]
+components = ["retrieval-service", "dense-retrieval", "bm25"]
+spans = ["retrieval", "retrieval.embed_query", "retrieval.dense", "retrieval.bm25"]
+say = "The Researcher searches your document two ways at the same time: by meaning and by matching words."
+
+[[tour.step]]
+components = ["hybrid-rrf"]
+spans = ["retrieval.fusion"]
+say = "The two result lists are combined into one."
+
+[[tour.step]]
+components = ["reranker", "local-models"]
+spans = ["retrieval.rerank", "model.predict"]
+say = "A careful helper model rereads the shortlist and puts the best passages first."
+
+[[tour.step]]
+components = ["rag-answering", "verification"]
+spans = ["context.selection", "coverage.check"]
+say = "Only relevant passages are kept. If your question names something the document never mentions, Explainify declines here, without asking the AI."
+when = "declining here happens only for such questions"
+
+[[tour.step]]
+components = ["prompts", "ollama"]
+spans = ["prompt.construction", "llm.generate_structured"]
+say = "The Instructions number the passages, and the Brain writes an answer that cites them."
+
+[[tour.step]]
+components = ["verification"]
+spans = ["answer.verify"]
+say = "The Fact Checker checks each claim against the passage it cites. A failing answer is rewritten once."
+when = "the rewrite happens only if a claim fails"
+
+[[tour.step]]
+components = ["rag-answering", "angular-app"]
+spans = ["answer.compose", "answer.abstain"]
+say = "You see the answer with its page numbers, or an honest “the document doesn't say”."

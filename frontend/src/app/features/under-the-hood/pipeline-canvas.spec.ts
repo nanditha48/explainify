@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { Trace } from '../../models/trace.model';
 import { journey } from './journey';
@@ -120,7 +121,7 @@ describe('PipelineCanvas', () => {
 
 describe('JourneyView', () => {
   async function renderView(trace: Trace, mode: ExplainMode) {
-    TestBed.configureTestingModule({ imports: [JourneyView] });
+    TestBed.configureTestingModule({ imports: [JourneyView], providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(JourneyView);
     fixture.componentRef.setInput('journey', journey(trace));
     fixture.componentRef.setInput('mode', mode);
@@ -150,5 +151,30 @@ describe('JourneyView', () => {
     expect(panel.textContent).toContain(rerank.codeRef!);
     const keys = [...panel.querySelectorAll('.meta th')].map((t) => t.textContent!.trim());
     expect(keys).toEqual(Object.keys(rerank.meta));
+  });
+
+  // Milestone 5: a station links to the catalogued code its span names, and only to that.
+  const settle = async (fixture: { whenStable(): Promise<unknown> }) => {
+    for (let i = 0; i < 4; i++) {
+      await new Promise((r) => setTimeout(r));
+      await fixture.whenStable();
+    }
+  };
+
+  it('links a station to the walkthrough of the code its trace span names', async () => {
+    const { fixture, el } = await renderView(ASK_SUPPORTED, 'beginner');
+    await settle(fixture);
+    await pick(fixture, el, 'Re-read');
+    const link = el.querySelector<HTMLAnchorElement>('app-station-panel .code-link a');
+    expect(link?.getAttribute('href')).toBe('/under-the-hood/code/rerank.score');
+  });
+
+  it('says there is no walkthrough yet when the span’s code isn’t catalogued', async () => {
+    const { fixture, el } = await renderView(ASK_SUPPORTED, 'technical');
+    await settle(fixture);
+    await pick(fixture, el, 'request.validation');
+    const panel = el.querySelector('app-station-panel')!;
+    expect(panel.querySelector('.code-link a')).toBeNull();
+    expect(panel.textContent).toContain('No code walkthrough for this stage yet.');
   });
 });

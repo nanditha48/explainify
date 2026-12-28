@@ -1,0 +1,1156 @@
+{
+ "id": "rag.select",
+ "title": "_select",
+ "language": "python",
+ "file": "backend/app/services/retrieval/context.py",
+ "symbol": "_select",
+ "startLine": 54,
+ "endLine": 77,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "7264b9c718ecc5afac40a5496dc62c149d06d37f",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "_select"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "relevant"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "bool"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "*"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "max_chars"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "duplicate_threshold"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "float"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ContextSelection"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ContextSelection"
+   ],
+   [
+    "p",
+    "([])"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "kept_terms"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "set"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "[]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "used"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "0"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ok"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "zip"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "candidates"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "relevant"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "strict"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ok"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "decisions"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"not_relevant\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "continue"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "terms"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "set"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "tokenize"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "content"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "any"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "jaccard"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "terms"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "seen"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "duplicate_threshold"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "seen"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "kept_terms"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "dropped_duplicates"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "1"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "decisions"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"duplicate\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "continue"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "size"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "content"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "and"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "used"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "size"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "max_chars"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "dropped_for_budget"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "1"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "decisions"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"budget\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "continue"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "decisions"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"selected\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "selection"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "candidate"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "kept_terms"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "terms"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "used"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "size"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "selection"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 60,
+   "anchor": "if not ok:",
+   "beginner": [
+    [
+     "t",
+     "Passages that failed the relevance check never reach the prompt."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Recorded as "
+    ],
+    [
+     "c",
+     "not_relevant"
+    ],
+    [
+     "t",
+     " in the decision list."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 64,
+   "anchor": "jaccard(terms, seen) >= duplicate_threshold",
+   "beginner": [
+    [
+     "t",
+     "A passage that repeats one already chosen is dropped; the higher-ranked copy stays."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Jaccard similarity of their BM25 term sets."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 69,
+   "anchor": "if selection.passages and used + size > max_chars:",
+   "beginner": [
+    [
+     "t",
+     "A passage that would go over the size budget is skipped, but the best passage is always kept."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "The budget keeps the prompt and the answer within the model's context window."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Ranked candidates, their relevance flags, the character budget and the duplicate threshold."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The passages for the prompt, in rank order, with the reason for each decision."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "select_context",
+   "file": "backend/app/services/retrieval/context.py",
+   "line": 46,
+   "how": "static",
+   "entry": "rag.select-context"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "bm25.tokenize",
+   "symbol": "tokenize"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "rag-answering"
+  ],
+  "concepts": [
+   "rag"
+  ]
+ }
+}

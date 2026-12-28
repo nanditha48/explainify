@@ -1,0 +1,295 @@
+{
+ "id": "frontend.explain-api",
+ "title": "HttpExplanationApi.explain",
+ "language": "typescript",
+ "file": "frontend/src/app/services/http-explanation-api.ts",
+ "symbol": "HttpExplanationApi.explain",
+ "startLine": 20,
+ "endLine": 24,
+ "commit": "c48a18fefade30776e1f649803df07111f7bb6de",
+ "blobSha": "7826e0366aeb150bb27c09c1216c3d3801e0bcc0",
+ "lines": [
+  [
+   [
+    "w",
+    "  "
+   ],
+   [
+    "nx",
+    "explain"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "nx",
+    "request"
+   ],
+   [
+    "o",
+    ":"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "kt",
+    "ExplanationRequest"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "o",
+    ":"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nx",
+    "Observable"
+   ],
+   [
+    "o",
+    "<"
+   ],
+   [
+    "nx",
+    "Explanation"
+   ],
+   [
+    "o",
+    ">"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "p",
+    "{"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "k",
+    "this"
+   ],
+   [
+    "p",
+    "."
+   ],
+   [
+    "nx",
+    "http"
+   ]
+  ],
+  [
+   [
+    "w",
+    "      "
+   ],
+   [
+    "p",
+    "."
+   ],
+   [
+    "nx",
+    "post"
+   ],
+   [
+    "o",
+    "<"
+   ],
+   [
+    "nx",
+    "Explanation"
+   ],
+   [
+    "o",
+    ">"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "sb",
+    "`"
+   ],
+   [
+    "si",
+    "${"
+   ],
+   [
+    "nx",
+    "API_BASE"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "sb",
+    "/explain`"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nx",
+    "request"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "w",
+    "      "
+   ],
+   [
+    "p",
+    "."
+   ],
+   [
+    "nx",
+    "pipe"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "nx",
+    "catchError"
+   ],
+   [
+    "p",
+    "(("
+   ],
+   [
+    "nx",
+    "err"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "p",
+    "=>"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nx",
+    "throwError"
+   ],
+   [
+    "p",
+    "(()"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "p",
+    "=>"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nx",
+    "toUserError"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "nx",
+    "err"
+   ],
+   [
+    "p",
+    "))));"
+   ]
+  ],
+  [
+   [
+    "w",
+    "  "
+   ],
+   [
+    "p",
+    "}"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The topic and style you chose."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The explanation, once the server replies."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "angular-app"
+  ],
+  "concepts": []
+ }
+}

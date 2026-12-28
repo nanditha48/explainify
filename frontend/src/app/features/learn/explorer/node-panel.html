@@ -1,0 +1,177 @@
+@let c = component();
+<article class="panel" [attr.aria-labelledby]="'node-' + c.id">
+  <header class="top">
+    <span class="icon" aria-hidden="true">{{ icon() }}</span>
+    <div>
+      <h2 [id]="'node-' + c.id">{{ c.learn.friendly }}</h2>
+      <p class="tech">Technical name: <strong>{{ c.name }}</strong> · {{ layers[c.layer].technical }}</p>
+    </div>
+    <button type="button" class="close" (click)="select.emit(null)" aria-label="Close">×</button>
+  </header>
+
+  <nav class="levels" aria-label="How deep to go">
+    @for (l of levels; track l.id) {
+      <button type="button" [class.active]="level() === l.id" [attr.aria-pressed]="level() === l.id" (click)="setLevel(l.id)">{{ l.label }}</button>
+    }
+  </nav>
+
+  @if (run(); as r) {
+    <div class="run" [class]="'run state-' + r.state">
+      <app-provenance kind="live" detail="your recorded request" />
+      @switch (r.state) {
+        @case ('ran') {
+          <p>
+            <strong>This ran in your request</strong>:
+            @for (s of r.spans; track s.name; let last = $last) {
+              @if (mode() === 'technical') {<code>{{ s.name }}</code>} @else {a step}
+              {{ s.count > 1 ? '×' + s.count : '' }} ({{ fmt(s.totalMs) }}{{ s.failed ? ', ' + s.failed + ' failed' : '' }}){{ last ? '.' : ', ' }}
+            }
+          </p>
+        }
+        @case ('not_run') { <p>This didn’t run in your request: none of its steps is in the recording.</p> }
+        @default { <p>This part doesn’t record its steps, so your recording can’t show whether it was involved.</p> }
+      }
+    </div>
+  }
+
+  @switch (level()) {
+    @case ('understand') {
+      <section class="level">
+        <p class="lead"><app-parts [parts]="c.learn.what" /></p>
+        <p><strong>Why it exists:</strong>&ngsp;<app-parts [parts]="c.learn.why" /></p>
+        <div class="io" aria-label="What goes in and what comes out">
+          <div class="io-box in"><span class="k">Goes in</span><app-parts [parts]="c.learn.takes" /></div>
+          <span class="io-arrow" aria-hidden="true">→ {{ icon() }} →</span>
+          <div class="io-box out"><span class="k">Comes out</span><app-parts [parts]="c.learn.gives" /></div>
+        </div>
+        @if (uses().length || usedByList().length) {
+          <div class="links">
+            @if (usedByList().length) {
+              <div>
+                <p class="k">Gets work from</p>
+                <ul class="chips">
+                  @for (u of usedByList(); track u.from.id) {
+                    <li><button type="button" class="chip" (click)="select.emit(u.from.id)">{{ u.from.learn.friendly }}</button></li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (uses().length) {
+              <div>
+                <p class="k">Passes work to</p>
+                <ul class="chips">
+                  @for (u of uses(); track u.to) {
+                    <li><button type="button" class="chip" (click)="select.emit(u.to)">{{ u.target?.learn?.friendly ?? u.to }}</button></li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        }
+        @if (!c.inProduction) {
+          <p class="tag">Not used to answer your questions</p>
+        }
+      </section>
+    }
+
+    @case ('see') {
+      <section class="level">
+        @switch (demo()) {
+          @case ('tokens') { <app-tokens-demo /> }
+          @case ('chunks') { <app-chunks-demo /> }
+          @case ('meaning') { <app-meaning-demo /> }
+          @case ('words') { <app-words-demo /> }
+          @case ('fusion') { <app-fusion-demo /> }
+          @case ('rerank') { <app-rerank-demo /> }
+          @case ('context') { <app-context-demo /> }
+          @case ('verify') { <app-verify-demo /> }
+          @case ('graph') { <app-graph-demo /> }
+          @case ('mcp') { <app-mcp-demo /> }
+          @default {
+            <p class="muted">No demonstration for this part yet. In short:</p>
+            <div class="io">
+              <div class="io-box in"><app-parts [parts]="c.learn.takes" /></div>
+              <span class="io-arrow" aria-hidden="true">→ {{ icon() }} →</span>
+              <div class="io-box out"><app-parts [parts]="c.learn.gives" /></div>
+            </div>
+          }
+        }
+        @if (c.concepts.length) {
+          <p class="more">
+            Step by step:
+            @for (k of c.concepts; track k; let last = $last) {
+              <a [routerLink]="['/under-the-hood/concepts', k]">{{ conceptTitle(k) }}</a>{{ last ? '' : ', ' }}
+            }
+          </p>
+        }
+      </section>
+    }
+
+    @case ('built') {
+      <section class="level">
+        <div class="block-head"><h3>{{ c.name }}</h3><app-provenance kind="code" /></div>
+        <app-rich-text [blocks]="c.summary.technical" />
+        @if (uses().length) {
+          <h4>Calls</h4>
+          <ul class="evidence">
+            @for (u of uses(); track u.to) {
+              <li>
+                <button type="button" class="linkish" (click)="select.emit(u.to)">{{ u.target?.name ?? u.to }}</button>
+                via <code>{{ u.evidence.value }}</code> ·
+                <a [routerLink]="['/under-the-hood/code', u.evidence.entry]">{{ u.evidence.file }}:{{ u.evidence.line }}</a>
+                @if (edgeState(c.id, u.to); as st) {
+                  <span class="estate" [class]="'estate ' + st">{{ st === 'traced' ? 'used in your request' : st === 'both' ? 'both ran; the call isn’t recorded' : 'not used in your request' }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+        @if (usedByList().length) {
+          <h4>Called by</h4>
+          <ul class="evidence">
+            @for (u of usedByList(); track u.from.id) {
+              <li>
+                <button type="button" class="linkish" (click)="select.emit(u.from.id)">{{ u.from.name }}</button>
+                via <code>{{ u.evidence.value }}</code> ·
+                <a [routerLink]="['/under-the-hood/code', u.evidence.entry]">{{ u.evidence.file }}:{{ u.evidence.line }}</a>
+              </li>
+            }
+          </ul>
+        }
+        <p class="muted small">Each link was checked against the code when the catalogue was generated.</p>
+        <h4>Recorded steps</h4>
+        @if (c.spanNames.length) {
+          <p class="spans">@for (s of c.spanNames; track s) {<code>{{ s }}</code> }</p>
+        } @else {
+          <p class="muted small">None: this part isn’t traced.</p>
+        }
+      </section>
+    }
+
+    @case ('code') {
+      <section class="level">
+        @if (c.codeEntries.length) {
+          <p class="muted small">The actual code, exactly as committed. Open one to read it.</p>
+          @for (e of c.codeEntries; track e.id) {
+            <details class="entry" (toggle)="toggleCode(e.id, $any($event.target).open)">
+              <summary>
+                <code>{{ e.title }}</code>
+                <span class="muted small">{{ e.file }}:{{ e.startLine }}–{{ e.endLine }}</span>
+              </summary>
+              @if (entryOf(e.id); as entry) {
+                <app-code-panel [entry]="entry" [mode]="mode()" />
+                <p class="small"><a [routerLink]="['/under-the-hood/code', e.id]">Open on its own page</a></p>
+              } @else if (statusOf(e.id) === 'missing') {
+                <p role="alert">This code walkthrough couldn’t be loaded.</p>
+              } @else {
+                <p class="muted small" role="status">Loading…</p>
+              }
+            </details>
+          }
+        } @else {
+          <p class="muted">No code walkthrough for this part yet.</p>
+        }
+      </section>
+    }
+  }
+</article>

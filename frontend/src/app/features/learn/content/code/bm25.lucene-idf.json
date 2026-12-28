@@ -1,0 +1,363 @@
+{
+ "id": "bm25.lucene-idf",
+ "title": "LuceneBM25._calc_idf",
+ "language": "python",
+ "file": "backend/app/services/retrieval/bm25_retriever.py",
+ "symbol": "LuceneBM25._calc_idf",
+ "startLine": 48,
+ "endLine": 50,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "13f7b4403decf774f1525360a04a22c992c5059d",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "_calc_idf"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "nd"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "dict"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    "])"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "term"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "nd"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "items"
+   ],
+   [
+    "p",
+    "():"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "idf"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "term"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "math"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "log"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "corpus_size"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mf",
+    "0.5"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "/"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mf",
+    "0.5"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 50,
+   "anchor": "math.log(1 + (self.corpus_size - n + 0.5) / (n + 0.5))",
+   "beginner": [
+    [
+     "t",
+     "How rare a term is, as a weight that is never negative, so matching a common word never lowers a score."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Lucene's IDF replaces rank_bm25's classic IDF and its arbitrary floor for negative values."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "bm25"
+  ],
+  "concepts": [
+   "bm25-dense"
+  ]
+ }
+}

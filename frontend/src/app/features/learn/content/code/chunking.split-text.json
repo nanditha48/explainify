@@ -1,0 +1,1146 @@
+{
+ "id": "chunking.split-text",
+ "title": "split_text",
+ "language": "python",
+ "file": "backend/app/services/chunking.py",
+ "symbol": "split_text",
+ "startLine": 34,
+ "endLine": 56,
+ "commit": "54a606f1eb7f5b94083649660e008f885fcc74cf",
+ "blobSha": "ce82d73989ebf1213c6f261c0e8a036a316c1ff8",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "split_text"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "size"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "overlap"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "0"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "<="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "overlap"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "<"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "size"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "raise"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ne",
+    "ValueError"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"overlap must be >= 0 and smaller than size\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "strip"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "pieces"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "[]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "0"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "while"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "<"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "min"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "size"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "<"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_best_cut"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "piece"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "strip"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "piece"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "pieces"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "append"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "piece"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "break"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "c1",
+    "# Step back by `overlap`, then forward to the start of a word, so the next chunk never"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "c1",
+    "# begins mid-word. max(...) guarantees progress even with odd inputs."
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "next_start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "overlap"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "space"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "find"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\" \""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "next_start"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "overlap"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "and"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "space"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "!="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "next_start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "space"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "1"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "max"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "next_start"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pieces"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 43,
+   "anchor": "end = _best_cut(text, start, end)",
+   "beginner": [
+    [
+     "t",
+     "If the window doesn't reach the end of the text, the cut moves back to a better place."
+    ]
+   ],
+   "technical": [
+    [
+     "c",
+     "_best_cut"
+    ],
+    [
+     "t",
+     " looks for a sentence end, then a space, in the second half of the window."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 51,
+   "anchor": "next_start = end - overlap",
+   "beginner": [
+    [
+     "t",
+     "Step back by the overlap, so the end of this piece is repeated at the start of the next."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Then forward to the next space, so the next chunk never starts mid-word."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 55,
+   "anchor": "start = max(next_start, start + 1)",
+   "beginner": [
+    [
+     "t",
+     "Always move forward, so the loop can't get stuck on unusual text."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Guarantees progress even when the overlap would step back past the previous start."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "One page's text, the window size and the overlap (in characters)."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The page's pieces, in order."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "chunk_pages",
+   "file": "backend/app/services/chunking.py",
+   "line": 72,
+   "how": "static",
+   "entry": "chunking.chunk-pages"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "chunking.best-cut",
+   "symbol": "_best_cut"
+  }
+ ],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "ingestion"
+  ],
+  "concepts": [
+   "chunking-ingestion"
+  ]
+ }
+}

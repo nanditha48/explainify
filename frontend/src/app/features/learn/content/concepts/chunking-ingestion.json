@@ -1,0 +1,472 @@
+{
+ "id": "chunking-ingestion",
+ "title": "Chunking and document ingestion",
+ "path": 2,
+ "order": 1,
+ "implemented": "yes",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Before Explainify can search a PDF, it pulls out the text and cuts it into small, overlapping pieces called chunks. Each chunk is searched on its own and keeps its page number, so an answer can say where it came from."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Ingestion is a background job: extract the page text, "
+     ],
+     [
+      "c",
+      "chunk_pages"
+     ],
+     [
+      "t",
+      " into fixed-size windows with overlap (cut at sentence ends, never across pages), embed every chunk with the same model that later embeds questions, and store text, page and vector in PostgreSQL."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Imagine searching a whole book for one fact while only being able to judge whole pages. Every page mentions a bit of everything, so nothing stands out. Cutting the text into short pieces lets a piece be clearly about one thing."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "When you upload a PDF, Explainify:"
+     ]
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "checks that the file really is a PDF it can read,"
+      ]
+     ],
+     [
+      [
+       "t",
+       "pulls the text out page by page,"
+      ]
+     ],
+     [
+      [
+       "t",
+       "cuts each page into pieces of roughly the same size, preferring to cut at the end of a sentence,"
+      ]
+     ],
+     [
+      [
+       "t",
+       "repeats a little text at the start of each piece (the overlap), so a sentence on a cut line is whole in at least one piece,"
+      ]
+     ],
+     [
+      [
+       "t",
+       "and stores every piece with its page number."
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The slow part runs in the background, so the page can tell you when the document is ready."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "accept_upload"
+     ],
+     [
+      "t",
+      " does only the fast checks (type, size, a readable PDF) and the route returns 202 Accepted. "
+     ],
+     [
+      "c",
+      "process_document"
+     ],
+     [
+      "t",
+      " then runs as a background task: pages are extracted in a worker thread ("
+     ],
+     [
+      "c",
+      "asyncio.to_thread"
+     ],
+     [
+      "t",
+      "), pages without text are skipped, and if nothing is left the document is marked failed with a clear message (scanned PDFs aren't read with OCR)."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "split_text"
+     ],
+     [
+      "t",
+      " moves a window of "
+     ],
+     [
+      "c",
+      "chunk_size"
+     ],
+     [
+      "t",
+      " characters across each page. "
+     ],
+     [
+      "c",
+      "_best_cut"
+     ],
+     [
+      "t",
+      " moves the cut back to the last sentence end ("
+     ],
+     [
+      "c",
+      ". "
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "? "
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "! "
+     ],
+     [
+      "t",
+      " or a newline) in the second half of the window, else to the last space, else cuts one enormous word hard. The next window starts "
+     ],
+     [
+      "c",
+      "chunk_overlap"
+     ],
+     [
+      "t",
+      " characters before the cut, moved forward to the start of a word, and always makes progress. Fragments shorter than "
+     ],
+     [
+      "c",
+      "MIN_CHUNK_CHARS"
+     ],
+     [
+      "t",
+      " (a lone page number, a running header) are dropped."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "chunk_pages"
+     ],
+     [
+      "t",
+      " numbers chunks across the whole document but never lets one cross a page, so every chunk has exactly one page number to cite. All chunks are then embedded together, in batches, and saved with their vectors; the uploaded PDF file is deleted afterwards."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Like cutting a long article into index cards, where each card repeats the last sentence of the card before it and has the page number written on it."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A window ends in the middle of \"The router restarts. Then the lights blink\". The cut moves back to just after \"restarts.\", so the first sentence stays whole. The next chunk starts a little before the cut (the overlap), at the start of a word, so \"The router restarts.\" appears in both chunks."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Fixed-size chunks ignore the document's structure: a heading can end up in a different chunk from the section it introduces."
+      ]
+     ],
+     [
+      [
+       "t",
+       "PDF text extraction can't always recover reading order, for example in tables or multi-column layouts."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Scanned (image-only) PDFs have no extractable text and fail with a message; there is no OCR."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A chunk never crosses a page, so a paragraph split across two pages becomes two chunks."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Why does Explainify search chunks instead of whole pages?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A whole page usually covers several topics, so a single embedding of it is a blur that matches nothing strongly. A chunk is short enough to be about one thing, and only the best few chunks need to go into the AI's prompt."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What problem does the overlap solve?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A sentence that straddles a cut would be split in half, and neither half might match the question. Repeating the end of one chunk at the start of the next keeps every sentence whole in at least one chunk."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why can every chunk cite exactly one page?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "c",
+        "chunk_pages"
+       ],
+       [
+        "t",
+        " splits each page separately, so no chunk ever crosses a page boundary."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "illustration",
+   "title": "From PDF to searchable chunks",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "The steps of "
+      ],
+      [
+       "c",
+       "accept_upload"
+      ],
+      [
+       "t",
+       " and "
+      ],
+      [
+       "c",
+       "process_document"
+      ],
+      [
+       "t",
+       ", in order. Uploads aren't recorded in traces, so there is no run of yours to replay for this concept."
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    [
+     "Your PDF"
+    ],
+    [
+     "Checks: PDF type, size, readable"
+    ],
+    [
+     "Text, page by page"
+    ],
+    [
+     "Overlapping chunks"
+    ],
+    [
+     "One vector per chunk"
+    ],
+    [
+     "Stored: text, page, vector"
+    ]
+   ]
+  }
+ ],
+ "code": [
+  "ingestion.process-document",
+  "chunking.split-text",
+  "chunking.best-cut",
+  "chunking.chunk-pages",
+  "config.chunk-size",
+  "config.chunk-overlap"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Fixed-size windows with overlap, cut at sentence ends and never across pages, were chosen as the measured baseline. Recursive and semantic chunking were considered and not implemented."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase3-rag.md#3-chunking",
+   "heading": "3. Chunking"
+  }
+ ],
+ "components": [
+  "ingestion",
+  "pgvector"
+ ],
+ "codeEntries": [
+  {
+   "id": "ingestion.process-document",
+   "title": "process_document",
+   "language": "python",
+   "file": "backend/app/services/document_service.py",
+   "symbol": "process_document",
+   "startLine": 61,
+   "endLine": 95
+  },
+  {
+   "id": "chunking.split-text",
+   "title": "split_text",
+   "language": "python",
+   "file": "backend/app/services/chunking.py",
+   "symbol": "split_text",
+   "startLine": 34,
+   "endLine": 56
+  },
+  {
+   "id": "chunking.best-cut",
+   "title": "_best_cut",
+   "language": "python",
+   "file": "backend/app/services/chunking.py",
+   "symbol": "_best_cut",
+   "startLine": 59,
+   "endLine": 66
+  },
+  {
+   "id": "chunking.chunk-pages",
+   "title": "chunk_pages",
+   "language": "python",
+   "file": "backend/app/services/chunking.py",
+   "symbol": "chunk_pages",
+   "startLine": 69,
+   "endLine": 75
+  },
+  {
+   "id": "config.chunk-size",
+   "title": "Settings.chunk_size",
+   "language": "python",
+   "file": "backend/app/core/config.py",
+   "symbol": "Settings.chunk_size",
+   "startLine": 57,
+   "endLine": 57
+  },
+  {
+   "id": "config.chunk-overlap",
+   "title": "Settings.chunk_overlap",
+   "language": "python",
+   "file": "backend/app/core/config.py",
+   "symbol": "Settings.chunk_overlap",
+   "startLine": 58,
+   "endLine": 58
+  }
+ ]
+}

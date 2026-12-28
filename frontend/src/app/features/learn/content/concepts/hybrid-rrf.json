@@ -1,0 +1,406 @@
+{
+ "id": "hybrid-rrf",
+ "title": "Hybrid search and RRF",
+ "path": 2,
+ "order": 4,
+ "implemented": "yes",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Hybrid search runs keyword search and meaning search at the same time and merges their two ranked lists into one. Merging by position in the lists, rather than by score, is called Reciprocal Rank Fusion (RRF)."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "HybridRetriever.search"
+     ],
+     [
+      "t",
+      " gathers dense and BM25 candidates concurrently; "
+     ],
+     [
+      "c",
+      "reciprocal_rank_fusion"
+     ],
+     [
+      "t",
+      " gives each chunk Σ wᵢ / (k + rankᵢ) over the lists that contain it, with deterministic tie-breaking. Raw scores are never added together."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Keyword search and meaning search each produce a ranked list. To merge them you might add their scores, but the scores are on completely different scales: BM25 scores can be large numbers, while similarity scores sit between −1 and 1. Adding them would let BM25 decide everything."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "RRF ignores the scores and uses only positions. A chunk gets a small amount for being first in a list, slightly less for being second, and so on, and it collects that from every list it appears in. A chunk both methods found near the top collects from both lists and rises. A chunk only one method found still takes part, just lower."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Explainify runs the two searches at the same time, which is why they appear side by side, overlapping, in a recorded journey."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "RRF(d) = Σᵢ wᵢ / (k + rankᵢ(d)), summed over the lists that contain d (the weights default to 1). "
+     ],
+     [
+      "c",
+      "k"
+     ],
+     [
+      "t",
+      " damps the advantage of the very top ranks: with a large k, rank 1 and rank 10 are close, so agreement between lists matters more than either list's exact order. A chunk missing from a list gets nothing from it, and a chunk repeated within one list counts once, at its best rank. Ties break by the best single rank, then by first appearance, so the order is deterministic."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Each method nominates "
+     ],
+     [
+      "c",
+      "candidates_per_method"
+     ],
+     [
+      "t",
+      " chunks, more than the final top k, so it can contribute passages the other ranked low. "
+     ],
+     [
+      "c",
+      "_fuse"
+     ],
+     [
+      "t",
+      " merges candidates by chunk id and keeps both methods' ranks and scores, for the trace and for the relevance check. "
+     ],
+     [
+      "c",
+      "rrf.py"
+     ],
+     [
+      "t",
+      " also offers "
+     ],
+     [
+      "c",
+      "normalised_score_fusion"
+     ],
+     [
+      "t",
+      " (min-max scaled scores) for comparison."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "RRF scores aren't used as a relevance threshold. They reflect position, not relevance: the best chunk for an unrelated question still gets rank 1."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Two judges rank the same contestants on scorecards that use different scales. Instead of adding incompatible scores, you award points by placing, and a contestant both judges placed high wins."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The worked example in "
+     ],
+     [
+      "c",
+      "rrf.py"
+     ],
+     [
+      "t",
+      "'s own docstring, with k = 60: BM25 ranks [A, B, C] and dense ranks [C, A, D]. A gets 1/61 + 1/62 = 0.03252 (high in both lists), C gets 1/63 + 1/61 = 0.03226, B gets 1/62 = 0.01613 and D gets 1/63 = 0.01587. The fused order is A, C, B, D."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "RRF throws the scores away: a chunk one method found overwhelmingly relevant gains no more than one that only just came first."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A chunk both methods rank modestly can outrank a strong hit from only one method."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The fused score says nothing about whether any chunk is relevant at all."
+      ]
+     ],
+     [
+      [
+       "c",
+       "k"
+      ],
+      [
+       "t",
+       " and the weights are fixed settings, not tuned for your document."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Why doesn't Explainify simply add the BM25 score and the cosine similarity?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "They're on different scales (BM25 is unbounded, cosine sits between −1 and 1), so the bigger numbers would dominate. RRF uses ranks, which are on the same scale for every method."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What happens to a chunk that only one of the two methods found?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "It gets the contribution from that one list only. It still competes, but ranks below chunks that both methods found at similar positions."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why can't the fused score decide whether a chunk is relevant?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "It reflects positions in the lists, not relevance: for an unrelated question, the best of a bad lot still comes first. Relevance is judged on each method's own score instead."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "illustration",
+   "title": "Two lists become one",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "c",
+       "HybridRetriever.search"
+      ],
+      [
+       "t",
+       ": the two searches run concurrently, then their lists are merged by rank."
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    [
+     "Your question"
+    ],
+    [
+     "BM25 candidates",
+     "Dense candidates"
+    ],
+    [
+     "Merged by chunk id"
+    ],
+    [
+     "RRF: Σ w / (k + rank)"
+    ],
+    [
+     "One fused list"
+    ]
+   ]
+  },
+  {
+   "kind": "your-run",
+   "title": "The fusion of your question",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded document question in this tab: each method's ranking and the fused order RRF produced, with the real scores. Chunks are shown by number, never by their text."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "retrieval.fusion",
+    "retrieval.bm25",
+    "retrieval.dense"
+   ],
+   "view": "retrieval"
+  }
+ ],
+ "code": [
+  "hybrid.search",
+  "hybrid.fuse",
+  "rrf.reciprocal-rank-fusion",
+  "config.rrf-k"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Adding raw scores was measured and rejected: BM25's large numbers decided everything and dense search's preference disappeared."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase4-retrieval.md#why-not-add-the-scores",
+   "heading": "Why not add the scores?"
+  },
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Fuse by rank with RRF, using k = 60 from the original paper, with merged duplicates and deterministic tie-breaking."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase4-retrieval.md#rrf-fuse-by-rank",
+   "heading": "RRF: fuse by rank"
+  }
+ ],
+ "components": [
+  "hybrid-rrf"
+ ],
+ "codeEntries": [
+  {
+   "id": "hybrid.search",
+   "title": "HybridRetriever.search",
+   "language": "python",
+   "file": "backend/app/services/retrieval/hybrid_retriever.py",
+   "symbol": "HybridRetriever.search",
+   "startLine": 60,
+   "endLine": 71
+  },
+  {
+   "id": "hybrid.fuse",
+   "title": "HybridRetriever.fuse",
+   "language": "python",
+   "file": "backend/app/services/retrieval/hybrid_retriever.py",
+   "symbol": "HybridRetriever.fuse",
+   "startLine": 73,
+   "endLine": 81
+  },
+  {
+   "id": "rrf.reciprocal-rank-fusion",
+   "title": "reciprocal_rank_fusion",
+   "language": "python",
+   "file": "backend/app/services/retrieval/rrf.py",
+   "symbol": "reciprocal_rank_fusion",
+   "startLine": 38,
+   "endLine": 61
+  },
+  {
+   "id": "config.rrf-k",
+   "title": "Settings.rrf_k",
+   "language": "python",
+   "file": "backend/app/core/config.py",
+   "symbol": "Settings.rrf_k",
+   "startLine": 72,
+   "endLine": 72
+  }
+ ]
+}

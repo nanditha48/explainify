@@ -1,0 +1,502 @@
+{
+ "id": "rag",
+ "title": "RAG architecture",
+ "path": 2,
+ "order": 6,
+ "implemented": "yes",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Retrieval-Augmented Generation: first find the passages of your document that matter (retrieval), then ask the AI to answer using only those passages (generation), then check the answer against them."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "answer_question"
+     ],
+     [
+      "t",
+      " → retrieval with relevance flags → "
+     ],
+     [
+      "c",
+      "select_context"
+     ],
+     [
+      "t",
+      " (relevant, de-duplicated, within a character budget) → coverage → "
+     ],
+     [
+      "c",
+      "generate_draft"
+     ],
+     [
+      "t",
+      " from a datamarked, numbered-source prompt → verification with at most one retry → compose or abstain."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A language model doesn't know your PDF. It only sees what is pasted into its instructions. RAG makes that work in three steps:"
+     ]
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "b",
+       "Retrieval"
+      ],
+      [
+       "t",
+       " finds the few chunks most likely to contain the answer. The large language model isn't involved."
+      ]
+     ],
+     [
+      [
+       "b",
+       "Generation"
+      ],
+      [
+       "t",
+       ": the model receives your question and those chunks, numbered, with rules: use only these sources, cite them, and say so if they aren't enough."
+      ]
+     ],
+     [
+      [
+       "b",
+       "Checking"
+      ],
+      [
+       "t",
+       ": before you see the answer, every sentence is checked against the chunk it cites."
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Keeping the steps separate makes problems easier to find. If an answer is wrong, first look at whether the right chunk was retrieved: the journey shows exactly which steps ran."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Explainify can also decide not to answer, for example when no chunk is relevant enough, or the document doesn't mention what you asked about. Then the AI isn't asked at all."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Retrieval marks every candidate relevant or not with the rule for its mode ("
+     ],
+     [
+      "c",
+      "is_relevant"
+     ],
+     [
+      "t",
+      ": cosine, BM25 or reranker threshold, never a mixed score). "
+     ],
+     [
+      "c",
+      "select_context"
+     ],
+     [
+      "t",
+      " keeps only relevant candidates, drops near-duplicates (Jaccard over their BM25 terms) and fills a character budget in rank order, always keeping the best passage. Passages keep their page numbers for citations."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "generate_draft"
+     ],
+     [
+      "t",
+      " builds the prompt with "
+     ],
+     [
+      "c",
+      "build_rag_prompt"
+     ],
+     [
+      "t",
+      ": system rules, then numbered "
+     ],
+     [
+      "c",
+      "<source id page>"
+     ],
+     [
+      "t",
+      " blocks whose text is datamarked (whitespace becomes "
+     ],
+     [
+      "c",
+      "^"
+     ],
+     [
+      "t",
+      ") and fenced ("
+     ],
+     [
+      "c",
+      "</"
+     ],
+     [
+      "t",
+      " is broken), so instructions inside a PDF are treated as data. The model must return JSON matching "
+     ],
+     [
+      "c",
+      "RagAnswerDraft"
+     ],
+     [
+      "t",
+      ", at low temperature; there is no reasoning field."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "If no passage is relevant, or the coverage check finds that a specific name or code in the question isn't in the document, the workflow abstains without a model call. Otherwise the draft is verified, and a failing draft gets one retry whose prompt names the rejected statements. The workflow runs as a LangGraph graph (or the sequential reference implementation); both share these functions."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "An open-book exam: the student (the model) may answer only from the pages the librarian (retrieval) hands over and must cite a page for each statement, and a marker (verification) checks each statement against that page."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "You ask \"Why do bacteria survive antibiotics?\" about a biology guide. Retrieval picks the passages about resistance; context selection drops a repeated header passage; the model answers citing source 2; verification checks each sentence against source 2. If one sentence isn't backed by it, the answer is written once more with that sentence named as a problem."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "The answer can only be as good as the retrieved passages: if retrieval misses the right chunk, the model never sees it."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A many-part question may need more passages than fit in the context budget."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The model can still misread a passage. That's why answers are verified, and verification has its own error rate."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Instructions hidden in a PDF are fenced and marked as data, which reduces but doesn't remove the risk of prompt injection."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Which steps of RAG don't involve the large language model?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Retrieval and context selection: embedding search, BM25, fusion and reranking use small local models and arithmetic. The coverage check doesn't call it either."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why are passages datamarked and fenced in the prompt?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "So text inside the PDF, even text that looks like instructions or tries to close a "
+       ],
+       [
+        "c",
+        "<source>"
+       ],
+       [
+        "t",
+        " tag, is treated as quoted data rather than as instructions to the model."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "When does Explainify say there isn't enough information without calling the model?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "When no retrieved passage passes the relevance check, or when the document doesn't mention a specific name or code the question uses (the coverage check)."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "illustration",
+   "title": "The RAG pipeline",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "The order of the steps. A recorded journey shows which of them actually ran for a question."
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    [
+     "Question"
+    ],
+    [
+     "Retrieval"
+    ],
+    [
+     "Context selection"
+    ],
+    [
+     "Coverage check"
+    ],
+    [
+     "Prompt with numbered sources"
+    ],
+    [
+     "llama3.1 draft"
+    ],
+    [
+     "Verification"
+    ],
+    [
+     "Answer with citations"
+    ]
+   ]
+  },
+  {
+   "kind": "your-run",
+   "title": "The steps your question went through",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded document question in this tab: what context selection kept and dropped, each generation and each verification, with real counts and timings."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "context.selection",
+    "answer.generate",
+    "answer.verify"
+   ],
+   "view": "stations"
+  }
+ ],
+ "code": [
+  "rag.answer-question",
+  "retrieval.retrieve",
+  "retrieval.is-relevant",
+  "rag.select-context",
+  "rag.select",
+  "rag.generate-draft",
+  "prompts.build-rag-prompt"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Only relevant passages go into the prompt, near-duplicates are dropped, and a size budget is respected in rank order, always keeping the best passage."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase4-retrieval.md#5-context-selection",
+   "heading": "5. Context selection"
+  },
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Retrieval and generation are separate steps, so each can be measured on its own: if an answer is wrong, first check whether the right passage was retrieved."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase3-rag.md#6-rag-retrieval--generation",
+   "heading": "6. RAG: retrieval + generation"
+  }
+ ],
+ "components": [
+  "rag-answering",
+  "retrieval-service",
+  "prompts",
+  "ollama"
+ ],
+ "codeEntries": [
+  {
+   "id": "rag.answer-question",
+   "title": "answer_question",
+   "language": "python",
+   "file": "backend/app/services/rag_service.py",
+   "symbol": "answer_question",
+   "startLine": 56,
+   "endLine": 80
+  },
+  {
+   "id": "retrieval.retrieve",
+   "title": "RetrievalService.retrieve",
+   "language": "python",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "symbol": "RetrievalService.retrieve",
+   "startLine": 79,
+   "endLine": 93
+  },
+  {
+   "id": "retrieval.is-relevant",
+   "title": "RetrievalService.is_relevant",
+   "language": "python",
+   "file": "backend/app/services/retrieval/retrieval_service.py",
+   "symbol": "RetrievalService.is_relevant",
+   "startLine": 181,
+   "endLine": 194
+  },
+  {
+   "id": "rag.select-context",
+   "title": "select_context",
+   "language": "python",
+   "file": "backend/app/services/retrieval/context.py",
+   "symbol": "select_context",
+   "startLine": 37,
+   "endLine": 51
+  },
+  {
+   "id": "rag.select",
+   "title": "_select",
+   "language": "python",
+   "file": "backend/app/services/retrieval/context.py",
+   "symbol": "_select",
+   "startLine": 54,
+   "endLine": 77
+  },
+  {
+   "id": "rag.generate-draft",
+   "title": "generate_draft",
+   "language": "python",
+   "file": "backend/app/services/answering/common.py",
+   "symbol": "generate_draft",
+   "startLine": 129,
+   "endLine": 144
+  },
+  {
+   "id": "prompts.build-rag-prompt",
+   "title": "build_rag_prompt",
+   "language": "python",
+   "file": "backend/app/prompts/rag_prompts.py",
+   "symbol": "build_rag_prompt",
+   "startLine": 122,
+   "endLine": 138
+  }
+ ]
+}

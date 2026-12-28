@@ -1,0 +1,146 @@
+<div class="container page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Under the Hood</p>
+      <h1>How Explainify works</h1>
+      <p class="lead">Every box is a real part of Explainify. Click one to see what it does, or press ▶ below to watch a question travel through.</p>
+    </div>
+    <div class="mode" role="group" aria-label="Explanation level">
+      <button type="button" [class.active]="mode() === 'beginner'" [attr.aria-pressed]="mode() === 'beginner'" (click)="setMode('beginner')">Beginner</button>
+      <button type="button" [class.active]="mode() === 'technical'" [attr.aria-pressed]="mode() === 'technical'" (click)="setMode('technical')">Technical</button>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Under the Hood">
+    <a routerLink="/under-the-hood" aria-current="page">The map</a>
+    <a routerLink="/under-the-hood/journey">Request journeys</a>
+  </nav>
+
+  @let ms = mapState();
+  @if (ms.status === 'loading') {
+    <div class="card" aria-busy="true"><p class="muted" role="status">Loading the map…</p></div>
+  } @else if (ms.status === 'error') {
+    <section class="card" role="alert">
+      <h2>Couldn’t load the map</h2>
+      <p>The architecture map is part of the app itself; reloading the page usually fixes this.</p>
+    </section>
+  } @else {
+    @let m = ms.map;
+
+    <section class="overlay" aria-labelledby="h-overlay">
+      <h2 id="h-overlay" class="visually-hidden">Show a real request on the map</h2>
+      @if (registry.recent().length) {
+        <label class="pick">
+          <span>Light up a real request</span>
+          <select [value]="overlay() ?? ''" (change)="chooseOverlay($any($event.target).value)">
+            <option value="">None: show what exists</option>
+            @for (r of registry.recent(); track r.id) {
+              <option [value]="r.id" [selected]="r.id === overlay()">{{ opLabel(r.operation) }} · {{ time(r.at) }}{{ r.ok ? '' : ' · failed' }}</option>
+            }
+          </select>
+        </label>
+      } @else {
+        <p class="small muted">
+          @if (!registry.enabled()) {
+            Want to see your own question light up the map? Recording is off (it’s off by default): switch it on under
+            <a routerLink="/under-the-hood/journey">Request journeys</a>, then ask something.
+          } @else {
+            Recording is on. Ask a question, then come back to see it light up the map.
+          }
+        </p>
+      }
+      @let os = overlayState();
+      @switch (os.status) {
+        @case ('loading') { <p class="small muted" role="status">Loading the request’s trace…</p> }
+        @case ('not_found') {
+          <p class="small" role="alert">That request’s trace isn’t available (traces last 30 minutes and only open in the browser that made the request). The map shows no run.</p>
+        }
+        @case ('error') { <p class="small" role="alert">Couldn’t load the trace: {{ os.message }}</p> }
+        @case ('ready') {
+          <div class="overlay-summary">
+            <app-provenance kind="live" detail="from this request’s trace" />
+            <span class="small"><strong>{{ ranCount() }}</strong> {{ ranCount() === 1 ? 'part' : 'parts' }} ran · {{ opLabel(os.trace.operation) }} · {{ fmt(os.trace.durationMs) }}</span>
+          </div>
+          <ul class="legend" aria-label="Legend">
+            <li><span class="sw ran"></span>Ran</li>
+            <li><span class="sw not_run"></span>Didn’t run</li>
+            <li><span class="sw not_traced"></span>Not traced (can’t tell)</li>
+            <li><span class="ln traced"></span>Call recorded</li>
+            <li><span class="ln both"></span>Both ran, call not recorded</li>
+          </ul>
+          @if (unmatched().length) {
+            <div class="unmatched" role="note">
+              <strong>Recorded steps not on the map:</strong>
+              @for (u of unmatched(); track u.name) {<code>{{ u.name }}</code>{{ u.count > 1 ? ' ×' + u.count : '' }} }
+            </div>
+          }
+        }
+      }
+    </section>
+
+    <div class="stage" [class.with-panel]="!!selected()">
+      <div class="map-wrap">
+        <app-map-canvas
+          [map]="m"
+          [selectedId]="selected()?.id ?? null"
+          [mode]="mode()"
+          [runs]="runs()"
+          [edgeStates]="edgeStates()"
+          [focus]="focus()"
+          (select)="onSelect($event)"
+        />
+        <p class="map-note small muted">
+          <app-provenance kind="code" detail="the map comes from the code catalogue" />
+          Drag to move · scroll or +/− to zoom · dashed boxes are experiments not used to answer you.
+        </p>
+      </div>
+      @if (selected(); as c) {
+        <app-node-panel
+          class="side"
+          [component]="c"
+          [map]="m"
+          [mode]="mode()"
+          [run]="selectedRun()"
+          [edgeStates]="edgeStates()"
+          (select)="onSelect($event)"
+        />
+      }
+    </div>
+
+    @if (unknownComponent()) {
+      <p class="small" role="alert">There’s no part called “{{ component() }}” on the map.</p>
+    }
+
+    <app-question-journey [map]="m" [trace]="trace()" [mode]="mode()" (focus)="onFocus($event)" />
+
+    <details class="more">
+      <summary>Learn it step by step, and how much is explained</summary>
+      <ol class="paths">
+        @for (p of m.paths; track p.number) {
+          <li>
+            <strong>{{ p.title }}</strong>
+            @if (p.concepts.length) {
+              <ol class="concepts">
+                @for (k of p.concepts; track k) {
+                  <li><a [routerLink]="['/under-the-hood/concepts', k]">{{ conceptTitle(k) }}</a></li>
+                }
+              </ol>
+            }
+            @if (p.planned.length) {
+              <ul class="planned">
+                @for (t of p.planned; track t) {
+                  <li>{{ t }} <span class="tag">later milestone</span></li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ol>
+      <p class="small">
+        Traces name the code that ran in <strong>{{ m.coverage.codeRefs }}</strong> places;
+        <strong>{{ m.coverage.explained }}</strong> have a code walkthrough, {{ m.coverage.notYetExplained.length }} don’t yet,
+        {{ m.coverage.dynamic.length }} are computed while running and {{ m.coverage.external.length }} point into libraries.
+      </p>
+    </details>
+  }
+</div>

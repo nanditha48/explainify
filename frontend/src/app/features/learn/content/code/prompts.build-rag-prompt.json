@@ -1,0 +1,839 @@
+{
+ "id": "prompts.build-rag-prompt",
+ "title": "build_rag_prompt",
+ "language": "python",
+ "file": "backend/app/prompts/rag_prompts.py",
+ "symbol": "build_rag_prompt",
+ "startLine": 122,
+ "endLine": 138,
+ "commit": "acfeed49ceac8daaa2c55c67ad6d57e74971cecc",
+ "blobSha": "a40133aa127e7df29aeb9a4690567959f6d1aa80",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "build_rag_prompt"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "filename"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Sequence"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Passage"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "*"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rejected_claims"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Sequence"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "(),"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "version"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"v1\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Prompt"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"`rejected_claims`: on a retry, the previous draft's statements that failed verification."
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    `version`: the system prompt (v1: Stages 1–5; v2: complete sentences in the sources' words).\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "USER_TEMPLATE"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "format"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "filename"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "_fence_safe"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "filename"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "replace"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s1",
+    "'\"'"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"'\""
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "sources"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "format_sources"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "chunks"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "_fence_safe"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rejected_claims"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "problems"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "se",
+    "\\n"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "join"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s1",
+    "'- \""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "n",
+    "_fence_safe"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s1",
+    "\"'"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "rejected_claims"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RETRY_TEMPLATE"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "format"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "problems"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "problems"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# Low temperature: answers should stick to the source text, not be creative."
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Prompt"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "system"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "SYSTEM_PROMPTS"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "version"
+   ],
+   [
+    "p",
+    "],"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                  "
+   ],
+   [
+    "n",
+    "options"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "GenerationOptions"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "temperature"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mf",
+    "0.1"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_p"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mf",
+    "0.9"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 130,
+   "anchor": "sources=format_sources(chunks)",
+   "beginner": [
+    [
+     "t",
+     "Each passage becomes a numbered "
+    ],
+    [
+     "c",
+     "<source>"
+    ],
+    [
+     "t",
+     " block with its page."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Text is datamarked and fenced so it's read as data."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 135,
+   "anchor": "user += RETRY_TEMPLATE.format(problems=problems)",
+   "beginner": [
+    [
+     "t",
+     "On a retry, the statements that failed the check are named."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Only on the second attempt, after verification rejected statements."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 138,
+   "anchor": "GenerationOptions(temperature=0.1, top_p=0.9)",
+   "beginner": [
+    [
+     "t",
+     "A low temperature: stick to the sources, don't be creative."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Sampling options sent to Ollama with this prompt."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "generate_draft",
+   "file": "backend/app/services/answering/common.py",
+   "line": 137,
+   "how": "static",
+   "entry": "rag.generate-draft"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [
+  "app.prompts.rag_prompts:build_rag_prompt"
+ ],
+ "usedBy": {
+  "components": [
+   "prompts"
+  ],
+  "concepts": [
+   "rag"
+  ]
+ }
+}

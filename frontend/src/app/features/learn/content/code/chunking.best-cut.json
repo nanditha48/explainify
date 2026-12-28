@@ -1,0 +1,683 @@
+{
+ "id": "chunking.best-cut",
+ "title": "_best_cut",
+ "language": "python",
+ "file": "backend/app/services/chunking.py",
+ "symbol": "_best_cut",
+ "startLine": 59,
+ "endLine": 66,
+ "commit": "54a606f1eb7f5b94083649660e008f885fcc74cf",
+ "blobSha": "ce82d73989ebf1213c6f261c0e8a036a316c1ff8",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "_best_cut"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "halfway"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "start"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "//"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "2"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "boundary"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\". \""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"? \""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"! \""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "se",
+    "\\n"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "cut"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "rfind"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "boundary"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "halfway"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "cut"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "!="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "cut"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# keep the punctuation with its sentence"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "cut"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "rfind"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\" \""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "halfway"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "cut"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "cut"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "!="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "-"
+   ],
+   [
+    "mi",
+    "1"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "else"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "end"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# one enormous \"word\": hard cut"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 60,
+   "anchor": "halfway = start + (end - start) // 2",
+   "beginner": [
+    [
+     "t",
+     "Only cut points in the second half of the window count, so pieces don't come out tiny."
+    ]
+   ],
+   "technical": [
+    [
+     "c",
+     "rfind"
+    ],
+    [
+     "t",
+     " from "
+    ],
+    [
+     "c",
+     "halfway"
+    ],
+    [
+     "t",
+     " to "
+    ],
+    [
+     "c",
+     "end"
+    ],
+    [
+     "t",
+     ": the last occurrence in the second half."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 61,
+   "anchor": "for boundary in",
+   "beginner": [
+    [
+     "t",
+     "Sentence ends are tried first, then a line break."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Tried in this order; the first kind found anywhere in the second half wins."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "line": 66,
+   "anchor": "return cut if cut != -1 else end",
+   "beginner": [
+    [
+     "t",
+     "With no space at all (one enormous word), the text is cut exactly at the window's end."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "The hard cut is the last resort, after sentence ends and spaces."
+    ]
+   ]
+  }
+ ],
+ "inputs": [],
+ "outputs": [],
+ "calledBy": [
+  {
+   "symbol": "split_text",
+   "file": "backend/app/services/chunking.py",
+   "line": 43,
+   "how": "static",
+   "entry": "chunking.split-text"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [
+   "ingestion"
+  ],
+  "concepts": [
+   "chunking-ingestion"
+  ]
+ }
+}
