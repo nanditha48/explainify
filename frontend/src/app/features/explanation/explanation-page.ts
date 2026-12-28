@@ -38,6 +38,7 @@ import { SampleNotice } from '../../shared/components/sample-notice/sample-notic
 import { StateMessage } from '../../shared/components/state-message/state-message';
 import { StylePicker } from '../../shared/components/style-picker/style-picker';
 import { TraceLink } from '../../shared/components/trace-link/trace-link';
+import { BehindTheScenes } from '../../shared/components/behind-the-scenes/behind-the-scenes';
 import { Quiz } from '../quiz/quiz';
 import { ExplanationState, QuizState } from './explanation-state';
 
@@ -62,7 +63,7 @@ import { ExplanationState, QuizState } from './explanation-state';
  */
 @Component({
   selector: 'app-explanation-page',
-  imports: [RouterLink, StylePicker, Quiz, SampleNotice, AiNotice, StateMessage, TraceLink],
+  imports: [RouterLink, StylePicker, Quiz, SampleNotice, AiNotice, StateMessage, TraceLink, BehindTheScenes],
   templateUrl: './explanation-page.html',
   styleUrl: './explanation-page.scss',
 })

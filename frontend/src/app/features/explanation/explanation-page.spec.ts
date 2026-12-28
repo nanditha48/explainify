@@ -154,6 +154,29 @@ describe('ExplanationPage', () => {
     expect(traceHref(el, 'See how this quiz was made')).toBe(`/under-the-hood?trace=${quizTrace}`);
   });
 
+  it('offers "What happened behind the scenes?", and asking again with recording on repeats the request', async () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, String(v)),
+      removeItem: (k: string) => void store.delete(k),
+    });
+    try {
+      const { fixture, el, api } = await setup('How neural networks learn', 'simple');
+      api.response.next(LLM_EXPLANATION);
+      await fixture.whenStable();
+      button(el, 'What happened behind the scenes?')!.click();
+      await fixture.whenStable();
+      expect(el.querySelector('app-behind-the-scenes')?.textContent).toContain('Recording is off');
+      button(el, 'Switch recording on and ask again')!.click();
+      await fixture.whenStable();
+      expect(TestBed.inject(TraceRegistry).enabled()).toBe(true);
+      expect(api.calls.length).toBe(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('shows no trace link for a result that was not traced', async () => {
     const { fixture, el, api } = await setup('How neural networks learn', 'simple');
     api.response.next(LLM_EXPLANATION);

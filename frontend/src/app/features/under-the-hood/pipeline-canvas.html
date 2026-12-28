@@ -1,0 +1,89 @@
+@let j = journey();
+<div class="canvas" [class.reduced]="reducedMotion">
+  <div class="bar">
+    <app-provenance [kind]="provenance()" [detail]="provenanceDetail()" />
+    <div class="controls" role="group" aria-label="Replay controls">
+      <button type="button" class="ctl" (click)="stepBy(-1)" [disabled]="current() < 0" aria-label="Previous step">‹</button>
+      @if (!reducedMotion) {
+        <button type="button" class="ctl play" (click)="toggle()" [attr.aria-label]="playing() ? 'Pause' : 'Replay'">
+          {{ playing() ? '❚❚ Pause' : finished() ? '↻ Replay' : '▶ Play' }}
+        </button>
+      }
+      <button type="button" class="ctl" (click)="stepBy(1)" [disabled]="current() >= plan().steps.length - 1" aria-label="Next step">›</button>
+      <span class="pace" role="group" aria-label="Pace">
+        <button type="button" [class.on]="pace() === 'real'" [attr.aria-pressed]="pace() === 'real'" (click)="setPace('real')">Real proportions</button>
+        <button type="button" [class.on]="pace() === 'even'" [attr.aria-pressed]="pace() === 'even'" (click)="setPace('even')">Even steps</button>
+      </span>
+    </div>
+  </div>
+  <p class="speed muted">
+    {{ reducedMotion ? 'Reduced motion: every step is shown at once. Use ‹ › to go step by step.' : speed() }}
+  </p>
+
+  <ol class="line" [attr.aria-label]="'The ' + j.stations.length + ' stages that ran, in order'">
+    @for (step of j.steps; track $index; let i = $index) {
+      <li class="step" [class]="'step ' + stepState(i)" [class.parallel]="step.stations.length > 1">
+        @if (i > 0) {
+          <span class="wire" aria-hidden="true"><span class="packet"></span></span>
+        }
+        @for (d of notable(step); track d.span.id) {
+          <p class="decision" [class.retry]="d.retry">
+            @if (mode() === 'technical') {
+              route {{ d.from }} → {{ d.to }}{{ d.retry ? ' (retry)' : '' }}{{ d.abstainReason ? ' · ' + d.abstainReason : '' }}
+            } @else if (d.retry) {
+              The answer didn’t pass the check, so it is written again
+            } @else {
+              Decided not to answer{{ d.abstainReason ? ': ' + abstainText(d.abstainReason) : '' }}
+            }
+          </p>
+        }
+        @if (step.stations.length > 1) {
+          <p class="together">{{ mode() === 'technical' ? 'concurrent (overlapping spans)' : 'At the same time' }}</p>
+        }
+        <div class="stations">
+          @for (s of step.stations; track s.id) {
+            @let st = stateOf(s);
+            <button
+              type="button"
+              class="station"
+              [class]="'station ' + st.state + ' tone-' + s.tone + ' kind-' + s.kind"
+              [class.selected]="selectedId() === s.id"
+              [attr.aria-pressed]="selectedId() === s.id"
+              [attr.aria-label]="stationAria(s)"
+              (click)="pick(s)"
+            >
+              <span class="glyph" aria-hidden="true">{{ glyph[s.kind] }}</span>
+              <span class="text">
+                <span class="name">{{ label(s) }}</span>
+                <span class="sub">
+                  @if (mode() === 'technical' || s.kind === 'browser') {
+                    {{ kindLabel[s.kind] }}
+                  }
+                  @if (durationText(s)) {
+                    <span class="dur">{{ durationText(s) }}</span>
+                  }
+                  @if (s.run > 1) {
+                    <span class="tag again">{{ ordinal(s.run) }} time</span>
+                  }
+                  @if (s.tries.length > 1) {
+                    <span class="tag tries">{{ s.tries.length }} tries</span>
+                  }
+                  @if (s.tone === 'error') {
+                    <span class="tag bad">failed</span>
+                  }
+                </span>
+              </span>
+              <span class="progress" aria-hidden="true"><span [style.width.%]="st.progress * 100"></span></span>
+            </button>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+  @if (j.outsideServerMs !== null) {
+    <p class="outside muted small">
+      {{ mode() === 'technical' ? 'Browser-measured round trip minus server trace duration' : 'Time outside the server (network, the dev proxy and the browser, before and after together)' }}:
+      {{ fmt(j.outsideServerMs) }}. Measured by your browser; it isn’t split into before and after.
+    </p>
+  }
+</div>

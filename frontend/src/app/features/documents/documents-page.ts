@@ -21,6 +21,7 @@ import { conversationStore } from '../../services/learner-session';
 import { MemoryApi } from '../../services/memory-api';
 import { StateMessage } from '../../shared/components/state-message/state-message';
 import { TraceLink } from '../../shared/components/trace-link/trace-link';
+import { BehindTheScenes } from '../../shared/components/behind-the-scenes/behind-the-scenes';
 import { AnswerCard } from './answer-card';
 import { RetrievalComparison } from './retrieval-comparison';
 
@@ -58,7 +59,7 @@ export const POLL_MS = 1500;
  */
 @Component({
   selector: 'app-documents-page',
-  imports: [RouterLink, StateMessage, AnswerCard, RetrievalComparison, TraceLink],
+  imports: [RouterLink, StateMessage, AnswerCard, RetrievalComparison, TraceLink, BehindTheScenes],
   templateUrl: './documents-page.html',
   styleUrl: './documents-page.scss',
 })

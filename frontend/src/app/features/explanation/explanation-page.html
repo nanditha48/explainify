@@ -114,6 +114,8 @@
             </ul>
           </section>
 
+          <app-behind-the-scenes class="wide" [result]="e" kind="explanation" (askAgain)="retry()" />
+
           <section class="card wide" aria-labelledby="h-quiz">
             <h2 id="h-quiz" class="card-eyebrow">🧠 Mini quiz</h2>
             @let q = quizState();
@@ -121,6 +123,7 @@
               @case ('success') {
                 <app-quiz [questions]="q.questions" />
                 <p class="trace-row"><app-trace-link [traceId]="q.traceId" label="See how this quiz was made" /></p>
+                <app-behind-the-scenes [traceId]="q.traceId" kind="quiz" (askAgain)="retryQuiz()" />
               }
               @case ('error') {
                 <div class="quiz-error" role="alert">

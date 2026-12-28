@@ -38,7 +38,7 @@
           <ul class="recent">
             @for (r of registry.recent(); track r.id) {
               <li>
-                <a routerLink="/under-the-hood" [queryParams]="{ trace: r.id }">
+                <a routerLink="/under-the-hood/journey" [queryParams]="{ trace: r.id }">
                   {{ opLabel(r.operation) }}
                 </a>
                 <span class="muted">{{ time(r.at) }}{{ r.ok ? '' : ' · failed' }}</span>
@@ -161,6 +161,25 @@
           }
         </dl>
       </section>
+
+      @if (journey(); as j) {
+        <section class="card" aria-labelledby="h-journey">
+          <h2 id="h-journey" class="card-eyebrow">The journey, step by step</h2>
+          <p class="muted small">
+            {{
+              mode() === 'beginner'
+                ? 'Each box is a stage that ran for this request, in the order it ran. Boxes side by side ran at the same time. Press play to replay it, or select a stage to see what it did.'
+                : 'Stations are the spans under the request, workflow, graph-node and retrieval containers; spans inside a station are its inner steps. Side-by-side stations had overlapping intervals. The replay maps the recorded start and end times.'
+            }}
+          </p>
+          <app-journey-view
+            [journey]="j"
+            [mode]="mode()"
+            [provenance]="'live'"
+            [provenanceDetail]="savedCopy() ? 'saved copy in this tab' : 'from this request’s trace'"
+          />
+        </section>
+      }
 
       @let g = graph();
       @if (g.status === 'ready') {

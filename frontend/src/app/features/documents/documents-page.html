@@ -207,6 +207,7 @@
                     }
                     @default {
                       <app-answer-card [response]="t.response!" [diagnostics]="labOpen()" />
+                      <app-behind-the-scenes [result]="t.response" kind="answer" (askAgain)="retry(t)" />
                       @if (labOpen()) {
                         @let c = t.comparison;
                         @let result = comparisonResult(t);

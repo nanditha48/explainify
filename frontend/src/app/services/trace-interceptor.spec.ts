@@ -70,6 +70,17 @@ describe('trace interceptor', () => {
     expect(JSON.stringify(registry.recent())).not.toContain('Gravity');
   });
 
+  it('keeps the browser-measured round trip in this tab only', async () => {
+    const registry = setup();
+    const now = vi.spyOn(performance, 'now').mockReturnValueOnce(1000).mockReturnValueOnce(1750);
+    const result = firstValueFrom(client.post('/api/explain', { topic: 'Gravity' }));
+    http.expectOne('/api/explain').flush({ title: 'x' }, { headers: { [TRACE_ID_HEADER]: ID } });
+    await result;
+    now.mockRestore();
+    expect(registry.browserMs(ID)).toBe(750);
+    http.expectNone(() => true); // never sent anywhere
+  });
+
   it('does not ask for traces of other requests', () => {
     setup();
     client.get('/api/documents').subscribe();

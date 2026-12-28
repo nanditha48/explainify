@@ -17,6 +17,8 @@ import { TRACE_ID_PATTERN } from '../models/trace.model';
  */
 export const TRACE_PREF_KEY = 'explainify.traces';
 const RECENT_KEY = 'explainify.traces.recent';
+/** This tab's copies of traces it opened (see TracesApi); cleared with the recent list. */
+export const SAVED_TRACES_KEY = 'explainify.traces.saved';
 const MAX_RECENT = 20;
 
 export interface RecentTrace {
@@ -25,6 +27,11 @@ export interface RecentTrace {
   /** Epoch milliseconds, when the response arrived. */
   at: number;
   ok: boolean;
+  /**
+   * The round trip as this browser measured it (request sent → response received), in ms. It
+   * stays in this tab: it is never sent to the server.
+   */
+  browserMs?: number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -34,17 +41,23 @@ export class TraceRegistry {
   readonly enabled = signal(readEnabled());
   readonly recent = signal<RecentTrace[]>(readRecent());
 
-  record(body: unknown, id: string, operation: string, ok: boolean): void {
+  record(body: unknown, id: string, operation: string, ok: boolean, browserMs?: number): void {
     if (!TRACE_ID_PATTERN.test(id)) return;
     if (body !== null && typeof body === 'object') this.byResult.set(body, id);
-    const next = [{ id, operation, at: Date.now(), ok }, ...this.recent().filter((r) => r.id !== id)]
-      .slice(0, MAX_RECENT);
+    const entry: RecentTrace = { id, operation, at: Date.now(), ok };
+    if (typeof browserMs === 'number' && Number.isFinite(browserMs) && browserMs >= 0) entry.browserMs = browserMs;
+    const next = [entry, ...this.recent().filter((r) => r.id !== id)].slice(0, MAX_RECENT);
     this.recent.set(next);
     try {
       sessionStorage.setItem(RECENT_KEY, JSON.stringify(next));
     } catch {
       // not remembered across reloads
     }
+  }
+
+  /** The browser-measured round trip of a trace recorded in this tab, if it was measured. */
+  browserMs(id: string): number | null {
+    return this.recent().find((r) => r.id === id)?.browserMs ?? null;
   }
 
   /** The trace of the request that produced `result`, if it was traced. */
@@ -65,6 +78,7 @@ export class TraceRegistry {
     this.recent.set([]);
     try {
       sessionStorage.removeItem(RECENT_KEY);
+      sessionStorage.removeItem(SAVED_TRACES_KEY);
     } catch {
       // nothing to clear
     }
@@ -90,7 +104,8 @@ function readRecent(): RecentTrace[] {
           typeof r.id === 'string' &&
           TRACE_ID_PATTERN.test(r.id) &&
           typeof r.operation === 'string' &&
-          typeof r.at === 'number',
+          typeof r.at === 'number' &&
+          (r.browserMs === undefined || typeof r.browserMs === 'number'),
       )
       .slice(0, MAX_RECENT);
   } catch {

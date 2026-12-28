@@ -273,6 +273,31 @@ describe('DocumentsPage', () => {
     ]);
   });
 
+  it('offers "What happened behind the scenes?" under an answer; asking again repeats the same question', async () => {
+    const env = await setup('1');
+    env.api.listResult.next([doc()]);
+    await env.stable();
+    await askOne(env);
+    env.api.askResult.next({ ...ANSWER });
+    await env.stable();
+    const toggle = [...env.el.querySelectorAll('app-behind-the-scenes button')].find((b) =>
+      b.textContent?.includes('What happened behind the scenes?'),
+    ) as HTMLButtonElement;
+    toggle.click();
+    await env.stable();
+    expect(env.el.querySelector('app-behind-the-scenes')?.textContent).toContain('Recording is off');
+    const again = [...env.el.querySelectorAll('app-behind-the-scenes button')].find((b) =>
+      b.textContent?.includes('Switch recording on and ask again'),
+    ) as HTMLButtonElement;
+    again.click();
+    await env.stable();
+    expect(TestBed.inject(TraceRegistry).enabled()).toBe(true);
+    expect(env.api.asked).toEqual([
+      [1, 'Why do germs survive?'],
+      [1, 'Why do germs survive?'],
+    ]);
+  });
+
   it('links a traced answer, and a failed question, to their own traces', async () => {
     const env = await setup('1');
     env.api.listResult.next([doc()]);

@@ -1,4 +1,11 @@
-import { Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, Routes } from '@angular/router';
+import { inject } from '@angular/core';
+
+/** /under-the-hood?trace=ID → /under-the-hood/journey?trace=ID (any other visit is let through). */
+export function legacyTraceLink(route: ActivatedRouteSnapshot) {
+  const trace = route.queryParamMap.get('trace');
+  return trace ? inject(Router).createUrlTree(['/under-the-hood/journey'], { queryParams: { trace } }) : true;
+}
 
 export const routes: Routes = [
   {
@@ -27,9 +34,19 @@ export const routes: Routes = [
     loadComponent: () => import('./features/memory/memory-page').then((m) => m.MemoryPage),
   },
   {
-    // Part 2: what actually ran for a request, from its execution trace. ?trace=ID selects one.
+    // Part 2: this tab's recorded requests and the recording switch. Links from Milestone 3
+    // (/under-the-hood?trace=ID) are sent on to the journey page, so they keep working.
     path: 'under-the-hood',
+    pathMatch: 'full',
     title: 'Under the Hood — Explainify',
+    canActivate: [legacyTraceLink],
+    loadComponent: () =>
+      import('./features/under-the-hood/under-the-hood-page').then((m) => m.UnderTheHoodPage),
+  },
+  {
+    // Part 2, Milestone 4: one request's journey, from its execution trace (?trace=ID).
+    path: 'under-the-hood/journey',
+    title: 'Request journey — Explainify',
     loadComponent: () =>
       import('./features/under-the-hood/under-the-hood-page').then((m) => m.UnderTheHoodPage),
   },

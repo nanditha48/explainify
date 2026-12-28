@@ -27,17 +27,23 @@ export const traceInterceptor: HttpInterceptorFn = (req, next) => {
   const registry = inject(TraceRegistry);
   const operation = traceOperation(req.method, req.url);
   if (!operation || !registry.enabled() || req.headers.has(TRACE_HEADER)) return next(req);
+  // The browser's own round-trip time, for the journey (it stays in this tab).
+  const sentAt = clock();
   return next(req.clone({ setHeaders: { [TRACE_HEADER]: '1' } })).pipe(
     tap({
       next: (event) => {
         if (!(event instanceof HttpResponse)) return;
         const id = event.headers.get(TRACE_ID_HEADER);
-        if (id) registry.record(event.body, id, operation, true);
+        if (id) registry.record(event.body, id, operation, true, clock() - sentAt);
       },
       error: (err: unknown) => {
         const id = err instanceof HttpErrorResponse ? err.headers?.get(TRACE_ID_HEADER) : null;
-        if (id) registry.record(null, id, operation, false);
+        if (id) registry.record(null, id, operation, false, clock() - sentAt);
       },
     }),
   );
 };
+
+function clock(): number {
+  return typeof performance !== 'undefined' ? performance.now() : Date.now();
+}

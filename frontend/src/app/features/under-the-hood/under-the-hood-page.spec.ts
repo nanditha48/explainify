@@ -271,4 +271,41 @@ describe('UnderTheHoodPage', () => {
       for (const word of ['bacteria', 'antibiotic', 'invisible', 'mutation']) expect(page).not.toContain(word);
     }
   });
+
+  it('replays the request’s own journey, with only the stages that ran', async () => {
+    const { el } = await show(ASK_RETRY);
+    const card = el.querySelector('section[aria-labelledby="h-journey"]')!;
+    expect(card).not.toBeNull();
+    const stations = card.querySelectorAll('.station');
+    // One station per real execution, including the second generation and check.
+    expect(card.querySelectorAll('.tag.again')).toHaveLength(2);
+    expect(stations.length).toBeGreaterThan(0);
+    expect(text(card as HTMLElement)).not.toContain('Don’t know');
+    expect(card.querySelector('app-provenance')?.textContent).toContain('Ran for you');
+    expect(text(card as HTMLElement)).toContain('from this request’s trace');
+  });
+
+  it('replays a saved copy from this tab when the server no longer has the trace', async () => {
+    sessionStorage.setItem('explainify.traces.saved', JSON.stringify([QUIZ]));
+    const { fixture, el } = await open(QUIZ.traceId);
+    http
+      .expectOne(`/api/traces/${QUIZ.traceId}`)
+      .flush({ error: { code: 'trace_not_found', message: 'gone' } }, { status: 404, statusText: 'Not Found' });
+    await fixture.whenStable();
+    http.expectNone('/api/workflows/answer-graph');
+    const card = el.querySelector('section[aria-labelledby="h-journey"]') as HTMLElement;
+    expect(card).not.toBeNull();
+    expect(text(card)).toContain('saved copy in this tab');
+  });
+
+  it('recent traces open their journey', async () => {
+    sessionStorage.setItem(
+      'explainify.traces.recent',
+      JSON.stringify([{ id: QUIZ.traceId, operation: 'quiz', at: Date.now(), ok: true }]),
+    );
+    const { el } = await open();
+    expect(el.querySelector<HTMLAnchorElement>('.recent a')!.getAttribute('href')).toBe(
+      `/under-the-hood/journey?trace=${QUIZ.traceId}`,
+    );
+  });
 });

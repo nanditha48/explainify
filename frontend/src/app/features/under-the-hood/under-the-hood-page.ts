@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
@@ -9,12 +9,15 @@ import { TracesApi } from '../../services/traces-api';
 import { AttemptsPanel } from './attempts-panel';
 import { ExecutionTimeline } from './execution-timeline';
 import { fmtMs, fmtNumber } from './format';
+import { HoodMode } from './hood-mode';
+import { journey } from './journey';
+import { JourneyView } from './journey-view';
 import { RetrievalBranches } from './retrieval-branches';
 import { ExplainMode, OPERATION_LABELS, abstainText, errorText } from './stage-catalogue';
 import { OllamaTiming, byName, modelUses, ollamaTimings, summary } from './trace-view';
 import { WorkflowGraphView } from './workflow-graph';
 
-export const MODE_KEY = 'explainify.hood.mode';
+export { MODE_KEY } from './hood-mode';
 
 type PageState =
   | { status: 'idle' }
@@ -33,7 +36,7 @@ type GraphState = { status: 'none' } | { status: 'ready'; graph: WorkflowGraph }
  */
 @Component({
   selector: 'app-under-the-hood-page',
-  imports: [RouterLink, ExecutionTimeline, WorkflowGraphView, RetrievalBranches, AttemptsPanel],
+  imports: [RouterLink, JourneyView, ExecutionTimeline, WorkflowGraphView, RetrievalBranches, AttemptsPanel],
   templateUrl: './under-the-hood-page.html',
   styleUrl: './under-the-hood-page.scss',
 })
@@ -44,7 +47,8 @@ export class UnderTheHoodPage {
   /** ?trace=<id>, bound by withComponentInputBinding(). */
   readonly trace = input<string | undefined>();
 
-  protected readonly mode = signal<ExplainMode>(readMode());
+  private readonly hoodMode = inject(HoodMode);
+  protected readonly mode = this.hoodMode.mode;
   protected readonly labels = OPERATION_LABELS;
   protected readonly fmt = fmtMs;
   protected readonly num = fmtNumber;
@@ -91,6 +95,18 @@ export class UnderTheHoodPage {
     { initialValue: { status: 'none' } as GraphState },
   );
 
+  /** The stages that ran, as a line of stations (with this tab's browser timing, if measured). */
+  protected readonly journey = computed(() => {
+    const t = this.loaded();
+    if (!t) return null;
+    const browserMs = this.registry.browserMs(t.traceId);
+    return journey(t, browserMs === null ? null : { totalMs: browserMs });
+  });
+  protected readonly savedCopy = computed(() => {
+    const t = this.loaded();
+    return !!t && this.api.isSavedCopy(t);
+  });
+
   protected readonly summary = computed(() => {
     const t = this.loaded();
     return t ? summary(t) : null;
@@ -124,12 +140,7 @@ export class UnderTheHoodPage {
   });
 
   protected setMode(mode: ExplainMode): void {
-    this.mode.set(mode);
-    try {
-      localStorage.setItem(MODE_KEY, mode);
-    } catch {
-      // this visit only
-    }
+    this.hoodMode.set(mode);
   }
 
   protected toggleTracing(): void {
@@ -160,13 +171,5 @@ export class UnderTheHoodPage {
 
   protected share(part: number | null, total: number | null): number {
     return part !== null && total ? Math.max(0, Math.min(100, (part / total) * 100)) : 0;
-  }
-}
-
-function readMode(): ExplainMode {
-  try {
-    return localStorage.getItem(MODE_KEY) === 'technical' ? 'technical' : 'beginner';
-  } catch {
-    return 'beginner';
   }
 }
