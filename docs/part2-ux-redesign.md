@@ -59,6 +59,26 @@ Each one is a commit on `phase5` (never pushed), with tests, the build and brows
 4. **U4: Playground and connections.** `/playground` and `/playground/:id` from the M6 labs; links
    between lessons, the Playground, the explorer and Documents.
 
+## U2 as built
+
+- **Addresses.** `/how-ai-works` (Start here), `/how-ai-works/paths` (the path map, `#path-N` for
+  one path) and `/how-ai-works/:conceptId` (a concept, still with `?layer=`). The old
+  `/under-the-hood/concepts` and `/under-the-hood/concepts/:id` addresses redirect there and keep
+  their query and fragment. `build_catalogue` refuses a concept id of `paths` or `playground`, so a
+  concept can never hide a page.
+- **Prerequisites.** `builds_on` in each `learning/concepts/*.toml`. The generator checks that every
+  entry is another concept, appears once and comes earlier in the reading order (so there is never a
+  cycle), and writes it as `buildsOn` in the system map's concept summaries only.
+- **Progress.** `explainify.learn.progress` in localStorage, `{v: 1, explored: [...], understood:
+  [...]}`. Opening a concept explores it; only the learner's "I understand this" marks it
+  understood, and it can be taken back. Anything malformed is ignored, and progress lasts for the
+  tab when storage is blocked. It is never sent to the server.
+- **Up next.** The first idea in reading order that isn't understood and whose prerequisites all
+  are. It is a suggestion: every concept stays a plain link.
+- **Navigation.** How AI works opens Start here. Under the Hood keeps only its own tabs (the map,
+  Request journeys); its links to concepts now lead to How AI works. The Playground tab arrives with
+  U4.
+
 ## Unchanged
 
 Explanation generation, styles, follow-ups, quizzes, documents, memory behaviour, the M5 explorer,

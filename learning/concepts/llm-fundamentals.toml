@@ -9,6 +9,8 @@ hook = "How a language model writes: predicting the next piece of text, one piec
 related = ["tokens", "prompts-structured-output", "rag"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["chatgpt", "chat gpt", "gpt", "large language model", "large language models", "language model", "language models", "llm", "llms", "generative ai", "ai chatbot", "ai chatbots"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = []
 
 [summary]
 beginner = """

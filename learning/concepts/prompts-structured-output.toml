@@ -9,6 +9,8 @@ hook = "Writing the model's instructions, and making sure its reply comes back i
 related = ["llm-fundamentals", "rag", "claim-verification"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["ai prompts", "chatgpt prompts", "prompting", "prompt engineering", "structured output", "json mode"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = ["llm-fundamentals"]
 
 [summary]
 beginner = """

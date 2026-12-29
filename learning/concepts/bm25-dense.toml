@@ -9,6 +9,8 @@ hook = "Two ways to find the right passage: matching words, and matching meaning
 related = ["embeddings", "hybrid-rrf", "tokens"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["bm25", "keyword search", "dense retrieval", "sparse retrieval"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = ["tokens", "embeddings"]
 
 [summary]
 beginner = """

@@ -9,6 +9,8 @@ hook = "A careful second reading of the shortlist, to put the best passages firs
 related = ["hybrid-rrf", "embeddings", "rag"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["reranking", "re ranking", "reranker", "rerankers", "cross encoder", "cross encoders"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = ["hybrid-rrf"]
 
 [summary]
 beginner = """

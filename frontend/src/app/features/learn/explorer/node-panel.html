@@ -111,7 +111,7 @@
           <p class="more">
             Step by step:
             @for (k of c.concepts; track k; let last = $last) {
-              <a [routerLink]="['/under-the-hood/concepts', k]">{{ conceptTitle(k) }}</a>{{ last ? '' : ', ' }}
+              <a [routerLink]="['/how-ai-works', k]">{{ conceptTitle(k) }}</a>{{ last ? '' : ', ' }}
             }
           </p>
         }

@@ -784,6 +784,44 @@ def test_aliases_must_be_plain_lowercase_words(repo: Path):
     assert [e for e in errors(repo) if "aliases must be lowercase words" in e]
 
 
+def add_second_concept(repo: Path, builds_on: str = "[]") -> None:
+    """A second concept, "finding", after "searching" in path 1 (it only references a code entry)."""
+    text = CONCEPT[: CONCEPT.index("[[code]]")] + '[[code]]\nid = "search.search"\n'
+    text = text.replace('id = "searching"', 'id = "finding"').replace("order = 1", "order = 2")
+    text = text.replace("related = []", f"related = []\nbuilds_on = {builds_on}")
+    (repo / "learning/concepts/finding.toml").write_text(text)
+    edit(repo, "learning/system-map.toml", 'concepts = ["searching"]\n\n[[path]]', 'concepts = ["searching", "finding"]\n\n[[path]]')
+
+
+def test_builds_on_is_optional_and_only_in_the_summary(repo: Path):
+    add_second_concept(repo, '["searching"]')
+    out = bc.build(repo)
+    summaries = {c["id"]: c for c in load(out, "system-map.json")["concepts"]}
+    assert summaries["searching"]["buildsOn"] == [] and summaries["finding"]["buildsOn"] == ["searching"]
+    assert "buildsOn" not in load(out, "concepts/finding.json")
+
+
+def test_builds_on_must_name_earlier_concepts_that_exist(repo: Path):
+    add_second_concept(repo, '["ghost"]')
+    one_error(repo, "finding", "builds_on concept 'ghost' has no manifest")
+    edit(repo, "learning/concepts/finding.toml", 'builds_on = ["ghost"]', "builds_on = []")
+    edit(repo, "learning/concepts/searching.toml", "related = []", 'related = []\nbuilds_on = ["finding"]')
+    # "searching" comes first, so building on "finding" would contradict the reading order.
+    one_error(repo, "searching", "builds_on concept 'finding' must come before it in the reading order")
+
+
+def test_builds_on_may_not_repeat_or_name_itself(repo: Path):
+    add_second_concept(repo, '["searching", "searching"]')
+    one_error(repo, "finding", "builds_on must list other concepts, each once")
+    edit(repo, "learning/concepts/finding.toml", 'builds_on = ["searching", "searching"]', 'builds_on = ["finding"]')
+    one_error(repo, "finding", "builds_on must list other concepts, each once")
+
+
+def test_a_concept_id_may_not_take_a_page_name(repo: Path):
+    (repo / "learning/concepts/paths.toml").write_text(CONCEPT.replace('id = "searching"', 'id = "paths"'))
+    one_error(repo, "paths.toml", "id 'paths' is the name of a page under /how-ai-works")
+
+
 def test_every_problem_is_reported_at_once(repo: Path):
     edit(repo, "learning/concepts/searching.toml", "search.py::search", "search.py::find")
     edit(repo, "learning/concepts/searching.toml", "#why-search", "#why-not")

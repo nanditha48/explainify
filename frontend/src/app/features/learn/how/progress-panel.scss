@@ -1,0 +1,22 @@
+// Progress marks shared with the path map: an outlined ring for explored, a green tick for understood.
+.panel { display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+h2 { margin: 0; font-size: var(--text-base); }
+.counts { display: grid; gap: var(--space-2); }
+.nums { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--text-sm); color: var(--ink-muted); }
+.nums b { color: var(--ink); font-size: var(--text-lg); }
+.bar { position: relative; height: 8px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+.bar span { position: absolute; inset: 0 auto 0 0; border-radius: 999px; transition: width 0.3s; }
+.fill-explored { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.fill-understood { background: var(--success); }
+.legend { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.legend li { display: flex; gap: var(--space-2); align-items: center; }
+.mark { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.mark.explored { border: 2px solid var(--accent); }
+.mark.understood { background: var(--success); color: #fff; }
+.note { margin: 0; font-size: var(--text-xs); color: var(--ink-muted); }
+.clear { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-sm); }
+.link { padding: 0; border: 0; background: none; color: var(--ink-muted); font: inherit; text-decoration: underline; cursor: pointer; min-height: 32px; }
+.link:hover { color: var(--ink); }
+.danger { color: var(--error); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }

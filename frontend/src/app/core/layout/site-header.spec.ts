@@ -27,6 +27,8 @@ describe('sectionOf', () => {
     expect(sectionOf('/under-the-hood/concepts')).toBe('ai');
     expect(sectionOf('/under-the-hood/concepts/rag?layer=code')).toBe('ai');
     expect(sectionOf('/how-ai-works')).toBe('ai');
+    expect(sectionOf('/how-ai-works/paths#path-2')).toBe('ai');
+    expect(sectionOf('/how-ai-works/rag?layer=code')).toBe('ai');
     expect(sectionOf('/playground/tokens')).toBe('ai');
     expect(sectionOf('/under-the-hood')).toBe('hood');
     expect(sectionOf('/under-the-hood/journey?trace=t')).toBe('hood');
@@ -43,7 +45,7 @@ describe('SiteHeader', () => {
     expect(links.map((a) => [a.textContent?.trim(), a.getAttribute('href')])).toEqual([
       ['Learn', '/'],
       ['Documents', '/documents'],
-      ['How AI works', '/under-the-hood/concepts'],
+      ['How AI works', '/how-ai-works'],
       ['Under the Hood', '/under-the-hood'],
       ['Memory', '/memory'],
     ]);
@@ -59,7 +61,7 @@ describe('SiteHeader', () => {
   });
 
   it('marks exactly one section current: concepts belong to How AI works, not Under the Hood', async () => {
-    const { el } = await setup('/under-the-hood/concepts/embeddings');
+    const { el } = await setup('/how-ai-works/embeddings');
     const current = [...el.querySelectorAll('nav.nav a[aria-current="page"]')].map((a) =>
       a.textContent?.trim(),
     );
@@ -100,7 +102,8 @@ describe('SiteHeader', () => {
 
   for (const [url, label] of [
     ['/documents', 'Documents'],
-    ['/under-the-hood/concepts/rag', 'How AI works'],
+    ['/how-ai-works/rag', 'How AI works'],
+    ['/how-ai-works/paths', 'How AI works'],
     ['/under-the-hood', 'Under the Hood'],
     ['/memory', 'Memory'],
   ] as const) {

@@ -9,6 +9,8 @@ hook = "Answering from your document: find the passages, answer only from them, 
 related = ["reranking", "claim-verification", "langgraph"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["rag", "retrieval augmented generation"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = ["prompts-structured-output", "chunking-ingestion", "reranking"]
 
 [summary]
 beginner = """

@@ -9,6 +9,8 @@ hook = "How an app that calls a forgetful model can still follow a conversation,
 related = ["langgraph", "prompts-structured-output", "mcp"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["chatbot memory", "ai memory", "llm memory", "chatgpt memory"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = ["llm-fundamentals"]
 
 [summary]
 beginner = """

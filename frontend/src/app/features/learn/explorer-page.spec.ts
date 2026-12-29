@@ -301,10 +301,10 @@ describe('ExplorerPage', () => {
     expect(map.paths.length).toBe(5);
     for (const p of map.paths) {
       expect(p.planned).toEqual([]);
-      for (const k of p.concepts) expect(paths.querySelector(`a[href="/under-the-hood/concepts/${k}"]`)).not.toBeNull();
+      for (const k of p.concepts) expect(paths.querySelector(`a[href="/how-ai-works/${k}"]`)).not.toBeNull();
     }
     expect(paths.textContent).not.toContain('later milestone');
-    expect(el.querySelector('a[href="/under-the-hood/concepts"]')).not.toBeNull();
+    expect(el.querySelector('a[href="/how-ai-works/paths"]')).not.toBeNull();
   });
 
   it('keeps the recording preference as it is', async () => {

@@ -130,6 +130,8 @@ export interface ConceptSummary {
   implemented: Implemented;
   /** Learn-page topics this concept teaches: lowercase words, matched whole (see ai-bridge.ts). */
   aliases: string[];
+  /** The concepts this one builds on, each earlier in the reading order: guidance, never a lock. */
+  buildsOn: string[];
 }
 
 export interface SystemMap {

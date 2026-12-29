@@ -8,7 +8,7 @@
       <section class="card" role="alert">
         <h1>No concept page with this name</h1>
         <p>There’s no concept called <code>{{ conceptId() }}</code>.</p>
-        <a routerLink="/under-the-hood" class="btn btn-secondary">Back to the map</a>
+        <a routerLink="/how-ai-works/paths" class="btn btn-secondary">See all the ideas</a>
       </section>
     }
     @case ('error') {
@@ -19,9 +19,9 @@
       @let nb = neighbours();
       <div class="concept" [style.--hue]="hue()">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a routerLink="/under-the-hood">Under the Hood</a> ›
-        <a routerLink="/under-the-hood/concepts">All concepts</a>
-        @if (nb.path) { › <a routerLink="/under-the-hood/concepts" [fragment]="'path-' + nb.path.number">Path {{ nb.path.number }}: {{ nb.path.title }}</a> }
+        <a routerLink="/how-ai-works">How AI works</a> ›
+        <a routerLink="/how-ai-works/paths">Paths</a>
+        @if (nb.path) { › <a routerLink="/how-ai-works/paths" [fragment]="'path-' + nb.path.number">Path {{ nb.path.number }}: {{ nb.path.title }}</a> }
       </nav>
       <header class="hero">
         <span class="icon" aria-hidden="true">{{ c.icon }}</span>
@@ -42,14 +42,32 @@
       @if (stops().length > 1) {
         <ol class="stops" [attr.aria-label]="'Path ' + c.path + ': where you are'">
           @for (st of stops(); track st.id) {
-            <li [class.here]="st.id === c.id" [class.past]="st.order < c.order">
-              <a [routerLink]="['/under-the-hood/concepts', st.id]" [attr.aria-current]="st.id === c.id ? 'step' : null" [title]="st.title">
-                <span class="dot" aria-hidden="true">{{ st.icon }}</span><span class="lbl">{{ st.title }}</span>
+            <li [class.here]="st.id === c.id" [class.past]="st.order < c.order" [class.done]="progress.stateOf(st.id) === 'understood'">
+              <a [routerLink]="['/how-ai-works', st.id]" [attr.aria-current]="st.id === c.id ? 'step' : null" [title]="st.title">
+                <span class="dot" aria-hidden="true">{{ st.icon }}</span><span class="lbl">{{ st.title }}@if (progress.stateOf(st.id) === 'understood') {<span class="visually-hidden"> (understood)</span>}</span>
               </a>
             </li>
           }
         </ol>
       }
+
+      @let pre = prereqs();
+      <div class="builds-on">
+        @if (pre.length) {
+          <span class="bo-label">Helps to know first</span>
+          @for (b of pre; track b.id) {
+            @let ok = progress.stateOf(b.id) === 'understood';
+            <a class="bo" [class.ok]="ok" [routerLink]="['/how-ai-works', b.id]" [style.--hue]="hueOf(b.path)">
+              <span aria-hidden="true">{{ b.icon }}</span> {{ b.title }}
+              @if (ok) { <span class="bo-tick" aria-hidden="true">✓</span><span class="visually-hidden">(understood)</span> }
+            </a>
+          }
+          <span class="bo-note">Only a suggestion: nothing is locked.</span>
+        } @else {
+          <span class="bo-label">A first idea</span>
+          <span class="bo-note">Nothing needed before it.</span>
+        }
+      </div>
 
       <div class="lead"><app-rich-text [blocks]="mode() === 'beginner' ? c.summary.beginner : c.summary.technical" /></div>
 
@@ -251,13 +269,32 @@
         </div>
       </details>
 
+      <section class="got-it" [class.done]="understood()" aria-labelledby="h-got-it">
+        @if (understood()) {
+          <span class="gi-mark" aria-hidden="true">✓</span>
+          <div class="gi-text">
+            <h2 id="h-got-it">You marked this as understood</h2>
+            <p>It shows with a tick on the paths. Saved in this browser only.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" (click)="setUnderstood(false)">Not yet, unmark it</button>
+        } @else {
+          <span class="gi-mark" aria-hidden="true">🙋</span>
+          <div class="gi-text">
+            <h2 id="h-got-it">Got the idea?</h2>
+            <p>Mark it when you could explain it to a friend. Just opening a page counts only as explored.</p>
+          </div>
+          <button type="button" class="btn btn-primary" (click)="setUnderstood(true)">✓ I understand this</button>
+        }
+        <p class="visually-hidden" aria-live="polite">{{ understood() ? c.title + ' marked as understood.' : '' }}</p>
+      </section>
+
       @if (related().length) {
         <section class="related" aria-labelledby="h-related">
           <h2 id="h-related" class="card-eyebrow">Related concepts</h2>
           <ul>
             @for (r of related(); track r.id) {
               <li>
-                <a [routerLink]="['/under-the-hood/concepts', r.id]" [style.--hue]="hueOf(r.path)">
+                <a [routerLink]="['/how-ai-works', r.id]" [style.--hue]="hueOf(r.path)">
                   <span class="ic" aria-hidden="true">{{ r.icon }}</span>
                   <span><strong>{{ r.title }}</strong><small>{{ r.hook }}</small></span>
                 </a>
@@ -269,13 +306,13 @@
 
       <nav class="pager" aria-label="Previous and next concepts">
         @if (nb.prev; as p) {
-          <a [routerLink]="['/under-the-hood/concepts', p.id]"><small>Previous</small>← {{ p.title }}</a>
+          <a [routerLink]="['/how-ai-works', p.id]"><small>Previous</small>← {{ p.title }}</a>
         } @else {
           <span></span>
         }
-        <a routerLink="/under-the-hood/concepts" class="all">All concepts</a>
+        <a routerLink="/how-ai-works/paths" class="all">All paths</a>
         @if (nb.next; as n) {
-          <a [routerLink]="['/under-the-hood/concepts', n.id]" class="next"><small>Next</small>{{ n.title }} →</a>
+          <a [routerLink]="['/how-ai-works', n.id]" class="next"><small>Next</small>{{ n.title }} →</a>
         } @else {
           <span></span>
         }

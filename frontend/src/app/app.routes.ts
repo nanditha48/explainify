@@ -1,10 +1,19 @@
-import { ActivatedRouteSnapshot, Router, Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, Params, RedirectFunction, Router, Routes } from '@angular/router';
 import { inject } from '@angular/core';
 
 /** /under-the-hood?trace=ID → /under-the-hood/journey?trace=ID (any other visit is let through). */
 export function legacyTraceLink(route: ActivatedRouteSnapshot) {
   const trace = route.queryParamMap.get('trace');
   return trace ? inject(Router).createUrlTree(['/under-the-hood/journey'], { queryParams: { trace } }) : true;
+}
+
+/**
+ * A redirect to a page's new address that keeps the query (?layer=…) and the fragment (#path-3).
+ * (A plain redirectTo string to an absolute path drops both.)
+ */
+function movedTo(commands: (params: Params) => unknown[]): RedirectFunction {
+  return ({ params, queryParams, fragment }) =>
+    inject(Router).createUrlTree(commands(params), { queryParams, fragment: fragment ?? undefined });
 }
 
 export const routes: Routes = [
@@ -52,17 +61,28 @@ export const routes: Routes = [
       import('./features/under-the-hood/under-the-hood-page').then((m) => m.UnderTheHoodPage),
   },
   {
-    // Part 2, Milestone 6: all 15 concepts, as five learning paths.
-    path: 'under-the-hood/concepts',
-    title: 'AI concepts — Explainify',
+    // UX redesign U2: How AI works, the AI-learning section. Start here says where to begin.
+    path: 'how-ai-works',
+    pathMatch: 'full',
+    title: 'How AI works — Explainify',
+    loadComponent: () => import('./features/learn/how/start-page').then((m) => m.StartPage),
+  },
+  {
+    // All 15 concepts as five learning paths, with what each builds on and your progress.
+    // (No concept may be called "paths": build_catalogue refuses the id.)
+    path: 'how-ai-works/paths',
+    title: 'Learning paths — Explainify',
     loadComponent: () => import('./features/learn/concepts/concepts-page').then((m) => m.ConceptsPage),
   },
   {
     // A concept in four levels (?layer=understand|visualise|experiment|code) and a deep dive.
-    path: 'under-the-hood/concepts/:conceptId',
+    path: 'how-ai-works/:conceptId',
     title: 'Concept — Explainify',
     loadComponent: () => import('./features/learn/concept-page').then((m) => m.ConceptPage),
   },
+  // Concepts lived under Under the Hood until U2: old links keep working, with their ?layer= and #.
+  { path: 'under-the-hood/concepts', pathMatch: 'full', redirectTo: movedTo(() => ['/how-ai-works/paths']) },
+  { path: 'under-the-hood/concepts/:conceptId', redirectTo: movedTo((p) => ['/how-ai-works', p['conceptId']]) },
   {
     // Part 2, Milestone 5: one catalogued piece of source code, with its commit and blob hash.
     path: 'under-the-hood/code/:entryId',

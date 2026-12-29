@@ -70,7 +70,7 @@ type State = { status: 'loading' } | { status: 'missing' } | { status: 'error' }
                   <h2 class="card-eyebrow">Explained in</h2>
                   <ul>
                     @for (k of s.entry.usedBy.concepts; track k) {
-                      <li><a [routerLink]="['/under-the-hood/concepts', k]" [queryParams]="{ layer: 'code' }">{{ conceptTitle(k) }}</a></li>
+                      <li><a [routerLink]="['/how-ai-works', k]" [queryParams]="{ layer: 'code' }">{{ conceptTitle(k) }}</a></li>
                     }
                   </ul>
                 </div>

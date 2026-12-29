@@ -32,7 +32,7 @@ export interface NextStep {
         }
         @if (concept(); as c) {
           <li>
-            <a class="bridge" [routerLink]="['/under-the-hood/concepts', c.id]">
+            <a class="bridge" [routerLink]="['/how-ai-works', c.id]">
               <span aria-hidden="true">🤖</span> See how it works
             </a>
           </li>

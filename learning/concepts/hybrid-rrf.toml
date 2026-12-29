@@ -9,6 +9,8 @@ hook = "Merging the keyword and meaning rankings into one list, by position rath
 related = ["bm25-dense", "reranking", "evaluation-observability"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["hybrid search", "reciprocal rank fusion", "rank fusion"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = ["bm25-dense"]
 
 [summary]
 beginner = """

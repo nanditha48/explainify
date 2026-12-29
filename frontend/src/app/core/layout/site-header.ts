@@ -15,12 +15,11 @@ export interface NavItem {
 /**
  * Learn is the product; Documents applies it to your own files; How AI works teaches AI from zero;
  * Under the Hood shows how Explainify itself is built. Memory is a setting, so it sits apart.
- * (Until the concepts get their own route, How AI works opens the concepts overview.)
  */
 export const NAV: readonly NavItem[] = [
   { section: 'learn', label: 'Learn', link: '/' },
   { section: 'documents', label: 'Documents', link: '/documents' },
-  { section: 'ai', label: 'How AI works', link: '/under-the-hood/concepts' },
+  { section: 'ai', label: 'How AI works', link: '/how-ai-works' },
   { section: 'hood', label: 'Under the Hood', link: '/under-the-hood' },
 ];
 export const MEMORY: NavItem = { section: 'memory', label: 'Memory', link: '/memory' };

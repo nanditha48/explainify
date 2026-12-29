@@ -108,10 +108,10 @@ describe('ExplanationPage: what next', () => {
       source: 'llm',
     });
     const bridge = el.querySelector<HTMLAnchorElement>('app-next-steps a.bridge')!;
-    expect(bridge.getAttribute('href')).toBe('/under-the-hood/concepts/llm-fundamentals');
+    expect(bridge.getAttribute('href')).toBe('/how-ai-works/llm-fundamentals');
     expect(bridge.textContent).toContain('See how it works');
     const card = el.querySelector<HTMLAnchorElement>('a.bridge-card')!;
-    expect(card.getAttribute('href')).toBe('/under-the-hood/concepts/llm-fundamentals');
+    expect(card.getAttribute('href')).toBe('/how-ai-works/llm-fundamentals');
     expect(card.textContent).toContain('LLM');
   });
 

@@ -53,6 +53,8 @@ ICONS = ("screen", "door", "spark", "answer", "flow", "scroll", "plug", "scissor
 LEARN_KEYS = ("friendly", "what", "why", "takes", "gives")
 ID = re.compile(r"^[a-z0-9][a-z0-9.-]*[a-z0-9]$")
 ALIAS = re.compile(r"^[a-z0-9]+( [a-z0-9]+)*$")
+# Concept pages live at /how-ai-works/<id>, beside these fixed pages: an id may not take their names.
+RESERVED_CONCEPT_IDS = {"paths", "playground"}
 
 SECRET_PATTERNS = (
     ("credentials in a URL", re.compile(r"://[^/\s:@'\"]+:[^/\s@'\"]+@")),
@@ -684,11 +686,14 @@ def build(root: Path) -> dict[str, bytes]:
         where = f"{rel}"
         if not _keys(data, where, {"id", "title", "path", "order", "implemented", "icon", "hook", "summary",
                                    "understand", "visualise", "code", "components", "related", "deep"},
-                     {"decision", "aliases"}, problems):
+                     {"decision", "aliases", "builds_on"}, problems):
             continue
         cid = data["id"]
         if not ID.match(str(cid)) or Path(rel).stem != cid:
             problems.add(where, "id must match the file name")
+            continue
+        if cid in RESERVED_CONCEPT_IDS:
+            problems.add(where, f"id '{cid}' is the name of a page under /how-ai-works")
             continue
         if data["implemented"] not in ("yes", "partly", "experiment", "general"):
             problems.add(where, "implemented must be yes, partly, experiment or general")
@@ -721,6 +726,13 @@ def build(root: Path) -> dict[str, bytes]:
             if a in alias_owner and alias_owner[a] != cid:
                 problems.add(where, f"alias '{a}' is already used by {alias_owner[a]}")
             alias_owner.setdefault(a, cid)
+        # The ideas this one builds on, shown as guidance (never a lock). Checked once every concept
+        # is known: each must exist and come earlier in the reading order, so there is never a cycle.
+        builds_on = data.get("builds_on", [])
+        if (not isinstance(builds_on, list) or not all(isinstance(b, str) for b in builds_on)
+                or len(set(builds_on)) != len(builds_on) or cid in builds_on):
+            problems.add(where, "builds_on must list other concepts, each once")
+            builds_on = []
         checks = u.get("check", [])
         if len(checks) < 3:
             problems.add(where, "understand needs at least 3 self-check questions")
@@ -785,13 +797,21 @@ def build(root: Path) -> dict[str, bytes]:
             "summary": {"beginner": blocks(summary.get("beginner", "")), "technical": blocks(summary.get("technical", ""))},
             "understand": understand, "visualise": visuals, "code": code_ids, "decisions": decisions,
             "components": data["components"], "related": data["related"], "deep": deep_out,
-            "aliases": sorted(set(aliases)),
+            "aliases": sorted(set(aliases)), "buildsOn": builds_on,
         }
 
     for k, c in concepts_out.items():
         for r in c["related"]:
             if r not in concepts_out:
                 problems.add(f"learning/concepts/{k}.toml", f"related concept '{r}' has no manifest")
+
+    for k, c in concepts_out.items():
+        for b in c["buildsOn"]:
+            if b not in concepts_out:
+                problems.add(f"learning/concepts/{k}.toml", f"builds_on concept '{b}' has no manifest")
+            elif (concepts_out[b]["path"], concepts_out[b]["order"]) >= (c["path"], c["order"]):
+                problems.add(f"learning/concepts/{k}.toml",
+                             f"builds_on concept '{b}' must come before it in the reading order (path, then order)")
 
     # Learning paths.
     paths_out = []
@@ -844,7 +864,7 @@ def build(root: Path) -> dict[str, bytes]:
             "codeRefs": refs_of.get(e.id, []), "usedBy": used_by[e.id],
         })
     for k, c in sorted(concepts_out.items()):
-        files[f"concepts/{k}.json"] = _json({**{x: v for x, v in c.items() if x != "aliases"}, "codeEntries": [summary_of(entries[eid]) for eid in c["code"]]})
+        files[f"concepts/{k}.json"] = _json({**{x: v for x, v in c.items() if x not in ("aliases", "buildsOn")}, "codeEntries": [summary_of(entries[eid]) for eid in c["code"]]})
     files["system-map.json"] = _json({
         "layers": list(LAYERS),
         "components": [{
@@ -862,7 +882,8 @@ def build(root: Path) -> dict[str, bytes]:
                      "external": sorted(external), "dynamic": dynamic_refs},
         "paths": sorted(paths_out, key=lambda p: p["number"]),
         "concepts": [{"id": k, "title": c["title"], "path": c["path"], "order": c["order"], "icon": c["icon"],
-                      "hook": c["hook"], "implemented": c["implemented"], "aliases": c["aliases"]}
+                      "hook": c["hook"], "implemented": c["implemented"], "aliases": c["aliases"],
+                      "buildsOn": c["buildsOn"]}
                      for k, c in sorted(concepts_out.items(), key=lambda kv: (kv[1]["path"], kv[1]["order"]))],
     })
     files["index.ts"] = _index_ts(sorted(entries), sorted(concepts_out)).encode()

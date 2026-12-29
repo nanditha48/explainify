@@ -9,6 +9,8 @@ hook = "Changing a model's weights with your own examples, and what Explainify's
 related = ["llm-fundamentals", "evaluation-observability", "rag"]
 # Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
 aliases = ["fine tuning", "finetuning", "fine tune", "lora", "low rank adaptation"]
+# Ideas this one builds on: guidance shown to the learner, never a lock (see docs/part2-ux-redesign.md).
+builds_on = ["llm-fundamentals", "evaluation-observability"]
 
 [summary]
 beginner = """

@@ -1,44 +1,61 @@
 <div class="container page">
-  <header class="bar">
-    <div class="title">
-      <p class="eyebrow">Under the Hood</p>
-      <h1>AI concepts, one at a time</h1>
-    </div>
-    <nav class="subnav" aria-label="Under the Hood">
-      <a routerLink="/under-the-hood">The map</a>
-      <a routerLink="/under-the-hood/journey">Request journeys</a>
-      <a routerLink="/under-the-hood/concepts" aria-current="page">Concepts</a>
-    </nav>
-  </header>
+  <app-how-header heading="Five paths, one idea at a time" current="paths" />
 
   @switch (state().status) {
-    @case ('loading') { <p class="muted" role="status" aria-busy="true">Loading the concepts…</p> }
+    @case ('loading') { <p class="muted" role="status" aria-busy="true">Loading the paths…</p> }
     @case ('error') { <section class="card" role="alert"><p>Couldn’t load the concepts. Reloading the page usually fixes this.</p></section> }
     @case ('ready') {
-      <p class="intro">
-        {{ total() }} ideas behind Explainify, in {{ paths().length }} paths. Each one explains the idea in plain words,
-        lets you see it and play with it, then shows the real code that does it here. Start anywhere: the paths are a
-        suggested order, not a rule.
-      </p>
+      <div class="lead">
+        <p class="intro">
+          {{ total() }} ideas behind Explainify, in {{ paths().length }} paths. Each one says what it builds on, so you can see
+          what helps to know first. It’s a suggestion, not a rule: open anything.
+        </p>
+        <ul class="legend" aria-label="What the marks mean">
+          <li><span class="mk new" aria-hidden="true"></span>Not started</li>
+          <li><span class="mk explored" aria-hidden="true"></span>Explored</li>
+          <li><span class="mk understood" aria-hidden="true">✓</span>Understood</li>
+          <li><span class="mk after" aria-hidden="true"></span>Builds on (a suggestion)</li>
+        </ul>
+      </div>
       <ol class="paths">
-        @for (p of paths(); track p.number) {
+        @for (pp of paths(); track pp.path.number) {
+          @let p = pp.path;
           <li class="path" [id]="'path-' + p.number" [style.--hue]="hueOf(p.number)">
             <div class="path-head">
               <span class="badge" aria-hidden="true">{{ p.number }}</span>
-              <div>
+              <div class="path-title">
                 <h2>{{ p.title }}</h2>
                 <p class="teaches"><app-parts [parts]="p.teaches" /></p>
               </div>
+              <p class="path-count">{{ pp.understood }} of {{ pp.stops.length }} understood</p>
             </div>
             <ol class="line" [attr.aria-label]="'Path ' + p.number + ': ' + p.title">
-              @for (c of p.stops; track c.id) {
-                <li class="stop">
-                  <a [routerLink]="['/under-the-hood/concepts', c.id]">
+              @for (c of pp.stops; track c.id) {
+                @let st = progress.stateOf(c.id);
+                @let pre = before(c);
+                <li class="stop" [class.explored]="st === 'explored'" [class.understood]="st === 'understood'" [class.next]="next() === c.id">
+                  <a [routerLink]="['/how-ai-works', c.id]">
+                    @if (next() === c.id) { <span class="ribbon">Up next</span> }
                     <span class="dot" aria-hidden="true">{{ c.icon }}</span>
                     <span class="txt">
                       <strong>{{ c.title }}</strong>
                       <span class="hook">{{ c.hook }}</span>
-                      <span class="tag" [class.exp]="c.implemented === 'experiment'">{{ implemented[c.implemented] }}</span>
+                      <span class="tags">
+                        <span class="tag" [class.exp]="c.implemented === 'experiment'">{{ implemented[c.implemented] }}</span>
+                        @if (st !== 'new') { <span class="tag state">{{ stateLabel[st] }}</span> }
+                        @else { <span class="visually-hidden">{{ stateLabel[st] }}.</span> }
+                      </span>
+                      @if (pre.length) {
+                        <span class="after">
+                          <span class="after-label" aria-hidden="true">Builds on</span>
+                          <span class="visually-hidden">Builds on {{ names(pre) }}.</span>
+                          @for (b of pre; track b.id) {
+                            <span class="pre" [class.ok]="progress.stateOf(b.id) === 'understood'" aria-hidden="true">{{ b.icon }} {{ b.title }}</span>
+                          }
+                        </span>
+                      } @else {
+                        <span class="after first">A first idea: nothing needed before it</span>
+                      }
                     </span>
                   </a>
                 </li>
@@ -47,6 +64,7 @@
           </li>
         }
       </ol>
+      <app-progress-panel [concepts]="concepts()" />
     }
   }
 </div>

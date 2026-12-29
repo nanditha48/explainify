@@ -1,5 +1,5 @@
 import { NgComponentOutlet } from '@angular/common';
-import { Component, ElementRef, afterRenderEffect, computed, inject, input } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, effect, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { EMPTY, Observable, catchError, concatMap, defaultIfEmpty, filter, from, map, of, startWith, switchMap, take } from 'rxjs';
@@ -19,14 +19,12 @@ import { CodePanel } from './code-panel';
 import { Parts, RichText } from './rich-text';
 import { hueOf } from './concepts/lab-kit';
 import { LABS, Lab } from './concepts/labs';
+import { ConceptLayer, LAYERS } from './concept-layers';
+import { buildsOn } from './path-guide';
+import { LearningProgress } from './progress';
 
-export type ConceptLayer = 'understand' | 'visualise' | 'experiment' | 'code';
-const LAYERS: { id: ConceptLayer; label: string; icon: string; say: string }[] = [
-  { id: 'understand', label: 'Understand', icon: '💡', say: 'What it is and why it matters' },
-  { id: 'visualise', label: 'Visualise', icon: '👀', say: 'See it working' },
-  { id: 'experiment', label: 'Experiment', icon: '🧪', say: 'Change it and watch' },
-  { id: 'code', label: 'In Explainify', icon: '🛠️', say: 'The real code behind it' },
-];
+export type { ConceptLayer } from './concept-layers';
+
 /** How many of this tab's recent requests are looked through for a "your run" picture. */
 const MAX_LOOKUPS = 5;
 
@@ -58,7 +56,7 @@ type RunState = { status: 'looking' } | { status: 'none' } | { status: 'found'; 
   selector: 'app-concept-page',
   imports: [NgComponentOutlet, RouterLink, Provenance, RichText, Parts, CodePanel, StationPanel, RetrievalBranches],
   templateUrl: './concept-page.html',
-  styleUrls: ['./concept-page.scss', './concept-hero.scss', './concept-foot.scss'],
+  styleUrls: ['./concept-page.scss', './concept-hero.scss', './concept-foot.scss', './concept-progress.scss'],
 })
 export class ConceptPage {
   private readonly catalogue = inject(Catalogue);
@@ -112,6 +110,25 @@ export class ConceptPage {
   );
 
   protected readonly hue = computed(() => hueOf(this.concept()?.path ?? 0));
+
+  /** Progress in this browser: opening a concept explores it; the learner says when it's understood. */
+  protected readonly progress = inject(LearningProgress);
+  private readonly explore = effect(() => {
+    const c = this.concept();
+    if (c) this.progress.markExplored(c.id);
+  });
+  protected readonly understood = computed(() => {
+    const c = this.concept();
+    return !!c && this.progress.stateOf(c.id) === 'understood';
+  });
+
+  /** What this concept builds on (guidance only: every concept can be opened at any time). */
+  protected readonly prereqs = computed(() => {
+    const s = this.state();
+    if (s.status !== 'ready') return [];
+    const summary = s.map.concepts.find((c) => c.id === s.concept.id);
+    return summary ? buildsOn(s.map, summary) : [];
+  });
 
   /** Keeps the current stop of the path stepper in view when the stepper scrolls sideways (phones). */
   private readonly host = inject(ElementRef<HTMLElement>);
@@ -167,6 +184,11 @@ export class ConceptPage {
     ),
     { initialValue: new Map<string, RunState>() },
   );
+
+  protected setUnderstood(on: boolean): void {
+    const c = this.concept();
+    if (c) this.progress.setUnderstood(c.id, on);
+  }
 
   protected setMode(mode: ExplainMode): void {
     this.hoodMode.set(mode);

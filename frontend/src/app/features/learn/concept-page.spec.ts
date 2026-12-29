@@ -127,8 +127,8 @@ describe('ConceptPage', () => {
   it('links to the previous and next concepts of its path', async () => {
     const { el } = await open('hybrid-rrf');
     const links = [...el.querySelectorAll('.pager a:not(.all)')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/under-the-hood/concepts/bm25-dense', '/under-the-hood/concepts/reranking']);
-    expect(el.querySelector('.pager a.all')!.getAttribute('href')).toBe('/under-the-hood/concepts');
+    expect(links).toEqual(['/how-ai-works/bm25-dense', '/how-ai-works/reranking']);
+    expect(el.querySelector('.pager a.all')!.getAttribute('href')).toBe('/how-ai-works/paths');
   });
 
   it('says so for a concept that doesn’t exist', async () => {

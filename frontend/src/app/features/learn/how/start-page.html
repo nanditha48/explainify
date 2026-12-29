@@ -1,0 +1,119 @@
+<div class="container page">
+  <app-how-header heading="How AI works, from zero" current="start" />
+
+  @switch (state().status) {
+    @case ('loading') {
+      <p class="muted" role="status" aria-busy="true">Loading…</p>
+    }
+    @case ('error') {
+      <section class="card" role="alert">
+        <p>Couldn’t load the ideas. Reloading the page usually fixes this.</p>
+      </section>
+    }
+    @case ('ready') {
+      @let nx = next();
+      <section class="hero" aria-labelledby="h-start">
+        <div class="hero-text">
+          <p class="lede">
+            How do tools like ChatGPT actually work? Here are {{ concepts().length }} short ideas,
+            each with a picture to look at and something to try. No maths or coding needed.
+          </p>
+          <ul class="facts">
+            <li>
+              <span aria-hidden="true">🧩</span> {{ concepts().length }} ideas in
+              {{ paths().length }} paths
+            </li>
+            <li><span aria-hidden="true">👀</span> Something to see and try in each</li>
+            <li><span aria-hidden="true">🔓</span> Nothing is locked</li>
+          </ul>
+        </div>
+
+        @if (nx?.concept; as c) {
+          <a class="next-card" [routerLink]="['/how-ai-works', c.id]" [style.--hue]="hueOf(c.path)">
+            <span class="kicker" id="h-start">{{
+              nx!.started ? 'Up next for you' : 'Start here'
+            }}</span>
+            <span class="next-icon" aria-hidden="true">{{ c.icon }}</span>
+            <strong class="next-title">{{ c.title }}</strong>
+            <span class="next-hook">{{ c.hook }}</span>
+            @if (nx!.path; as p) {
+              <small class="next-where">Path {{ p.number }} · {{ p.title }}</small>
+            }
+            <span class="go" aria-hidden="true">{{ nx!.started ? 'Continue' : 'Begin' }} →</span>
+          </a>
+        } @else {
+          <a class="next-card done" routerLink="/how-ai-works/paths">
+            <span class="kicker" id="h-start">All done</span>
+            <span class="next-icon" aria-hidden="true">🎉</span>
+            <strong class="next-title">You’ve understood all {{ concepts().length }} ideas</strong>
+            <span class="next-hook"
+              >Revisit any of them on the paths, or try the experiments again.</span
+            >
+            <span class="go" aria-hidden="true">See the paths →</span>
+          </a>
+        }
+      </section>
+
+      <section class="journey" aria-labelledby="h-journey">
+        <h2 id="h-journey">What you’ll learn</h2>
+        <p class="sub">
+          Each path builds on the ones before it. Follow them in order, or jump to whatever you’re
+          curious about.
+        </p>
+        <ol class="trail">
+          @for (pp of paths(); track pp.path.number) {
+            <li class="leg" [style.--hue]="hueOf(pp.path.number)">
+              <a routerLink="/how-ai-works/paths" [fragment]="'path-' + pp.path.number">
+                <span class="badge" aria-hidden="true">{{ pp.path.number }}</span>
+                <span class="leg-text">
+                  <strong
+                    ><span class="visually-hidden">Path {{ pp.path.number }}: </span
+                    >{{ pp.path.title }}</strong
+                  >
+                  <span class="teaches"><app-parts [parts]="pp.path.teaches" /></span>
+                </span>
+                <span class="icons">
+                  @for (c of pp.stops; track c.id) {
+                    @let st = progress.stateOf(c.id);
+                    <span
+                      class="ic"
+                      [class.explored]="st === 'explored'"
+                      [class.understood]="st === 'understood'"
+                      [title]="c.title + ': ' + stateLabel[st]"
+                    >
+                      <span aria-hidden="true">{{ c.icon }}</span>
+                    </span>
+                  }
+                </span>
+                <small class="count">
+                  {{ pp.stops.length }} {{ pp.stops.length === 1 ? 'idea' : 'ideas' }}
+                  @if (pp.understood) {
+                    <span> · {{ pp.understood }} understood</span>
+                  }
+                </small>
+              </a>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="inside" aria-labelledby="h-inside">
+        <h2 id="h-inside">Inside each idea</h2>
+        <ol class="layers">
+          @for (l of layers; track l.id) {
+            <li>
+              <span class="l-icon" aria-hidden="true">{{ l.icon }}</span
+              ><strong>{{ l.label }}</strong
+              ><small>{{ l.say }}</small>
+            </li>
+          }
+        </ol>
+        <p class="sub">
+          Every idea starts in plain words, with a Technical switch when you want more detail.
+        </p>
+      </section>
+
+      <app-progress-panel [concepts]="concepts()" />
+    }
+  }
+</div>

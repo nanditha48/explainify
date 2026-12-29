@@ -153,18 +153,18 @@ describe('Milestone 6: the 15 concepts and 5 paths', () => {
     const { el } = await mount(ConceptPage, { conceptId: 'hybrid-rrf' });
     const stops = [...el.querySelectorAll('.stops a')];
     expect(stops.length).toBe(SPEC_CONCEPTS[2].length);
-    expect(el.querySelector('.stops a[aria-current="step"]')!.getAttribute('href')).toBe('/under-the-hood/concepts/hybrid-rrf');
+    expect(el.querySelector('.stops a[aria-current="step"]')!.getAttribute('href')).toBe('/how-ai-works/hybrid-rrf');
     const deep = el.querySelector('details.deep') as HTMLDetailsElement;
     expect(deep.open).toBe(false);
     const c = await CONCEPTS['hybrid-rrf']();
     expect(deep.textContent).toContain(c.deep.terms[0].term);
     expect(deep.querySelectorAll('details.check').length).toBe(c.deep.interview.length);
-    for (const r of c.related) expect(el.querySelector(`.related a[href="/under-the-hood/concepts/${r}"]`)).not.toBeNull();
+    for (const r of c.related) expect(el.querySelector(`.related a[href="/how-ai-works/${r}"]`)).not.toBeNull();
   });
 
   it('moves on to the next path after a path’s last concept', async () => {
     const { el } = await mount(ConceptPage, { conceptId: 'rag' });
-    expect(el.querySelector('.pager a.next')!.getAttribute('href')).toBe('/under-the-hood/concepts/claim-verification');
+    expect(el.querySelector('.pager a.next')!.getAttribute('href')).toBe('/how-ai-works/claim-verification');
   });
 
   it('fails clearly, without partial code, when a concept’s code entry is missing', async () => {
@@ -183,13 +183,13 @@ describe('Milestone 6: the 15 concepts and 5 paths', () => {
   it('the overview lists every path, what it teaches, and opens every concept', async () => {
     const { el } = await mount(ConceptsPage);
     expect(el.querySelectorAll('.path').length).toBe(5);
-    for (const id of ALL) expect(el.querySelector(`.stop a[href="/under-the-hood/concepts/${id}"]`), id).not.toBeNull();
+    for (const id of ALL) expect(el.querySelector(`.stop a[href="/how-ai-works/${id}"]`), id).not.toBeNull();
     for (const p of map.paths) {
       const section = el.querySelector(`#path-${p.number}`)!;
       expect(section.textContent).toContain(p.title);
       expect(section.textContent).toContain(p.teaches.map((x) => x[1]).join(''));
     }
-    expect(el.querySelector('.subnav a[aria-current="page"]')!.getAttribute('href')).toBe('/under-the-hood/concepts');
+    expect(el.querySelector('.tabs a[aria-current="page"]')!.getAttribute('href')).toBe('/how-ai-works/paths');
   });
 });
 

@@ -492,7 +492,7 @@ describe('NodePanel', () => {
     await level('See it');
     expect(el.querySelector('app-fusion-demo')).not.toBeNull();
     expect(el.querySelector('app-fusion-demo app-provenance')!.textContent).toMatch(/Illustration|In the code/);
-    expect(el.querySelector('a[href="/under-the-hood/concepts/hybrid-rrf"]')).not.toBeNull();
+    expect(el.querySelector('a[href="/how-ai-works/hybrid-rrf"]')).not.toBeNull();
   });
 
   it('the workflow demo draws the real compiled graph from the API', async () => {

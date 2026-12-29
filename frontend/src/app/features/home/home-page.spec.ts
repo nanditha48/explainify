@@ -65,7 +65,7 @@ describe('HomePage', () => {
       links.map((a) => [a.querySelector('strong')?.textContent, a.getAttribute('href')]),
     ).toEqual([
       ['Your own notes', '/documents'],
-      ['How AI works, from zero', '/under-the-hood/concepts'],
+      ['How AI works, from zero', '/how-ai-works'],
     ]);
   });
 });

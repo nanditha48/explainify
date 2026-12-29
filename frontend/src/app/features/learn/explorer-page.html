@@ -7,7 +7,6 @@
     <nav class="subnav" aria-label="Under the Hood">
       <a routerLink="/under-the-hood" aria-current="page">The map</a>
       <a routerLink="/under-the-hood/journey">Request journeys</a>
-      <a routerLink="/under-the-hood/concepts">Concepts</a>
     </nav>
     <div class="mode" role="group" aria-label="Explanation level">
       <button type="button" [class.active]="mode() === 'beginner'" [attr.aria-pressed]="mode() === 'beginner'" (click)="setMode('beginner')">Beginner</button>
@@ -119,7 +118,7 @@
             @if (p.concepts.length) {
               <ol class="concepts">
                 @for (k of p.concepts; track k) {
-                  <li><a [routerLink]="['/under-the-hood/concepts', k]">{{ conceptTitle(k) }}</a></li>
+                  <li><a [routerLink]="['/how-ai-works', k]">{{ conceptTitle(k) }}</a></li>
                 }
               </ol>
             }
@@ -133,7 +132,7 @@
           </li>
         }
       </ol>
-      <p class="small"><a routerLink="/under-the-hood/concepts">All concepts, path by path →</a></p>
+      <p class="small"><a routerLink="/how-ai-works/paths">All five paths, in How AI works →</a></p>
       <p class="small">
         Traces name the code that ran in <strong>{{ m.coverage.codeRefs }}</strong> places;
         <strong>{{ m.coverage.explained }}</strong> have a code walkthrough, {{ m.coverage.notYetExplained.length }} don’t yet,
