@@ -94,4 +94,43 @@ describe('SiteHeader', () => {
     fixture.detectChanges();
     expect(el.querySelector('#site-menu')).toBeNull();
   });
+
+  const active = (el: HTMLElement, scope: string) =>
+    [...el.querySelectorAll(`${scope} .active`)].map((a) => a.textContent?.trim());
+
+  for (const [url, label] of [
+    ['/documents', 'Documents'],
+    ['/under-the-hood/concepts/rag', 'How AI works'],
+    ['/under-the-hood', 'Under the Hood'],
+    ['/memory', 'Memory'],
+  ] as const) {
+    it(`shows only ${label} as active on ${url}, on wide and narrow headers`, async () => {
+      const { el } = await setup(url);
+      expect(active(el, 'nav.nav')).toEqual([label]);
+      // Narrow header: Learn is a plain link, and the menu button names the current section.
+      const learn = el.querySelector('.compact a')!;
+      expect(learn.classList).not.toContain('active');
+      expect(learn.getAttribute('aria-current')).toBeNull();
+      const button = el.querySelector<HTMLButtonElement>('.menu-button')!;
+      expect(button.classList).toContain('active');
+      expect(button.textContent?.trim()).toBe(label);
+      expect(button.getAttribute('aria-label')).toBe(`Menu (you are in ${label})`);
+      expect(active(el, '.compact')).toEqual([label]);
+    });
+  }
+
+  it('shows only Learn as active on Learn, with a plain Menu button', async () => {
+    const { el } = await setup('/explain?topic=x');
+    expect(active(el, 'nav.nav')).toEqual(['Learn']);
+    expect(active(el, '.compact')).toEqual(['Learn']);
+    const button = el.querySelector<HTMLButtonElement>('.menu-button')!;
+    expect(button.textContent?.trim()).toBe('Menu');
+    expect(button.getAttribute('aria-label')).toBeNull();
+  });
+
+  it('shows nothing as active on a page outside the sections', async () => {
+    const { el } = await setup('/somewhere-else');
+    expect(active(el, 'nav.nav')).toEqual([]);
+    expect(active(el, '.compact')).toEqual([]);
+  });
 });

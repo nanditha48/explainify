@@ -43,8 +43,7 @@ a {
   color: var(--ink-muted);
   text-decoration: none;
   border-radius: 999px;
-  &:hover,
-  &.active {
+  &:hover {
     color: var(--ink);
   }
   &:focus-visible {
@@ -52,31 +51,25 @@ a {
     outline-offset: 2px;
   }
 }
-// Learn: always tinted, solid when you're on it.
-a.primary {
-  padding: 6px 14px;
+// Every section looks the same until it is the current one; then (and only then) it gets the pill.
+// Learn leads by position, first in the row and first in the menu.
+.nav a:not(.memory),
+.compact a {
+  padding: 6px 12px;
+}
+.nav a.active:not(.memory),
+.compact a.active,
+.menu-button.active {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
-  &:hover {
-    color: var(--accent-hover);
-  }
-  &.active {
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-2);
   font-size: var(--text-sm);
-  a:not(.primary, .memory).active {
-    font-weight: 600;
-    box-shadow: 0 2px 0 var(--accent);
-    border-radius: 0;
-  }
 }
 .memory {
   display: inline-flex;
@@ -96,6 +89,9 @@ a.primary {
   }
   &.active {
     border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
   }
 }
 
@@ -125,8 +121,10 @@ a.primary {
     background: var(--surface);
     color: var(--ink);
     font: inherit;
+    white-space: nowrap;
     cursor: pointer;
-    &[aria-expanded='true'] {
+    &[aria-expanded='true'],
+    &.active {
       border-color: var(--accent-border);
     }
     &:focus-visible {
@@ -160,8 +158,9 @@ a.primary {
       padding: 0 var(--space-4);
       border-radius: var(--radius-md);
       font-size: var(--text-base);
-      &.active:not(.primary) {
-        background: var(--surface-muted);
+      &.active {
+        background: var(--accent-soft);
+        color: var(--accent);
         font-weight: 600;
       }
     }
@@ -176,5 +175,13 @@ a.primary {
       border-radius: 0;
       font-size: var(--text-sm);
     }
+  }
+}
+
+// A phone on another section: the section's name needs the room, so the logo keeps only its mark
+// (it still links home, and its label stays for screen readers).
+@media (max-width: 440px) {
+  .elsewhere .brand-name {
+    display: none;
   }
 }

@@ -43,7 +43,7 @@ export function sectionOf(url: string): Section | null {
   imports: [RouterLink],
   host: { '(document:keydown.escape)': 'closeMenu(true)' },
   template: `
-    <header class="site-header">
+    <header class="site-header" [class.elsewhere]="!!elsewhere()">
       <div class="container header-inner">
         <a routerLink="/" class="brand" aria-label="Explainify home">
           <span class="brand-mark" aria-hidden="true">E</span>
@@ -84,11 +84,13 @@ export function sectionOf(url: string): Section | null {
             type="button"
             class="menu-button"
             aria-controls="site-menu"
+            [class.active]="!!elsewhere()"
+            [attr.aria-label]="elsewhere() ? 'Menu (you are in ' + elsewhere() + ')' : null"
             [attr.aria-expanded]="menuOpen()"
             (click)="menuOpen.set(!menuOpen())"
           >
             <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
-            Menu
+            {{ elsewhere() ?? 'Menu' }}
           </button>
         </div>
       </div>
@@ -139,6 +141,15 @@ export class SiteHeader {
     { initialValue: this.router.url },
   );
   protected readonly current = computed(() => sectionOf(this.url()));
+  /**
+   * On a phone the header shows Learn and the Menu button. When the current section is not Learn,
+   * the button carries that section's name and the active style, so exactly one item looks current.
+   */
+  protected readonly elsewhere = computed(() => {
+    const c = this.current();
+    if (c === null || c === 'learn') return null;
+    return [...NAV, MEMORY].find((i) => i.section === c)!.label;
+  });
 
   protected closeMenu(returnFocus = false): void {
     if (!this.menuOpen()) return;

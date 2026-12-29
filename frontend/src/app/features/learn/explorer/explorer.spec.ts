@@ -560,3 +560,61 @@ describe('NodePanel', () => {
     expect(el.textContent).toContain('Not used to answer your questions');
   });
 });
+
+describe('MapCanvas touch tip', () => {
+  // In-memory storage, as in the journey page's tests, so nothing depends on the test environment's.
+  beforeEach(() => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, String(v)),
+      removeItem: (k: string) => void store.delete(k),
+      clear: () => store.clear(),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  function make(selectedId: string | null = null) {
+    TestBed.configureTestingModule({ imports: [MapCanvas] });
+    const fixture = TestBed.createComponent(MapCanvas);
+    fixture.componentRef.setInput('map', map);
+    fixture.componentRef.setInput('selectedId', selectedId);
+    fixture.componentRef.setInput('mode', 'beginner');
+    fixture.componentRef.setInput('runs', new Map());
+    fixture.componentRef.setInput('edgeStates', null);
+    fixture.componentRef.setInput('spot', null);
+    fixture.detectChanges();
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
+
+  it('tells a first-time visitor how to move around, in plain words', () => {
+    const { el } = make();
+    const hint = el.querySelector('.map-tip[role="note"]')!;
+    expect(hint.textContent).toContain('Drag to move · Pinch to zoom · Tap a part');
+    expect(hint.querySelector('button')?.getAttribute('aria-label')).toBe('Hide this tip');
+  });
+
+  it('goes away when closed, and stays away in this browser', () => {
+    const { fixture, el } = make();
+    el.querySelector<HTMLButtonElement>('.map-tip button')!.click();
+    fixture.detectChanges();
+    expect(el.querySelector('.map-tip')).toBeNull();
+    expect(localStorage.getItem('explainify.explorer.hint')).toBe('seen');
+    TestBed.resetTestingModule();
+    expect(make().el.querySelector('.map-tip')).toBeNull();
+  });
+
+  it('goes away on the first touch of the map, leaving the map and its controls working', () => {
+    const { fixture, el } = make();
+    el.querySelector('svg.world')!.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    fixture.detectChanges();
+    expect(el.querySelector('.map-tip')).toBeNull();
+    expect(el.querySelectorAll('.controls button').length).toBe(3);
+  });
+
+  it('stays out of the way while a part is selected', () => {
+    const { el } = make('reranker');
+    expect(el.querySelector('.map-tip')).toBeNull();
+    expect(localStorage.getItem('explainify.explorer.hint')).toBeNull();
+  });
+});

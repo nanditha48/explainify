@@ -195,6 +195,13 @@ const MIN_VIEW_W = 360;
         </g>
       </svg>
 
+      @if (hint() && !selectedId() && !spot()) {
+        <p class="map-tip" role="note">
+          <span>Drag to move · Pinch to zoom · Tap a part</span>
+          <button type="button" class="map-tip-close" aria-label="Hide this tip" (click)="hideHint()">×</button>
+        </p>
+      }
+
       <div class="controls" role="group" aria-label="Zoom" [style.right.px]="insets().right + 12">
         <button type="button" (click)="zoom(0.8)" aria-label="Zoom in" title="Zoom in (+)">+</button>
         <button type="button" (click)="zoom(1.25)" aria-label="Zoom out" title="Zoom out (−)">−</button>
@@ -213,7 +220,7 @@ const MIN_VIEW_W = 360;
       }
     </div>
   `,
-  styleUrls: ['./map-canvas.scss', './map-nodes.scss'],
+  styleUrls: ['./map-canvas.scss', './map-nodes.scss', './map-hint.scss'],
 })
 export class MapCanvas {
   private readonly host = inject(ElementRef<HTMLElement>);
@@ -249,6 +256,11 @@ export class MapCanvas {
     return `${round(v.x)} ${round(v.y)} ${round(v.w)} ${round(v.h)}`;
   });
   protected readonly dragging = signal(false);
+  /**
+   * A one-line tip on touch-sized screens (the CSS shows it only there): how to move around the
+   * map. It goes once the learner touches the map or closes it, and stays gone in this browser.
+   */
+  protected readonly hint = signal(!hintSeen());
   private drag: { px: number; py: number; vb: ViewBox; moved: boolean } | null = null;
   private readonly pointers = new Map<number, { x: number; y: number }>();
   private pinch: { d: number; vb: ViewBox } | null = null;
@@ -537,7 +549,13 @@ export class MapCanvas {
     this.zoom(e.deltaY < 0 ? 0.9 : 1 / 0.9, this.toWorld(e.clientX, e.clientY));
   }
 
+  protected hideHint(): void {
+    this.hint.set(false);
+    rememberHintSeen();
+  }
+
   protected onDown(e: PointerEvent): void {
+    if (this.hint()) this.hideHint();
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (this.pointers.size === 2) {
       const [a, b] = [...this.pointers.values()];
@@ -645,4 +663,22 @@ function clamp(v: number, lo: number, hi: number): number {
 
 function round(n: number): number {
   return Math.round(n * 10) / 10;
+}
+
+const HINT_KEY = 'explainify.explorer.hint';
+
+function hintSeen(): boolean {
+  try {
+    return localStorage.getItem(HINT_KEY) === 'seen';
+  } catch {
+    return false;
+  }
+}
+
+function rememberHintSeen(): void {
+  try {
+    localStorage.setItem(HINT_KEY, 'seen');
+  } catch {
+    // Storage may be blocked: the tip then simply returns on the next visit.
+  }
 }

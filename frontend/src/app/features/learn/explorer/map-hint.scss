@@ -1,0 +1,48 @@
+// The touch tip: a small pill at the top of the map on phone and tablet widths only, clear of the
+// zoom buttons (bottom right there) and the part panel.
+.map-tip {
+  display: none;
+}
+@media (max-width: 900px) {
+  .map-tip {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    padding: 4px 4px 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink-muted);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    white-space: nowrap;
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  .map-tip-close {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+  }
+}
