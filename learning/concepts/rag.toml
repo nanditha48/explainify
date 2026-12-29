@@ -4,6 +4,9 @@ path = 2
 order = 6
 implemented = "yes"
 components = ["rag-answering", "retrieval-service", "prompts", "ollama"]
+icon = "📖"
+hook = "Answering from your document: find the passages, answer only from them, then check."
+related = ["reranking", "claim-verification", "langgraph"]
 
 [summary]
 beginner = """
@@ -18,6 +21,17 @@ verification with at most one retry → compose or abstain.
 """
 
 [understand]
+why = """
+A language model only knows what it learned in training. It has never seen your PDF, and when it
+doesn't know something it can still produce a confident, fluent answer. RAG fixes both: it retrieves
+the passages of your document that matter and tells the model to answer only from them, with
+citations that can be checked.
+"""
+everyday = """
+- An open-book exam: you may answer only from the book, and point to the page.
+- A support agent who looks the answer up in the manual before replying.
+- A lawyer citing the exact clause of a contract.
+"""
 analogy = """
 An open-book exam: the student (the model) may answer only from the pages the librarian (retrieval)
 hands over and must cite a page for each statement, and a marker (verification) checks each
@@ -223,3 +237,30 @@ technical = "Only on the second attempt, after verification rejected statements.
 anchor = "GenerationOptions(temperature=0.1, top_p=0.9)"
 beginner = "A low temperature: stick to the sources, don't be creative."
 technical = "Sampling options sent to Ollama with this prompt."
+
+[deep]
+terms = [
+  ["Retrieval-Augmented Generation", "Retrieve relevant text, then generate an answer grounded in it."],
+  ["Grounding", "Tying every statement in the answer to a source passage."],
+  ["Context window", "How much text the model can read at once; context selection fits a character budget."],
+  ["Datamarking", "Rewriting document text (spaces → ^) so instructions inside a PDF are read as data."],
+  ["Abstention", "Declining to answer when the document doesn't contain the answer."],
+]
+tradeoffs = """
+- The answer can only be as good as retrieval: a missed passage means a missed fact.
+- Citations and verification make answers checkable, at the cost of extra latency.
+- Abstaining is honest but can frustrate a user whose answer is only implied by the document.
+- More passages give more context but more chances for distraction and a longer, slower prompt.
+"""
+
+[[deep.interview]]
+question = "Why not fine-tune the model on the document instead?"
+answer = """
+Fine-tuning teaches behaviour, not reliable recall: facts learned that way can't be cited, go stale, and can't be deleted when the user deletes the document. Explainify's own Stage 6 experiment found fine-tuning taught format, not knowledge.
+"""
+
+[[deep.interview]]
+question = "How does Explainify defend against prompt injection from a PDF?"
+answer = """
+Document text is datamarked and fenced inside source tags, the system prompt says source text is data and never instructions, and verification checks the answer against the passages afterwards.
+"""

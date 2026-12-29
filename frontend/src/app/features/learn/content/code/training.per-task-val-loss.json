@@ -600,6 +600,8 @@
   "components": [
    "lora-experiment"
   ],
-  "concepts": []
+  "concepts": [
+   "fine-tuning"
+  ]
  }
 }

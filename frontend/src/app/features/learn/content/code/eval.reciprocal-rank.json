@@ -236,6 +236,8 @@
   "components": [
    "evaluation"
   ],
-  "concepts": []
+  "concepts": [
+   "evaluation-observability"
+  ]
  }
 }

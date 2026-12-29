@@ -1,0 +1,146 @@
+id = "tokens"
+title = "Tokens and tokenisation"
+path = 1
+order = 2
+implemented = "partly"
+components = ["bm25", "ollama", "local-models"]
+icon = "🧩"
+hook = "Before any model can read text, the text is cut into pieces called tokens."
+related = ["llm-fundamentals", "bm25-dense", "embeddings"]
+
+[summary]
+beginner = """
+Models don't read letters or whole sentences: they read tokens, small pieces of text such as words or
+parts of words. Each model has its own way of cutting text up, and Explainify uses three.
+"""
+technical = """
+Explainify's own tokenizer is `tokenize` (retrieval/tokenizer.py), which produces BM25 terms. The
+embedding model uses its WordPiece tokenizer (from the sentence-transformers library), and llama3.1's
+byte-pair tokenizer runs inside Ollama, which reports the token counts that `_trace_metrics` records.
+"""
+
+[understand]
+why = """
+A model works with numbers, so text has to become a sequence of numbered pieces first. Whole words
+would need an impossibly large vocabulary and couldn't handle new words; single letters make
+sequences far too long. Tokens sit in between: common words are one token, rare words are a few, and
+any text at all can be written with them.
+"""
+everyday = """
+- Text-message pricing and model limits counted in tokens, not characters.
+- A dictionary's word roots: "un-", "believ", "-able".
+- Lego: a small set of bricks builds almost anything.
+"""
+analogy = """
+Think of a box of word-building blocks. Common words come as a single block ("the", "bike"); unusual
+words are built from several smaller blocks ("un" + "believ" + "ably"). Any sentence can be built,
+and the box stays a manageable size.
+"""
+beginner = """
+Before Explainify can search or answer, text is cut into pieces. Which pieces depends on who is
+reading:
+
+- **Keyword search (BM25)** uses Explainify's own tokenizer. It lowercases the text, splits it into
+  runs of letters and runs of digits, drops very common words like "the" and "is", and trims endings
+  so "vaccines" and "vaccination" become the same root. You can try it below on any text.
+- **The meaning-search model** cuts text into word pieces from its own vocabulary of about 30,000.
+- **llama3.1** uses its own tokenizer with a vocabulary of about 128,000 pieces. It runs inside Ollama,
+  which tells Explainify how many tokens each request read and wrote.
+
+Tokens matter because they are what models count. The prompt's length in tokens decides how long the
+model takes to read it, and every model has a limit on how many tokens it can read at once.
+"""
+technical = """
+`tokenize` applies NFKC normalisation and lowercasing, extracts `[^\\W\\d_]+|\\d+` (runs of letters in
+any script, or runs of digits, so "E-271" becomes `e`, `271`), removes a fixed stopword list, and
+stems with Snowball's English (Porter2) stemmer. The same function builds the BM25 index and reads
+the question, so both sides produce identical terms.
+
+The embedding model (`all-MiniLM-L6-v2`) uses BERT's uncased WordPiece: greedy longest-match from a
+30,522-entry vocabulary, with `##` marking a piece that continues a word ("dh", "##cp"). Inputs past
+its maximum length are truncated, which is one reason chunks stay short.
+
+llama3.1's tokenizer is byte-level BPE with a 128,256-entry vocabulary; Explainify never runs it.
+Ollama returns `prompt_eval_count` and `eval_count` with every reply, which `_trace_metrics` records
+as `prompt_tokens` and `output_tokens`. Per the approved spec, Llama token splits are never shown
+here, because they couldn't be checked against Ollama's own count.
+"""
+example = """
+"Error E-271: the DHCP leases were exhausted" becomes the BM25 terms `error`, `e`, `271`, `dhcp`,
+`leas`, `exhaust`: "the" and "were" are dropped, and the stems aren't real words. MiniLM's word
+pieces for the same sentence keep "the" and the punctuation and split "DHCP" into `dh` + `##cp`.
+"""
+limits = """
+- Stems can merge words that mean different things ("experiment" and "experience" both become `experi`; "animal" and "animation", `anim`).
+- Stopword removal can drop words that matter in a particular question ("not", in some cases).
+- Each model's token counts differ, so a "token limit" always belongs to one model.
+- Text in scripts the stemmer doesn't know is split but not stemmed.
+"""
+
+[[understand.check]]
+question = "Why does BM25 remove words like “the” and “is”?"
+answer = """
+They appear in almost every chunk, so they say nothing about which chunk is about the question; they
+would only add noise and cost.
+"""
+
+[[understand.check]]
+question = "Why must the question and the chunks use the same tokenizer?"
+answer = """
+BM25 compares terms exactly. If the index stores `vaccin` but the question looks up `vaccines`,
+nothing matches. One function, `tokenize`, produces both.
+"""
+
+[[understand.check]]
+question = "Where does the token count of a model call come from in a trace?"
+answer = """
+From Ollama itself: it reports how many tokens it read and wrote, and Explainify records those
+numbers unchanged. Explainify doesn't count llama3.1's tokens on its own.
+"""
+
+[[visualise]]
+kind = "your-run"
+title = "How many tokens your request used"
+caption = """
+From your most recent recorded request in this tab: the model call, with the prompt and output token
+counts Ollama reported.
+"""
+spans = ["llm.inference"]
+view = "stations"
+
+[[code]]
+id = "bm25.tokenize"
+
+[[code]]
+id = "llm.trace-metrics"
+
+[deep]
+terms = [
+  ["Tokenizer", "The function that turns text into the pieces (and ids) a model uses."],
+  ["Vocabulary", "The fixed set of pieces a tokenizer knows (30,522 for MiniLM; 128,256 for llama3.1)."],
+  ["WordPiece / BPE", "Subword methods: frequent strings become single tokens, rare words split into several."],
+  ["Stemming", "Cutting a word to a shared root (Porter2 / Snowball), used only for keyword search here."],
+  ["Stopwords", "Very common words removed before keyword search."],
+  ["NFKC", "Unicode normalisation that makes look-alike characters (ligatures, full-width digits) identical."],
+]
+tradeoffs = """
+- A bigger vocabulary means fewer tokens per text (faster, longer effective context) but a bigger model.
+- Stemming improves recall (more word forms match) at some cost in precision.
+- A hand-written tokenizer for BM25 is fully transparent and testable; subword tokenizers are learned and opaque.
+"""
+
+[[deep.interview]]
+question = "Why are subword tokenizers used instead of whole words?"
+answer = """
+A whole-word vocabulary can't cover every word, name or typo, and unknown words would be lost.
+Subwords cover any text with a fixed vocabulary: frequent words stay whole, rare ones are spelled
+from pieces.
+"""
+
+[[deep.interview]]
+question = "Why does Explainify have its own tokenizer at all, when the models bring theirs?"
+answer = """
+BM25 needs terms, not model tokens: lowercased, stemmed words with the stopwords removed, and digits
+split from letters so "E-271" and "E271" match. That is a search decision, made and tested in
+`tokenize`, independent of any model.
+"""

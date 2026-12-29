@@ -1,0 +1,631 @@
+{
+ "id": "memory",
+ "title": "Memory systems",
+ "path": 4,
+ "order": 2,
+ "implemented": "yes",
+ "icon": "📓",
+ "hook": "How an app that calls a forgetful model can still follow a conversation, and your preferences.",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The model forgets everything between requests. Explainify's memory is the app choosing what to tell it: the conversation so far, to understand \"make it simpler\", and preferences you saved yourself. Memory is optional, and you can see and delete what's kept."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Short-term memory is server-side conversation turns ("
+     ],
+     [
+      "c",
+      "memory_repo"
+     ],
+     [
+      "t",
+      "), read by "
+     ],
+     [
+      "c",
+      "resolve_follow_up"
+     ],
+     [
+      "t",
+      ": fixed phrasings are resolved in code by "
+     ],
+     [
+      "c",
+      "detect_intent"
+     ],
+     [
+      "t",
+      ", and only references (\"why is it green?\") go to the guarded LLM rewriter. Long-term memory is explicit, opt-in preferences; "
+     ],
+     [
+      "c",
+      "profile_lines"
+     ],
+     [
+      "t",
+      " adds only those relevant to the topic, labelled as preferences rather than instructions."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "There are two kinds of memory in Explainify."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "b",
+      "Short-term: the conversation."
+     ],
+     [
+      "t",
+      " Your recent turns are kept on the server for a while. When you send a follow-up, Explainify works out what you mean before asking the model:"
+     ]
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Common phrasings (\"make it simpler\", \"go deeper\", \"another example\", \"compare the two\", \"the previous one\") are recognised by fixed patterns in code: instant and predictable. Try some below."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A message that refers back with a word like \"it\" (\"why is it green?\") is rewritten by the model into a standalone question, and a guard only accepts rewrites using words from the conversation."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Anything else is treated as a brand-new topic, and the conversation isn't used at all."
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "b",
+      "Long-term: your preferences."
+     ],
+     [
+      "t",
+      " Only what you explicitly save, such as \"examples from cooking\" or a topic you're studying. Saved preferences shape explanations (the emphasis and the examples), never the facts, and are never used for document answers, which must come from the document alone. Memory is off unless you switch it on, and you can delete it."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "detect_intent"
+     ],
+     [
+      "t",
+      " matches messages of at most eight words against ordered regular expressions ("
+     ],
+     [
+      "c",
+      "compare"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "previous"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "another_example"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "simpler"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "deeper"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "again"
+     ],
+     [
+      "t",
+      "). "
+     ],
+     [
+      "c",
+      "resolve_follow_up"
+     ],
+     [
+      "t",
+      " then builds a "
+     ],
+     [
+      "c",
+      "FollowUp"
+     ],
+     [
+      "t",
+      " from the stored turns: the last topic with a style one step simpler or deeper (technical → simple → eli5), an extra instruction (\"use a different example than …\", with the old example datamarked), the earlier topic, or \"A compared with B\". With no intent, "
+     ],
+     [
+      "c",
+      "_maybe_reference"
+     ],
+     [
+      "t",
+      " sends only pronoun or \"what about …\" messages to the guarded rewriter; otherwise the message is a new standalone topic."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Turns are stored per conversation with an owner (the learner session), a kind (explanations or one document) and an expiry (24 hours by default); at most 20 are kept and the last 3 are read. "
+     ],
+     [
+      "c",
+      "profile_lines"
+     ],
+     [
+      "t",
+      " includes learning preferences and difficulty always, and studied topics or knowledge gaps only when they share a stemmed term with the topic, fenced as a "
+     ],
+     [
+      "c",
+      "<learner_profile>"
+     ],
+     [
+      "t",
+      " block. The session token is 256 random bits stored as a SHA-256 hash, and it identifies a browser, not a person: it isn't authentication."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A brilliant tutor with no memory at all, and an assistant who keeps a notebook. Before each answer, the assistant reads the tutor the relevant lines: \"you just explained black holes, technically; the learner now says 'make it simpler'\". The tutor still remembers nothing; the notebook does the remembering."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Every call to the model starts from nothing: it has no idea what it explained a moment ago. Yet people talk in follow-ups: \"make it simpler\", \"give me another example\", \"compare the two\". Memory is how the app turns those into complete requests the model can act on, and how it remembers what you asked it to remember about how you like to learn."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A notebook a tutor keeps during your lesson, to remember what you've already covered."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A coffee shop that remembers \"your usual\" because you asked them to."
+      ]
+     ],
+     [
+      [
+       "t",
+       "\"Continue where you left off\" in a video app."
+      ]
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "After \"photosynthesis\" (simple) then \"black holes\" (technical), \"make it simpler\" becomes: topic \"black holes\", style simple. \"Compare the two\" becomes \"photosynthesis compared with black holes\", with an instruction to say what they share and how they differ. Both are decided in code, without a model call."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Fixed patterns only recognise the phrasings they were written for; other wordings fall to the rewriter or count as a new topic."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Preferences are matched to topics by shared word stems, so related topics with different words don't match."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Memory lives on this machine's database and expires; it doesn't follow you to another browser."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The session token isn't authentication: anyone holding it can use that memory."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Does llama3.1 remember your previous question?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "No. Every call is independent. Explainify decides what earlier information, if any, to put into the next prompt."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why are phrases like “make it simpler” handled in code rather than by the model?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "They are common and unambiguous. A regular expression answers instantly and the same way every time; a model call would add seconds and a way to get it wrong."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why are saved preferences never used for document answers?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Document answers must come from the document alone and pass verification against it. Preferences could pull the answer away from the passages."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "your-run",
+   "title": "Memory in your request",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded request in this tab: reading the conversation, resolving the follow-up, personalising, and saving the turn (counts and decisions only, never the text)."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "memory.turns.read",
+    "follow_up.resolve",
+    "memory.personalisation",
+    "memory.turn.save"
+   ],
+   "view": "stations"
+  }
+ ],
+ "code": [
+  "memory.detect-intent",
+  "memory.resolve-follow-up",
+  "memory.explain-with-memory",
+  "prefs.profile-lines",
+  "memory.rewrite-question",
+  "memory.save-turn"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Fixed follow-up phrasings are resolved in code; the LLM rewriter is used only for references. Long-term memory is explicit and opt-in, never extracted from conversations by an LLM."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage4-memory.md#12-decisions",
+   "heading": "12. Decisions"
+  }
+ ],
+ "components": [
+  "conversation-memory",
+  "learner-preferences"
+ ],
+ "related": [
+  "langgraph",
+  "prompts-structured-output",
+  "mcp"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "Stateless model",
+    "meaning": [
+     [
+      "t",
+      "A model that keeps nothing between calls; all context must be sent each time."
+     ]
+    ]
+   },
+   {
+    "term": "Short-term memory",
+    "meaning": [
+     [
+      "t",
+      "The current conversation's recent turns."
+     ]
+    ]
+   },
+   {
+    "term": "Long-term memory",
+    "meaning": [
+     [
+      "t",
+      "What persists across conversations: here, explicitly saved preferences."
+     ]
+    ]
+   },
+   {
+    "term": "Query rewriting",
+    "meaning": [
+     [
+      "t",
+      "Turning a follow-up into a standalone request before the normal pipeline runs."
+     ]
+    ]
+   },
+   {
+    "term": "Intent",
+    "meaning": [
+     [
+      "t",
+      "Which kind of follow-up a message is (simpler, deeper, compare, …)."
+     ]
+    ]
+   },
+   {
+    "term": "Isolation",
+    "meaning": [
+     [
+      "t",
+      "One learner's or conversation's memory never reaching another."
+     ]
+    ]
+   }
+  ],
+  "math": [],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Code-matched intents are fast and predictable but rigid; the LLM rewriter is flexible but slower and guarded."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Explicit preferences are understandable and deletable, but the learner has to save them."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Server-side turns survive a reload and serve MCP clients, at the cost of storing (expiring) data."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Reading only the last 3 turns keeps prompts short but forgets older context."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "How would you add memory to an LLM app without leaking it between users?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Give every conversation an owner and a kind, check both on every read and write, return the same error for \"doesn't exist\" and \"not yours\", expire it, and never put identity tokens into prompts or tool contexts. Explainify does all of these, and keeps MCP conversations ownerless and preference-free."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why not let the LLM extract facts about the user automatically?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "It would store things the learner never chose to share, the extraction can be wrong, and it is hard to explain or delete. Explicit, visible preferences avoid all three, at the cost of a little effort."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "codeEntries": [
+  {
+   "id": "memory.detect-intent",
+   "title": "detect_intent",
+   "language": "python",
+   "file": "backend/app/services/memory/followups.py",
+   "symbol": "detect_intent",
+   "startLine": 86,
+   "endLine": 90
+  },
+  {
+   "id": "memory.resolve-follow-up",
+   "title": "resolve_follow_up",
+   "language": "python",
+   "file": "backend/app/services/memory/followups.py",
+   "symbol": "resolve_follow_up",
+   "startLine": 93,
+   "endLine": 142
+  },
+  {
+   "id": "memory.explain-with-memory",
+   "title": "explain_with_memory",
+   "language": "python",
+   "file": "backend/app/services/memory/explain.py",
+   "symbol": "explain_with_memory",
+   "startLine": 70,
+   "endLine": 124
+  },
+  {
+   "id": "prefs.profile-lines",
+   "title": "profile_lines",
+   "language": "python",
+   "file": "backend/app/services/memory/personalise.py",
+   "symbol": "profile_lines",
+   "startLine": 31,
+   "endLine": 53
+  },
+  {
+   "id": "memory.rewrite-question",
+   "title": "rewrite_question",
+   "language": "python",
+   "file": "backend/app/services/answering/rewriter.py",
+   "symbol": "rewrite_question",
+   "startLine": 236,
+   "endLine": 245
+  },
+  {
+   "id": "memory.save-turn",
+   "title": "MemoryService.save_turn",
+   "language": "python",
+   "file": "backend/app/services/memory/service.py",
+   "symbol": "MemoryService.save_turn",
+   "startLine": 272,
+   "endLine": 279
+  }
+ ]
+}

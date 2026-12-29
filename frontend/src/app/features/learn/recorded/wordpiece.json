@@ -1,0 +1,254 @@
+{
+ "about": "The embedding model's own tokenizer (WordPiece) on the same sentences tokenize() uses.",
+ "meta": {
+  "recordedOn": "2026-12-28",
+  "commit": "c477070",
+  "models": {
+   "embedding": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "machine": "Darwin arm64, CPU",
+  "generator": "backend/learning_tools/record_examples.py"
+ },
+ "cases": [
+  {
+   "text": "Error E-271: the DHCP leases were exhausted",
+   "pieces": [
+    "error",
+    "e",
+    "-",
+    "271",
+    ":",
+    "the",
+    "dh",
+    "##cp",
+    "leases",
+    "were",
+    "exhausted"
+   ]
+  },
+  {
+   "text": "Explainify understands unbelievably tricky questions!",
+   "pieces": [
+    "explain",
+    "##ify",
+    "understands",
+    "un",
+    "##bel",
+    "##ie",
+    "##va",
+    "##bly",
+    "tricky",
+    "questions",
+    "!"
+   ]
+  },
+  {
+   "text": "Why do vaccines work? Vaccination trains the immune system.",
+   "pieces": [
+    "why",
+    "do",
+    "vaccines",
+    "work",
+    "?",
+    "va",
+    "##cci",
+    "##nation",
+    "trains",
+    "the",
+    "immune",
+    "system",
+    "."
+   ]
+  },
+  {
+   "text": "The bikes' batteries are charging at the docks.",
+   "pieces": [
+    "the",
+    "bikes",
+    "'",
+    "batteries",
+    "are",
+    "charging",
+    "at",
+    "the",
+    "docks",
+    "."
+   ]
+  },
+  {
+   "text": "Café naïve résumé — Ünïcödé text",
+   "pieces": [
+    "cafe",
+    "naive",
+    "resume",
+    "—",
+    "unicode",
+    "text"
+   ]
+  },
+  {
+   "text": "E271, e-271 and E 271 all match",
+   "pieces": [
+    "e",
+    "##27",
+    "##1",
+    ",",
+    "e",
+    "-",
+    "271",
+    "and",
+    "e",
+    "271",
+    "all",
+    "match"
+   ]
+  },
+  {
+   "text": "Running runners ran; they run quickly",
+   "pieces": [
+    "running",
+    "runners",
+    "ran",
+    ";",
+    "they",
+    "run",
+    "quickly"
+   ]
+  },
+  {
+   "text": "It is what it is.",
+   "pieces": [
+    "it",
+    "is",
+    "what",
+    "it",
+    "is",
+    "."
+   ]
+  },
+  {
+   "text": "studies studied studying student",
+   "pieces": [
+    "studies",
+    "studied",
+    "studying",
+    "student"
+   ]
+  },
+  {
+   "text": "généralement les vélos sont rapides",
+   "pieces": [
+    "general",
+    "##ement",
+    "les",
+    "ve",
+    "##los",
+    "son",
+    "##t",
+    "rapid",
+    "##es"
+   ]
+  },
+  {
+   "text": "10:00 to 16:00 on weekdays",
+   "pieces": [
+    "10",
+    ":",
+    "00",
+    "to",
+    "16",
+    ":",
+    "00",
+    "on",
+    "weekdays"
+   ]
+  },
+  {
+   "text": "ﬁnancial ﬂows (ligatures) and ２０２６ full-width digits",
+   "pieces": [
+    "ﬁ",
+    "##nan",
+    "##cial",
+    "ﬂ",
+    "##ows",
+    "(",
+    "liga",
+    "##tures",
+    ")",
+    "and",
+    "[UNK]",
+    "full",
+    "-",
+    "width",
+    "digits"
+   ]
+  },
+  {
+   "text": "x² + y² = z²",
+   "pieces": [
+    "x",
+    "##²",
+    "+",
+    "y",
+    "##²",
+    "=",
+    "z",
+    "##²"
+   ]
+  },
+  {
+   "text": "connection connected connecting connections",
+   "pieces": [
+    "connection",
+    "connected",
+    "connecting",
+    "connections"
+   ]
+  },
+  {
+   "text": "happiness, happily, happy",
+   "pieces": [
+    "happiness",
+    ",",
+    "happily",
+    ",",
+    "happy"
+   ]
+  },
+  {
+   "text": "The sky looks blue because sunlight scatters.",
+   "pieces": [
+    "the",
+    "sky",
+    "looks",
+    "blue",
+    "because",
+    "sunlight",
+    "sc",
+    "##atter",
+    "##s",
+    "."
+   ]
+  },
+  {
+   "text": "under_scored snake_case words",
+   "pieces": [
+    "under",
+    "_",
+    "scored",
+    "snake",
+    "_",
+    "case",
+    "words"
+   ]
+  },
+  {
+   "text": "a an the",
+   "pieces": [
+    "a",
+    "an",
+    "the"
+   ]
+  }
+ ]
+}

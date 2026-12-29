@@ -1,0 +1,156 @@
+{
+ "about": "The committed Stage 6 LoRA run: its configuration and measured results.",
+ "source": "backend/training/experiments/lora-r16-bf16/",
+ "dims": {
+  "hidden": 2048,
+  "intermediate": 8192,
+  "heads": 32,
+  "kvHeads": 8,
+  "headDim": 64,
+  "layers": 16
+ },
+ "modules": [
+  {
+   "key": "self_attn.q_proj",
+   "in": 2048,
+   "out": 2048
+  },
+  {
+   "key": "self_attn.k_proj",
+   "in": 2048,
+   "out": 512
+  },
+  {
+   "key": "self_attn.v_proj",
+   "in": 2048,
+   "out": 512
+  },
+  {
+   "key": "self_attn.o_proj",
+   "in": 2048,
+   "out": 2048
+  },
+  {
+   "key": "mlp.gate_proj",
+   "in": 2048,
+   "out": 8192
+  },
+  {
+   "key": "mlp.up_proj",
+   "in": 2048,
+   "out": 8192
+  },
+  {
+   "key": "mlp.down_proj",
+   "in": 8192,
+   "out": 2048
+  }
+ ],
+ "rank": 16,
+ "scale": 2.0,
+ "layers": 16,
+ "dropout": 0.05,
+ "learningRate": 0.0002,
+ "iters": 1376,
+ "examples": {
+  "train_unique": 292,
+  "train_draws_per_epoch": 460,
+  "validation": 64,
+  "train_by_task": {
+   "explain": 146,
+   "quiz": 62,
+   "rag": 84
+  },
+  "validation_by_task": {
+   "explain": 37,
+   "quiz": 11,
+   "rag": 16
+  }
+ },
+ "parameters": {
+  "total_after_lora": 1235814400,
+  "trainable": 11272192,
+  "trainable_percent": 0.912
+ },
+ "valLossByTask": {
+  "before": {
+   "explain": 1.2535,
+   "quiz": 0.6559,
+   "rag": 1.3788
+  },
+  "selected": {
+   "explain": 1.0448,
+   "quiz": 0.4912,
+   "rag": 0.0815
+  }
+ },
+ "valCurve": [
+  {
+   "iteration": 0,
+   "loss": 1.129
+  },
+  {
+   "iteration": 99,
+   "loss": 0.9202
+  },
+  {
+   "iteration": 199,
+   "loss": 0.9263
+  },
+  {
+   "iteration": 299,
+   "loss": 0.9378
+  },
+  {
+   "iteration": 399,
+   "loss": 0.9122
+  },
+  {
+   "iteration": 499,
+   "loss": 0.8927
+  },
+  {
+   "iteration": 599,
+   "loss": 0.9092
+  },
+  {
+   "iteration": 699,
+   "loss": 0.9059
+  },
+  {
+   "iteration": 799,
+   "loss": 0.9009
+  },
+  {
+   "iteration": 899,
+   "loss": 0.9087
+  },
+  {
+   "iteration": 999,
+   "loss": 0.9517
+  },
+  {
+   "iteration": 1099,
+   "loss": 1.0051
+  },
+  {
+   "iteration": 1199,
+   "loss": 0.9766
+  },
+  {
+   "iteration": 1299,
+   "loss": 0.9938
+  },
+  {
+   "iteration": 1375,
+   "loss": 0.995
+  }
+ ],
+ "selected": {
+  "iteration": 500,
+  "loss": 0.8927
+ },
+ "wallHours": 1.57,
+ "peakMemoryGb": 8.221,
+ "adapterMb": 45.1
+}

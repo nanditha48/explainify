@@ -52,7 +52,13 @@ export const routes: Routes = [
       import('./features/under-the-hood/under-the-hood-page').then((m) => m.UnderTheHoodPage),
   },
   {
-    // Part 2, Milestone 5: a concept in three layers (?layer=understand|visualise|code).
+    // Part 2, Milestone 6: all 15 concepts, as five learning paths.
+    path: 'under-the-hood/concepts',
+    title: 'AI concepts — Explainify',
+    loadComponent: () => import('./features/learn/concepts/concepts-page').then((m) => m.ConceptsPage),
+  },
+  {
+    // A concept in four levels (?layer=understand|visualise|experiment|code) and a deep dive.
     path: 'under-the-hood/concepts/:conceptId',
     title: 'Concept — Explainify',
     loadComponent: () => import('./features/learn/concept-page').then((m) => m.ConceptPage),

@@ -1,0 +1,667 @@
+{
+ "id": "normalise.mismatched-quantities",
+ "title": "mismatched_quantities",
+ "language": "python",
+ "file": "backend/app/services/answering/normalise.py",
+ "symbol": "mismatched_quantities",
+ "startLine": 124,
+ "endLine": 138,
+ "commit": "acfeed49ceac8daaa2c55c67ad6d57e74971cecc",
+ "blobSha": "7f65a529ffdfdc152159de7aeb58de19cafc5bfe",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "mismatched_quantities"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "claim"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "evidence"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\""
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    Amounts the claim gives a different unit or currency than the evidence does: \"42 miles\" when"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    the evidence only says \"42 kilometres\", \"$0.25\" when it says \"0.25 pounds\". An NLI model barely"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    notices the unit, and the exact-number check only sees that 42 is there, so without this a"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    wrong unit passes. Only a number the evidence pairs with SOME unit, never this one, counts: a"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    number the evidence states bare (\"32 rules\") or not at all (the exact-number check's job) is"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    left alone. Both texts are normalised first, so \"£0.25\" and \"0.25 pounds\" agree."
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    \"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "claim_q"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "quantities"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "normalise_surface"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "claim"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "evidence_q"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "quantities"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "normalise_surface"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "evidence"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "units_of"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "dict"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "set"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "{}"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "number"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "unit"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "evidence_q"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "units_of"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "setdefault"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "number"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "set"
+   ],
+   [
+    "p",
+    "())"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "add"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "unit"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    " "
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "n",
+    "u"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "u"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "sorted"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "claim_q"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "units_of"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "and"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "u"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "units_of"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "n"
+   ],
+   [
+    "p",
+    "]]"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "A claim and its evidence."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Amounts the claim gives a different unit or currency than the evidence does."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "AnswerVerifier.verify",
+   "file": "backend/app/services/answering/verifier.py",
+   "line": 222,
+   "how": "static",
+   "entry": "verify.answer-verifier"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "claim-verification"
+  ]
+ }
+}

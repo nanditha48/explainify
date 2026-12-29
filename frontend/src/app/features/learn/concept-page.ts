@@ -1,4 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
+import { Component, ElementRef, afterRenderEffect, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { EMPTY, Observable, catchError, concatMap, defaultIfEmpty, filter, from, map, of, startWith, switchMap, take } from 'rxjs';
@@ -16,12 +17,15 @@ import { Catalogue } from './catalogue';
 import { CodeEntry, ConceptContent, SystemMap, Visual } from './catalogue.model';
 import { CodePanel } from './code-panel';
 import { Parts, RichText } from './rich-text';
+import { hueOf } from './concepts/lab-kit';
+import { LABS, Lab } from './concepts/labs';
 
-export type ConceptLayer = 'understand' | 'visualise' | 'code';
-const LAYERS: { id: ConceptLayer; label: string }[] = [
-  { id: 'understand', label: 'Understand' },
-  { id: 'visualise', label: 'Visualise' },
-  { id: 'code', label: 'In our code' },
+export type ConceptLayer = 'understand' | 'visualise' | 'experiment' | 'code';
+const LAYERS: { id: ConceptLayer; label: string; icon: string; say: string }[] = [
+  { id: 'understand', label: 'Understand', icon: '💡', say: 'What it is and why it matters' },
+  { id: 'visualise', label: 'Visualise', icon: '👀', say: 'See it working' },
+  { id: 'experiment', label: 'Experiment', icon: '🧪', say: 'Change it and watch' },
+  { id: 'code', label: 'In Explainify', icon: '🛠️', say: 'The real code behind it' },
 ];
 /** How many of this tab's recent requests are looked through for a "your run" picture. */
 const MAX_LOOKUPS = 5;
@@ -39,18 +43,22 @@ type State =
   | { status: 'error' }
   | { status: 'ready'; concept: ConceptContent; map: SystemMap; entries: CodeEntry[] };
 
+type LabState = { status: 'loading' } | { status: 'none' } | { status: 'ready'; lab: Lab };
+
 type RunState = { status: 'looking' } | { status: 'none' } | { status: 'found'; trace: Trace };
 
 /**
- * A concept, in three layers: Understand (teaching text), Visualise (an illustration, and where
- * possible the same steps from one of the learner's own recorded requests) and In our code (the
- * catalogued source that implements it, with the design decisions behind it).
+ * A concept, in four levels and a deep dive: Understand (teaching text), Visualise (the concept's
+ * interactive picture, its illustrations, and where possible the same steps from one of the
+ * learner's own recorded requests), Experiment (inputs to change, with the source of every result
+ * labelled), In Explainify (the catalogued source that implements it, with the design decisions
+ * behind it), then a collapsed technical deep dive.
  */
 @Component({
   selector: 'app-concept-page',
-  imports: [RouterLink, Provenance, RichText, Parts, CodePanel, StationPanel, RetrievalBranches],
+  imports: [NgComponentOutlet, RouterLink, Provenance, RichText, Parts, CodePanel, StationPanel, RetrievalBranches],
   templateUrl: './concept-page.html',
-  styleUrl: './concept-page.scss',
+  styleUrls: ['./concept-page.scss', './concept-hero.scss', './concept-foot.scss'],
 })
 export class ConceptPage {
   private readonly catalogue = inject(Catalogue);
@@ -67,8 +75,9 @@ export class ConceptPage {
 
   protected readonly current = computed<ConceptLayer>(() => {
     const l = this.layer();
-    return l === 'visualise' || l === 'code' ? l : 'understand';
+    return l === 'visualise' || l === 'experiment' || l === 'code' ? l : 'understand';
   });
+  protected readonly currentLayer = computed(() => LAYERS.find((l) => l.id === this.current())!);
 
   protected readonly state = toSignal(
     toObservable(this.conceptId).pipe(
@@ -86,15 +95,59 @@ export class ConceptPage {
     return s.status === 'ready' ? s.concept : null;
   });
 
-  /** The previous and next concepts of this concept's learning path. */
+  /** The concept's lab (its interactive visual and experiment), loaded with the concept. */
+  protected readonly lab = toSignal(
+    toObservable(this.conceptId).pipe(
+      switchMap((id) => {
+        const load = LABS[id];
+        if (!load) return of<LabState>({ status: 'none' });
+        return from(load()).pipe(
+          map((lab): LabState => ({ status: 'ready', lab })),
+          startWith<LabState>({ status: 'loading' }),
+          catchError(() => of<LabState>({ status: 'none' })),
+        );
+      }),
+    ),
+    { initialValue: { status: 'loading' } as LabState },
+  );
+
+  protected readonly hue = computed(() => hueOf(this.concept()?.path ?? 0));
+
+  /** Keeps the current stop of the path stepper in view when the stepper scrolls sideways (phones). */
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly centreStop = afterRenderEffect(() => {
+    this.stops();
+    const list = (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('.stops');
+    const here = list?.querySelector<HTMLElement>('li.here');
+    if (list && here && list.scrollWidth > list.clientWidth) {
+      list.scrollLeft = here.offsetLeft - (list.clientWidth - here.offsetWidth) / 2;
+    }
+  });
+  protected readonly hueOf = hueOf;
+
+  /** This concept's path, with every stop on it, for the position stepper. */
+  protected readonly stops = computed(() => {
+    const s = this.state();
+    if (s.status !== 'ready') return [];
+    const path = s.map.paths.find((p) => p.number === s.concept.path);
+    return (path?.concepts ?? []).map((id) => s.map.concepts.find((c) => c.id === id)!).filter(Boolean);
+  });
+
+  protected readonly related = computed(() => {
+    const s = this.state();
+    if (s.status !== 'ready') return [];
+    return s.concept.related.map((id) => s.map.concepts.find((c) => c.id === id)!).filter(Boolean);
+  });
+
+  /** The previous and next concepts, in reading order: along this path, then on to the next path. */
   protected readonly neighbours = computed(() => {
     const s = this.state();
     if (s.status !== 'ready') return { prev: null, next: null, path: null };
     const path = s.map.paths.find((p) => p.number === s.concept.path) ?? null;
-    const list = path?.concepts ?? [];
-    const i = list.indexOf(s.concept.id);
-    const title = (id: string | undefined) => (id ? (s.map.concepts.find((c) => c.id === id) ?? null) : null);
-    return { prev: i > 0 ? title(list[i - 1]) : null, next: i >= 0 ? title(list[i + 1]) : null, path };
+    const order = s.map.paths.flatMap((p) => p.concepts);
+    const i = order.indexOf(s.concept.id);
+    const summary = (id: string | undefined) => (id ? (s.map.concepts.find((c) => c.id === id) ?? null) : null);
+    return { prev: i > 0 ? summary(order[i - 1]) : null, next: i >= 0 ? summary(order[i + 1]) : null, path };
   });
 
   /** For each "your run" picture: the newest request of this tab whose trace has those steps. */

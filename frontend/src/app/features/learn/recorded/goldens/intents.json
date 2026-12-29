@@ -1,0 +1,166 @@
+{
+ "about": "Explainify's detect_intent() on these follow-ups (null: a new topic).",
+ "source": "backend/app/services/memory/followups.py::detect_intent",
+ "cases": [
+  {
+   "text": "make it simpler",
+   "intent": "simpler"
+  },
+  {
+   "text": "Make it simpler please",
+   "intent": "simpler"
+  },
+  {
+   "text": "simpler",
+   "intent": "simpler"
+  },
+  {
+   "text": "even simpler",
+   "intent": "simpler"
+  },
+  {
+   "text": "explain it like I'm five",
+   "intent": "simpler"
+  },
+  {
+   "text": "eli5",
+   "intent": "simpler"
+  },
+  {
+   "text": "too complicated",
+   "intent": "simpler"
+  },
+  {
+   "text": "I don't get it",
+   "intent": "simpler"
+  },
+  {
+   "text": "go deeper",
+   "intent": "deeper"
+  },
+  {
+   "text": "deeper",
+   "intent": "deeper"
+  },
+  {
+   "text": "more detail",
+   "intent": "deeper"
+  },
+  {
+   "text": "more technical",
+   "intent": "deeper"
+  },
+  {
+   "text": "in depth",
+   "intent": "deeper"
+  },
+  {
+   "text": "explain that again",
+   "intent": "again"
+  },
+  {
+   "text": "again",
+   "intent": "again"
+  },
+  {
+   "text": "repeat that",
+   "intent": "again"
+  },
+  {
+   "text": "once more",
+   "intent": "again"
+  },
+  {
+   "text": "give me another example",
+   "intent": "another_example"
+  },
+  {
+   "text": "another example",
+   "intent": "another_example"
+  },
+  {
+   "text": "one more example please",
+   "intent": "another_example"
+  },
+  {
+   "text": "a different example",
+   "intent": "another_example"
+  },
+  {
+   "text": "compare the two",
+   "intent": "compare"
+  },
+  {
+   "text": "compare them",
+   "intent": "compare"
+  },
+  {
+   "text": "compare",
+   "intent": "compare"
+  },
+  {
+   "text": "what's the difference between them",
+   "intent": "compare"
+  },
+  {
+   "text": "how do they differ",
+   "intent": "compare"
+  },
+  {
+   "text": "the previous one",
+   "intent": "previous"
+  },
+  {
+   "text": "go back to the earlier topic",
+   "intent": "previous"
+  },
+  {
+   "text": "the other one",
+   "intent": "previous"
+  },
+  {
+   "text": "what about the first topic",
+   "intent": "previous"
+  },
+  {
+   "text": "Why is it green?",
+   "intent": null
+  },
+  {
+   "text": "photosynthesis",
+   "intent": null
+  },
+  {
+   "text": "How do vaccines train the immune system?",
+   "intent": null
+  },
+  {
+   "text": "make it simpler but also explain why simpler organisms evolved first",
+   "intent": null
+  },
+  {
+   "text": "Simpler words",
+   "intent": "simpler"
+  },
+  {
+   "text": "less technical",
+   "intent": "simpler"
+  },
+  {
+   "text": "explain again",
+   "intent": "again"
+  },
+  {
+   "text": "compare these",
+   "intent": "compare"
+  },
+  {
+   "text": "dig deeper",
+   "intent": "deeper"
+  },
+  {
+   "text": "more advanced",
+   "intent": "deeper"
+  }
+ ]
+}

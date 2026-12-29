@@ -508,6 +508,8 @@
   "components": [
    "verification"
   ],
-  "concepts": []
+  "concepts": [
+   "claim-verification"
+  ]
  }
 }

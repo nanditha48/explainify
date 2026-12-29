@@ -1,0 +1,370 @@
+{
+ "about": "Explainify's split_text() on these texts, sizes and overlaps.",
+ "source": "backend/app/services/chunking.py::split_text",
+ "cases": [
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 40,
+   "overlap": 0,
+   "pieces": [
+    "Harbourline bikes live in docks.",
+    "To unlock a bike, scan the code on the",
+    "handlebar! Does the light stay red?",
+    "Then the bike is reserved.",
+    "Error E-271 means the tag wasn't read.",
+    "Push the bike back in and wait for",
+    "three beeps. Averyveryverylongwordwitho",
+    "utanyspacesatalltoforceahardcut ends",
+    "here. Riders under fourteen can't hire",
+    "a bike, and helmets are recommended",
+    "for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 40,
+   "overlap": 10,
+   "pieces": [
+    "Harbourline bikes live in docks.",
+    "in docks. To unlock a bike, scan the",
+    "scan the code on the handlebar!",
+    "handlebar! Does the light stay red?",
+    "stay red? Then the bike is reserved.",
+    "reserved.\nError E-271 means the tag",
+    "the tag wasn't read. Push the bike back",
+    "bike back in and wait for three beeps.",
+    "beeps. Averyveryverylongwordwithoutanysp",
+    "thoutanyspacesatalltoforceahardcut ends",
+    "ends here. Riders under fourteen can't",
+    "can't hire a bike, and helmets are",
+    "are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 40,
+   "overlap": 25,
+   "pieces": [
+    "Harbourline bikes live in docks.",
+    "bikes live in docks. To unlock a bike,",
+    "docks. To unlock a bike, scan the code",
+    "a bike, scan the code on the handlebar!",
+    "code on the handlebar!",
+    "ode on the handlebar!",
+    "de on the handlebar! Does the light",
+    "Does the light stay red?",
+    "oes the light stay red?",
+    "es the light stay red?",
+    "s the light stay red?",
+    "the light stay red? Then the bike is",
+    "red? Then the bike is reserved.",
+    "the bike is reserved.",
+    "he bike is reserved.",
+    "e bike is reserved.\nError E-271 means",
+    "E-271 means the tag wasn't read.",
+    "the tag wasn't read. Push the bike back",
+    "read. Push the bike back in and wait",
+    "bike back in and wait for three beeps.",
+    "wait for three beeps.",
+    "ait for three beeps.",
+    "it for three beeps. Averyveryverylongwor",
+    "Averyveryverylongwordwithoutanyspacesata",
+    "ngwordwithoutanyspacesatalltoforceahardc",
+    "yspacesatalltoforceahardcut ends here.",
+    "ends here. Riders under fourteen can't",
+    "under fourteen can't hire a bike, and",
+    "can't hire a bike, and helmets are",
+    "a bike, and helmets are recommended for",
+    "are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 60,
+   "overlap": 0,
+   "pieces": [
+    "Harbourline bikes live in docks.",
+    "To unlock a bike, scan the code on the handlebar!",
+    "Does the light stay red? Then the bike is reserved.",
+    "Error E-271 means the tag wasn't read.",
+    "Push the bike back in and wait for three beeps.",
+    "Averyveryverylongwordwithoutanyspacesatalltoforceahardcut",
+    "ends here. Riders under fourteen can't hire a bike, and",
+    "helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 60,
+   "overlap": 10,
+   "pieces": [
+    "Harbourline bikes live in docks.",
+    "in docks. To unlock a bike, scan the code on the handlebar!",
+    "handlebar! Does the light stay red?",
+    "stay red? Then the bike is reserved.",
+    "reserved.\nError E-271 means the tag wasn't read.",
+    "read. Push the bike back in and wait for three beeps.",
+    "beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahar",
+    "oforceahardcut ends here. Riders under fourteen can't hire",
+    "hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 60,
+   "overlap": 25,
+   "pieces": [
+    "Harbourline bikes live in docks.",
+    "bikes live in docks. To unlock a bike, scan the code on the",
+    "scan the code on the handlebar! Does the light stay red?",
+    "Does the light stay red? Then the bike is reserved.",
+    "the bike is reserved.\nError E-271 means the tag wasn't",
+    "means the tag wasn't read. Push the bike back in and wait",
+    "bike back in and wait for three beeps.",
+    "wait for three beeps. Averyveryverylongwordwithoutanyspacesa",
+    "longwordwithoutanyspacesatalltoforceahardcut ends here.",
+    "ends here. Riders under fourteen can't hire a bike, and",
+    "can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 90,
+   "overlap": 0,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar!",
+    "Does the light stay red? Then the bike is reserved.",
+    "Error E-271 means the tag wasn't read. Push the bike back in and wait for three beeps.",
+    "Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here.",
+    "Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 90,
+   "overlap": 10,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar!",
+    "handlebar! Does the light stay red? Then the bike is reserved.",
+    "reserved.\nError E-271 means the tag wasn't read.",
+    "read. Push the bike back in and wait for three beeps.",
+    "beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here.",
+    "here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 90,
+   "overlap": 25,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar!",
+    "code on the handlebar! Does the light stay red?",
+    "Does the light stay red? Then the bike is reserved.",
+    "the bike is reserved.\nError E-271 means the tag wasn't read.",
+    "the tag wasn't read. Push the bike back in and wait for three beeps.",
+    "wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends",
+    "ends here. Riders under fourteen can't hire a bike, and helmets are recommended for",
+    "are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 120,
+   "overlap": 0,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red?",
+    "Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps.",
+    "Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here.",
+    "Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 120,
+   "overlap": 10,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red?",
+    "stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read.",
+    "read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends",
+    "ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 120,
+   "overlap": 25,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red?",
+    "Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read.",
+    "the tag wasn't read. Push the bike back in and wait for three beeps.",
+    "wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here.",
+    "ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 200,
+   "overlap": 0,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read.",
+    "Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 200,
+   "overlap": 10,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read.",
+    "read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here.",
+    "here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 200,
+   "overlap": 25,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read.",
+    "the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here.",
+    "ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 400,
+   "overlap": 0,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 400,
+   "overlap": 10,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone.",
+   "size": 400,
+   "overlap": 25,
+   "pieces": [
+    "Harbourline bikes live in docks. To unlock a bike, scan the code on the handlebar! Does the light stay red? Then the bike is reserved.\nError E-271 means the tag wasn't read. Push the bike back in and wait for three beeps. Averyveryverylongwordwithoutanyspacesatalltoforceahardcut ends here. Riders under fourteen can't hire a bike, and helmets are recommended for everyone."
+   ]
+  },
+  {
+   "text": "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme.",
+   "size": 800,
+   "overlap": 120,
+   "pieces": [
+    "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly.",
+    "its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike.",
+    "on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme."
+   ]
+  },
+  {
+   "text": "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme.",
+   "size": 400,
+   "overlap": 60,
+   "pieces": [
+    "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes.",
+    "Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first.",
+    "its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding.",
+    "the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery.",
+    "have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme."
+   ]
+  },
+  {
+   "text": "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme.",
+   "size": 300,
+   "overlap": 0,
+   "pieces": [
+    "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service.",
+    "A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag.",
+    "Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly.",
+    "Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding.",
+    "After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery.",
+    "The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme."
+   ]
+  },
+  {
+   "text": "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme.",
+   "size": 250,
+   "overlap": 100,
+   "pieces": [
+    "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds.",
+    "rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service.",
+    "the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes.",
+    "rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag.",
+    "Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock.",
+    "firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first.",
+    "dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold.",
+    "placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends.",
+    "Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike.",
+    "boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage.",
+    "app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery.",
+    "charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike.",
+    "and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme."
+   ]
+  },
+  {
+   "text": "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme.",
+   "size": 160,
+   "overlap": 40,
+   "pieces": [
+    "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader.",
+    "tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds.",
+    "and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service.",
+    "the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours.",
+    "of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month.",
+    "Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag.",
+    "the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps.",
+    "into the dock and wait for three beeps. If E-271 appears twice, choose another dock.",
+    "appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first.",
+    "app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold.",
+    "the ride in the app removes the hold. Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends.",
+    "on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding.",
+    "the bike by the frame while boarding. After a crash, move to a safe place and check yourself for injuries before the bike.",
+    "yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage.",
+    "are never charged for reporting damage. Electric bikes have a range of about 40 kilometres on a full battery.",
+    "about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked.",
+    "the battery while the bike is parked. Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app.",
+    "to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme."
+   ]
+  },
+  {
+   "text": "short",
+   "size": 50,
+   "overlap": 0,
+   "pieces": [
+    "short"
+   ]
+  },
+  {
+   "text": "   padded   text   ",
+   "size": 6,
+   "overlap": 2,
+   "pieces": [
+    "padded",
+    "ed",
+    "text"
+   ]
+  },
+  {
+   "text": "no-spaces-at-all-in-this-text",
+   "size": 7,
+   "overlap": 3,
+   "pieces": [
+    "no-spac",
+    "paces-a",
+    "s-at-al",
+    "-all-in",
+    "-in-thi",
+    "this-te",
+    "-text"
+   ]
+  }
+ ]
+}

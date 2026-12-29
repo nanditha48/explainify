@@ -1,0 +1,698 @@
+{
+ "about": "Explainify's real BM25 index, embedding model, RRF and cross-encoder on the synthetic handbook.",
+ "meta": {
+  "recordedOn": "2026-12-28",
+  "commit": "c477070",
+  "models": {
+   "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+   "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "machine": "Darwin arm64, CPU",
+  "generator": "backend/learning_tools/record_examples.py"
+ },
+ "title": "Harbourline Bike Share: rider handbook (synthetic sample)",
+ "passages": [
+  {
+   "id": "P1",
+   "page": 1,
+   "text": "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service."
+  },
+  {
+   "id": "P2",
+   "page": 1,
+   "text": "A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month."
+  },
+  {
+   "id": "P3",
+   "page": 2,
+   "text": "Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock."
+  },
+  {
+   "id": "P4",
+   "page": 2,
+   "text": "When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold."
+  },
+  {
+   "id": "P5",
+   "page": 3,
+   "text": "Bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends. Fold the basket and hold the bike by the frame while boarding."
+  },
+  {
+   "id": "P6",
+   "page": 3,
+   "text": "After a crash, move to a safe place and check yourself for injuries before the bike. Report the crash in the app within 24 hours so the bike can be inspected. Riders are never charged for reporting damage."
+  },
+  {
+   "id": "P7",
+   "page": 4,
+   "text": "Electric bikes have a range of about 40 kilometres on a full battery. The battery level is shown on the handlebar display, and docks charge the battery while the bike is parked."
+  },
+  {
+   "id": "P8",
+   "page": 4,
+   "text": "Children under 14 may not hire a bike. Riders aged 14 to 17 need a guardian to accept the terms in the app. Helmets are recommended for every rider but are not required by the scheme."
+  }
+ ],
+ "rrfK": 60.0,
+ "queries": [
+  {
+   "id": "q-code",
+   "question": "What does E-271 mean?",
+   "why": "An exact code: keyword search finds it.",
+   "bm25Terms": [
+    "e",
+    "271",
+    "mean"
+   ],
+   "bm25": [
+    [
+     "P3",
+     6.466
+    ]
+   ],
+   "dense": [
+    [
+     "P3",
+     0.557
+    ],
+    [
+     "P7",
+     0.058
+    ],
+    [
+     "P6",
+     0.017
+    ],
+    [
+     "P1",
+     -0.001
+    ],
+    [
+     "P4",
+     -0.025
+    ],
+    [
+     "P8",
+     -0.029
+    ],
+    [
+     "P2",
+     -0.034
+    ],
+    [
+     "P5",
+     -0.041
+    ]
+   ],
+   "fused": [
+    [
+     "P3",
+     0.03279
+    ],
+    [
+     "P7",
+     0.01613
+    ],
+    [
+     "P6",
+     0.01587
+    ],
+    [
+     "P1",
+     0.01562
+    ],
+    [
+     "P4",
+     0.01538
+    ],
+    [
+     "P8",
+     0.01515
+    ],
+    [
+     "P2",
+     0.01493
+    ],
+    [
+     "P5",
+     0.01471
+    ]
+   ],
+   "rerank": [
+    [
+     "P3",
+     6.36
+    ],
+    [
+     "P7",
+     -10.6
+    ],
+    [
+     "P6",
+     -11.14
+    ],
+    [
+     "P1",
+     -11.2
+    ],
+    [
+     "P5",
+     -11.22
+    ],
+    [
+     "P8",
+     -11.23
+    ],
+    [
+     "P4",
+     -11.25
+    ],
+    [
+     "P2",
+     -11.26
+    ]
+   ]
+  },
+  {
+   "id": "q-paraphrase",
+   "question": "My bike is stuck and won't come out of the dock",
+   "why": "Different words, same meaning: meaning search finds it.",
+   "bm25Terms": [
+    "bike",
+    "stuck",
+    "won",
+    "come",
+    "dock"
+   ],
+   "bm25": [
+    [
+     "P3",
+     1.303
+    ],
+    [
+     "P1",
+     1.136
+    ],
+    [
+     "P7",
+     1.03
+    ],
+    [
+     "P4",
+     0.944
+    ],
+    [
+     "P5",
+     0.254
+    ],
+    [
+     "P6",
+     0.251
+    ],
+    [
+     "P8",
+     0.189
+    ]
+   ],
+   "dense": [
+    [
+     "P4",
+     0.628
+    ],
+    [
+     "P3",
+     0.471
+    ],
+    [
+     "P1",
+     0.454
+    ],
+    [
+     "P5",
+     0.271
+    ],
+    [
+     "P6",
+     0.233
+    ],
+    [
+     "P7",
+     0.225
+    ],
+    [
+     "P8",
+     0.114
+    ],
+    [
+     "P2",
+     -0.061
+    ]
+   ],
+   "fused": [
+    [
+     "P3",
+     0.03252
+    ],
+    [
+     "P4",
+     0.03202
+    ],
+    [
+     "P1",
+     0.032
+    ],
+    [
+     "P7",
+     0.03102
+    ],
+    [
+     "P5",
+     0.03101
+    ],
+    [
+     "P6",
+     0.03054
+    ],
+    [
+     "P8",
+     0.02985
+    ],
+    [
+     "P2",
+     0.01471
+    ]
+   ],
+   "rerank": [
+    [
+     "P4",
+     5.34
+    ],
+    [
+     "P3",
+     2.72
+    ],
+    [
+     "P1",
+     1.85
+    ],
+    [
+     "P7",
+     -4.13
+    ],
+    [
+     "P5",
+     -8.12
+    ],
+    [
+     "P6",
+     -8.56
+    ],
+    [
+     "P8",
+     -10.95
+    ],
+    [
+     "P2",
+     -11.25
+    ]
+   ]
+  },
+  {
+   "id": "q-price",
+   "question": "How much is a one-day ticket?",
+   "why": "A paraphrase with numbers in the answer.",
+   "bm25Terms": [
+    "much",
+    "one",
+    "day",
+    "ticket"
+   ],
+   "bm25": [
+    [
+     "P5",
+     1.307
+    ],
+    [
+     "P2",
+     1.179
+    ]
+   ],
+   "dense": [
+    [
+     "P2",
+     0.597
+    ],
+    [
+     "P5",
+     0.172
+    ],
+    [
+     "P7",
+     0.122
+    ],
+    [
+     "P6",
+     0.105
+    ],
+    [
+     "P8",
+     0.068
+    ],
+    [
+     "P1",
+     0.049
+    ],
+    [
+     "P3",
+     0.04
+    ],
+    [
+     "P4",
+     0.014
+    ]
+   ],
+   "fused": [
+    [
+     "P2",
+     0.03252
+    ],
+    [
+     "P5",
+     0.03252
+    ],
+    [
+     "P7",
+     0.01587
+    ],
+    [
+     "P6",
+     0.01562
+    ],
+    [
+     "P8",
+     0.01538
+    ],
+    [
+     "P1",
+     0.01515
+    ],
+    [
+     "P3",
+     0.01493
+    ],
+    [
+     "P4",
+     0.01471
+    ]
+   ],
+   "rerank": [
+    [
+     "P2",
+     1.33
+    ],
+    [
+     "P5",
+     -11.08
+    ],
+    [
+     "P7",
+     -11.18
+    ],
+    [
+     "P1",
+     -11.25
+    ],
+    [
+     "P3",
+     -11.25
+    ],
+    [
+     "P6",
+     -11.26
+    ],
+    [
+     "P8",
+     -11.27
+    ],
+    [
+     "P4",
+     -11.34
+    ]
+   ]
+  },
+  {
+   "id": "q-ferry",
+   "question": "Can I bring a bike on the boat?",
+   "why": "No shared words with the answer passage.",
+   "bm25Terms": [
+    "bring",
+    "bike",
+    "boat"
+   ],
+   "bm25": [
+    [
+     "P7",
+     0.267
+    ],
+    [
+     "P5",
+     0.254
+    ],
+    [
+     "P6",
+     0.251
+    ],
+    [
+     "P3",
+     0.242
+    ],
+    [
+     "P1",
+     0.237
+    ],
+    [
+     "P4",
+     0.197
+    ],
+    [
+     "P8",
+     0.189
+    ]
+   ],
+   "dense": [
+    [
+     "P5",
+     0.584
+    ],
+    [
+     "P1",
+     0.346
+    ],
+    [
+     "P7",
+     0.339
+    ],
+    [
+     "P8",
+     0.314
+    ],
+    [
+     "P6",
+     0.304
+    ],
+    [
+     "P4",
+     0.298
+    ],
+    [
+     "P3",
+     0.269
+    ],
+    [
+     "P2",
+     0.112
+    ]
+   ],
+   "fused": [
+    [
+     "P5",
+     0.03252
+    ],
+    [
+     "P7",
+     0.03227
+    ],
+    [
+     "P1",
+     0.03151
+    ],
+    [
+     "P6",
+     0.03126
+    ],
+    [
+     "P8",
+     0.03055
+    ],
+    [
+     "P3",
+     0.03055
+    ],
+    [
+     "P4",
+     0.0303
+    ],
+    [
+     "P2",
+     0.01471
+    ]
+   ],
+   "rerank": [
+    [
+     "P5",
+     -0.49
+    ],
+    [
+     "P1",
+     -4.54
+    ],
+    [
+     "P3",
+     -5.31
+    ],
+    [
+     "P8",
+     -7.85
+    ],
+    [
+     "P7",
+     -8.23
+    ],
+    [
+     "P4",
+     -9.11
+    ],
+    [
+     "P6",
+     -9.68
+    ],
+    [
+     "P2",
+     -11.25
+    ]
+   ]
+  },
+  {
+   "id": "q-crash",
+   "question": "What should I do if I fall off?",
+   "why": "Meaning, not wording.",
+   "bm25Terms": [
+    "fall",
+    "off"
+   ],
+   "bm25": [],
+   "dense": [
+    [
+     "P6",
+     0.266
+    ],
+    [
+     "P4",
+     0.206
+    ],
+    [
+     "P2",
+     0.022
+    ],
+    [
+     "P5",
+     0.006
+    ],
+    [
+     "P1",
+     -0.003
+    ],
+    [
+     "P3",
+     -0.008
+    ],
+    [
+     "P8",
+     -0.028
+    ],
+    [
+     "P7",
+     -0.062
+    ]
+   ],
+   "fused": [
+    [
+     "P6",
+     0.01639
+    ],
+    [
+     "P4",
+     0.01613
+    ],
+    [
+     "P2",
+     0.01587
+    ],
+    [
+     "P5",
+     0.01562
+    ],
+    [
+     "P1",
+     0.01538
+    ],
+    [
+     "P3",
+     0.01515
+    ],
+    [
+     "P8",
+     0.01493
+    ],
+    [
+     "P7",
+     0.01471
+    ]
+   ],
+   "rerank": [
+    [
+     "P6",
+     -5.3
+    ],
+    [
+     "P4",
+     -8.96
+    ],
+    [
+     "P3",
+     -10.11
+    ],
+    [
+     "P1",
+     -10.46
+    ],
+    [
+     "P5",
+     -11.01
+    ],
+    [
+     "P7",
+     -11.06
+    ],
+    [
+     "P8",
+     -11.11
+    ],
+    [
+     "P2",
+     -11.18
+    ]
+   ]
+  }
+ ]
+}

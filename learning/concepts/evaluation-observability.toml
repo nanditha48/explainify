@@ -1,0 +1,178 @@
+id = "evaluation-observability"
+title = "Evaluation and observability"
+path = 3
+order = 2
+implemented = "yes"
+components = ["evaluation", "observability"]
+icon = "📊"
+hook = "Measuring how well the system works, and seeing what happened inside one request."
+related = ["claim-verification", "hybrid-rrf", "fine-tuning"]
+
+[summary]
+beginner = """
+Evaluation answers "how good is it?" by testing the system on questions whose right answers are
+known, and scoring the results. Observability answers "what happened this time?" by recording each
+step of a request: what ran, how long it took and how it ended.
+"""
+technical = """
+The evaluation harness (`backend/evaluation/`) scores retrieval with rank metrics (P@k, R@k, MRR,
+nDCG@k) and answers with key facts, refusals and an independent NLI auditor, on split datasets with a
+locked test set. Observability is a request id on every log line, one structured event per unit of
+work (`emit`), and opt-in, sanitised execution traces built from `tracing.span`.
+"""
+
+[understand]
+why = """
+Without measurement, every change is a guess: a tweak that fixes one question can quietly break ten
+others. Evaluation turns "it seems better" into numbers on fixed questions. And when one request goes
+wrong, you need to see inside it: which step was slow, which check failed, what the model was told to
+do. That is observability.
+"""
+everyday = """
+- A school exam with a mark scheme: the same questions for everyone, scored the same way.
+- A car's dashboard and its service log: live readings now, a record to inspect later.
+- A parcel tracker showing every stop a delivery made, with times.
+"""
+analogy = """
+A sports team. Evaluation is the league table: results over many matches, compared fairly. Observability
+is the match replay: every pass and every mistake of one game, so you can see exactly where it went
+wrong.
+"""
+beginner = """
+**Evaluation.** Explainify has sets of questions with known right answers: which passage should be
+found, which facts the answer must contain, and which questions should be refused. Each search
+method is run on the same questions and scored. Two scores you can try below:
+
+- **Reciprocal rank**: if the first right passage is in position 1 you score 1, position 2 scores ½,
+  position 3 scores ⅓, and so on. Averaged over questions, that's **MRR**.
+- **nDCG**: rewards putting right passages near the top, with less credit the further down they are,
+  compared with the best possible order.
+
+These numbers decided real choices: hybrid search with reranking scored best, so it is the default.
+
+**Observability.** Every request gets an id that appears on every log line it causes, and each piece
+of work writes one structured log event with counts and timings, never your text. When you switch
+recording on, Explainify also keeps a trace: a tree of the steps that actually ran, with their
+timings and outcomes, which is what the Request journeys and this map's overlay show.
+"""
+technical = """
+Retrieval metrics (`evaluation/metrics.py`): P@k is the share of the top k that is relevant; R@k
+the share of evidence items covered in the top k; reciprocal rank 1/rank of the first relevant
+result (0 if none); nDCG@k = DCG@k / ideal DCG@k with DCG = Σ relᵢ / log₂(i + 1). Answer metrics
+separate deterministic checks (key facts as whole tokens, refusal correctness, citation ranges) from
+model-based ones (faithfulness by an independent, larger NLI auditor whose own accuracy against human
+labels is reported). Datasets are split dev / validation / test, and thresholds are tuned only on
+dev and validation.
+
+Logs: a middleware assigns or accepts an `X-Request-ID`, a logging filter stamps it on every line,
+and `emit` writes one event per unit of work (`ask`, `explain`, `mcp_tool`, `request`, `error`),
+redacting any field that looks like free text. Traces: `tracing.span(name, code_ref=…, **meta)`
+opens a span only when the request is traced (off by default, opt-in per browser tab), records
+`ok` or an error code, and never swallows the exception; metadata passes an allowlist and value
+cleaning, and traces expire after 30 minutes in a per-session store.
+"""
+example = """
+In the committed Phase 4 evaluation (43 questions), MRR rose from 0.862 for BM25 and 0.875 for dense
+search to 0.919 for hybrid RRF and 0.965 with reranking, while mean latency rose from 4.1 ms to
+79.7 ms. That table, below, is the evidence behind the default retrieval mode.
+"""
+limits = """
+- A score is only as good as its test questions: a small or unrepresentative set misleads.
+- Model-based metrics (an NLI auditor) can be wrong themselves, which is why their accuracy is measured.
+- Key-fact matching can't tell a fact stated from a fact negated.
+- Traces show what ran and how long it took, never the text, so they can't explain why the model wrote what it wrote.
+"""
+
+[[understand.check]]
+question = "Why keep a locked test set that thresholds are never tuned on?"
+answer = """
+If you tune on the test questions, the score measures how well you fitted those questions, not how the
+system will do on new ones. The locked set gives an honest final estimate.
+"""
+
+[[understand.check]]
+question = "What is the reciprocal rank when the first relevant result is in position 4?"
+answer = "1/4 = 0.25. If no relevant result appears at all, it is 0."
+
+[[understand.check]]
+question = "Why do Explainify's logs and traces never contain your question?"
+answer = """
+Privacy. They carry counts, ids, timings and outcomes; the question appears only as a fingerprint
+(a hash), and any field that looks like free text is redacted before it is written.
+"""
+
+[[visualise]]
+kind = "your-run"
+title = "Your request, step by step"
+caption = """
+From your most recent recorded request in this tab: every step that actually ran, with its timing and
+outcome. This is the trace itself.
+"""
+spans = ["request", "request.validation", "prompt.construction", "llm.inference", "response.assembly"]
+view = "stations"
+
+[[decision]]
+text = """
+Request ids plus one structured event per unit of work, rather than OpenTelemetry or a hosted
+tracing service: no collector or cloud backend, in line with the zero-cost, local-only rule.
+"""
+source = "docs/phase5-stage5-evaluation-observability.md#5-observability"
+
+[[decision]]
+text = """
+Every metric is marked deterministic or model-based, and the model-based auditor's own accuracy is
+measured against human labels.
+"""
+source = "docs/phase5-stage5-evaluation-observability.md#4-metrics"
+
+[[code]]
+id = "eval.reciprocal-rank"
+
+[[code]]
+id = "eval.ndcg"
+
+[[code]]
+id = "observability.emit"
+source = "backend/app/core/observability.py::emit"
+inputs = "A logger, an event name and its fields."
+outputs = "One structured log line (text or JSON), with any free-text-looking field redacted."
+
+[[code]]
+id = "tracing.span"
+
+[deep]
+terms = [
+  ["Ground truth", "The known right answers a system is scored against."],
+  ["P@k / R@k", "Precision and recall in the top k results."],
+  ["MRR", "Mean reciprocal rank: the average of 1 / (position of the first right result)."],
+  ["nDCG@k", "Normalised discounted cumulative gain: rewards right results near the top, scaled so the ideal order scores 1."],
+  ["Dev / validation / test", "Data for designing, for tuning and for the final, untouched estimate."],
+  ["Trace / span", "A trace is one request's tree of steps; a span is one step with its timing and outcome."],
+  ["Request id", "An identifier stamped on every log line of one request, to follow it through the logs."],
+]
+math = """
+RR = 1 / rank of the first relevant result. DCG@k = Σᵢ₌₁ᵏ relᵢ / log₂(i + 1); with relevant results at
+positions 2 and 4 of 5: DCG = 1/log₂3 + 1/log₂5 ≈ 0.631 + 0.431 = 1.062. With 2 relevant results the
+ideal order (positions 1 and 2) gives 1 + 0.631 = 1.631, so nDCG@5 ≈ 0.651.
+"""
+tradeoffs = """
+- Deterministic metrics are cheap and repeatable but crude; model-based ones catch more and need measuring themselves.
+- Recording traces helps learning and debugging, so they are opt-in, sanitised and short-lived for privacy.
+- Plain JSON log lines are less powerful than a tracing platform, but free, local and easy to query.
+"""
+
+[[deep.interview]]
+question = "MRR or nDCG: which would you report for retrieval, and why?"
+answer = """
+Both answer different questions. MRR cares only about the first right result, which suits a system
+that mostly needs one good passage. nDCG credits every relevant result by position, which matters when
+the answer needs several passages. Explainify reports both, plus recall at k.
+"""
+
+[[deep.interview]]
+question = "How do you make traces useful without leaking user data?"
+answer = """
+Record structure and measurements, never content: step names, timings, counts, ids, scores and error
+codes, through an allowlist of keys and value cleaning. Make tracing opt-in, bind traces to the
+browser session that created them, and expire them. Explainify's traces follow all four rules.
+"""

@@ -15,27 +15,32 @@
 [[path]]
 number = 1
 title = "How an LLM answers"
-planned = ["LLM fundamentals and transformers", "Tokens and tokenisation", "Prompt engineering and structured outputs"]
+teaches = "What a language model really does when it writes, the tokens it reads, and how Explainify's prompts get a reliable, structured reply."
+concepts = ["llm-fundamentals", "tokens", "prompts-structured-output"]
 
 [[path]]
 number = 2
 title = "Teaching it your documents"
+teaches = "How Explainify finds the right passages in your PDF, by keywords and by meaning, and answers only from them."
 concepts = ["chunking-ingestion", "embeddings", "bm25-dense", "hybrid-rrf", "reranking", "rag"]
 
 [[path]]
 number = 3
 title = "Keeping answers honest"
-planned = ["Claim verification and hallucination prevention", "Evaluation and observability"]
+teaches = "How Explainify checks each claim against the document, and how its retrieval and answers are measured and traced."
+concepts = ["claim-verification", "evaluation-observability"]
 
 [[path]]
 number = 4
 title = "The application around it"
-planned = ["LangGraph and workflows", "Memory systems", "MCP and tool integration"]
+teaches = "The workflow that runs an answer step by step, how follow-ups and preferences are remembered, and how other AI tools can use Explainify."
+concepts = ["langgraph", "memory", "mcp"]
 
 [[path]]
 number = 5
 title = "Changing the model itself"
-planned = ["Fine-tuning, SFT and LoRA"]
+teaches = "What fine-tuning and LoRA change inside a model, and what Explainify's own experiment found."
+concepts = ["fine-tuning"]
 
 # --- Components --------------------------------------------------------------------------------------
 

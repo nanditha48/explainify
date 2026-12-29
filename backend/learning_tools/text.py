@@ -34,10 +34,15 @@ def blocks(markdown: str) -> list[dict]:
         lines = [line.strip() for line in raw.strip().splitlines() if line.strip()]
         if not lines:
             continue
-        if all(line.startswith("- ") for line in lines):
-            out.append({"type": "ul", "items": [inline(line[2:].strip()) for line in lines]})
-        elif lines[0].startswith("- "):
-            raise ValueError(f"a list mixes bullet and non-bullet lines: {lines[0][:40]!r}")
+        if lines[0].startswith("- "):
+            # A line that doesn't start with "- " continues the item above it (a wrapped bullet).
+            items: list[str] = []
+            for line in lines:
+                if line.startswith("- "):
+                    items.append(line[2:].strip())
+                else:
+                    items[-1] += " " + line
+            out.append({"type": "ul", "items": [inline(item) for item in items]})
         else:
             out.append({"type": "p", "parts": inline(" ".join(lines))})
     return out

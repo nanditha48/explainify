@@ -716,6 +716,8 @@
   "components": [
    "rag-answering"
   ],
-  "concepts": []
+  "concepts": [
+   "claim-verification"
+  ]
  }
 }

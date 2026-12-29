@@ -1,0 +1,378 @@
+{
+ "id": "memory.detect-intent",
+ "title": "detect_intent",
+ "language": "python",
+ "file": "backend/app/services/memory/followups.py",
+ "symbol": "detect_intent",
+ "startLine": 86,
+ "endLine": 90,
+ "commit": "3baed8871a957c36fa9c44961595a2d67f938148",
+ "blobSha": "02ab430e4a04e884ee3cab8ade8713771ea19b31",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "detect_intent"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "split"
+   ],
+   [
+    "p",
+    "())"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    ">"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "MAX_INTENT_WORDS"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "lowered"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "text"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "lower"
+   ],
+   [
+    "p",
+    "()"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "strip"
+   ],
+   [
+    "p",
+    "()"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "next"
+   ],
+   [
+    "p",
+    "(("
+   ],
+   [
+    "n",
+    "name"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "for"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "name"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pattern"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "in"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "INTENTS"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "pattern"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "search"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "lowered"
+   ],
+   [
+    "p",
+    ")),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The learner's message."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The follow-up intent it matches, or None for a new topic."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "resolve_follow_up",
+   "file": "backend/app/services/memory/followups.py",
+   "line": 99,
+   "how": "static",
+   "entry": "memory.resolve-follow-up"
+  },
+  {
+   "symbol": "resolve_follow_up",
+   "file": "backend/app/services/memory/followups.py",
+   "line": 128,
+   "how": "static",
+   "entry": "memory.resolve-follow-up"
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "memory"
+  ]
+ }
+}

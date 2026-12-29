@@ -1,0 +1,1187 @@
+{
+ "id": "graph.answer-state",
+ "title": "AnswerState",
+ "language": "python",
+ "file": "backend/app/services/answering/graph.py",
+ "symbol": "AnswerState",
+ "startLine": 107,
+ "endLine": 145,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "afd54e311b3c8ce068a62cad1703b0d2e6ee3f17",
+ "lines": [
+  [
+   [
+    "k",
+    "class"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nc",
+    "AnswerState"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "TypedDict"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "total"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "False"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# Input (set by answer_with_graph)"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "document_id"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "question"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "history"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Sequence"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "HistoryTurn"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "mode"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "conversation"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ConversationRow"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# already opened (owner, kind, document checked) by the caller"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# load_memory"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "memory_turns"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# earlier turns loaded; None = not in a conversation"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# prepare"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "document"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "DocumentRow"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "title"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "requested_mode"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalMode"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "coverage_enabled"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "bool"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "verify_enabled"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "bool"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "max_attempts"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# 1 generation + at most 1 retry"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# classify / rewrite"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "rewrite"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Rewrite"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# None after classify = \"looks like a follow-up: try the LLM rewrite\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "query"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# what retrieval and generation use (the rewrite, or the question as asked)"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# retrieve / select_context / check_coverage"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "retrieval"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalResult"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "context"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ContextSelection"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "info"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RetrievalInfo"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "passages"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "Candidate"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "coverage"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Coverage"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# generate ⇄ verify"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "attempts"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "AttemptTrace"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "draft"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "RagAnswerDraft"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "verification"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Verification"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# of the latest draft"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "best"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "tuple"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "RagAnswerDraft"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Verification"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# the draft to answer with, if any"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "rejected_claims"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# named in the retry prompt"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "general_knowledge"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# outcome"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "abstain_reason"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AbstentionReason"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# set by the node that found there is no answer"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "partial_rejected"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "response"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AskResponse"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "c1",
+    "# tracing"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "timings"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "dict"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "float"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "steps"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "StepTrace"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Set by the caller and by each node."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Everything one request's routers can read."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "langgraph"
+  ]
+ }
+}

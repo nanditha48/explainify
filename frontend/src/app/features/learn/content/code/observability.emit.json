@@ -1,0 +1,751 @@
+{
+ "id": "observability.emit",
+ "title": "emit",
+ "language": "python",
+ "file": "backend/app/core/observability.py",
+ "symbol": "emit",
+ "startLine": 142,
+ "endLine": 155,
+ "commit": "93cadebd9afb8659930a2eeb82e17f966df0fc15",
+ "blobSha": "dca601d8d52160ee7fce7e579c19f9b4750dfc96",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "emit"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "logger"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "logging"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "Logger"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "event"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "level"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "logging"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "INFO"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "*"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "label"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "         "
+   ],
+   [
+    "o",
+    "**"
+   ],
+   [
+    "n",
+    "fields"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Any"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"Log one structured event. Text format: `label k=v k=v` (label defaults to the event name,"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    so existing log lines such as `MCP tool=… outcome=…` keep their wording); JSON format: the"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    event name and the fields."
+   ]
+  ],
+  [],
+  [
+   [
+    "sd",
+    "    A field that fails the free-text check is replaced by <redacted> and reported by name: logging"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    must never fail a request, and must never write the text either.\"\"\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "unsafe"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "unsafe_fields"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "fields"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "unsafe"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "fields"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_redact"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "fields"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "set"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "unsafe"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "logging"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "getLogger"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "warning"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"event "
+   ],
+   [
+    "si",
+    "%s"
+   ],
+   [
+    "s2",
+    ": field(s) "
+   ],
+   [
+    "si",
+    "%s"
+   ],
+   [
+    "s2",
+    " redacted (possible free text)\""
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                                            "
+   ],
+   [
+    "n",
+    "event"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\",\""
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "join"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "unsafe"
+   ],
+   [
+    "p",
+    "))"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "logger"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "log"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "level"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "%s"
+   ],
+   [
+    "s2",
+    " "
+   ],
+   [
+    "si",
+    "%s"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "label"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "or"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "event"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "_render"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "fields"
+   ],
+   [
+    "p",
+    "),"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "extra"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "s2",
+    "\"event\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "event"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"fields\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "fields"
+   ],
+   [
+    "p",
+    "})"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "A logger, an event name and its fields."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "One structured log line (text or JSON), with any free-text-looking field redacted."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "create_app.observe",
+   "file": "backend/app/main.py",
+   "line": 85,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "create_app.handle_app_error",
+   "file": "backend/app/main.py",
+   "line": 93,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "create_app.handle_validation_error",
+   "file": "backend/app/main.py",
+   "line": 106,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "_run_call",
+   "file": "backend/app/mcp_server/server.py",
+   "line": 273,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "log_answer",
+   "file": "backend/app/services/answering/common.py",
+   "line": 385,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "_log_explain",
+   "file": "backend/app/services/memory/explain.py",
+   "line": 131,
+   "how": "static",
+   "entry": null
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "evaluation-observability"
+  ]
+ }
+}

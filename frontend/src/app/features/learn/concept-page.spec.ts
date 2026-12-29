@@ -61,7 +61,12 @@ describe('ConceptPage', () => {
     expect(el.querySelector('.layers a.active')!.textContent).toContain('Understand');
     expect(el.textContent).toContain(text(c.understand.analogy[0]));
     expect(el.textContent).toContain(text(c.understand.beginner[0]));
-    expect(el.querySelectorAll('details.check').length).toBe(c.understand.check.length);
+    expect(el.querySelectorAll('section.card details.check').length).toBe(c.understand.check.length);
+    expect(el.textContent).toContain(text(c.understand.why[0]));
+    const everyday = c.understand.everyday[0];
+    for (const item of 'items' in everyday ? everyday.items : [everyday.parts]) {
+      expect(el.textContent).toContain(item.map((p) => p[1]).join(''));
+    }
     expect(el.querySelector('app-provenance')!.textContent).toContain('Illustration');
   });
 
@@ -81,7 +86,7 @@ describe('ConceptPage', () => {
 
   it('Visualise: an illustration is labelled as one, and with no recorded request shows an honest empty state', async () => {
     const { el } = await open('rag', 'visualise');
-    const sections = [...el.querySelectorAll('section.card')];
+    const sections = [...el.querySelectorAll('section.visual')];
     expect(sections[0].querySelector('app-provenance')!.textContent).toContain('Illustration');
     expect(sections[1].textContent).toContain('None of this tab’s recent recorded requests ran these steps');
     expect(sections[1].querySelector('app-provenance')).toBeNull();
@@ -98,7 +103,7 @@ describe('ConceptPage', () => {
     await settle(page.fixture);
     http.expectOne(`/api/traces/${ASK_SUPPORTED.traceId}`).flush(ASK_SUPPORTED);
     await settle(page.fixture);
-    const run = [...page.el.querySelectorAll('section.card')][1];
+    const run = [...page.el.querySelectorAll('section.visual')][1];
     expect(run.querySelector('app-provenance')!.textContent).toContain('Ran for you');
     const panels = [...run.querySelectorAll('app-station-panel')];
     const wanted = ['context.selection', 'answer.generate', 'answer.verify'];
@@ -121,8 +126,9 @@ describe('ConceptPage', () => {
 
   it('links to the previous and next concepts of its path', async () => {
     const { el } = await open('hybrid-rrf');
-    const links = [...el.querySelectorAll('.pager a')].map((a) => a.getAttribute('href'));
+    const links = [...el.querySelectorAll('.pager a:not(.all)')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(['/under-the-hood/concepts/bm25-dense', '/under-the-hood/concepts/reranking']);
+    expect(el.querySelector('.pager a.all')!.getAttribute('href')).toBe('/under-the-hood/concepts');
   });
 
   it('says so for a concept that doesn’t exist', async () => {

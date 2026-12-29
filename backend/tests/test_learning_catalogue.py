@@ -105,6 +105,7 @@ SYSTEM_MAP = """\
 [[path]]
 number = 1
 title = "Searching"
+teaches = "How to find **things**."
 concepts = ["searching"]
 
 [[path]]
@@ -208,12 +209,17 @@ path = 1
 order = 1
 implemented = "yes"
 components = ["search"]
+icon = "🔎"
+hook = "Find things."
+related = []
 
 [summary]
 beginner = "Finding things."
 technical = "An `Index`."
 
 [understand]
+why = "Because lists get long."
+everyday = "- A phone book."
 analogy = "A library card index."
 beginner = """
 A paragraph.
@@ -253,6 +259,19 @@ view = "stations"
 [[decision]]
 text = "Search is simple."
 source = "docs/design.md#why-search"
+
+[deep]
+terms = [["Index", "A lookup table."]]
+math = "O(1) per lookup."
+tradeoffs = "- Memory for speed."
+
+[[deep.interview]]
+question = "Why an index?"
+answer = "Speed."
+
+[[deep.interview]]
+question = "What does it cost?"
+answer = "Memory."
 
 [[code]]
 id = "search.search"
@@ -428,7 +447,8 @@ def test_system_map_maps_spans_edges_and_code_refs(repo: Path):
     assert deps["web"][0]["evidence"]["matchedIn"] == "api.handle"
     assert m["codeRefIndex"]["app.services.search:Index.lookup"] == "search.lookup"
     assert m["coverage"]["codeRefs"] == m["coverage"]["explained"] == 3
-    assert m["paths"][1] == {"number": 2, "title": "Later", "concepts": [], "planned": ["Something later"]}
+    assert m["paths"][0]["teaches"] == [["t", "How to find "], ["b", "things"], ["t", "."]]
+    assert m["paths"][1] == {"number": 2, "title": "Later", "concepts": [], "teaches": [], "planned": ["Something later"]}
 
 
 def test_concept_text_is_compiled_to_safe_blocks(repo: Path):
@@ -440,6 +460,13 @@ def test_concept_text_is_compiled_to_safe_blocks(repo: Path):
     assert c["decisions"] == [{"text": [{"type": "p", "parts": [["t", "Search is simple."]]}],
                                "source": "docs/design.md#why-search", "heading": "Why search"}]
     assert [e["id"] for e in c["codeEntries"]] == ["search.search", "search.lookup", "db.items"]
+
+
+def test_wrapped_bullet_lines_continue_their_item():
+    from learning_tools.text import blocks
+    assert blocks("- one\n  still one\n- two") == [
+        {"type": "ul", "items": [[["t", "one still one"]], [["t", "two"]]]}]
+    assert blocks("Not a list\n- dash") == [{"type": "p", "parts": [["t", "Not a list - dash"]]}]
 
 
 def test_output_is_byte_for_byte_reproducible(repo: Path):
@@ -717,6 +744,30 @@ def test_manifest_shape_errors_are_reported(repo: Path):
     errs = errors(repo)
     assert [e for e in errs if "implemented must be" in e]
     assert [e for e in errs if "unknown key 'surprise'" in e]
+
+
+def test_a_code_reference_must_be_defined_somewhere(repo: Path):
+    append(repo, "learning/concepts/searching.toml", '\n[[code]]\nid = "search.nowhere"\n')
+    commit(repo)
+    one_error(repo, "searching", "no code entry 'search.nowhere' is defined in any manifest")
+
+
+def test_deep_dive_and_related_are_validated(repo: Path):
+    edit(repo, "learning/concepts/searching.toml", 'related = []', 'related = ["searching", "ghost"]')
+    edit(repo, "learning/concepts/searching.toml", 'question = "What does it cost?"\nanswer = "Memory."', '')
+    edit(repo, "learning/concepts/searching.toml", '[[deep.interview]]\n\n', '')
+    errs = errors(repo)
+    assert [e for e in errs if "related must list other concepts" in e]
+    assert [e for e in errs if "at least 2 interview questions" in e]
+
+
+def test_deep_dive_and_understand_extras_are_compiled(repo: Path):
+    c = load(bc.build(repo), "concepts/searching.json")
+    assert c["icon"] == "🔎" and c["hook"] == "Find things." and c["related"] == []
+    assert c["understand"]["why"] == [{"type": "p", "parts": [["t", "Because lists get long."]]}]
+    assert c["understand"]["everyday"] == [{"type": "ul", "items": [[["t", "A phone book."]]]}]
+    assert c["deep"]["terms"] == [{"term": "Index", "meaning": [["t", "A lookup table."]]}]
+    assert [q["question"] for q in c["deep"]["interview"]] == [[["t", "Why an index?"]], [["t", "What does it cost?"]]]
 
 
 def test_every_problem_is_reported_at_once(repo: Path):

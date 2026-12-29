@@ -417,11 +417,15 @@ def build(root: Path) -> dict[str, bytes]:
 
     # Code entries, from every manifest.
     entries: dict[str, Entry] = {}
+    references: list[tuple[str, str]] = []  # (where, id): a concept reusing an entry defined elsewhere
     owners: list[tuple[str, list[dict]]] = [("learning/system-map.toml", system.get("code", []))]
     owners += [(rel, data.get("code", [])) for rel, data in concepts_raw]
     for rel, specs in owners:
         for spec in specs:
             where = f"{rel} · [[code]] {spec.get('id', '?')}"
+            if rel != "learning/system-map.toml" and set(spec) == {"id"}:
+                references.append((where, spec["id"]))  # checked once every entry is known
+                continue
             if not _keys(spec, where, {"id", "source"}, {"title", "inputs", "outputs", "note"}, problems):
                 continue
             eid, source = spec["id"], spec["source"]
@@ -436,6 +440,9 @@ def build(root: Path) -> dict[str, bytes]:
                 continue
             file, symbol = source.split("::")
             entries[eid] = Entry(eid, rel, file, symbol, spec)
+    for where, eid in references:
+        if eid not in entries:
+            problems.add(where, f"no code entry '{eid}' is defined in any manifest")
     for entry in entries.values():
         _resolve_entry(entry, repo, problems)
 
@@ -673,8 +680,9 @@ def build(root: Path) -> dict[str, bytes]:
     concepts_out: dict[str, dict] = {}
     for rel, data in concepts_raw:
         where = f"{rel}"
-        if not _keys(data, where, {"id", "title", "path", "order", "implemented", "summary", "understand",
-                                   "visualise", "code", "components"}, {"decision"}, problems):
+        if not _keys(data, where, {"id", "title", "path", "order", "implemented", "icon", "hook", "summary",
+                                   "understand", "visualise", "code", "components", "related", "deep"},
+                     {"decision"}, problems):
             continue
         cid = data["id"]
         if not ID.match(str(cid)) or Path(rel).stem != cid:
@@ -685,8 +693,22 @@ def build(root: Path) -> dict[str, bytes]:
         summary = data["summary"]
         u = data["understand"]
         _keys(summary, f"{where} · summary", {"beginner", "technical"}, set(), problems)
-        _keys(u, f"{where} · understand", {"beginner", "technical", "analogy", "example", "limits", "check"}, set(),
-              problems)
+        _keys(u, f"{where} · understand", {"beginner", "technical", "analogy", "why", "everyday", "example", "limits",
+                                            "check"}, set(), problems)
+        deep = data["deep"]
+        _keys(deep, f"{where} · deep", {"terms", "tradeoffs", "interview"}, {"math"}, problems)
+        terms = deep.get("terms", [])
+        if not terms or not all(isinstance(t, list) and len(t) == 2 and all(isinstance(x, str) and x.strip() for x in t)
+                                for t in terms):
+            problems.add(f"{where} · deep", "terms must be a non-empty list of [term, meaning] pairs")
+            terms = []
+        interview = deep.get("interview", [])
+        if len(interview) < 2:
+            problems.add(f"{where} · deep", "the deep dive needs at least 2 interview questions")
+        if not isinstance(data["icon"], str) or not data["icon"].strip() or len(data["icon"]) > 4:
+            problems.add(where, "icon must be one emoji")
+        if not isinstance(data["related"], list) or cid in data["related"]:
+            problems.add(where, "related must list other concepts")
         checks = u.get("check", [])
         if len(checks) < 3:
             problems.add(where, "understand needs at least 3 self-check questions")
@@ -729,27 +751,40 @@ def build(root: Path) -> dict[str, bytes]:
         try:
             understand = {
                 "beginner": blocks(u.get("beginner", "")), "technical": blocks(u.get("technical", "")),
-                "analogy": blocks(u.get("analogy", "")), "example": blocks(u.get("example", "")),
+                "analogy": blocks(u.get("analogy", "")), "why": blocks(u.get("why", "")),
+                "everyday": blocks(u.get("everyday", "")), "example": blocks(u.get("example", "")),
                 "limits": blocks(u.get("limits", "")),
                 "check": [{"question": inline(" ".join(_text(q, "question", where, problems).split())), "answer": blocks(q.get("answer", ""))}
                           for q in checks],
+            }
+            deep_out = {
+                "terms": [{"term": t, "meaning": inline(" ".join(m.split()))} for t, m in terms],
+                "math": blocks(deep["math"]) if deep.get("math") else [],
+                "tradeoffs": blocks(deep.get("tradeoffs", "")),
+                "interview": [{"question": inline(" ".join(_text(q, "question", where, problems).split())),
+                               "answer": blocks(q.get("answer", ""))} for q in interview],
             }
         except ValueError as exc:
             problems.add(where, str(exc))
             continue
         concepts_out[cid] = {
             "id": cid, "title": data["title"], "path": data["path"], "order": data["order"],
-            "implemented": data["implemented"],
+            "implemented": data["implemented"], "icon": data["icon"], "hook": " ".join(str(data["hook"]).split()),
             "summary": {"beginner": blocks(summary.get("beginner", "")), "technical": blocks(summary.get("technical", ""))},
             "understand": understand, "visualise": visuals, "code": code_ids, "decisions": decisions,
-            "components": data["components"],
+            "components": data["components"], "related": data["related"], "deep": deep_out,
         }
+
+    for k, c in concepts_out.items():
+        for r in c["related"]:
+            if r not in concepts_out:
+                problems.add(f"learning/concepts/{k}.toml", f"related concept '{r}' has no manifest")
 
     # Learning paths.
     paths_out = []
     for p in system.get("path", []):
         where = f"learning/system-map.toml · path {p.get('number', '?')}"
-        if not _keys(p, where, {"number", "title"}, {"concepts", "planned"}, problems):
+        if not _keys(p, where, {"number", "title"}, {"concepts", "planned", "teaches"}, problems):
             continue
         listed = p.get("concepts", [])
         for k in listed:
@@ -761,6 +796,7 @@ def build(root: Path) -> dict[str, bytes]:
         if orders != sorted(orders) or len(set(orders)) != len(orders):
             problems.add(where, "concepts must be listed in their 'order'")
         paths_out.append({"number": p["number"], "title": p["title"], "concepts": listed,
+                          "teaches": inline(" ".join(str(p.get("teaches", "")).split())),
                           "planned": p.get("planned", [])})
     in_paths = {k for p in paths_out for k in p["concepts"]}
     for k in concepts_out:
@@ -812,7 +848,8 @@ def build(root: Path) -> dict[str, bytes]:
         "coverage": {"codeRefs": len(refs), "explained": len(explained), "notYetExplained": sorted(not_yet),
                      "external": sorted(external), "dynamic": dynamic_refs},
         "paths": sorted(paths_out, key=lambda p: p["number"]),
-        "concepts": [{"id": k, "title": c["title"], "path": c["path"], "order": c["order"]}
+        "concepts": [{"id": k, "title": c["title"], "path": c["path"], "order": c["order"], "icon": c["icon"],
+                      "hook": c["hook"], "implemented": c["implemented"]}
                      for k, c in sorted(concepts_out.items(), key=lambda kv: (kv[1]["path"], kv[1]["order"]))],
     })
     files["index.ts"] = _index_ts(sorted(entries), sorted(concepts_out)).encode()

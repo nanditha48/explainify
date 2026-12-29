@@ -1,0 +1,777 @@
+{
+ "id": "schemas.explanation-draft",
+ "title": "ExplanationDraft",
+ "language": "python",
+ "file": "backend/app/schemas/explanation.py",
+ "symbol": "ExplanationDraft",
+ "startLine": 83,
+ "endLine": 102,
+ "commit": "3baed8871a957c36fa9c44961595a2d67f938148",
+ "blobSha": "c27b0d714e934e5d54b272384eac6f0e2c070557",
+ "lines": [
+  [
+   [
+    "k",
+    "class"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nc",
+    "ExplanationDraft"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "BaseModel"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"What the LLM must produce. Field descriptions are part of the JSON Schema the model sees.\"\"\""
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "model_config"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ConfigDict"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "str_strip_whitespace"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "title"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NonEmptyStr"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Field"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "max_length"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "120"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"A short, engaging title for the explanation.\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "summary"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NonEmptyStr"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Field"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"One or two sentences giving the core idea.\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "explanation"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "NonEmptyStr"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Field"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "min_length"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "2"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "max_length"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "6"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"The main explanation as 2-4 short paragraphs.\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "analogy"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NonEmptyStr"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Field"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"One analogy linking the topic to something familiar.\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "example"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "NonEmptyStr"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Field"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"One concrete real-world example of the topic.\""
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "key_takeaways"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "NonEmptyStr"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Field"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "min_length"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "2"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "max_length"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "6"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"3-5 short key takeaways.\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "follow_up_questions"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "NonEmptyStr"
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Field"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "min_length"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "2"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "max_length"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mi",
+    "5"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "description"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "s2",
+    "\"3 follow-up questions a curious learner might ask.\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 86,
+   "anchor": "model_config = ConfigDict(str_strip_whitespace=True)",
+   "beginner": [
+    [
+     "t",
+     "Spaces around text are trimmed, so blank answers can't sneak through."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Combined with NonEmptyStr, whitespace-only fields fail validation."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The model's JSON reply."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "A validated draft, or a list of exactly what is wrong."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "prompts-structured-output"
+  ]
+ }
+}

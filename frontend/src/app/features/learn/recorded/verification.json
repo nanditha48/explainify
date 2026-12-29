@@ -1,0 +1,144 @@
+{
+ "about": "Scripted answers (written by hand, not by a model) checked by Explainify's real verifier.",
+ "meta": {
+  "recordedOn": "2026-12-28",
+  "commit": "c477070",
+  "models": {
+   "nli": "cross-encoder/nli-deberta-v3-xsmall"
+  },
+  "machine": "Darwin arm64, CPU",
+  "generator": "backend/learning_tools/record_examples.py"
+ },
+ "thresholds": {
+  "entailment": 0.88,
+  "contradiction": 0.97
+ },
+ "cases": [
+  {
+   "id": "supported",
+   "question": "How far can an electric bike go?",
+   "answer": "Electric bikes have a range of about 40 kilometres on a full battery [1].",
+   "sources": [
+    "P7"
+   ],
+   "status": "supported",
+   "claims": [
+    {
+     "text": "Electric bikes have a range of about 40 kilometres on a full battery.",
+     "verdict": "supported",
+     "fabricated": [],
+     "entailment": 0.992,
+     "contradiction": 0.001
+    }
+   ]
+  },
+  {
+   "id": "invented-code",
+   "question": "What does E-271 mean?",
+   "answer": "If E-271 appears twice, choose another dock [1]. If it appears a third time, the dock shows error E-305 [1].",
+   "sources": [
+    "P3"
+   ],
+   "status": "partial",
+   "claims": [
+    {
+     "text": "If E-271 appears twice, choose another dock.",
+     "verdict": "supported",
+     "fabricated": [],
+     "entailment": 0.988,
+     "contradiction": 0.004
+    },
+    {
+     "text": "If it appears a third time, the dock shows error E-305.",
+     "verdict": "unsupported",
+     "fabricated": [
+      "e305"
+     ],
+     "entailment": null,
+     "contradiction": null
+    }
+   ]
+  },
+  {
+   "id": "added-claim",
+   "question": "What happens if I report a crash?",
+   "answer": "Riders are never charged for reporting damage [1]. Reporting a crash also earns you a free ride [1].",
+   "sources": [
+    "P6"
+   ],
+   "status": "partial",
+   "claims": [
+    {
+     "text": "Riders are never charged for reporting damage.",
+     "verdict": "supported",
+     "fabricated": [],
+     "entailment": 0.983,
+     "contradiction": 0.003
+    },
+    {
+     "text": "Reporting a crash also earns you a free ride.",
+     "verdict": "unsupported",
+     "fabricated": [],
+     "entailment": 0.001,
+     "contradiction": 0.005
+    }
+   ]
+  },
+  {
+   "id": "contradiction",
+   "question": "Can I take a bike on the ferry?",
+   "answer": "Bikes are never allowed on the Harbour Ferry [1].",
+   "sources": [
+    "P5"
+   ],
+   "status": "contradicted",
+   "claims": [
+    {
+     "text": "Bikes are never allowed on the Harbour Ferry.",
+     "verdict": "contradicted",
+     "fabricated": [],
+     "entailment": 0.0,
+     "contradiction": 1.0
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "question": "How far can an electric bike go?",
+   "answer": "Electric bikes have a range of about 40 miles [1].",
+   "sources": [
+    "P7"
+   ],
+   "status": "unsupported",
+   "claims": [
+    {
+     "text": "Electric bikes have a range of about 40 miles.",
+     "verdict": "unsupported",
+     "fabricated": [
+      "40 miles"
+     ],
+     "entailment": null,
+     "contradiction": null
+    }
+   ]
+  },
+  {
+   "id": "false-alarm",
+   "question": "What does E-271 mean?",
+   "answer": "Error E-271 means the dock could not read the bike's tag [1].",
+   "sources": [
+    "P3"
+   ],
+   "status": "unsupported",
+   "claims": [
+    {
+     "text": "Error E-271 means the dock could not read the bike's tag.",
+     "verdict": "unsupported",
+     "fabricated": [],
+     "entailment": 0.873,
+     "contradiction": 0.021
+    }
+   ]
+  }
+ ]
+}

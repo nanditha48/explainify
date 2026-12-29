@@ -1,0 +1,165 @@
+{
+ "about": "Explainify's evaluation metrics on these result lists (True = relevant).",
+ "source": "backend/evaluation/metrics.py",
+ "cases": [
+  {
+   "relevant": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "k": 5,
+   "available": 1,
+   "rr": 1.0,
+   "ndcg": 1.0
+  },
+  {
+   "relevant": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "k": 5,
+   "available": 1,
+   "rr": 0.5,
+   "ndcg": 0.6309297535714575
+  },
+  {
+   "relevant": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "k": 5,
+   "available": 1,
+   "rr": 0.2,
+   "ndcg": 0.38685280723454163
+  },
+  {
+   "relevant": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "k": 5,
+   "available": 1,
+   "rr": 0.0,
+   "ndcg": 0.0
+  },
+  {
+   "relevant": [
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "k": 5,
+   "available": 2,
+   "rr": 1.0,
+   "ndcg": 1.0
+  },
+  {
+   "relevant": [
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "k": 5,
+   "available": 2,
+   "rr": 0.5,
+   "ndcg": 0.6509209298071326
+  },
+  {
+   "relevant": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "k": 5,
+   "available": 3,
+   "rr": 1.0,
+   "ndcg": 0.8854598815714874
+  },
+  {
+   "relevant": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "k": 5,
+   "available": 3,
+   "rr": 0.3333333333333333,
+   "ndcg": 0.6182885020492784
+  },
+  {
+   "relevant": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": 5,
+   "available": 5,
+   "rr": 1.0,
+   "ndcg": 1.0
+  },
+  {
+   "relevant": [
+    true,
+    false,
+    false
+   ],
+   "k": 5,
+   "available": 4,
+   "rr": 1.0,
+   "ndcg": 0.3903800499921017
+  },
+  {
+   "relevant": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "k": 5,
+   "available": 2,
+   "rr": 0.25,
+   "ndcg": 0.2640681225725909
+  },
+  {
+   "relevant": [],
+   "k": 5,
+   "available": 1,
+   "rr": 0.0,
+   "ndcg": 0.0
+  },
+  {
+   "relevant": [
+    true
+   ],
+   "k": 5,
+   "available": 0,
+   "rr": 1.0,
+   "ndcg": 0.0
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "about": "The tools Explainify's MCP server lists, as a client sees them (build_server, list_tools).",
+ "source": "backend/app/mcp_server/server.py::build_server",
+ "tools": [
+  {
+   "name": "ask_document",
+   "title": "Ask an uploaded document",
+   "description": "Answer a question from one PDF uploaded to Explainify, using only that document. The answer cites numbered sources ([1], [2]) with page numbers and excerpts. Each statement is checked against the passages it cites by a separate local model: answer.verification.status is supported, partial (unsupported statements removed), unverified (the checker was unavailable) or abstained, with a reason such as not_in_document or failed_verification; an abstained answer is not an error. Omit document_id when only one document is ready. Takes roughly 5-90 seconds. In a conversation (new_conversation / conversation_id), follow-up questions are rewritten from its earlier turns.",
+   "readOnly": false,
+   "required": [
+    "question"
+   ],
+   "params": [
+    {
+     "name": "question",
+     "type": "string",
+     "description": "One self-contained question about the document."
+    },
+    {
+     "name": "document_id",
+     "type": "integer | null",
+     "description": "The document to ask. Required when more than one document is ready."
+    },
+    {
+     "name": "diagnostics",
+     "type": "boolean",
+     "description": "Include the full trace (retrieval scores, claims, workflow steps, timings)."
+    },
+    {
+     "name": "conversation_id",
+     "type": "null | string",
+     "description": "Continue this conversation (the conversation.id an earlier call returned): follow-ups such as 'make it simpler', 'another example', 'compare the two' or 'what about its limits?' then refer to it. It expires after a day without use."
+    },
+    {
+     "name": "new_conversation",
+     "type": "boolean",
+     "description": "Start a conversation; the result's conversation.id continues it. Anyone holding the id can continue it: there are no accounts."
+    }
+   ]
+  },
+  {
+   "name": "explain_topic",
+   "title": "Explain a topic",
+   "description": "Explain a topic in one of five styles, using the local model's general knowledge (not the uploaded documents). Returns a title, a short summary, 2-6 paragraphs, an analogy, an example, key takeaways and follow-up questions. Takes roughly 10-60 seconds. In a conversation (new_conversation / conversation_id), the topic can be a follow-up such as 'make it simpler' or 'compare the two'.",
+   "readOnly": false,
+   "required": [
+    "topic"
+   ],
+   "params": [
+    {
+     "name": "topic",
+     "type": "string",
+     "description": "What to explain, 2-200 characters, e.g. 'photosynthesis'."
+    },
+    {
+     "name": "style",
+     "type": "null | string",
+     "description": "simple (plain language), eli5 (for a five-year-old), bollywood (as a film story), gossip (as juicy gossip), technical (precise, for practitioners). Omit for simple, or in a conversation for the style it was using."
+    },
+    {
+     "name": "conversation_id",
+     "type": "null | string",
+     "description": "Continue this conversation (the conversation.id an earlier call returned): follow-ups such as 'make it simpler', 'another example', 'compare the two' or 'what about its limits?' then refer to it. It expires after a day without use."
+    },
+    {
+     "name": "new_conversation",
+     "type": "boolean",
+     "description": "Start a conversation; the result's conversation.id continues it. Anyone holding the id can continue it: there are no accounts."
+    }
+   ]
+  },
+  {
+   "name": "generate_quiz",
+   "title": "Generate a quiz",
+   "description": "Write a multiple-choice quiz (four options, one correct, with a one-line rationale). Pass `explanation` to quiz on a specific text; otherwise the topic is explained first (in the simple style, returned too) and the quiz tests that explanation, as in the web app. `number_of_questions` (3-7, default 5) is enforced exactly. `difficulty` steers the wording of the questions; it is an instruction to the model, not a measured level. Options are shuffled, so the correct answer can be in any position. Takes roughly 20-120 seconds.",
+   "readOnly": true,
+   "required": [
+    "topic"
+   ],
+   "params": [
+    {
+     "name": "topic",
+     "type": "string",
+     "description": "What to explain, 2-200 characters, e.g. 'photosynthesis'."
+    },
+    {
+     "name": "difficulty",
+     "type": "null | string",
+     "description": "easy (recall of main ideas), medium (understanding), hard (applying and connecting ideas). Omit for the web app's default questions."
+    },
+    {
+     "name": "number_of_questions",
+     "type": "integer | null",
+     "description": "How many questions, 3-7. Omit for 5."
+    },
+    {
+     "name": "explanation",
+     "type": "null | string",
+     "description": "Optional study text the questions must be answerable from."
+    }
+   ]
+  }
+ ]
+}

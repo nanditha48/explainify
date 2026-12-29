@@ -597,7 +597,8 @@
    "bm25"
   ],
   "concepts": [
-   "bm25-dense"
+   "bm25-dense",
+   "tokens"
   ]
  }
 }

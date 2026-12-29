@@ -1,0 +1,391 @@
+{
+ "about": "Explainify's tokenize() on these texts, with and without stemming.",
+ "source": "backend/app/services/retrieval/tokenizer.py::tokenize",
+ "stopwords": [
+  "a",
+  "about",
+  "all",
+  "also",
+  "an",
+  "and",
+  "any",
+  "are",
+  "as",
+  "at",
+  "be",
+  "been",
+  "being",
+  "but",
+  "by",
+  "can",
+  "could",
+  "did",
+  "do",
+  "does",
+  "down",
+  "for",
+  "from",
+  "get",
+  "gets",
+  "got",
+  "had",
+  "has",
+  "have",
+  "how",
+  "i",
+  "if",
+  "in",
+  "into",
+  "is",
+  "it",
+  "its",
+  "just",
+  "me",
+  "my",
+  "no",
+  "not",
+  "of",
+  "on",
+  "only",
+  "or",
+  "our",
+  "out",
+  "over",
+  "s",
+  "should",
+  "so",
+  "some",
+  "such",
+  "t",
+  "than",
+  "that",
+  "the",
+  "their",
+  "them",
+  "then",
+  "there",
+  "these",
+  "they",
+  "this",
+  "those",
+  "to",
+  "too",
+  "up",
+  "very",
+  "was",
+  "we",
+  "were",
+  "what",
+  "when",
+  "where",
+  "which",
+  "who",
+  "whom",
+  "why",
+  "will",
+  "with",
+  "would",
+  "you",
+  "your"
+ ],
+ "cases": [
+  {
+   "text": "Error E-271: the DHCP leases were exhausted",
+   "terms": [
+    "error",
+    "e",
+    "271",
+    "dhcp",
+    "leas",
+    "exhaust"
+   ],
+   "unstemmed": [
+    "error",
+    "e",
+    "271",
+    "dhcp",
+    "leases",
+    "exhausted"
+   ]
+  },
+  {
+   "text": "Explainify understands unbelievably tricky questions!",
+   "terms": [
+    "explainifi",
+    "understand",
+    "unbeliev",
+    "tricki",
+    "question"
+   ],
+   "unstemmed": [
+    "explainify",
+    "understands",
+    "unbelievably",
+    "tricky",
+    "questions"
+   ]
+  },
+  {
+   "text": "Why do vaccines work? Vaccination trains the immune system.",
+   "terms": [
+    "vaccin",
+    "work",
+    "vaccin",
+    "train",
+    "immun",
+    "system"
+   ],
+   "unstemmed": [
+    "vaccines",
+    "work",
+    "vaccination",
+    "trains",
+    "immune",
+    "system"
+   ]
+  },
+  {
+   "text": "The bikes' batteries are charging at the docks.",
+   "terms": [
+    "bike",
+    "batteri",
+    "charg",
+    "dock"
+   ],
+   "unstemmed": [
+    "bikes",
+    "batteries",
+    "charging",
+    "docks"
+   ]
+  },
+  {
+   "text": "Café naïve résumé — Ünïcödé text",
+   "terms": [
+    "café",
+    "naïv",
+    "résumé",
+    "ünïcödé",
+    "text"
+   ],
+   "unstemmed": [
+    "café",
+    "naïve",
+    "résumé",
+    "ünïcödé",
+    "text"
+   ]
+  },
+  {
+   "text": "E271, e-271 and E 271 all match",
+   "terms": [
+    "e",
+    "271",
+    "e",
+    "271",
+    "e",
+    "271",
+    "match"
+   ],
+   "unstemmed": [
+    "e",
+    "271",
+    "e",
+    "271",
+    "e",
+    "271",
+    "match"
+   ]
+  },
+  {
+   "text": "Running runners ran; they run quickly",
+   "terms": [
+    "run",
+    "runner",
+    "ran",
+    "run",
+    "quick"
+   ],
+   "unstemmed": [
+    "running",
+    "runners",
+    "ran",
+    "run",
+    "quickly"
+   ]
+  },
+  {
+   "text": "It is what it is.",
+   "terms": [],
+   "unstemmed": []
+  },
+  {
+   "text": "studies studied studying student",
+   "terms": [
+    "studi",
+    "studi",
+    "studi",
+    "student"
+   ],
+   "unstemmed": [
+    "studies",
+    "studied",
+    "studying",
+    "student"
+   ]
+  },
+  {
+   "text": "généralement les vélos sont rapides",
+   "terms": [
+    "généralement",
+    "les",
+    "vélos",
+    "sont",
+    "rapid"
+   ],
+   "unstemmed": [
+    "généralement",
+    "les",
+    "vélos",
+    "sont",
+    "rapides"
+   ]
+  },
+  {
+   "text": "10:00 to 16:00 on weekdays",
+   "terms": [
+    "10",
+    "00",
+    "16",
+    "00",
+    "weekday"
+   ],
+   "unstemmed": [
+    "10",
+    "00",
+    "16",
+    "00",
+    "weekdays"
+   ]
+  },
+  {
+   "text": "ﬁnancial ﬂows (ligatures) and ２０２６ full-width digits",
+   "terms": [
+    "financi",
+    "flow",
+    "ligatur",
+    "2026",
+    "full",
+    "width",
+    "digit"
+   ],
+   "unstemmed": [
+    "financial",
+    "flows",
+    "ligatures",
+    "2026",
+    "full",
+    "width",
+    "digits"
+   ]
+  },
+  {
+   "text": "x² + y² = z²",
+   "terms": [
+    "x",
+    "2",
+    "y",
+    "2",
+    "z",
+    "2"
+   ],
+   "unstemmed": [
+    "x",
+    "2",
+    "y",
+    "2",
+    "z",
+    "2"
+   ]
+  },
+  {
+   "text": "connection connected connecting connections",
+   "terms": [
+    "connect",
+    "connect",
+    "connect",
+    "connect"
+   ],
+   "unstemmed": [
+    "connection",
+    "connected",
+    "connecting",
+    "connections"
+   ]
+  },
+  {
+   "text": "happiness, happily, happy",
+   "terms": [
+    "happi",
+    "happili",
+    "happi"
+   ],
+   "unstemmed": [
+    "happiness",
+    "happily",
+    "happy"
+   ]
+  },
+  {
+   "text": "The sky looks blue because sunlight scatters.",
+   "terms": [
+    "sky",
+    "look",
+    "blue",
+    "becaus",
+    "sunlight",
+    "scatter"
+   ],
+   "unstemmed": [
+    "sky",
+    "looks",
+    "blue",
+    "because",
+    "sunlight",
+    "scatters"
+   ]
+  },
+  {
+   "text": "under_scored snake_case words",
+   "terms": [
+    "under",
+    "score",
+    "snake",
+    "case",
+    "word"
+   ],
+   "unstemmed": [
+    "under",
+    "scored",
+    "snake",
+    "case",
+    "words"
+   ]
+  },
+  {
+   "text": "",
+   "terms": [],
+   "unstemmed": []
+  },
+  {
+   "text": "   ",
+   "terms": [],
+   "unstemmed": []
+  },
+  {
+   "text": "a an the",
+   "terms": [],
+   "unstemmed": []
+  }
+ ]
+}

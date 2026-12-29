@@ -1082,21 +1082,21 @@
    "file": "backend/app/services/llm_service.py",
    "line": 175,
    "how": "static",
-   "entry": null
+   "entry": "llm.parse"
   },
   {
    "symbol": "OllamaClient._parse",
    "file": "backend/app/services/llm_service.py",
    "line": 184,
    "how": "static",
-   "entry": null
+   "entry": "llm.parse"
   },
   {
    "symbol": "OllamaClient._chat_json",
    "file": "backend/app/services/llm_service.py",
    "line": 213,
    "how": "static",
-   "entry": null
+   "entry": "llm.chat-json"
   },
   {
    "symbol": "soft_profile",
@@ -1210,6 +1210,8 @@
   "components": [
    "observability"
   ],
-  "concepts": []
+  "concepts": [
+   "evaluation-observability"
+  ]
  }
 }

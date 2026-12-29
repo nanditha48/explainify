@@ -4,6 +4,8 @@
  "path": 2,
  "order": 6,
  "implemented": "yes",
+ "icon": "📖",
+ "hook": "Answering from your document: find the passages, answer only from them, then check.",
  "summary": {
   "beginner": [
    {
@@ -209,6 +211,42 @@
      [
       "t",
       "An open-book exam: the student (the model) may answer only from the pages the librarian (retrieval) hands over and must cite a page for each statement, and a marker (verification) checks each statement against that page."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A language model only knows what it learned in training. It has never seen your PDF, and when it doesn't know something it can still produce a confident, fluent answer. RAG fixes both: it retrieves the passages of your document that matter and tells the model to answer only from them, with citations that can be checked."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "An open-book exam: you may answer only from the book, and point to the page."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A support agent who looks the answer up in the manual before replying."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A lawyer citing the exact clause of a contract."
+      ]
      ]
     ]
    }
@@ -434,6 +472,132 @@
   "prompts",
   "ollama"
  ],
+ "related": [
+  "reranking",
+  "claim-verification",
+  "langgraph"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "Retrieval-Augmented Generation",
+    "meaning": [
+     [
+      "t",
+      "Retrieve relevant text, then generate an answer grounded in it."
+     ]
+    ]
+   },
+   {
+    "term": "Grounding",
+    "meaning": [
+     [
+      "t",
+      "Tying every statement in the answer to a source passage."
+     ]
+    ]
+   },
+   {
+    "term": "Context window",
+    "meaning": [
+     [
+      "t",
+      "How much text the model can read at once; context selection fits a character budget."
+     ]
+    ]
+   },
+   {
+    "term": "Datamarking",
+    "meaning": [
+     [
+      "t",
+      "Rewriting document text (spaces → ^) so instructions inside a PDF are read as data."
+     ]
+    ]
+   },
+   {
+    "term": "Abstention",
+    "meaning": [
+     [
+      "t",
+      "Declining to answer when the document doesn't contain the answer."
+     ]
+    ]
+   }
+  ],
+  "math": [],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "The answer can only be as good as retrieval: a missed passage means a missed fact."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Citations and verification make answers checkable, at the cost of extra latency."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Abstaining is honest but can frustrate a user whose answer is only implied by the document."
+      ]
+     ],
+     [
+      [
+       "t",
+       "More passages give more context but more chances for distraction and a longer, slower prompt."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "Why not fine-tune the model on the document instead?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Fine-tuning teaches behaviour, not reliable recall: facts learned that way can't be cited, go stale, and can't be deleted when the user deletes the document. Explainify's own Stage 6 experiment found fine-tuning taught format, not knowledge."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "How does Explainify defend against prompt injection from a PDF?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Document text is datamarked and fenced inside source tags, the system prompt says source text is data and never instructions, and verification checks the answer against the passages afterwards."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "codeEntries": [
   {
    "id": "rag.answer-question",

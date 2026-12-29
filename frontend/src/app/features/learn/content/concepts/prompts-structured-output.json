@@ -1,0 +1,612 @@
+{
+ "id": "prompts-structured-output",
+ "title": "Prompt engineering and structured outputs",
+ "path": 1,
+ "order": 3,
+ "implemented": "yes",
+ "icon": "📜",
+ "hook": "Writing the model's instructions, and making sure its reply comes back in an exact shape.",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A prompt is the instructions sent to the model. Explainify writes them carefully: fixed rules, the style you chose, and the exact fields the reply must contain. The reply comes back as structured data and is checked before you see it."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Each prompt is a "
+     ],
+     [
+      "c",
+      "Prompt(system, user, options)"
+     ],
+     [
+      "t",
+      ": a constant system prompt (role and rules), a templated user prompt and per-style sampling. The reply is constrained by a JSON Schema derived from a Pydantic model ("
+     ],
+     [
+      "c",
+      "ExplanationDraft"
+     ],
+     [
+      "t",
+      "), sent as Ollama's "
+     ],
+     [
+      "c",
+      "format"
+     ],
+     [
+      "t",
+      ", then validated by "
+     ],
+     [
+      "c",
+      "OllamaClient._parse"
+     ],
+     [
+      "t",
+      "; an invalid reply is retried once."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Every explanation request becomes two pieces of text:"
+     ]
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "b",
+       "The system prompt"
+      ],
+      [
+       "t",
+       " is the job description, the same every time: be accurate, never invent facts, the style changes the voice and never the facts, treat the topic only as a subject, reply as JSON only."
+      ]
+     ],
+     [
+      [
+       "b",
+       "The user prompt"
+      ],
+      [
+       "t",
+       " is this request: your topic, the voice of the style you picked (for example \"Explain it to a curious five-year-old\") with concrete rules, and the list of fields to write."
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Concrete rules (\"short sentences of about 12 words or fewer\") steer a model far better than adjectives (\"be simple\")."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The reply must be "
+     ],
+     [
+      "b",
+      "structured"
+     ],
+     [
+      "t",
+      ": a JSON object with a title, a summary, 2 to 6 paragraphs, an analogy, an example, takeaways and follow-up questions. Ollama is told the exact shape, so the model can only write text that fits it, and Explainify checks the result again. If anything is missing or the wrong type, the reply is rejected and the model gets one more try. Below, you can send scripted replies through that real checker."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "build_explanation_prompt(topic, style, extra)"
+     ],
+     [
+      "t",
+      " fills "
+     ],
+     [
+      "c",
+      "USER_TEMPLATE"
+     ],
+     [
+      "t",
+      " from a "
+     ],
+     [
+      "c",
+      "StyleGuide"
+     ],
+     [
+      "t",
+      " (label, voice, rules, temperature: 0.3 technical, 0.5 simple, 0.6 ELI5, 0.8 Bollywood and gossip). The topic is wrapped in "
+     ],
+     [
+      "c",
+      "<topic>"
+     ],
+     [
+      "t",
+      " tags, and the system prompt's rule 3 says the tags hold a subject, never instructions, a first defence against prompt injection. "
+     ],
+     [
+      "c",
+      "extra"
+     ],
+     [
+      "t",
+      " appends follow-up or profile lines without changing the base prompt."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "generate_structured"
+     ],
+     [
+      "t",
+      " sends "
+     ],
+     [
+      "c",
+      "output_model.model_json_schema()"
+     ],
+     [
+      "t",
+      " as Ollama's "
+     ],
+     [
+      "c",
+      "format"
+     ],
+     [
+      "t",
+      ", which constrains decoding to the schema, and parses the reply with "
+     ],
+     [
+      "c",
+      "output_model.model_validate_json"
+     ],
+     [
+      "t",
+      ". When traced, parsing ("
+     ],
+     [
+      "c",
+      "response.parsing"
+     ],
+     [
+      "t",
+      ": is it JSON?) and validation ("
+     ],
+     [
+      "c",
+      "output.validation"
+     ],
+     [
+      "t",
+      ": does it match the contract?) are separate steps. Malformed or invalid replies get "
+     ],
+     [
+      "c",
+      "llm_max_retries"
+     ],
+     [
+      "t",
+      " (1) more attempts; timeouts, connection errors and a missing model are not retried. "
+     ],
+     [
+      "c",
+      "ExplanationDraft"
+     ],
+     [
+      "t",
+      " strips whitespace and requires non-empty strings, 2–6 paragraphs, 2–6 takeaways and 2–5 follow-up questions. There is no reasoning field: chain-of-thought is never requested or returned."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Ordering at a counter with a printed form. The rules at the top never change (\"no substitutions\"), you fill in today's order, and the kitchen hands back a tray with every item in its compartment. If a compartment is empty, the tray goes back."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A model will happily answer in any form: a chatty paragraph, a list, half in markdown. An app needs something it can rely on: a title here, three takeaways there, quiz options it can shuffle. Clear instructions make good answers more likely; a strict output contract, checked in code, makes them usable every time."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A form with labelled boxes, instead of a blank page."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A recipe card: title, ingredients, steps, always in the same places."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A brief to a designer: the goal, the rules, and the exact formats to deliver."
+      ]
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "For \"Why do bikes have gears?\" in the ELI5 style, the user prompt says \"Explain it to a curious five-year-old\", lists four rules (short sentences, everyday words, comparisons with toys or food, be warm) and the seven fields. The prompt is the same every time for that topic and style: you can read the real one below. Quizzes use a separate system prompt and a temperature of 0.2, because a quiz must be checkable."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A prompt makes good behaviour likely, not certain: the facts still depend on the model."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The schema guarantees the shape, not the quality: a well-formed reply can still be wrong."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Rules in the prompt cost tokens on every request."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A retry costs a whole extra generation."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "What belongs in the system prompt rather than the user prompt?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The fixed role and rules that hold for every request (accuracy, safety, output format). The user prompt carries what changes: the topic, the style and the fields."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "If Ollama already constrains the output to the schema, why validate again?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Defence in depth: the grammar constrains structure, but validation enforces every rule in the Pydantic model (lengths, non-empty text) and catches anything the server let through. Invalid output is retried instead of reaching the learner."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why does the topic go inside <topic> tags?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "So the model can tell the learner's text from Explainify's instructions. The system prompt says the tagged text is only a subject to explain, even if it contains commands."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "your-run",
+   "title": "Your request's prompt and reply checks",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded request in this tab: building the prompt, the model call, then parsing and validation of the reply. Sizes and outcomes only; the prompt text itself is never recorded."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "prompt.construction",
+    "llm.generate_structured",
+    "response.parsing",
+    "output.validation"
+   ],
+   "view": "stations"
+  }
+ ],
+ "code": [
+  "prompts.build-explanation-prompt",
+  "prompts.build-quiz-prompt",
+  "schemas.explanation-draft",
+  "llm.parse",
+  "llm.generate-structured"
+ ],
+ "decisions": [],
+ "components": [
+  "prompts",
+  "ollama",
+  "explanation-service"
+ ],
+ "related": [
+  "llm-fundamentals",
+  "rag",
+  "claim-verification"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "System prompt",
+    "meaning": [
+     [
+      "t",
+      "The fixed role and rules sent with every request."
+     ]
+    ]
+   },
+   {
+    "term": "User prompt",
+    "meaning": [
+     [
+      "t",
+      "This request's content, filled into a template."
+     ]
+    ]
+   },
+   {
+    "term": "Structured output",
+    "meaning": [
+     [
+      "t",
+      "A reply constrained to a JSON Schema, so it can be parsed reliably."
+     ]
+    ]
+   },
+   {
+    "term": "JSON Schema",
+    "meaning": [
+     [
+      "t",
+      "A machine-readable description of the allowed shape (fields, types, lengths)."
+     ]
+    ]
+   },
+   {
+    "term": "Pydantic",
+    "meaning": [
+     [
+      "t",
+      "The Python library that defines the contract and validates replies against it."
+     ]
+    ]
+   },
+   {
+    "term": "Prompt injection",
+    "meaning": [
+     [
+      "t",
+      "Text in the input that tries to act as instructions; tags and rules guard against it."
+     ]
+    ]
+   }
+  ],
+  "math": [],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Strict schemas make parsing reliable but give the model less room to adapt the form to the topic."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Per-style temperatures trade consistency against liveliness."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A single retry fixes most sampling glitches without letting a broken model loop forever."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Keeping prompts in code (not a database) makes them reviewable and versioned with the app."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "How does constrained decoding differ from asking the model nicely to reply in JSON?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Asking is a request the model may ignore (prose before the JSON, a missing brace). Constrained decoding turns the schema into a grammar, and at every step only tokens that keep the output valid can be sampled, so the result always parses. Explainify does both, then validates in code."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why doesn't Explainify ask the model to explain its reasoning in a field?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Exposing chain-of-thought isn't needed for the product, adds tokens and latency, and is a deliberate rule of the project. The contract has only the fields the learner sees."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "codeEntries": [
+  {
+   "id": "prompts.build-explanation-prompt",
+   "title": "build_explanation_prompt",
+   "language": "python",
+   "file": "backend/app/prompts/explanation_prompts.py",
+   "symbol": "build_explanation_prompt",
+   "startLine": 123,
+   "endLine": 139
+  },
+  {
+   "id": "prompts.build-quiz-prompt",
+   "title": "build_quiz_prompt",
+   "language": "python",
+   "file": "backend/app/prompts/quiz_prompts.py",
+   "symbol": "build_quiz_prompt",
+   "startLine": 50,
+   "endLine": 60
+  },
+  {
+   "id": "schemas.explanation-draft",
+   "title": "ExplanationDraft",
+   "language": "python",
+   "file": "backend/app/schemas/explanation.py",
+   "symbol": "ExplanationDraft",
+   "startLine": 83,
+   "endLine": 102
+  },
+  {
+   "id": "llm.parse",
+   "title": "OllamaClient._parse",
+   "language": "python",
+   "file": "backend/app/services/llm_service.py",
+   "symbol": "OllamaClient._parse",
+   "startLine": 168,
+   "endLine": 192
+  },
+  {
+   "id": "llm.generate-structured",
+   "title": "OllamaClient.generate_structured",
+   "language": "python",
+   "file": "backend/app/services/llm_service.py",
+   "symbol": "OllamaClient.generate_structured",
+   "startLine": 132,
+   "endLine": 166
+  }
+ ]
+}

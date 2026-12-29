@@ -4,6 +4,8 @@
  "path": 2,
  "order": 3,
  "implemented": "yes",
+ "icon": "🔎",
+ "hook": "Two ways to find the right passage: matching words, and matching meaning.",
  "summary": {
   "beginner": [
    {
@@ -218,6 +220,42 @@
      [
       "t",
       "BM25 is a librarian who matches the exact words on your request slip and knows which words are rare. Dense search is a librarian who understands what you mean even when you use different words."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "No single way of searching finds everything. Keyword search is excellent at exact things (an error code, a product name) but blind to paraphrase. Meaning search understands paraphrase but can blur exact details. Explainify runs both, because each catches what the other misses."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Ctrl+F in a document is keyword search: exact, but it won't find \"bicycle\" when you type \"bike\"."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Asking a librarian is meaning search: they understand what you're after even in other words."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A good web search engine does both at once."
+      ]
      ]
     ]
    }
@@ -501,6 +539,136 @@
   "bm25",
   "dense-retrieval"
  ],
+ "related": [
+  "embeddings",
+  "hybrid-rrf",
+  "tokens"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "BM25",
+    "meaning": [
+     [
+      "t",
+      "A keyword ranking formula: rare words that appear often in a short chunk score highest."
+     ]
+    ]
+   },
+   {
+    "term": "Term frequency (tf)",
+    "meaning": [
+     [
+      "t",
+      "How often a query word appears in the chunk."
+     ]
+    ]
+   },
+   {
+    "term": "IDF",
+    "meaning": [
+     [
+      "t",
+      "Inverse document frequency: how rare a word is across the chunks (rare words count more)."
+     ]
+    ]
+   },
+   {
+    "term": "Stemming",
+    "meaning": [
+     [
+      "t",
+      "Cutting words down to a shared root, so 'vaccines' and 'vaccination' match."
+     ]
+    ]
+   },
+   {
+    "term": "Dense retrieval",
+    "meaning": [
+     [
+      "t",
+      "Search by embedding similarity (dense = every one of the 384 numbers is used)."
+     ]
+    ]
+   }
+  ],
+  "math": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "BM25(Q, D) = Σ over query terms q of IDF(q) · tf · (k1 + 1) / (tf + k1 · (1 − b + b · |D| / avgdl)), with k1 = 1.2 and b = 0.75. Repeated words help less and less (saturation), and long chunks are penalised a little (length normalisation). IDF(q) = log(1 + (N − n + 0.5) / (n + 0.5)), Lucene's form, which never goes negative."
+     ]
+    ]
+   }
+  ],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "BM25 needs no model and runs in well under a millisecond, but only sees shared words."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Dense search understands meaning but costs an embedding per question and can rank a vaguely related chunk highly."
+      ]
+     ],
+     [
+      [
+       "t",
+       "BM25 scores are unbounded and cosine sits between −1 and 1, so the two can't simply be added (see Hybrid search and RRF)."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "When does BM25 beat dense retrieval?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "For exact tokens that the question and the passage share character for character, and that an embedding model represents poorly: error codes, part numbers, rare names and acronyms. A rare shared term gets a high IDF, so BM25 ranks that chunk decisively; meaning search may rank a generally similar chunk above it."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why does Explainify override BM25's IDF?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "In a per-document index, a common word can appear in more than half the chunks, which makes the classic Okapi IDF negative, so matching it would lower the score. Lucene's IDF is always positive."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "codeEntries": [
   {
    "id": "bm25.tokenize",

@@ -2221,7 +2221,20 @@
    "entry": "rag.verify-draft"
   }
  ],
- "calls": [],
+ "calls": [
+  {
+   "entry": "claims.split-claims",
+   "symbol": "split_claims"
+  },
+  {
+   "entry": "claims.fabricated-codes",
+   "symbol": "fabricated_codes"
+  },
+  {
+   "entry": "normalise.mismatched-quantities",
+   "symbol": "mismatched_quantities"
+  }
+ ],
  "codeRefs": [
   "app.services.answering.verifier:AnswerVerifier.verify"
  ],
@@ -2229,6 +2242,8 @@
   "components": [
    "verification"
   ],
-  "concepts": []
+  "concepts": [
+   "claim-verification"
+  ]
  }
 }

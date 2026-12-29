@@ -1,0 +1,499 @@
+{
+ "id": "training.weighted-view",
+ "title": "WeightedView",
+ "language": "python",
+ "file": "backend/training/scripts/train.py",
+ "symbol": "WeightedView",
+ "startLine": 61,
+ "endLine": 75,
+ "commit": "aec9191319b7da4aae6b3a6f806f3bc864ac4896",
+ "blobSha": "5a65c74af1f17049a0cbd8243f76d0e42d913e0f",
+ "lines": [
+  [
+   [
+    "k",
+    "class"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nc",
+    "WeightedView"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\"Looks like an mlx-lm ChatDataset, but index i maps to example index_map[i], so an example with"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    weight 3 is drawn three times per pass. CacheDataset tokenises each view index once.\"\"\""
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "fm",
+    "__init__"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "base"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "ChatDataset"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "index_map"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "list"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    "]):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "base"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "index_map"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "base"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "index_map"
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "fm",
+    "__getitem__"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "i"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "base"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "index_map"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "i"
+   ],
+   [
+    "p",
+    "]]"
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "process"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "d"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "base"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "process"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "d"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "fm",
+    "__len__"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "len"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "index_map"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The training examples and an index map built from each task's weight."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "A dataset in which a weight-3 example is drawn three times per pass, without copying it."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "fine-tuning"
+  ]
+ }
+}

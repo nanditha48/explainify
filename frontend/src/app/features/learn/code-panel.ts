@@ -142,14 +142,14 @@ const LANGUAGE: Record<CodeEntry['language'], string> = { python: 'Python', type
     :host { display: block; }
     .code-panel { display: grid; gap: var(--space-3); }
     .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
-    h3 { margin: 0; font-size: var(--text-lg); }
+    h3 { margin: 0; min-width: 0; font-size: var(--text-lg); overflow-wrap: anywhere; }
     h3 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     h4 { margin: 0 0 var(--space-1); font-size: var(--text-sm); }
     .where { margin: 0; font-size: var(--text-sm); color: var(--ink-muted); overflow-wrap: anywhere; }
     .file { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
     .version { font-size: var(--text-sm); }
     .version summary { cursor: pointer; color: var(--accent); width: fit-content; }
-    .version p { margin: var(--space-2) 0 0; max-width: 68ch; }
+    .version p { margin: var(--space-2) 0 0; max-width: 68ch; overflow-wrap: anywhere; }
     .version dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); margin: var(--space-2) 0 0; font-size: var(--text-xs); }
     .version dt { font-weight: 600; }
     .version dd { margin: 0; overflow-wrap: anywhere; }

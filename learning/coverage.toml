@@ -15,7 +15,6 @@ external = [
 # remaining learning paths). A station whose code_ref is here says "no walkthrough yet".
 not_yet_explained = [
   "app.main:create_app",
-  "app.prompts.quiz_prompts:build_quiz_prompt",
   "app.schemas.documents:AskRequest",
   "app.schemas.documents:SearchRequest",
   "app.schemas.explanation:ExplainRequest",
@@ -27,9 +26,7 @@ not_yet_explained = [
   "app.services.embedding_service:EmbeddingService.load",
   "app.services.explanation_service:_shuffled",
   "app.services.explanation_service:generate_quiz",
-  "app.services.llm_service:OllamaClient._chat_json",
   "app.services.memory.explain:soft_profile",
-  "app.services.memory.followups:resolve_follow_up",
   "app.services.memory.service:MemoryService.open_conversation",
   "app.services.memory.service:MemoryService.profile",
   "app.services.memory.service:MemoryService.recent_turns",

@@ -4,6 +4,8 @@
  "path": 2,
  "order": 5,
  "implemented": "yes",
+ "icon": "🏆",
+ "hook": "A careful second reading of the shortlist, to put the best passages first.",
  "summary": {
   "beginner": [
    {
@@ -186,6 +188,42 @@
      [
       "t",
       "A screener skims hundreds of applications for keywords; then the hiring manager reads only the shortlist carefully, one application against the job description at a time."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Fast searches are rough: they compare compressed summaries (vectors) or shared words, not what the passage actually says about the question. Reranking reads each shortlisted passage together with the question, which is slower but much more accurate, so it is only done for a short list."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A recruiter skims 200 CVs for keywords, then reads the best 20 properly."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A search engine's first page: rough retrieval, then careful ordering of the top results."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Shortlisting flats from photos, then visiting the best few in person."
+      ]
      ]
     ]
    }
@@ -393,6 +431,117 @@
   "retrieval-service",
   "local-models"
  ],
+ "related": [
+  "hybrid-rrf",
+  "embeddings",
+  "rag"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "Cross-encoder",
+    "meaning": [
+     [
+      "t",
+      "A model that reads question and passage together and outputs one relevance score."
+     ]
+    ]
+   },
+   {
+    "term": "Logit",
+    "meaning": [
+     [
+      "t",
+      "The model's raw, unbounded score (higher = more relevant); not a probability."
+     ]
+    ]
+   },
+   {
+    "term": "Shortlist",
+    "meaning": [
+     [
+      "t",
+      "The fused candidates passed to the reranker (rerank_candidates of them)."
+     ]
+    ]
+   },
+   {
+    "term": "Fallback",
+    "meaning": [
+     [
+      "t",
+      "If the reranker fails, Explainify keeps the hybrid order and says so in the trace."
+     ]
+    ]
+   }
+  ],
+  "math": [],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Much better ordering (MRR 0.919 → 0.965 in the committed evaluation) for about 75 ms more per question on a laptop."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Cost grows with the shortlist: every passage needs its own model pass."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The score is only used for order and its own threshold, never mixed with other scores."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "Why not use the cross-encoder for the whole document?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Nothing can be pre-computed: every (question, passage) pair needs a full model pass. For a large document that is far too slow per question, so cheap retrieval narrows the field first."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why keep a fallback?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The reranker is an extra model that can fail to load or run. Answering with the hybrid order, and recording that it happened, is better than failing the whole request."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "codeEntries": [
   {
    "id": "rerank.score",

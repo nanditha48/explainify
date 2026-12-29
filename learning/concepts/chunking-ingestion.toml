@@ -4,6 +4,9 @@ path = 2
 order = 1
 implemented = "yes"
 components = ["ingestion", "pgvector"]
+icon = "✂️"
+hook = "Cutting a long document into small pieces that can each be found and cited."
+related = ["embeddings", "bm25-dense", "rag"]
 
 [summary]
 beginner = """
@@ -18,6 +21,17 @@ embeds questions, and store text, page and vector in PostgreSQL.
 """
 
 [understand]
+why = """
+A language model can only read a limited amount of text at once, and a search that returns a whole
+100-page PDF hasn't found anything. Chunking solves both problems: the document becomes many small
+pieces, each small enough to search, compare and hand to the model, and each still knowing which page
+it came from.
+"""
+everyday = """
+- A recipe book has an index of individual recipes, not one entry for the whole book.
+- Lecture notes split into topics, so you can revise one topic without rereading the term.
+- Subtitles: a film's script cut into short lines, each with a time to point back to.
+"""
 analogy = """
 Like cutting a long article into index cards, where each card repeats the last sentence of the card
 before it and has the page number written on it.
@@ -190,3 +204,32 @@ title = "Settings.chunk_size"
 id = "config.chunk-overlap"
 source = "backend/app/core/config.py::Settings.chunk_overlap"
 title = "Settings.chunk_overlap"
+
+[deep]
+terms = [
+  ["Chunk", "A short piece of a document's text, searched on its own."],
+  ["Chunk size", "The longest a chunk may be, in characters (800 in Explainify)."],
+  ["Overlap", "How much text consecutive chunks share (120 characters), so an idea split by a cut survives in one piece."],
+  ["Ingestion", "The upload pipeline: extract text, chunk, embed, store."],
+  ["Background task", "Work that continues after the upload request has already been answered (202 Accepted)."],
+]
+tradeoffs = """
+- Small chunks are precise but can lose the context a sentence needs; large chunks keep context but
+  dilute the match and use more of the model's reading budget.
+- Cutting at sentence ends keeps chunks readable, at the cost of uneven sizes.
+- Overlap protects facts that straddle a cut, but stores some text twice and can return
+  near-duplicates (which context selection later removes).
+- Never crossing a page keeps every citation exact, even though some chunks end up short.
+"""
+
+[[deep.interview]]
+question = "Why not embed the whole document as one vector?"
+answer = """
+One vector would average every topic in it, so it would match everything a little and nothing well; and the model couldn't be given a whole long document anyway. Chunks keep each topic's meaning sharp and citable.
+"""
+
+[[deep.interview]]
+question = "How would you choose the chunk size?"
+answer = """
+Measure it: run the retrieval evaluation with different sizes and overlaps on real questions. Explainify's Phase 4 report compares 800 with 400 characters; the size also has to stay under what the embedding model reads (MiniLM truncates long inputs).
+"""

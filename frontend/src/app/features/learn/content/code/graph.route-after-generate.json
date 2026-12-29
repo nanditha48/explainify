@@ -1,0 +1,285 @@
+{
+ "id": "graph.route-after-generate",
+ "title": "route_after_generate",
+ "language": "python",
+ "file": "backend/app/services/answering/graph.py",
+ "symbol": "route_after_generate",
+ "startLine": 356,
+ "endLine": 361,
+ "commit": "a27242041b99e004713f12d53fa95159ee1f6dc6",
+ "blobSha": "afd54e311b3c8ce068a62cad1703b0d2e6ee3f17",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "route_after_generate"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "AnswerState"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "get"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "s2",
+    "\"abstain_reason\""
+   ],
+   [
+    "p",
+    "):"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"abstain\""
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"draft\""
+   ],
+   [
+    "p",
+    "]"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "supported"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "or"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "state"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "s2",
+    "\"verify_enabled\""
+   ],
+   [
+    "p",
+    "]:"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"respond\""
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# model abstained on the retry (an earlier partial is kept), or nothing to verify with"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"verify\""
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The state after a draft was written."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The next node: abstain, respond or verify."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "langgraph"
+  ]
+ }
+}

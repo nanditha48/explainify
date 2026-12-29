@@ -1,0 +1,669 @@
+{
+ "id": "mcp",
+ "title": "MCP and tool integration",
+ "path": 4,
+ "order": 3,
+ "implemented": "yes",
+ "icon": "🔌",
+ "hook": "A standard plug that lets other AI assistants use Explainify's abilities as tools.",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The Model Context Protocol (MCP) is a standard way for an AI assistant to discover and use tools. Explainify offers three (explain a topic, write a quiz, answer from a document), so an assistant such as Claude Desktop can call them, running entirely on this computer."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "build_server"
+     ],
+     [
+      "t",
+      " creates an MCP server (the official Python SDK) with three tools whose JSON Schemas come from typed parameters. Each call runs the same services as the REST API, with its own timeout, structured result, error codes and request id. It's served over stdio, or over streamable HTTP bound to a loopback address."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "An assistant that speaks MCP talks to Explainify in a short, fixed conversation:"
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "1. "
+     ],
+     [
+      "b",
+      "\"What can you do?\""
+     ],
+     [
+      "t",
+      " Explainify replies with its tools, each with a name, a description written for the model, and exactly which inputs it accepts. You can browse the real list below. 2. The assistant's model decides a tool would help, and the assistant "
+     ],
+     [
+      "b",
+      "calls it"
+     ],
+     [
+      "t",
+      " with arguments. 3. Explainify checks the arguments, runs the same code the website uses, and "
+     ],
+     [
+      "b",
+      "returns a structured result"
+     ],
+     [
+      "t",
+      ", or a clear error."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The descriptions matter: they are how the other model knows what each tool is for, how long it takes and what an answer means (for example, that \"not enough information\" is a valid outcome, not an error). The server only accepts connections from this computer."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "MCP is JSON-RPC 2.0: "
+     ],
+     [
+      "c",
+      "initialize"
+     ],
+     [
+      "t",
+      " (versions, capabilities, instructions), "
+     ],
+     [
+      "c",
+      "tools/list"
+     ],
+     [
+      "t",
+      " (name, description, "
+     ],
+     [
+      "c",
+      "inputSchema"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "outputSchema"
+     ],
+     [
+      "t",
+      ", annotations), then "
+     ],
+     [
+      "c",
+      "tools/call"
+     ],
+     [
+      "t",
+      ", which returns "
+     ],
+     [
+      "c",
+      "content"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "structuredContent"
+     ],
+     [
+      "t",
+      " and "
+     ],
+     [
+      "c",
+      "isError"
+     ],
+     [
+      "t",
+      ". Explainify's tools are "
+     ],
+     [
+      "c",
+      "explain_topic"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "generate_quiz"
+     ],
+     [
+      "t",
+      " and "
+     ],
+     [
+      "c",
+      "ask_document"
+     ],
+     [
+      "t",
+      "; enums, lengths and ranges live in the schemas, and the server validates again."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "_run"
+     ],
+     [
+      "t",
+      " wraps each call: a request scope and id, the time limit "
+     ],
+     [
+      "c",
+      "mcp_tool_timeout_seconds"
+     ],
+     [
+      "t",
+      ", the service call, then "
+     ],
+     [
+      "c",
+      "_success"
+     ],
+     [
+      "t",
+      " (the result model as structured content, plus the same JSON as text) or "
+     ],
+     [
+      "c",
+      "_failure"
+     ],
+     [
+      "t",
+      " (a stable error code and message, "
+     ],
+     [
+      "c",
+      "isError: true"
+     ],
+     [
+      "t",
+      "). Conversation ids are accepted, but MCP never sees sessions or saved preferences, and an MCP conversation has no owner. The HTTP transport refuses a non-loopback host."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A universal power socket. Before it, every appliance came with its own plug for every country. With it, any appliance works in any socket. MCP is that socket for AI tools: Explainify is one appliance, and any assistant with the socket can use it."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Every AI assistant used to need its own custom integration for every app. MCP standardises the plug: an app describes its tools once (names, descriptions, inputs, outputs), and any compliant assistant can discover and call them. For Explainify, it means an assistant can ask it for an explanation or a grounded document answer without anyone writing glue code."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "USB-C: one standard socket, many devices."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A restaurant menu: the dishes are listed with what's in them, and you order by name."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Phone app permissions: an app lists what it can do, and the system decides when to use it."
+      ]
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "ask_document"
+     ],
+     [
+      "t",
+      " requires a "
+     ],
+     [
+      "c",
+      "question"
+     ],
+     [
+      "t",
+      " and accepts "
+     ],
+     [
+      "c",
+      "document_id"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "diagnostics"
+     ],
+     [
+      "t",
+      ", "
+     ],
+     [
+      "c",
+      "conversation_id"
+     ],
+     [
+      "t",
+      " and "
+     ],
+     [
+      "c",
+      "new_conversation"
+     ],
+     [
+      "t",
+      ". Called with a question about a document whose answer isn't in it, it returns a normal, structured result with "
+     ],
+     [
+      "c",
+      "supported: false"
+     ],
+     [
+      "t",
+      " and the \"not enough information\" answer, not an error."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A tool is only as good as its description: a vague one leads the calling model to misuse it."
+      ]
+     ],
+     [
+      [
+       "t",
+       "MCP has no identity of its own here, so MCP calls can't use learner memory or preferences."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Calls run real local models, so a tool can take tens of seconds."
+      ]
+     ],
+     [
+      [
+       "t",
+       "This server is local-only by design; it isn't a hosted, multi-user service."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "How does an assistant learn which tools Explainify offers?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "By asking: "
+       ],
+       [
+        "c",
+        "tools/list"
+       ],
+       [
+        "t",
+        " returns every tool's name, description and input schema. Nothing is configured by hand beyond starting the server."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Do MCP calls run different code from the website?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "No. The tools call the same services as the REST API (explanations, quizzes, the answer workflow). MCP and REST are two adapters over the same code."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why does MCP never see learner sessions or preferences?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "An MCP client has no identity Explainify can check, and a token placed in a model's context could leak. So MCP conversations have no owner and use no saved preferences."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "illustration",
+   "title": "One tool call, start to finish",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "The MCP exchange between an assistant and Explainify's server. The tool names are real; the order of messages is the protocol's."
+      ]
+     ]
+    }
+   ],
+   "stages": [
+    [
+     "Assistant: initialize"
+    ],
+    [
+     "tools/list"
+    ],
+    [
+     "Model picks a tool"
+    ],
+    [
+     "tools/call ask_document"
+    ],
+    [
+     "Explainify runs the answer workflow"
+    ],
+    [
+     "structured result"
+    ]
+   ]
+  }
+ ],
+ "code": [
+  "mcp.run",
+  "mcp.ask-document"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Tool descriptions are written for the calling model, schemas carry the constraints, and results are structured, with the same JSON also sent as text."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage3-mcp.md#1-mcp-in-one-page",
+   "heading": "1. MCP in one page"
+  },
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Local only: stdio, or HTTP on a loopback address; a non-loopback host is refused."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage3-mcp.md#6-security",
+   "heading": "6. Security"
+  }
+ ],
+ "components": [
+  "mcp"
+ ],
+ "related": [
+  "langgraph",
+  "memory",
+  "prompts-structured-output"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "MCP",
+    "meaning": [
+     [
+      "t",
+      "Model Context Protocol: an open standard for exposing tools and data to AI assistants."
+     ]
+    ]
+   },
+   {
+    "term": "Host / client / server",
+    "meaning": [
+     [
+      "t",
+      "The assistant app, its connection to one server, and the program offering tools."
+     ]
+    ]
+   },
+   {
+    "term": "Tool",
+    "meaning": [
+     [
+      "t",
+      "A named action with a description and input and output schemas."
+     ]
+    ]
+   },
+   {
+    "term": "JSON-RPC 2.0",
+    "meaning": [
+     [
+      "t",
+      "The request/response message format MCP uses."
+     ]
+    ]
+   },
+   {
+    "term": "Transport",
+    "meaning": [
+     [
+      "t",
+      "How messages travel: stdio (a child process) or streamable HTTP."
+     ]
+    ]
+   },
+   {
+    "term": "Structured content",
+    "meaning": [
+     [
+      "t",
+      "A tool result as JSON matching the tool's output schema."
+     ]
+    ]
+   }
+  ],
+  "math": [],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "One standard interface for every assistant, at the cost of a protocol layer (measured as small next to model time)."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Rich descriptions help the calling model but are longer to send on every discovery."
+      ]
+     ],
+     [
+      [
+       "t",
+       "No identity means safe defaults (no memory, no preferences) but less personalisation over MCP."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "MCP or a REST API: which would you give an AI assistant?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "MCP. Discovery, schemas and descriptions come with the protocol, and one configuration line makes the tools available to any compliant host. REST stays the interface for the web app. Explainify has both, over the same services."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What makes a tool easy for a model to use correctly?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A description that says what it does and doesn't do, how long it takes and what each outcome means; constraints in the schema (enums, ranges) so mistakes are visible before calling; and structured results with stable error codes."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "codeEntries": [
+  {
+   "id": "mcp.run",
+   "title": "_run",
+   "language": "python",
+   "file": "backend/app/mcp_server/server.py",
+   "symbol": "_run",
+   "startLine": 223,
+   "endLine": 245
+  },
+  {
+   "id": "mcp.ask-document",
+   "title": "ask_document",
+   "language": "python",
+   "file": "backend/app/mcp_server/tools.py",
+   "symbol": "ask_document",
+   "startLine": 122,
+   "endLine": 153
+  }
+ ]
+}

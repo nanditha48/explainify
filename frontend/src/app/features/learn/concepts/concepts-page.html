@@ -1,0 +1,52 @@
+<div class="container page">
+  <header class="bar">
+    <div class="title">
+      <p class="eyebrow">Under the Hood</p>
+      <h1>AI concepts, one at a time</h1>
+    </div>
+    <nav class="subnav" aria-label="Under the Hood">
+      <a routerLink="/under-the-hood">The map</a>
+      <a routerLink="/under-the-hood/journey">Request journeys</a>
+      <a routerLink="/under-the-hood/concepts" aria-current="page">Concepts</a>
+    </nav>
+  </header>
+
+  @switch (state().status) {
+    @case ('loading') { <p class="muted" role="status" aria-busy="true">Loading the concepts…</p> }
+    @case ('error') { <section class="card" role="alert"><p>Couldn’t load the concepts. Reloading the page usually fixes this.</p></section> }
+    @case ('ready') {
+      <p class="intro">
+        {{ total() }} ideas behind Explainify, in {{ paths().length }} paths. Each one explains the idea in plain words,
+        lets you see it and play with it, then shows the real code that does it here. Start anywhere: the paths are a
+        suggested order, not a rule.
+      </p>
+      <ol class="paths">
+        @for (p of paths(); track p.number) {
+          <li class="path" [id]="'path-' + p.number" [style.--hue]="hueOf(p.number)">
+            <div class="path-head">
+              <span class="badge" aria-hidden="true">{{ p.number }}</span>
+              <div>
+                <h2>{{ p.title }}</h2>
+                <p class="teaches"><app-parts [parts]="p.teaches" /></p>
+              </div>
+            </div>
+            <ol class="line" [attr.aria-label]="'Path ' + p.number + ': ' + p.title">
+              @for (c of p.stops; track c.id) {
+                <li class="stop">
+                  <a [routerLink]="['/under-the-hood/concepts', c.id]">
+                    <span class="dot" aria-hidden="true">{{ c.icon }}</span>
+                    <span class="txt">
+                      <strong>{{ c.title }}</strong>
+                      <span class="hook">{{ c.hook }}</span>
+                      <span class="tag" [class.exp]="c.implemented === 'experiment'">{{ implemented[c.implemented] }}</span>
+                    </span>
+                  </a>
+                </li>
+              }
+            </ol>
+          </li>
+        }
+      </ol>
+    }
+  }
+</div>

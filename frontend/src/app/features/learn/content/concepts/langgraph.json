@@ -1,0 +1,792 @@
+{
+ "id": "langgraph",
+ "title": "LangGraph and workflows",
+ "path": 4,
+ "order": 1,
+ "implemented": "yes",
+ "icon": "🔀",
+ "hook": "A document answer as a map of steps, where code decides which path to take next.",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Answering a document question isn't one step: Explainify finds passages, may refuse, writes a draft, checks it, and may try once more. LangGraph lays those steps out as a graph, a map of boxes and arrows, and small, testable rules decide which arrow to follow."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "answer_graph()"
+     ],
+     [
+      "t",
+      " compiles a LangGraph "
+     ],
+     [
+      "c",
+      "StateGraph"
+     ],
+     [
+      "t",
+      " over a typed "
+     ],
+     [
+      "c",
+      "AnswerState"
+     ],
+     [
+      "t",
+      ": twelve nodes, fixed edges and conditional edges chosen by pure "
+     ],
+     [
+      "c",
+      "route_after_*"
+     ],
+     [
+      "t",
+      " functions of the state. The LLM never routes. The generate ⇄ verify loop is bounded twice: by "
+     ],
+     [
+      "c",
+      "max_attempts"
+     ],
+     [
+      "t",
+      " in the state and by LangGraph's "
+     ],
+     [
+      "c",
+      "recursion_limit"
+     ],
+     [
+      "t",
+      "."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "In Explainify, a document question travels through these steps:"
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "b",
+      "prepare"
+     ],
+     [
+      "t",
+      " (load the document and the limits) → "
+     ],
+     [
+      "b",
+      "classify"
+     ],
+     [
+      "t",
+      " (is this a follow-up?) → maybe "
+     ],
+     [
+      "b",
+      "rewrite"
+     ],
+     [
+      "t",
+      " it → "
+     ],
+     [
+      "b",
+      "retrieve"
+     ],
+     [
+      "t",
+      " passages → "
+     ],
+     [
+      "b",
+      "select_context"
+     ],
+     [
+      "t",
+      " (keep the relevant, non-duplicate ones) → maybe "
+     ],
+     [
+      "b",
+      "check_coverage"
+     ],
+     [
+      "t",
+      " → "
+     ],
+     [
+      "b",
+      "generate"
+     ],
+     [
+      "t",
+      " a draft → "
+     ],
+     [
+      "b",
+      "verify"
+     ],
+     [
+      "t",
+      " it → "
+     ],
+     [
+      "b",
+      "respond"
+     ],
+     [
+      "t",
+      ", or "
+     ],
+     [
+      "b",
+      "abstain"
+     ],
+     [
+      "t",
+      "."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "After some steps a "
+     ],
+     [
+      "b",
+      "router"
+     ],
+     [
+      "t",
+      " decides what comes next, reading only the facts gathered so far: Was a reason to refuse recorded? Did the model say the sources don't answer? Did verification pass? Are there attempts left? These routers are ordinary functions: give them the same facts, they give the same answer. Below, you can set the facts yourself and watch Explainify's real routers pick the path."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The model is used in only two steps (rewrite and generate). It never decides the route. And the retry can't run forever: it is limited by an attempt counter, and LangGraph itself stops a graph that takes too many steps."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Nodes return only the state keys they change; a wrapper ("
+     ],
+     [
+      "c",
+      "_traced"
+     ],
+     [
+      "t",
+      ") records each node as a "
+     ],
+     [
+      "c",
+      "graph.<node>"
+     ],
+     [
+      "t",
+      " span and appends it to "
+     ],
+     [
+      "c",
+      "steps"
+     ],
+     [
+      "t",
+      ". Conditional edges are added with "
+     ],
+     [
+      "c",
+      "_routed(source, router)"
+     ],
+     [
+      "t",
+      ", which records each decision as a "
+     ],
+     [
+      "c",
+      "graph.route"
+     ],
+     [
+      "t",
+      " span. The state is a "
+     ],
+     [
+      "c",
+      "TypedDict"
+     ],
+     [
+      "t",
+      " ("
+     ],
+     [
+      "c",
+      "AnswerState"
+     ],
+     [
+      "t",
+      "); dependencies (repository, retrieval, LLM client, verifier, settings) are passed as LangGraph's runtime context ("
+     ],
+     [
+      "c",
+      "AnswerContext"
+     ],
+     [
+      "t",
+      "), not stored in the state, so the compiled graph holds no request data and is shared by concurrent requests."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A node that finds there's no answer records why ("
+     ],
+     [
+      "c",
+      "abstain_reason"
+     ],
+     [
+      "t",
+      "); the router after it only reads the state, so the reason in the response always comes from the node that found it. "
+     ],
+     [
+      "c",
+      "route_after_verify"
+     ],
+     [
+      "t",
+      " returns "
+     ],
+     [
+      "c",
+      "generate"
+     ],
+     [
+      "t",
+      " only while "
+     ],
+     [
+      "c",
+      "len(attempts) < max_attempts"
+     ],
+     [
+      "t",
+      " ("
+     ],
+     [
+      "c",
+      "max_attempts = 1 + verify_max_retries"
+     ],
+     [
+      "t",
+      ", at most 2), and "
+     ],
+     [
+      "c",
+      "recursion_limit = 7 + 2 × max_attempts + 1"
+     ],
+     [
+      "t",
+      " stops a routing bug with "
+     ],
+     [
+      "c",
+      "WorkflowError"
+     ],
+     [
+      "t",
+      " instead of a loop. With a conversation, "
+     ],
+     [
+      "c",
+      "load_memory"
+     ],
+     [
+      "t",
+      " and "
+     ],
+     [
+      "c",
+      "save_turn"
+     ],
+     [
+      "t",
+      " join the path and the limit grows by two. A sequential implementation of the same workflow shares every content function, for comparison."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A train network. Stations are the steps (find passages, write, check); the tracks between them are fixed or have signals. At each signal a simple rule reads the train's ticket (the state) and sets the points: on to \"respond\", back to \"write again\", or off to \"can't answer\". The trains never choose their own route."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The document-answer process has many exits (\"nothing relevant\", \"that term isn't in the document\", \"the model says it can't answer\", \"the checks failed twice\") and one loop (try again once). Written as one long function, those decisions hide inside nested ifs and early returns. As a graph, every decision is a named rule you can read, test on its own and see in a recording of a real request."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A flowchart on a help-desk wall: \"Is it plugged in? Yes → … No → …\"."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A board game: where you move next depends on the square you're on."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A recipe with checkpoints: \"if the dough is sticky, add flour and knead again (at most twice)\"."
+      ]
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A supported answer takes prepare → classify → retrieve → select_context → check_coverage → generate → verify → respond. If verification fails and one attempt is left, "
+     ],
+     [
+      "c",
+      "route_after_verify"
+     ],
+     [
+      "t",
+      " sends it back to generate with the rejected sentences; after the second failure, it responds with a kept partial draft or abstains."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A graph library adds a dependency and a little overhead for every request."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Retrieval stays one node on purpose: splitting it would duplicate the fallback logic shared with "
+      ],
+      [
+       "c",
+       "/search"
+      ],
+      [
+       "t",
+       "."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Routers see only the state: anything they need must be put there explicitly by a node."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Who decides which step runs next: the model or code?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Code. Each conditional edge is a "
+       ],
+       [
+        "c",
+        "route_after_*"
+       ],
+       [
+        "t",
+        " function of the state. The model writes the rewrite and the draft, and never chooses a route."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why can't the generate ⇄ verify loop run forever?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Two independent limits: the router only retries while the attempt count is below "
+       ],
+       [
+        "c",
+        "max_attempts"
+       ],
+       [
+        "t",
+        " (at most 2), and LangGraph's recursion limit stops the graph after a fixed number of steps."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What is the difference between the state and the runtime context?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The state is one request's data (question, passages, drafts, outcome). The context holds the dependencies (database, retrieval, model client, verifier). Keeping them apart lets the graph be compiled once and shared, and lets tests swap dependencies."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "your-run",
+   "title": "The path your document question took",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded document question in this tab: each graph node that ran and each routing decision, in order."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "graph.run",
+    "graph.route",
+    "graph.generate",
+    "graph.verify",
+    "graph.respond",
+    "graph.abstain"
+   ],
+   "view": "stations"
+  }
+ ],
+ "code": [
+  "graph.answer-graph",
+  "graph.route-after-generate",
+  "graph.route-after-verify",
+  "graph.answer-state",
+  "graph.node-generate",
+  "graph.answer-with-graph"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Use a graph for /ask only, where there is real control flow (several exits and a bounded loop); explanations and quizzes are a single call and stay plain code."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage2-langgraph.md#1-why-a-graph-here-and-only-here",
+   "heading": "1. Why a graph here, and only here"
+  },
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Bound the retry twice: an attempt counter in the state, and LangGraph's recursion limit, so a routing bug raises an error instead of looping."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage2-langgraph.md#5-routing-and-the-bounded-retry",
+   "heading": "5. Routing and the bounded retry"
+  }
+ ],
+ "components": [
+  "langgraph",
+  "rag-answering"
+ ],
+ "related": [
+  "rag",
+  "claim-verification",
+  "memory"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "State machine",
+    "meaning": [
+     [
+      "t",
+      "A system that is always in one state and moves between states by fixed rules."
+     ]
+    ]
+   },
+   {
+    "term": "Node",
+    "meaning": [
+     [
+      "t",
+      "One step of the workflow: a function that reads the state and returns updates."
+     ]
+    ]
+   },
+   {
+    "term": "Edge / conditional edge",
+    "meaning": [
+     [
+      "t",
+      "A fixed next step, or one chosen by a router function."
+     ]
+    ]
+   },
+   {
+    "term": "Router",
+    "meaning": [
+     [
+      "t",
+      "A pure function of the state that names the next node."
+     ]
+    ]
+   },
+   {
+    "term": "Runtime context",
+    "meaning": [
+     [
+      "t",
+      "Dependencies passed alongside the state, not inside it."
+     ]
+    ]
+   },
+   {
+    "term": "Recursion limit",
+    "meaning": [
+     [
+      "t",
+      "LangGraph's cap on the number of steps a run may take."
+     ]
+    ]
+   }
+  ],
+  "math": [],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Explicit, testable decisions and a recorded path, for an extra dependency and some indirection."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Pure routers are easy to test but need nodes to record every fact they depend on."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Keeping retrieval as one node keeps one implementation shared with search and evaluation."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A sequential reference implementation doubles as a check that the graph gives the same answers."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "When would you NOT use a graph framework like LangGraph?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "When there is no real control flow. Explainify's explanations and quizzes are one structured LLM call each; a graph would add indirection without a decision to make. Use a graph where there are branches, loops and several exits that you want named, tested and recorded."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "How do you stop an agent-like loop from running away?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Make the loop's exit a property of the state (an attempt counter checked by the router), and add an independent hard cap (the recursion limit) that turns a bug into an error. Test both: one test checks the router never retries at the limit, another replaces the router with one that always retries."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "codeEntries": [
+  {
+   "id": "graph.answer-graph",
+   "title": "answer_graph",
+   "language": "python",
+   "file": "backend/app/services/answering/graph.py",
+   "symbol": "answer_graph",
+   "startLine": 419,
+   "endLine": 439
+  },
+  {
+   "id": "graph.route-after-generate",
+   "title": "route_after_generate",
+   "language": "python",
+   "file": "backend/app/services/answering/graph.py",
+   "symbol": "route_after_generate",
+   "startLine": 356,
+   "endLine": 361
+  },
+  {
+   "id": "graph.route-after-verify",
+   "title": "route_after_verify",
+   "language": "python",
+   "file": "backend/app/services/answering/graph.py",
+   "symbol": "route_after_verify",
+   "startLine": 364,
+   "endLine": 372
+  },
+  {
+   "id": "graph.answer-state",
+   "title": "AnswerState",
+   "language": "python",
+   "file": "backend/app/services/answering/graph.py",
+   "symbol": "AnswerState",
+   "startLine": 107,
+   "endLine": 145
+  },
+  {
+   "id": "graph.node-generate",
+   "title": "generate (graph node)",
+   "language": "python",
+   "file": "backend/app/services/answering/graph.py",
+   "symbol": "generate",
+   "startLine": 243,
+   "endLine": 262
+  },
+  {
+   "id": "graph.answer-with-graph",
+   "title": "answer_with_graph",
+   "language": "python",
+   "file": "backend/app/services/answering/graph.py",
+   "symbol": "answer_with_graph",
+   "startLine": 450,
+   "endLine": 493
+  }
+ ]
+}

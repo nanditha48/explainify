@@ -110,15 +110,24 @@ export interface Tour {
 export interface LearningPath {
   number: number;
   title: string;
+  /** What the path teaches, in one line. */
+  teaches: Part[];
   concepts: string[];
   planned: string[];
 }
+
+export type Implemented = 'yes' | 'partly' | 'experiment' | 'general';
 
 export interface ConceptSummary {
   id: string;
   title: string;
   path: number;
   order: number;
+  /** An emoji: the concept's picture. */
+  icon: string;
+  /** One line: what the concept is about. */
+  hook: string;
+  implemented: Implemented;
 }
 
 export interface SystemMap {
@@ -149,9 +158,15 @@ export interface ConceptContent {
   title: string;
   path: number;
   order: number;
-  implemented: 'yes' | 'partly' | 'experiment' | 'general';
+  implemented: Implemented;
+  icon: string;
+  hook: string;
   summary: { beginner: Block[]; technical: Block[] };
   understand: {
+    /** Why we need it: the problem it solves. */
+    why: Block[];
+    /** Where the same idea turns up in everyday life. */
+    everyday: Block[];
     beginner: Block[];
     technical: Block[];
     analogy: Block[];
@@ -164,5 +179,14 @@ export interface ConceptContent {
   code: string[];
   decisions: { text: Block[]; source: string; heading: string }[];
   components: string[];
+  /** Other concepts worth reading next. */
+  related: string[];
+  /** The technical deep dive (collapsed by default). */
+  deep: {
+    terms: { term: string; meaning: Part[] }[];
+    math: Block[];
+    tradeoffs: Block[];
+    interview: { question: Part[]; answer: Block[] }[];
+  };
   codeEntries: CodeEntrySummary[];
 }

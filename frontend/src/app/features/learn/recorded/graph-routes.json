@@ -1,0 +1,508 @@
+{
+ "about": "Explainify's LangGraph routers (route_after_*), called on every combination of the state they read.",
+ "source": "backend/app/services/answering/graph.py",
+ "accepted": [
+  "supported",
+  "unverified"
+ ],
+ "nodes": [
+  "__start__",
+  "prepare",
+  "load_memory",
+  "classify",
+  "rewrite",
+  "retrieve",
+  "select_context",
+  "check_coverage",
+  "generate",
+  "verify",
+  "respond",
+  "abstain",
+  "save_turn",
+  "__end__"
+ ],
+ "edges": [
+  {
+   "source": "__start__",
+   "target": "prepare",
+   "conditional": false
+  },
+  {
+   "source": "abstain",
+   "target": "__end__",
+   "conditional": true
+  },
+  {
+   "source": "abstain",
+   "target": "save_turn",
+   "conditional": true
+  },
+  {
+   "source": "check_coverage",
+   "target": "abstain",
+   "conditional": true
+  },
+  {
+   "source": "check_coverage",
+   "target": "generate",
+   "conditional": true
+  },
+  {
+   "source": "classify",
+   "target": "retrieve",
+   "conditional": true
+  },
+  {
+   "source": "classify",
+   "target": "rewrite",
+   "conditional": true
+  },
+  {
+   "source": "generate",
+   "target": "abstain",
+   "conditional": true
+  },
+  {
+   "source": "generate",
+   "target": "respond",
+   "conditional": true
+  },
+  {
+   "source": "generate",
+   "target": "verify",
+   "conditional": true
+  },
+  {
+   "source": "load_memory",
+   "target": "classify",
+   "conditional": false
+  },
+  {
+   "source": "prepare",
+   "target": "classify",
+   "conditional": true
+  },
+  {
+   "source": "prepare",
+   "target": "load_memory",
+   "conditional": true
+  },
+  {
+   "source": "respond",
+   "target": "__end__",
+   "conditional": true
+  },
+  {
+   "source": "respond",
+   "target": "save_turn",
+   "conditional": true
+  },
+  {
+   "source": "retrieve",
+   "target": "select_context",
+   "conditional": false
+  },
+  {
+   "source": "rewrite",
+   "target": "retrieve",
+   "conditional": false
+  },
+  {
+   "source": "select_context",
+   "target": "abstain",
+   "conditional": true
+  },
+  {
+   "source": "select_context",
+   "target": "check_coverage",
+   "conditional": true
+  },
+  {
+   "source": "select_context",
+   "target": "generate",
+   "conditional": true
+  },
+  {
+   "source": "verify",
+   "target": "abstain",
+   "conditional": true
+  },
+  {
+   "source": "verify",
+   "target": "generate",
+   "conditional": true
+  },
+  {
+   "source": "verify",
+   "target": "respond",
+   "conditional": true
+  },
+  {
+   "source": "save_turn",
+   "target": "__end__",
+   "conditional": false
+  }
+ ],
+ "rows": [
+  {
+   "router": "route_after_prepare",
+   "state": {
+    "conversation": false
+   },
+   "next": "classify"
+  },
+  {
+   "router": "route_after_answer",
+   "state": {
+    "conversation": false
+   },
+   "next": "END"
+  },
+  {
+   "router": "route_after_prepare",
+   "state": {
+    "conversation": true
+   },
+   "next": "load_memory"
+  },
+  {
+   "router": "route_after_answer",
+   "state": {
+    "conversation": true
+   },
+   "next": "save_turn"
+  },
+  {
+   "router": "route_after_classify",
+   "state": {
+    "rewriteSkipped": false
+   },
+   "next": "rewrite"
+  },
+  {
+   "router": "route_after_classify",
+   "state": {
+    "rewriteSkipped": true
+   },
+   "next": "retrieve"
+  },
+  {
+   "router": "route_after_context",
+   "state": {
+    "abstain": false,
+    "coverageEnabled": false
+   },
+   "next": "generate"
+  },
+  {
+   "router": "route_after_context",
+   "state": {
+    "abstain": false,
+    "coverageEnabled": true
+   },
+   "next": "check_coverage"
+  },
+  {
+   "router": "route_after_context",
+   "state": {
+    "abstain": true,
+    "coverageEnabled": false
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_context",
+   "state": {
+    "abstain": true,
+    "coverageEnabled": true
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_coverage",
+   "state": {
+    "abstain": false
+   },
+   "next": "generate"
+  },
+  {
+   "router": "route_after_coverage",
+   "state": {
+    "abstain": true
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": false,
+    "draftSupported": false,
+    "verifyEnabled": false
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": false,
+    "draftSupported": false,
+    "verifyEnabled": true
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": false,
+    "draftSupported": true,
+    "verifyEnabled": false
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": false,
+    "draftSupported": true,
+    "verifyEnabled": true
+   },
+   "next": "verify"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": true,
+    "draftSupported": false,
+    "verifyEnabled": false
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": true,
+    "draftSupported": false,
+    "verifyEnabled": true
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": true,
+    "draftSupported": true,
+    "verifyEnabled": false
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_generate",
+   "state": {
+    "abstain": true,
+    "draftSupported": true,
+    "verifyEnabled": true
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "supported",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "supported",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "partial",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "generate"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "partial",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "unsupported",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "generate"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "unsupported",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "contradicted",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "generate"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "contradicted",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "unverified",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": false,
+    "status": "unverified",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "respond"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "supported",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "supported",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "partial",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "partial",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "unsupported",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "unsupported",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "contradicted",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "contradicted",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "unverified",
+    "attempts": 1,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  },
+  {
+   "router": "route_after_verify",
+   "state": {
+    "abstain": true,
+    "status": "unverified",
+    "attempts": 2,
+    "maxAttempts": 2
+   },
+   "next": "abstain"
+  }
+ ]
+}

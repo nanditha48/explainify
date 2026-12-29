@@ -17,17 +17,21 @@
     @case ('ready') {
       @let c = s.concept;
       @let nb = neighbours();
-      <header class="page-header">
-        <div>
-          <p class="eyebrow">
-            <a routerLink="/under-the-hood">Under the Hood</a>
-            @if (nb.path) {
-              · Path {{ nb.path.number }}: {{ nb.path.title }} · {{ c.order }} of {{ nb.path.concepts.length }}
-            }
-          </p>
+      <div class="concept" [style.--hue]="hue()">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a routerLink="/under-the-hood">Under the Hood</a> ›
+        <a routerLink="/under-the-hood/concepts">All concepts</a>
+        @if (nb.path) { › <a routerLink="/under-the-hood/concepts" [fragment]="'path-' + nb.path.number">Path {{ nb.path.number }}: {{ nb.path.title }}</a> }
+      </nav>
+      <header class="hero">
+        <span class="icon" aria-hidden="true">{{ c.icon }}</span>
+        <div class="hero-text">
+          @if (nb.path) {
+            <p class="eyebrow">Path {{ nb.path.number }} · {{ nb.path.title }} · {{ c.order }} of {{ nb.path.concepts.length }}</p>
+          }
           <h1>{{ c.title }}</h1>
-          <p class="status"><span class="tag">{{ implemented[c.implemented] }}</span></p>
-          <div class="lead"><app-rich-text [blocks]="mode() === 'beginner' ? c.summary.beginner : c.summary.technical" /></div>
+          <p class="hook">{{ c.hook }}</p>
+          <p class="status"><span class="tag" [class.exp]="c.implemented === 'experiment'">{{ implemented[c.implemented] }}</span></p>
         </div>
         <div class="mode" role="group" aria-label="Explanation level">
           <button type="button" [class.active]="mode() === 'beginner'" [attr.aria-pressed]="mode() === 'beginner'" (click)="setMode('beginner')">Beginner</button>
@@ -35,14 +39,28 @@
         </div>
       </header>
 
-      <nav class="layers" aria-label="Layers">
-        @for (l of layers; track l.id) {
+      @if (stops().length > 1) {
+        <ol class="stops" [attr.aria-label]="'Path ' + c.path + ': where you are'">
+          @for (st of stops(); track st.id) {
+            <li [class.here]="st.id === c.id" [class.past]="st.order < c.order">
+              <a [routerLink]="['/under-the-hood/concepts', st.id]" [attr.aria-current]="st.id === c.id ? 'step' : null" [title]="st.title">
+                <span class="dot" aria-hidden="true">{{ st.icon }}</span><span class="lbl">{{ st.title }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+      }
+
+      <div class="lead"><app-rich-text [blocks]="mode() === 'beginner' ? c.summary.beginner : c.summary.technical" /></div>
+
+      <nav class="layers" aria-label="Levels">
+        @for (l of layers; track l.id; let i = $index) {
           <a
             [routerLink]="[]"
             [queryParams]="{ layer: l.id === 'understand' ? null : l.id }"
             [class.active]="current() === l.id"
             [attr.aria-current]="current() === l.id ? 'page' : null"
-            >{{ l.label }}</a
+            ><span class="n" aria-hidden="true">{{ l.icon }}</span><span>{{ l.label }}</span><small>{{ l.say }}</small></a
           >
         }
       </nav>
@@ -54,13 +72,25 @@
               <h2 id="h-understand" class="card-eyebrow">Understand</h2>
               <app-provenance kind="illustration" detail="teaching text" />
             </div>
+            <div class="why">
+              <h3 class="first">Why we need it</h3>
+              <app-rich-text [blocks]="c.understand.why" />
+            </div>
             <aside class="analogy">
               <p class="label">Think of it like this</p>
               <app-rich-text [blocks]="c.understand.analogy" />
             </aside>
             <app-rich-text [blocks]="mode() === 'beginner' ? c.understand.beginner : c.understand.technical" />
-            <h3>An example</h3>
-            <app-rich-text [blocks]="c.understand.example" />
+            <div class="pair">
+              <div class="everyday">
+                <h3>In everyday life</h3>
+                <app-rich-text [blocks]="c.understand.everyday" />
+              </div>
+              <div>
+                <h3>An example</h3>
+                <app-rich-text [blocks]="c.understand.example" />
+              </div>
+            </div>
             <h3>What it can’t do</h3>
             <app-rich-text [blocks]="c.understand.limits" />
           </section>
@@ -76,8 +106,14 @@
         }
 
         @case ('visualise') {
+          @let lv = lab();
+          @if (lv.status === 'loading') {
+            <section class="card lab-card" aria-busy="true"><p class="muted small" role="status">Loading the picture…</p></section>
+          } @else if (lv.status === 'ready') {
+            <section class="card lab-card" aria-label="Interactive picture"><ng-container *ngComponentOutlet="lv.lab.visual" /></section>
+          }
           @for (v of c.visualise; track v.title) {
-            <section class="card" [attr.aria-label]="v.title">
+            <section class="card visual" [attr.aria-label]="v.title">
               @if (v.kind === 'illustration') {
                 <div class="block-head">
                   <h2 class="card-eyebrow">{{ v.title }}</h2>
@@ -141,6 +177,22 @@
           }
         }
 
+        @case ('experiment') {
+          @let le = lab();
+          @if (le.status === 'loading') {
+            <section class="card lab-card" aria-busy="true"><p class="muted small" role="status">Loading the experiment…</p></section>
+          } @else if (le.status === 'ready') {
+            <section class="card lab-card" aria-label="Experiment"><ng-container *ngComponentOutlet="le.lab.experiment" /></section>
+          } @else {
+            <section class="card"><p class="small">There’s no experiment for this concept.</p></section>
+          }
+          <p class="small muted legend">
+            Every result above is labelled: <strong>Runs in your browser</strong> (a checked copy of Explainify’s own function on
+            your input), <strong>Recorded run</strong> (real models, run earlier), <strong>Simulated</strong> (real code on scripted
+            inputs), <strong>In the code</strong> (read from the source) or <strong>Illustration</strong> (a teaching picture).
+          </p>
+        }
+
         @case ('code') {
           @if (c.decisions.length) {
             <section class="card" aria-labelledby="h-decisions">
@@ -174,16 +226,61 @@
         }
       }
 
-      <nav class="pager" aria-label="This learning path">
+      <details class="deep">
+        <summary><span aria-hidden="true">🔬</span> Technical deep dive <small>terms, maths, trade-offs, interview questions</small></summary>
+        <div class="deep-body">
+          <h3 class="first">Terms</h3>
+          <dl class="terms">
+            @for (t of c.deep.terms; track t.term) {
+              <div><dt>{{ t.term }}</dt><dd><app-parts [parts]="t.meaning" /></dd></div>
+            }
+          </dl>
+          @if (c.deep.math.length) {
+            <h3>The maths</h3>
+            <div class="math"><app-rich-text [blocks]="c.deep.math" /></div>
+          }
+          <h3>Trade-offs and limitations</h3>
+          <app-rich-text [blocks]="c.deep.tradeoffs" />
+          <h3>Interview questions</h3>
+          @for (q of c.deep.interview; track $index) {
+            <details class="check">
+              <summary><app-parts [parts]="q.question" /></summary>
+              <app-rich-text [blocks]="q.answer" />
+            </details>
+          }
+        </div>
+      </details>
+
+      @if (related().length) {
+        <section class="related" aria-labelledby="h-related">
+          <h2 id="h-related" class="card-eyebrow">Related concepts</h2>
+          <ul>
+            @for (r of related(); track r.id) {
+              <li>
+                <a [routerLink]="['/under-the-hood/concepts', r.id]" [style.--hue]="hueOf(r.path)">
+                  <span class="ic" aria-hidden="true">{{ r.icon }}</span>
+                  <span><strong>{{ r.title }}</strong><small>{{ r.hook }}</small></span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <nav class="pager" aria-label="Previous and next concepts">
         @if (nb.prev; as p) {
-          <a [routerLink]="['/under-the-hood/concepts', p.id]">← {{ p.title }}</a>
+          <a [routerLink]="['/under-the-hood/concepts', p.id]"><small>Previous</small>← {{ p.title }}</a>
         } @else {
           <span></span>
         }
+        <a routerLink="/under-the-hood/concepts" class="all">All concepts</a>
         @if (nb.next; as n) {
-          <a [routerLink]="['/under-the-hood/concepts', n.id]">{{ n.title }} →</a>
+          <a [routerLink]="['/under-the-hood/concepts', n.id]" class="next"><small>Next</small>{{ n.title }} →</a>
+        } @else {
+          <span></span>
         }
       </nav>
+      </div>
     }
   }
 </div>

@@ -1,0 +1,1190 @@
+{
+ "id": "llm.chat-json",
+ "title": "OllamaClient._chat_json",
+ "language": "python",
+ "file": "backend/app/services/llm_service.py",
+ "symbol": "OllamaClient._chat_json",
+ "startLine": 194,
+ "endLine": 219,
+ "commit": "4965a44549c49a347294015f626b8771070c0aec",
+ "blobSha": "102ab9dfcfcf2be21b180f4f77ebdf43847cb7d0",
+ "lines": [
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "async"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "_chat_json"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "prompt"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Prompt"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "schema"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "dict"
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "payload"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "{"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "s2",
+    "\"model\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "s2",
+    "\"messages\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "["
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "s2",
+    "\"role\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"system\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"content\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "prompt"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "system"
+   ],
+   [
+    "p",
+    "},"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "p",
+    "{"
+   ],
+   [
+    "s2",
+    "\"role\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"user\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\"content\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "prompt"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "p",
+    "},"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "p",
+    "],"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "c1",
+    "# Structured outputs: Ollama turns the JSON Schema into a grammar, so the model can only"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "c1",
+    "# emit tokens that keep the output valid against it."
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "s2",
+    "\"format\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "schema"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "s2",
+    "\"stream\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "False"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    "  "
+   ],
+   [
+    "c1",
+    "# one complete JSON reply instead of a token stream"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "s2",
+    "\"options\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "{"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "o",
+    "**"
+   ],
+   [
+    "n",
+    "asdict"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "prompt"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "options"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"num_ctx\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_num_ctx"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "s2",
+    "\"num_predict\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_max_tokens"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "                "
+   ],
+   [
+    "o",
+    "**"
+   ],
+   [
+    "p",
+    "({"
+   ],
+   [
+    "s2",
+    "\"seed\""
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_seed"
+   ],
+   [
+    "p",
+    "}"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_seed"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "else"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "p",
+    "{}),"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "p",
+    "},"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "p",
+    "}"
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "k",
+    "with"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "tracing"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "span"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "s2",
+    "\"llm.inference\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "code_ref"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "sa",
+    "f"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "si",
+    "{"
+   ],
+   [
+    "vm",
+    "__name__"
+   ],
+   [
+    "si",
+    "}"
+   ],
+   [
+    "s2",
+    ":OllamaClient._chat_json\""
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "model"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "structured_output"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "temperature"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "prompt"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "options"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "temperature"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_p"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "prompt"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "options"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "top_p"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "num_ctx"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_num_ctx"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "max_tokens"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_max_tokens"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "seeded"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_seed"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "n",
+    "timeout_seconds"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_timeout"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "read"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "as"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "inference"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "            "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "k",
+    "await"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "bp",
+    "self"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "_chat_json_call"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "payload"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "inference"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 203,
+   "anchor": "\"format\": schema,",
+   "beginner": [
+    [
+     "t",
+     "The reply's shape is enforced while the model writes, not checked afterwards only."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Ollama compiles the JSON Schema into a grammar that constrains token sampling."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "line": 204,
+   "anchor": "\"stream\": False,",
+   "beginner": [
+    [
+     "t",
+     "Wait for the whole reply rather than reading it word by word."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "One complete JSON document; streaming partial JSON would need incremental parsing."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The prompt (system and user text, sampling options) and the JSON Schema the reply must match."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The model's raw reply text, measured by Ollama."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "OllamaClient.generate_structured",
+   "file": "backend/app/services/llm_service.py",
+   "line": 150,
+   "how": "static",
+   "entry": "llm.generate-structured"
+  }
+ ],
+ "calls": [
+  {
+   "entry": "tracing.span",
+   "symbol": "span"
+  }
+ ],
+ "codeRefs": [
+  "app.services.llm_service:OllamaClient._chat_json"
+ ],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "llm-fundamentals"
+  ]
+ }
+}

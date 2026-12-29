@@ -1,0 +1,158 @@
+id = "mcp"
+title = "MCP and tool integration"
+path = 4
+order = 3
+implemented = "yes"
+components = ["mcp"]
+icon = "🔌"
+hook = "A standard plug that lets other AI assistants use Explainify's abilities as tools."
+related = ["langgraph", "memory", "prompts-structured-output"]
+
+[summary]
+beginner = """
+The Model Context Protocol (MCP) is a standard way for an AI assistant to discover and use tools.
+Explainify offers three (explain a topic, write a quiz, answer from a document), so an assistant such
+as Claude Desktop can call them, running entirely on this computer.
+"""
+technical = """
+`build_server` creates an MCP server (the official Python SDK) with three tools whose JSON Schemas
+come from typed parameters. Each call runs the same services as the REST API, with its own timeout,
+structured result, error codes and request id. It's served over stdio, or over streamable HTTP bound
+to a loopback address.
+"""
+
+[understand]
+why = """
+Every AI assistant used to need its own custom integration for every app. MCP standardises the plug:
+an app describes its tools once (names, descriptions, inputs, outputs), and any compliant assistant can
+discover and call them. For Explainify, it means an assistant can ask it for an explanation or a
+grounded document answer without anyone writing glue code.
+"""
+everyday = """
+- USB-C: one standard socket, many devices.
+- A restaurant menu: the dishes are listed with what's in them, and you order by name.
+- Phone app permissions: an app lists what it can do, and the system decides when to use it.
+"""
+analogy = """
+A universal power socket. Before it, every appliance came with its own plug for every country. With
+it, any appliance works in any socket. MCP is that socket for AI tools: Explainify is one appliance,
+and any assistant with the socket can use it.
+"""
+beginner = """
+An assistant that speaks MCP talks to Explainify in a short, fixed conversation:
+
+1. **"What can you do?"** Explainify replies with its tools, each with a name, a description written
+   for the model, and exactly which inputs it accepts. You can browse the real list below.
+2. The assistant's model decides a tool would help, and the assistant **calls it** with arguments.
+3. Explainify checks the arguments, runs the same code the website uses, and **returns a structured
+   result**, or a clear error.
+
+The descriptions matter: they are how the other model knows what each tool is for, how long it takes
+and what an answer means (for example, that "not enough information" is a valid outcome, not an
+error). The server only accepts connections from this computer.
+"""
+technical = """
+MCP is JSON-RPC 2.0: `initialize` (versions, capabilities, instructions), `tools/list` (name,
+description, `inputSchema`, `outputSchema`, annotations), then `tools/call`, which returns `content`,
+`structuredContent` and `isError`. Explainify's tools are `explain_topic`, `generate_quiz` and
+`ask_document`; enums, lengths and ranges live in the schemas, and the server validates again.
+
+`_run` wraps each call: a request scope and id, the time limit `mcp_tool_timeout_seconds`, the service call, then
+`_success` (the result model as structured content, plus the same JSON as text) or `_failure` (a
+stable error code and message, `isError: true`). Conversation ids are accepted, but MCP never sees
+sessions or saved preferences, and an MCP conversation has no owner. The HTTP transport refuses a
+non-loopback host.
+"""
+example = """
+`ask_document` requires a `question` and accepts `document_id`, `diagnostics`, `conversation_id` and
+`new_conversation`. Called with a question about a document whose answer isn't in it, it returns a
+normal, structured result with `supported: false` and the "not enough information" answer, not an
+error.
+"""
+limits = """
+- A tool is only as good as its description: a vague one leads the calling model to misuse it.
+- MCP has no identity of its own here, so MCP calls can't use learner memory or preferences.
+- Calls run real local models, so a tool can take tens of seconds.
+- This server is local-only by design; it isn't a hosted, multi-user service.
+"""
+
+[[understand.check]]
+question = "How does an assistant learn which tools Explainify offers?"
+answer = """
+By asking: `tools/list` returns every tool's name, description and input schema. Nothing is
+configured by hand beyond starting the server.
+"""
+
+[[understand.check]]
+question = "Do MCP calls run different code from the website?"
+answer = """
+No. The tools call the same services as the REST API (explanations, quizzes, the answer workflow).
+MCP and REST are two adapters over the same code.
+"""
+
+[[understand.check]]
+question = "Why does MCP never see learner sessions or preferences?"
+answer = """
+An MCP client has no identity Explainify can check, and a token placed in a model's context could
+leak. So MCP conversations have no owner and use no saved preferences.
+"""
+
+[[visualise]]
+kind = "illustration"
+title = "One tool call, start to finish"
+caption = """
+The MCP exchange between an assistant and Explainify's server. The tool names are real; the order of
+messages is the protocol's.
+"""
+stages = [["Assistant: initialize"], ["tools/list"], ["Model picks a tool"], ["tools/call ask_document"],
+          ["Explainify runs the answer workflow"], ["structured result"]]
+
+[[decision]]
+text = """
+Tool descriptions are written for the calling model, schemas carry the constraints, and results are
+structured, with the same JSON also sent as text.
+"""
+source = "docs/phase5-stage3-mcp.md#1-mcp-in-one-page"
+
+[[decision]]
+text = """
+Local only: stdio, or HTTP on a loopback address; a non-loopback host is refused.
+"""
+source = "docs/phase5-stage3-mcp.md#6-security"
+
+[[code]]
+id = "mcp.run"
+
+[[code]]
+id = "mcp.ask-document"
+
+[deep]
+terms = [
+  ["MCP", "Model Context Protocol: an open standard for exposing tools and data to AI assistants."],
+  ["Host / client / server", "The assistant app, its connection to one server, and the program offering tools."],
+  ["Tool", "A named action with a description and input and output schemas."],
+  ["JSON-RPC 2.0", "The request/response message format MCP uses."],
+  ["Transport", "How messages travel: stdio (a child process) or streamable HTTP."],
+  ["Structured content", "A tool result as JSON matching the tool's output schema."],
+]
+tradeoffs = """
+- One standard interface for every assistant, at the cost of a protocol layer (measured as small next to model time).
+- Rich descriptions help the calling model but are longer to send on every discovery.
+- No identity means safe defaults (no memory, no preferences) but less personalisation over MCP.
+"""
+
+[[deep.interview]]
+question = "MCP or a REST API: which would you give an AI assistant?"
+answer = """
+MCP. Discovery, schemas and descriptions come with the protocol, and one configuration line makes the
+tools available to any compliant host. REST stays the interface for the web app. Explainify has both,
+over the same services.
+"""
+
+[[deep.interview]]
+question = "What makes a tool easy for a model to use correctly?"
+answer = """
+A description that says what it does and doesn't do, how long it takes and what each outcome means;
+constraints in the schema (enums, ranges) so mistakes are visible before calling; and structured
+results with stable error codes.
+"""

@@ -4,6 +4,8 @@
  "path": 2,
  "order": 2,
  "implemented": "yes",
+ "icon": "🧭",
+ "hook": "Turning text into numbers, so that similar meanings sit close together.",
  "summary": {
   "beginner": [
    {
@@ -214,6 +216,42 @@
     ]
    }
   ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Computers compare numbers easily but meaning poorly. \"My bike won't come out of the dock\" and \"the bicycle is stuck in its station\" share almost no words, yet mean the same thing. Embeddings turn each text into a list of numbers so that texts with similar meaning get similar lists. Search by meaning then becomes measuring which lists are closest."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Music apps suggest songs that \"feel\" like the one you played, even by other artists."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A photo app finds \"beach\" pictures although nobody typed that word."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A shop's \"similar items\" row under the product you're looking at."
+      ]
+     ]
+    ]
+   }
+  ],
   "example": [
    {
     "type": "p",
@@ -400,6 +438,150 @@
   "dense-retrieval",
   "pgvector"
  ],
+ "related": [
+  "bm25-dense",
+  "chunking-ingestion",
+  "hybrid-rrf"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "Embedding (vector)",
+    "meaning": [
+     [
+      "t",
+      "A fixed-length list of numbers representing a text's meaning (384 numbers for MiniLM)."
+     ]
+    ]
+   },
+   {
+    "term": "Cosine similarity",
+    "meaning": [
+     [
+      "t",
+      "How closely two vectors point the same way: 1 = same direction, 0 = unrelated."
+     ]
+    ]
+   },
+   {
+    "term": "Bi-encoder",
+    "meaning": [
+     [
+      "t",
+      "A model that embeds each text separately, so chunk vectors can be computed once and stored."
+     ]
+    ]
+   },
+   {
+    "term": "pgvector",
+    "meaning": [
+     [
+      "t",
+      "The PostgreSQL extension that stores vectors and finds the nearest ones."
+     ]
+    ]
+   },
+   {
+    "term": "Normalisation",
+    "meaning": [
+     [
+      "t",
+      "Scaling every vector to length 1, so cosine similarity is a simple dot product."
+     ]
+    ]
+   }
+  ],
+  "math": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "cosine(a, b) = (a · b) / (|a| |b|). With normalised vectors (|a| = |b| = 1) this is just the dot product: multiply matching positions and add them up. pgvector's "
+     ],
+     [
+      "c",
+      "<=>"
+     ],
+     [
+      "t",
+      " returns the cosine distance, 1 − cosine, so the nearest chunks have the smallest distance."
+     ]
+    ]
+   }
+  ],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A small model (22 M parameters, 384 numbers) is fast on a laptop CPU but less precise than large ones."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Meaning search handles paraphrases, but can miss exact codes and rare names that keyword search finds."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Exact search over one document is fine at this size; millions of vectors would need an approximate index (HNSW), trading a little accuracy for speed."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The same model must embed chunks and questions: changing it means re-embedding every document."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "Why must documents and queries use the same embedding model?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Each model defines its own space: the numbers only mean something relative to that model's other outputs. A vector from model A compared with one from model B is meaningless, so Explainify checks the dimension at load time and uses one model for both."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What's the difference between a bi-encoder and a cross-encoder?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A bi-encoder embeds the question and each passage separately and compares the vectors: fast, and passages can be pre-computed. A cross-encoder reads the question and a passage together in one pass: more accurate, but it must run for every pair, so it is used only to rerank a shortlist."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "codeEntries": [
   {
    "id": "models.encode",

@@ -697,6 +697,8 @@
   "components": [
    "conversation-memory"
   ],
-  "concepts": []
+  "concepts": [
+   "memory"
+  ]
  }
 }

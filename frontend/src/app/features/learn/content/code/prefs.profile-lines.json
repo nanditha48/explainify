@@ -948,6 +948,8 @@
   "components": [
    "learner-preferences"
   ],
-  "concepts": []
+  "concepts": [
+   "memory"
+  ]
  }
 }

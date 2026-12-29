@@ -4,6 +4,8 @@
  "path": 2,
  "order": 4,
  "implemented": "yes",
+ "icon": "🤝",
+ "hook": "Merging the keyword and meaning rankings into one list, by position rather than score.",
  "summary": {
   "beginner": [
    {
@@ -146,6 +148,42 @@
      [
       "t",
       "Two judges rank the same contestants on scorecards that use different scales. Instead of adding incompatible scores, you award points by placing, and a contestant both judges placed high wins."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Running two searches gives two rankings, but the answer needs one list. Their scores can't be compared (one is unbounded, the other sits between −1 and 1), so a fair merge has to use something both lists share: the order in which they ranked each chunk."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Combining two judges' rankings in a competition by placing, not by their different score sheets."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Choosing a restaurant that appears near the top of both your friend's list and a review site's."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Election methods that award points by preference position."
+      ]
      ]
     ]
    }
@@ -365,6 +403,127 @@
  "components": [
   "hybrid-rrf"
  ],
+ "related": [
+  "bm25-dense",
+  "reranking",
+  "evaluation-observability"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "Reciprocal Rank Fusion (RRF)",
+    "meaning": [
+     [
+      "t",
+      "Each list gives a chunk 1 / (k + rank); the totals decide the fused order."
+     ]
+    ]
+   },
+   {
+    "term": "k",
+    "meaning": [
+     [
+      "t",
+      "A constant (60) that softens the gap between the very top ranks."
+     ]
+    ]
+   },
+   {
+    "term": "Fusion",
+    "meaning": [
+     [
+      "t",
+      "Combining several ranked lists into one."
+     ]
+    ]
+   },
+   {
+    "term": "Candidates per method",
+    "meaning": [
+     [
+      "t",
+      "How many chunks each search nominates before fusing (more than the final top k)."
+     ]
+    ]
+   }
+  ],
+  "math": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "RRF(d) = Σ over lists i of wᵢ / (k + rankᵢ(d)). With k = 60, rank 1 is worth 1/61 ≈ 0.0164 and rank 2 1/62 ≈ 0.0161: agreement between lists matters more than either list's exact order. A chunk missing from a list gets nothing from it."
+     ]
+    ]
+   }
+  ],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Robust and parameter-light, but it discards how confident each method was."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A chunk both methods rank modestly can beat a chunk one method found overwhelmingly relevant."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The fused score reflects position, not relevance, so it can't decide whether anything is relevant."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "Why not normalise the scores and add them?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Min-max normalisation depends on whatever else happens to be in the list, so the same chunk's value changes with its neighbours, and outliers squash everything else. Explainify measured both: RRF scored higher (MRR 0.919 against 0.903 in the committed Phase 4 evaluation)."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What does k control in RRF?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "How much the top ranks dominate. A small k makes rank 1 worth far more than rank 5; a large k flattens the curve so a chunk ranked well by several lists wins."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "codeEntries": [
   {
    "id": "hybrid.search",

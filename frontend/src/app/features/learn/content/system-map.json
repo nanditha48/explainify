@@ -2876,23 +2876,32 @@
   "app.core.config:Settings.chunk_overlap": "config.chunk-overlap",
   "app.core.config:Settings.chunk_size": "config.chunk-size",
   "app.core.config:Settings.embedding_model": "config.embedding-model",
+  "app.core.config:Settings.model": "config.llm-model",
   "app.core.config:Settings.rerank_candidates": "config.rerank-candidates",
   "app.core.config:Settings.rrf_k": "config.rrf-k",
+  "app.core.observability:emit": "observability.emit",
   "app.core.tracing:span": "tracing.span",
   "app.db.documents_repo:DocumentsRepository.save_chunks": "db.save-chunks",
   "app.db.documents_repo:DocumentsRepository.search": "db.search",
   "app.mcp_server.server:_run": "mcp.run",
   "app.mcp_server.tools:ask_document": "mcp.ask-document",
   "app.prompts.explanation_prompts:build_explanation_prompt": "prompts.build-explanation-prompt",
+  "app.prompts.quiz_prompts:build_quiz_prompt": "prompts.build-quiz-prompt",
   "app.prompts.rag_prompts:build_rag_prompt": "prompts.build-rag-prompt",
+  "app.schemas.explanation:ExplanationDraft": "schemas.explanation-draft",
+  "app.services.answering.claims:fabricated_codes": "claims.fabricated-codes",
+  "app.services.answering.claims:split_claims": "claims.split-claims",
   "app.services.answering.common:generate_draft": "rag.generate-draft",
   "app.services.answering.common:verify_draft": "rag.verify-draft",
   "app.services.answering.coverage:check_coverage": "verify.check-coverage",
+  "app.services.answering.graph:AnswerState": "graph.answer-state",
   "app.services.answering.graph:answer_graph": "graph.answer-graph",
   "app.services.answering.graph:answer_with_graph": "graph.answer-with-graph",
   "app.services.answering.graph:generate": "graph.node-generate",
   "app.services.answering.graph:retrieve": "graph.node-retrieve",
+  "app.services.answering.graph:route_after_generate": "graph.route-after-generate",
   "app.services.answering.graph:route_after_verify": "graph.route-after-verify",
+  "app.services.answering.normalise:mismatched_quantities": "normalise.mismatched-quantities",
   "app.services.answering.rewriter:rewrite_question": "memory.rewrite-question",
   "app.services.answering.verifier:AnswerVerifier.verify": "verify.answer-verifier",
   "app.services.chunking:_best_cut": "chunking.best-cut",
@@ -2904,8 +2913,14 @@
   "app.services.embedding_service:EmbeddingService.embed_documents": "models.embed-documents",
   "app.services.embedding_service:EmbeddingService.embed_query": "models.embed-query",
   "app.services.explanation_service:generate_explanation": "explanation.generate",
+  "app.services.llm_service:GenerationOptions": "llm.generation-options",
+  "app.services.llm_service:OllamaClient._chat_json": "llm.chat-json",
+  "app.services.llm_service:OllamaClient._parse": "llm.parse",
   "app.services.llm_service:OllamaClient.generate_structured": "llm.generate-structured",
+  "app.services.llm_service:_trace_metrics": "llm.trace-metrics",
   "app.services.memory.explain:explain_with_memory": "memory.explain-with-memory",
+  "app.services.memory.followups:detect_intent": "memory.detect-intent",
+  "app.services.memory.followups:resolve_follow_up": "memory.resolve-follow-up",
   "app.services.memory.personalise:profile_lines": "prefs.profile-lines",
   "app.services.memory.service:MemoryService.save_turn": "memory.save-turn",
   "app.services.rag_service:answer_question": "rag.answer-question",
@@ -2927,14 +2942,15 @@
   "app.services.retrieval.tokenizer:tokenize": "bm25.tokenize",
   "evaluation.metrics:ndcg_at_k": "eval.ndcg",
   "evaluation.metrics:reciprocal_rank": "eval.reciprocal-rank",
+  "training.scripts.train:Recorder": "training.recorder",
+  "training.scripts.train:WeightedView": "training.weighted-view",
   "training.scripts.train:per_task_val_loss": "training.per-task-val-loss"
  },
  "coverage": {
   "codeRefs": 45,
-  "explained": 23,
+  "explained": 26,
   "notYetExplained": [
    "app.main:create_app",
-   "app.prompts.quiz_prompts:build_quiz_prompt",
    "app.schemas.documents:AskRequest",
    "app.schemas.documents:SearchRequest",
    "app.schemas.explanation:ExplainRequest",
@@ -2946,9 +2962,7 @@
    "app.services.embedding_service:EmbeddingService.load",
    "app.services.explanation_service:_shuffled",
    "app.services.explanation_service:generate_quiz",
-   "app.services.llm_service:OllamaClient._chat_json",
    "app.services.memory.explain:soft_profile",
-   "app.services.memory.followups:resolve_follow_up",
    "app.services.memory.service:MemoryService.open_conversation",
    "app.services.memory.service:MemoryService.profile",
    "app.services.memory.service:MemoryService.recent_turns",
@@ -2983,12 +2997,18 @@
   {
    "number": 1,
    "title": "How an LLM answers",
-   "concepts": [],
-   "planned": [
-    "LLM fundamentals and transformers",
-    "Tokens and tokenisation",
-    "Prompt engineering and structured outputs"
-   ]
+   "concepts": [
+    "llm-fundamentals",
+    "tokens",
+    "prompts-structured-output"
+   ],
+   "teaches": [
+    [
+     "t",
+     "What a language model really does when it writes, the tokens it reads, and how Explainify's prompts get a reliable, structured reply."
+    ]
+   ],
+   "planned": []
   },
   {
    "number": 2,
@@ -3001,72 +3021,195 @@
     "reranking",
     "rag"
    ],
+   "teaches": [
+    [
+     "t",
+     "How Explainify finds the right passages in your PDF, by keywords and by meaning, and answers only from them."
+    ]
+   ],
    "planned": []
   },
   {
    "number": 3,
    "title": "Keeping answers honest",
-   "concepts": [],
-   "planned": [
-    "Claim verification and hallucination prevention",
-    "Evaluation and observability"
-   ]
+   "concepts": [
+    "claim-verification",
+    "evaluation-observability"
+   ],
+   "teaches": [
+    [
+     "t",
+     "How Explainify checks each claim against the document, and how its retrieval and answers are measured and traced."
+    ]
+   ],
+   "planned": []
   },
   {
    "number": 4,
    "title": "The application around it",
-   "concepts": [],
-   "planned": [
-    "LangGraph and workflows",
-    "Memory systems",
-    "MCP and tool integration"
-   ]
+   "concepts": [
+    "langgraph",
+    "memory",
+    "mcp"
+   ],
+   "teaches": [
+    [
+     "t",
+     "The workflow that runs an answer step by step, how follow-ups and preferences are remembered, and how other AI tools can use Explainify."
+    ]
+   ],
+   "planned": []
   },
   {
    "number": 5,
    "title": "Changing the model itself",
-   "concepts": [],
-   "planned": [
-    "Fine-tuning, SFT and LoRA"
-   ]
+   "concepts": [
+    "fine-tuning"
+   ],
+   "teaches": [
+    [
+     "t",
+     "What fine-tuning and LoRA change inside a model, and what Explainify's own experiment found."
+    ]
+   ],
+   "planned": []
   }
  ],
  "concepts": [
   {
+   "id": "llm-fundamentals",
+   "title": "LLM fundamentals and transformers",
+   "path": 1,
+   "order": 1,
+   "icon": "🧠",
+   "hook": "How a language model writes: predicting the next piece of text, one piece at a time.",
+   "implemented": "partly"
+  },
+  {
+   "id": "tokens",
+   "title": "Tokens and tokenisation",
+   "path": 1,
+   "order": 2,
+   "icon": "🧩",
+   "hook": "Before any model can read text, the text is cut into pieces called tokens.",
+   "implemented": "partly"
+  },
+  {
+   "id": "prompts-structured-output",
+   "title": "Prompt engineering and structured outputs",
+   "path": 1,
+   "order": 3,
+   "icon": "📜",
+   "hook": "Writing the model's instructions, and making sure its reply comes back in an exact shape.",
+   "implemented": "yes"
+  },
+  {
    "id": "chunking-ingestion",
    "title": "Chunking and document ingestion",
    "path": 2,
-   "order": 1
+   "order": 1,
+   "icon": "✂️",
+   "hook": "Cutting a long document into small pieces that can each be found and cited.",
+   "implemented": "yes"
   },
   {
    "id": "embeddings",
    "title": "Embeddings and vector search",
    "path": 2,
-   "order": 2
+   "order": 2,
+   "icon": "🧭",
+   "hook": "Turning text into numbers, so that similar meanings sit close together.",
+   "implemented": "yes"
   },
   {
    "id": "bm25-dense",
    "title": "BM25 and dense retrieval",
    "path": 2,
-   "order": 3
+   "order": 3,
+   "icon": "🔎",
+   "hook": "Two ways to find the right passage: matching words, and matching meaning.",
+   "implemented": "yes"
   },
   {
    "id": "hybrid-rrf",
    "title": "Hybrid search and RRF",
    "path": 2,
-   "order": 4
+   "order": 4,
+   "icon": "🤝",
+   "hook": "Merging the keyword and meaning rankings into one list, by position rather than score.",
+   "implemented": "yes"
   },
   {
    "id": "reranking",
    "title": "Cross-encoder reranking",
    "path": 2,
-   "order": 5
+   "order": 5,
+   "icon": "🏆",
+   "hook": "A careful second reading of the shortlist, to put the best passages first.",
+   "implemented": "yes"
   },
   {
    "id": "rag",
    "title": "RAG architecture",
    "path": 2,
-   "order": 6
+   "order": 6,
+   "icon": "📖",
+   "hook": "Answering from your document: find the passages, answer only from them, then check.",
+   "implemented": "yes"
+  },
+  {
+   "id": "claim-verification",
+   "title": "Claim verification and hallucination prevention",
+   "path": 3,
+   "order": 1,
+   "icon": "✅",
+   "hook": "Checking every sentence of an answer against the passages it claims to come from.",
+   "implemented": "yes"
+  },
+  {
+   "id": "evaluation-observability",
+   "title": "Evaluation and observability",
+   "path": 3,
+   "order": 2,
+   "icon": "📊",
+   "hook": "Measuring how well the system works, and seeing what happened inside one request.",
+   "implemented": "yes"
+  },
+  {
+   "id": "langgraph",
+   "title": "LangGraph and workflows",
+   "path": 4,
+   "order": 1,
+   "icon": "🔀",
+   "hook": "A document answer as a map of steps, where code decides which path to take next.",
+   "implemented": "yes"
+  },
+  {
+   "id": "memory",
+   "title": "Memory systems",
+   "path": 4,
+   "order": 2,
+   "icon": "📓",
+   "hook": "How an app that calls a forgetful model can still follow a conversation, and your preferences.",
+   "implemented": "yes"
+  },
+  {
+   "id": "mcp",
+   "title": "MCP and tool integration",
+   "path": 4,
+   "order": 3,
+   "icon": "🔌",
+   "hook": "A standard plug that lets other AI assistants use Explainify's abilities as tools.",
+   "implemented": "yes"
+  },
+  {
+   "id": "fine-tuning",
+   "title": "Fine-tuning, SFT and LoRA",
+   "path": 5,
+   "order": 1,
+   "icon": "🧪",
+   "hook": "Changing a model's weights with your own examples, and what Explainify's experiment found.",
+   "implemented": "experiment"
   }
  ]
 }

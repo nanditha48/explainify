@@ -4,6 +4,9 @@ path = 2
 order = 4
 implemented = "yes"
 components = ["hybrid-rrf"]
+icon = "🤝"
+hook = "Merging the keyword and meaning rankings into one list, by position rather than score."
+related = ["bm25-dense", "reranking", "evaluation-observability"]
 
 [summary]
 beginner = """
@@ -18,6 +21,16 @@ Raw scores are never added together.
 """
 
 [understand]
+why = """
+Running two searches gives two rankings, but the answer needs one list. Their scores can't be compared
+(one is unbounded, the other sits between −1 and 1), so a fair merge has to use something both lists
+share: the order in which they ranked each chunk.
+"""
+everyday = """
+- Combining two judges' rankings in a competition by placing, not by their different score sheets.
+- Choosing a restaurant that appears near the top of both your friend's list and a review site's.
+- Election methods that award points by preference position.
+"""
 analogy = """
 Two judges rank the same contestants on scorecards that use different scales. Instead of adding
 incompatible scores, you award points by placing, and a contestant both judges placed high wins.
@@ -166,3 +179,33 @@ technical = "Deterministic tie-breaking, so the same inputs always give the same
 id = "config.rrf-k"
 source = "backend/app/core/config.py::Settings.rrf_k"
 title = "Settings.rrf_k"
+
+[deep]
+terms = [
+  ["Reciprocal Rank Fusion (RRF)", "Each list gives a chunk 1 / (k + rank); the totals decide the fused order."],
+  ["k", "A constant (60) that softens the gap between the very top ranks."],
+  ["Fusion", "Combining several ranked lists into one."],
+  ["Candidates per method", "How many chunks each search nominates before fusing (more than the final top k)."],
+]
+math = """
+RRF(d) = Σ over lists i of wᵢ / (k + rankᵢ(d)). With k = 60, rank 1 is worth 1/61 ≈ 0.0164 and rank 2
+1/62 ≈ 0.0161: agreement between lists matters more than either list's exact order. A chunk missing
+from a list gets nothing from it.
+"""
+tradeoffs = """
+- Robust and parameter-light, but it discards how confident each method was.
+- A chunk both methods rank modestly can beat a chunk one method found overwhelmingly relevant.
+- The fused score reflects position, not relevance, so it can't decide whether anything is relevant.
+"""
+
+[[deep.interview]]
+question = "Why not normalise the scores and add them?"
+answer = """
+Min-max normalisation depends on whatever else happens to be in the list, so the same chunk's value changes with its neighbours, and outliers squash everything else. Explainify measured both: RRF scored higher (MRR 0.919 against 0.903 in the committed Phase 4 evaluation).
+"""
+
+[[deep.interview]]
+question = "What does k control in RRF?"
+answer = """
+How much the top ranks dominate. A small k makes rank 1 worth far more than rank 5; a large k flattens the curve so a chunk ranked well by several lists wins.
+"""

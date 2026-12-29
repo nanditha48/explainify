@@ -1,0 +1,24 @@
+// Deep dive, related concepts and pager of a concept page.
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.deep { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.deep > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-4); cursor: pointer; font-weight: 700; min-height: 48px; }
+.deep > summary small { font-weight: 400; color: var(--ink-muted); }
+.deep-body { padding: 0 var(--space-4) var(--space-4); }
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-2); margin: 0; }
+.terms div { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--surface-muted); }
+.terms dt { font-weight: 700; }
+.terms dd { margin: 2px 0 0; font-size: var(--text-sm); }
+.math { padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-muted); font-family: ui-monospace, Menlo, monospace; font-size: 13px; overflow-x: auto; }
+.related ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.related a { display: flex; gap: var(--space-3); align-items: center; height: 100%; padding: var(--space-3); border: 1px solid var(--border); border-left: 4px solid hsl(var(--hue) 60% 55%); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); text-decoration: none; }
+.related .ic { font-size: 26px; }
+.related small { display: block; color: var(--ink-muted); font-size: var(--text-xs); }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-4); align-items: center; font-weight: 600; }
+.pager a { display: grid; color: var(--ink); text-decoration: none; }
+.pager small { font-weight: 400; color: var(--ink-muted); font-size: var(--text-xs); }
+.pager .next { text-align: right; justify-self: end; }
+.pager .all { padding: var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius: 999px; }
+@media (max-width: 760px) {
+  .pager { grid-template-columns: 1fr 1fr; }
+  .pager .all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+}

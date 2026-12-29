@@ -1,0 +1,257 @@
+{
+ "id": "llm.generation-options",
+ "title": "GenerationOptions",
+ "language": "python",
+ "file": "backend/app/services/llm_service.py",
+ "symbol": "GenerationOptions",
+ "startLine": 65,
+ "endLine": 77,
+ "commit": "4965a44549c49a347294015f626b8771070c0aec",
+ "blobSha": "102ab9dfcfcf2be21b180f4f77ebdf43847cb7d0",
+ "lines": [
+  [
+   [
+    "nd",
+    "@dataclass"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "frozen"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "kc",
+    "True"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "k",
+    "class"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nc",
+    "GenerationOptions"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "w",
+    "    "
+   ],
+   [
+    "sd",
+    "\"\"\""
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    Sampling parameters, passed to Ollama as `options`."
+   ]
+  ],
+  [],
+  [
+   [
+    "sd",
+    "    temperature: randomness of token choice. Low (0.2) = focused and repeatable; high (0.9) ="
+   ]
+  ],
+  [
+   [
+    "sd",
+    "                 varied and creative, with more risk of going off the rails."
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    top_p:       nucleus sampling: only consider the smallest set of tokens whose probabilities"
+   ]
+  ],
+  [
+   [
+    "sd",
+    "                 add up to top_p. Trims the long tail of unlikely tokens."
+   ]
+  ],
+  [
+   [
+    "sd",
+    "    \"\"\""
+   ]
+  ],
+  [],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "temperature"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "float"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mf",
+    "0.5"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "top_p"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "float"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "mf",
+    "0.9"
+   ]
+  ]
+ ],
+ "notes": [],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "Per-prompt sampling settings."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The "
+    ],
+    [
+     "c",
+     "options"
+    ],
+    [
+     "t",
+     " Ollama samples with."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "build_explanation_prompt",
+   "file": "backend/app/prompts/explanation_prompts.py",
+   "line": 138,
+   "how": "static",
+   "entry": "prompts.build-explanation-prompt"
+  },
+  {
+   "symbol": "build_quiz_prompt",
+   "file": "backend/app/prompts/quiz_prompts.py",
+   "line": 59,
+   "how": "static",
+   "entry": "prompts.build-quiz-prompt"
+  },
+  {
+   "symbol": "build_rag_prompt",
+   "file": "backend/app/prompts/rag_prompts.py",
+   "line": 138,
+   "how": "static",
+   "entry": "prompts.build-rag-prompt"
+  },
+  {
+   "symbol": "build_rewrite_prompt",
+   "file": "backend/app/services/answering/rewriter.py",
+   "line": 221,
+   "how": "static",
+   "entry": null
+  },
+  {
+   "symbol": "Prompt",
+   "file": "backend/app/services/llm_service.py",
+   "line": 84,
+   "how": "static",
+   "entry": null
+  }
+ ],
+ "calls": [],
+ "codeRefs": [],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "llm-fundamentals"
+  ]
+ }
+}

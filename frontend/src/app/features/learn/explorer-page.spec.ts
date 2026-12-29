@@ -295,13 +295,16 @@ describe('ExplorerPage', () => {
     expect(label()).toBe(c.name);
   });
 
-  it('lists the learning paths, marking planned ones as later', async () => {
+  it('lists all five learning paths with every concept, none planned for later, and links to the overview', async () => {
     const { el } = await open();
     const paths = el.querySelector('.paths')!;
-    for (const k of map.paths.find((p) => p.number === 2)!.concepts) {
-      expect(paths.querySelector(`a[href="/under-the-hood/concepts/${k}"]`)).not.toBeNull();
+    expect(map.paths.length).toBe(5);
+    for (const p of map.paths) {
+      expect(p.planned).toEqual([]);
+      for (const k of p.concepts) expect(paths.querySelector(`a[href="/under-the-hood/concepts/${k}"]`)).not.toBeNull();
     }
-    expect(paths.textContent).toContain('later milestone');
+    expect(paths.textContent).not.toContain('later milestone');
+    expect(el.querySelector('a[href="/under-the-hood/concepts"]')).not.toBeNull();
   });
 
   it('keeps the recording preference as it is', async () => {

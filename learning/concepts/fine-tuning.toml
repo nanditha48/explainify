@@ -1,0 +1,188 @@
+id = "fine-tuning"
+title = "Fine-tuning, SFT and LoRA"
+path = 5
+order = 1
+implemented = "experiment"
+components = ["lora-experiment"]
+icon = "🧪"
+hook = "Changing a model's weights with your own examples, and what Explainify's experiment found."
+related = ["llm-fundamentals", "evaluation-observability", "rag"]
+
+[summary]
+beginner = """
+Fine-tuning trains an existing model a little more, on your own examples, so it behaves more the way
+you want. Explainify tried it on a small model, measured the result carefully, and kept llama3.1: the
+small model learned the format, not the knowledge. It's an experiment, not used in answers.
+"""
+technical = """
+Stage 6 ran supervised fine-tuning with LoRA (rank 16, all seven projections of all 16 layers) on
+Llama-3.2-1B-Instruct, using MLX-LM on the laptop: 292 examples distilled from llama3.1, loss on the
+assistant reply only. 11.27 M parameters were trained (0.91 %). The result was a partial negative:
+better format, no reliable gain in correctness; production is unchanged.
+"""
+
+[understand]
+why = """
+Prompts can only go so far: a small, fast model may not follow long instructions reliably, and every
+rule in a prompt costs tokens on every request. Fine-tuning moves some of that behaviour into the
+model's weights. The question Explainify asked was whether that measurably beats its existing
+prompts and RAG, and the honest answer was: only in part.
+"""
+everyday = """
+- A new employee who already speaks the language, trained for a week on the company's house style.
+- A musician learning a new piece, not learning music from scratch.
+- Teaching a spell-checker your field's vocabulary.
+"""
+analogy = """
+A huge, finished painting you mustn't repaint (the frozen model), and a thin sheet of tracing paper
+laid on top where you're allowed to draw small corrections (the LoRA adapter). The picture changes in
+the ways you trained it to, and you can lift the sheet off at any time.
+"""
+beginner = """
+**Supervised fine-tuning (SFT)** shows the model many example conversations, each with the reply we
+want, and nudges its weights so those replies become more likely. The examples here were explanations,
+quizzes and document answers written by llama3.1, checked, and then used to teach a model eight times
+smaller.
+
+**LoRA** makes this affordable on a laptop. Instead of changing all 1.24 billion weights, it freezes
+them and trains small extra matrices alongside: here 11.27 million numbers, under 1 % of the model.
+The size of those matrices is set by the **rank**: you can change it below and see the count change,
+using the real model's shapes.
+
+**What happened.** The small model got much better at the format (it followed the explanation rules
+76 % of the time, against 36 % before) and its document drafts contradicted the sources far less often.
+But its quiz answer keys stayed wrong, and in the real answer pipeline it remained clearly worse than
+llama3.1. So llama3.1 stays the default, and nothing in the app changed. The fine-tuned model is opt-in
+only, for experiments.
+"""
+technical = """
+Each training example is a chat (system + user prompt exactly as Explainify sends them, plus the
+target reply). The loss is the mean cross-entropy of the target tokens with `mask_prompt: true`, so the
+prompt is context, not something to imitate. Examples were weighted (RAG ×3) through an index map
+(`WeightedView`), and validation loss was reported overall and per task (`per_task_val_loss`); the
+checkpoint was selected by validation loss (iteration 500 of 1,376).
+
+LoRA replaces W·x with W·x + (α / r)·B·A·x, A: r × k, B: d × r, B initialised to 0 so training starts at
+the base model. With r = 16 on q, k, v, o, gate, up and down (Llama-3.2-1B: hidden 2048, 8 KV heads of
+64, MLP 8192), that is 16 × (4,096 + 2,560 + 2,560 + 4,096 + 3 × 10,240) = 704,512 parameters per layer,
+11,272,192 over 16 layers. Memory before activations is about 2.6 GB, against about 14.8 GB for full
+fine-tuning with Adam. The run took 1.57 h, peaking at 8.2 GB.
+"""
+example = """
+Validation loss on document answers fell from 1.38 to 0.08, a large drop. But the evaluation showed
+what that measured: imitation of the target wording, not better answers. In the production pipeline
+the fine-tuned model answered 50 % of document questions correctly, against 38 % for the base 1B (not
+significant, n = 32) and 75 % for llama3.1.
+"""
+limits = """
+- A low-rank update moves the model a limited distance: good for behaviour and format, poor for new knowledge.
+- Facts learned by fine-tuning can't be cited, go stale and can't be deleted, so documents stay in RAG.
+- Lower training or validation loss can reflect copying the targets rather than better answers.
+- The adapter only works with the exact base weights it was trained on.
+"""
+
+[[understand.check]]
+question = "Why not fine-tune the model on uploaded documents instead of using RAG?"
+answer = """
+Facts in weights can't be cited, verified or deleted, and recall is unreliable. Documents stay in
+retrieval; fine-tuning was only tried for behaviour (format, style, grounded answering from given
+passages).
+"""
+
+[[understand.check]]
+question = "How does LoRA train so few parameters?"
+answer = """
+It freezes the original weights and learns a low-rank correction B·A next to each chosen matrix. With
+rank 16 those corrections total 11.27 M numbers instead of 1.24 B.
+"""
+
+[[understand.check]]
+question = "The validation loss fell a lot. Why wasn't that enough?"
+answer = """
+Loss measures how closely the model imitates the target text. The real question was whether answers
+became more correct, and the separate evaluation on held-out cases showed they mostly didn't.
+"""
+
+[[visualise]]
+kind = "illustration"
+title = "Frozen weights, small trainable adapters"
+caption = """
+Each chosen weight matrix W stays frozen; two thin matrices A and B learn a correction. Shapes and
+counts come from the committed configuration.
+"""
+stages = [["Input x"], ["Frozen W · x", "Adapter: (α / r) · B · A · x"], ["Added together"], ["Output y"]]
+
+[[decision]]
+text = """
+Fine-tuning can change behaviour and form, not supply knowledge reliably; RAG stays responsible for
+document knowledge.
+"""
+source = "docs/phase5-stage6-fine-tuning.md#1-fine-tuning-fundamentals"
+
+[[decision]]
+text = """
+Llama-3.2-1B-Instruct with LoRA: the smallest model of the production family that trains within this
+laptop's memory, with the same chat template.
+"""
+source = "docs/phase5-stage6-fine-tuning.md#2-why-this-model"
+
+[[decision]]
+text = """
+llama3.1 stays the default; the fine-tuned model is opt-in only. A partial negative result: format
+can be distilled into a small model, knowledge can't.
+"""
+source = "docs/phase5-stage6-fine-tuning.md#8-conclusions"
+
+[[code]]
+id = "training.per-task-val-loss"
+
+[[code]]
+id = "training.weighted-view"
+source = "backend/training/scripts/train.py::WeightedView"
+inputs = "The training examples and an index map built from each task's weight."
+outputs = "A dataset in which a weight-3 example is drawn three times per pass, without copying it."
+
+[[code]]
+id = "training.recorder"
+source = "backend/training/scripts/train.py::Recorder"
+inputs = "MLX-LM's training and validation reports."
+outputs = "The loss curves saved with the experiment's metrics."
+
+[deep]
+terms = [
+  ["Fine-tuning", "Further training of a pre-trained model on a small, task-specific dataset."],
+  ["SFT", "Supervised fine-tuning: training on example inputs paired with the desired outputs."],
+  ["LoRA", "Low-Rank Adaptation: frozen weights plus trainable low-rank matrices B·A."],
+  ["Rank r", "The adapters' inner size; more rank = more capacity and more parameters."],
+  ["Prompt masking", "Computing the loss only on the reply tokens, not the prompt."],
+  ["Distillation", "Training a smaller model on a larger model's outputs (here, llama3.1's)."],
+  ["QLoRA", "LoRA on top of a 4-bit quantised base model (not run in this experiment)."],
+]
+math = """
+y = W·x + (α / r)·B·(A·x), with A ∈ ℝ^(r×k), B ∈ ℝ^(d×r). Trainable parameters per adapted matrix:
+r·(d + k). For one 2048 × 2048 projection at r = 16: 16 × 4,096 = 65,536, against 4,194,304 for the
+matrix itself (1.6 %).
+"""
+tradeoffs = """
+- LoRA fits on a laptop and keeps the base model intact, but its updates are limited in reach.
+- A smaller fine-tuned model is about 5× faster than llama3.1, and less correct.
+- Distilling from llama3.1 is free and local, but inherits its mistakes unless the data is checked.
+- Selecting checkpoints by validation loss is standard, and here it rewarded imitation more than correctness.
+"""
+
+[[deep.interview]]
+question = "When would you fine-tune instead of improving the prompt or retrieval?"
+answer = """
+When the behaviour needed is consistent and well defined (a format, a style, a refusal pattern), when
+prompts are too long or too slow, or when a smaller model must do a job reliably. Not for knowledge
+that changes or must be cited: that belongs in retrieval. Measure against the prompted baseline,
+including prompting the small model better, before deciding.
+"""
+
+[[deep.interview]]
+question = "Your validation loss improved a lot but quality didn't. What happened?"
+answer = """
+Loss measures token-level imitation of the targets. A model can copy phrasing and structure (lowering
+loss) without getting the content right, which is what Explainify's evaluation found. Validate with
+task metrics on held-out cases, not loss alone.
+"""

@@ -1,0 +1,600 @@
+{
+ "id": "prompts.build-quiz-prompt",
+ "title": "build_quiz_prompt",
+ "language": "python",
+ "file": "backend/app/prompts/quiz_prompts.py",
+ "symbol": "build_quiz_prompt",
+ "startLine": 50,
+ "endLine": 60,
+ "commit": "e8a7549335aa943cb6b7f1017f62a52804ad8ed6",
+ "blobSha": "083e642510fc95779d7af9cc808e8d6f57bdc711",
+ "lines": [
+  [
+   [
+    "k",
+    "def"
+   ],
+   [
+    "w",
+    " "
+   ],
+   [
+    "nf",
+    "build_quiz_prompt"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "topic"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "explanation"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "count"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "int"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "QUIZ_QUESTION_COUNT"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "difficulty"
+   ],
+   [
+    "p",
+    ":"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "nb",
+    "str"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "|"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ]
+  ],
+  [
+   [
+    "p",
+    ")"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "->"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Prompt"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "USER_TEMPLATE"
+   ],
+   [
+    "o",
+    "."
+   ],
+   [
+    "n",
+    "format"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "topic"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "topic"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "explanation"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "explanation"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "count"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "count"
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "if"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "difficulty"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "is"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "ow",
+    "not"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "kc",
+    "None"
+   ],
+   [
+    "p",
+    ":"
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+="
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "se",
+    "\\n"
+   ],
+   [
+    "s2",
+    "\""
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "o",
+    "+"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "DIFFICULTY_GUIDE"
+   ],
+   [
+    "p",
+    "["
+   ],
+   [
+    "n",
+    "difficulty"
+   ],
+   [
+    "p",
+    "]"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "k",
+    "return"
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "Prompt"
+   ],
+   [
+    "p",
+    "("
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "system"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "SYSTEM_PROMPT"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "user"
+   ],
+   [
+    "p",
+    ","
+   ]
+  ],
+  [
+   [
+    "",
+    "        "
+   ],
+   [
+    "n",
+    "options"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "n",
+    "GenerationOptions"
+   ],
+   [
+    "p",
+    "("
+   ],
+   [
+    "n",
+    "temperature"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mf",
+    "0.2"
+   ],
+   [
+    "p",
+    ","
+   ],
+   [
+    "",
+    " "
+   ],
+   [
+    "n",
+    "top_p"
+   ],
+   [
+    "o",
+    "="
+   ],
+   [
+    "mf",
+    "0.9"
+   ],
+   [
+    "p",
+    "),"
+   ]
+  ],
+  [
+   [
+    "",
+    "    "
+   ],
+   [
+    "p",
+    ")"
+   ]
+  ]
+ ],
+ "notes": [
+  {
+   "n": 1,
+   "line": 59,
+   "anchor": "options=GenerationOptions(temperature=0.2, top_p=0.9),",
+   "beginner": [
+    [
+     "t",
+     "Low randomness: a quiz must be factual and checkable."
+    ]
+   ],
+   "technical": [
+    [
+     "t",
+     "Lower than any explanation style (0.3–0.8)."
+    ]
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "The topic, the explanation the learner read, how many questions, and an optional difficulty."
+    ]
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "type": "p",
+   "parts": [
+    [
+     "t",
+     "A Prompt with the quiz rules, the explanation as study material and temperature 0.2."
+    ]
+   ]
+  }
+ ],
+ "calledBy": [
+  {
+   "symbol": "generate_quiz",
+   "file": "backend/app/services/explanation_service.py",
+   "line": 54,
+   "how": "static",
+   "entry": null
+  }
+ ],
+ "calls": [
+  {
+   "entry": "llm.generation-options",
+   "symbol": "GenerationOptions"
+  }
+ ],
+ "codeRefs": [
+  "app.prompts.quiz_prompts:build_quiz_prompt"
+ ],
+ "usedBy": {
+  "components": [],
+  "concepts": [
+   "prompts-structured-output"
+  ]
+ }
+}

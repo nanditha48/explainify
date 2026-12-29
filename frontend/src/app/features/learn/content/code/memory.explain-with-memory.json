@@ -3386,6 +3386,10 @@
   {
    "entry": "prefs.profile-lines",
    "symbol": "profile_lines"
+  },
+  {
+   "entry": "memory.resolve-follow-up",
+   "symbol": "resolve_follow_up"
   }
  ],
  "codeRefs": [
@@ -3395,6 +3399,8 @@
   "components": [
    "learner-preferences"
   ],
-  "concepts": []
+  "concepts": [
+   "memory"
+  ]
  }
 }

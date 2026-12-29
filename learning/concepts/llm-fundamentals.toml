@@ -1,0 +1,196 @@
+id = "llm-fundamentals"
+title = "LLM fundamentals and transformers"
+path = 1
+order = 1
+implemented = "partly"
+components = ["ollama"]
+icon = "🧠"
+hook = "How a language model writes: predicting the next piece of text, one piece at a time."
+related = ["tokens", "prompts-structured-output", "rag"]
+
+[summary]
+beginner = """
+A large language model (LLM) writes by repeatedly guessing the next small piece of text, based on
+everything written so far. Explainify doesn't build one: it calls llama3.1, which runs on this
+computer through Ollama.
+"""
+technical = """
+llama3.1 (8 B parameters) is a decoder-only transformer: a stack of self-attention and feed-forward
+layers that maps the tokens so far to a probability distribution over the next token. Explainify
+calls it through Ollama's `/api/chat` (`OllamaClient._chat_json`) with sampling options and a JSON
+Schema; the transformer internals described here are general background, not Explainify code.
+"""
+
+[understand]
+why = """
+Writing a clear explanation of any topic, in any style, needs a model of language itself: what words
+mean, how sentences fit together and what tends to follow what. Nobody can write those rules by hand.
+A language model learns them from an enormous amount of text, which is what lets Explainify explain
+photosynthesis to a five-year-old and to an engineer.
+"""
+everyday = """
+- Your phone keyboard suggesting the next word is a tiny version of the same idea.
+- Autocomplete in a search box, guessing how your question ends.
+- Chat assistants, translation apps and email "smart replies".
+"""
+analogy = """
+Imagine a friend who has read millions of books and plays a game: you say the start of a sentence,
+and they say the word most likely to come next. Then they add that word and guess again. Repeated
+hundreds of times, that one simple skill produces whole paragraphs.
+"""
+beginner = """
+An LLM doesn't look answers up. It has learned patterns from text, stored as billions of numbers
+called parameters. When you ask something, it reads your words and calculates, for every possible
+next piece of text, how likely it is to come next. It picks one, adds it, and repeats until the reply
+is finished.
+
+How it picks matters. Always taking the most likely piece gives safe but repetitive text. Adding a
+little randomness (a setting called temperature) gives more varied text, with more risk of going off
+track. Explainify uses a low temperature for technical explanations and quizzes, and a higher one for
+playful styles.
+
+The model at the heart of Explainify is llama3.1. It runs entirely on this computer through a program
+called Ollama: nothing you ask is sent to a company's servers.
+"""
+technical = """
+A transformer turns each token into a vector, then passes the sequence through layers of
+self-attention (every position computes a weighted mix of the earlier positions' values, weighted by
+query–key similarity) and feed-forward networks. The last layer's vector at the final position is
+projected onto the vocabulary, giving one logit per token; softmax(logits / temperature) is the
+next-token distribution, which `top_p` then truncates to the smallest set covering that probability
+mass. Generation repeats this, one token per step, reusing cached keys and values.
+
+Explainify never runs the transformer itself. `OllamaClient._chat_json` posts the system and user
+messages, the sampling options (`temperature`, `top_p`, `num_ctx`, `num_predict`, an optional
+`seed`) and a JSON Schema in `format`, with `stream: false`. Ollama returns the reply with its own
+measurements, which `_trace_metrics` records: prompt and output token counts, load, prompt-evaluation
+and generation times, and tokens per second.
+"""
+example = """
+Starting from "The sky is", a model might score "blue" far higher than "green" or "falling". At low
+temperature it almost always continues with "blue"; at a high temperature it sometimes picks a less
+likely word. In a recorded Explainify request, the trace's `llm.inference` step shows exactly how many
+tokens the model read and wrote, and how long each part took.
+"""
+limits = """
+- It predicts plausible text, not verified facts: it can state wrong things fluently ("hallucinate").
+- It only knows what was in its training data, up to a cut-off date, and nothing about your documents.
+- It reads a limited amount of text at once (the context window; Explainify asks for 4,096 tokens).
+- The same question can give different answers unless sampling is fixed with a seed.
+"""
+
+[[understand.check]]
+question = "Does an LLM look its answers up in a database?"
+answer = """
+No. It generates text by repeatedly predicting the next token from patterns stored in its parameters.
+That is why it can be fluent and wrong, and why Explainify adds retrieval and verification for
+document answers.
+"""
+
+[[understand.check]]
+question = "What does a higher temperature change?"
+answer = """
+It flattens the next-token distribution, so less likely tokens are picked more often: more varied
+text, more risk of errors. Explainify's technical style uses 0.3; the playful styles use 0.8.
+"""
+
+[[understand.check]]
+question = "Where does llama3.1 run when Explainify uses it?"
+answer = """
+On this computer, through Ollama. Explainify sends it HTTP requests on localhost; no paid or cloud
+model is involved.
+"""
+
+[[visualise]]
+kind = "your-run"
+title = "The model at work in your request"
+caption = """
+From your most recent recorded request in this tab: the model call, with the token counts and the
+timings Ollama measured.
+"""
+spans = ["llm.inference"]
+view = "stations"
+
+[[decision]]
+text = """
+Explanations, quizzes and document answers each make one structured call to the local model; the
+LLM is called in exactly two places in the answer workflow (rewriting a follow-up and writing the
+draft), never to choose a route.
+"""
+source = "docs/phase5-stage2-langgraph.md#1-why-a-graph-here-and-only-here"
+
+[[code]]
+id = "llm.chat-json"
+source = "backend/app/services/llm_service.py::OllamaClient._chat_json"
+inputs = "The prompt (system and user text, sampling options) and the JSON Schema the reply must match."
+outputs = "The model's raw reply text, measured by Ollama."
+
+[[code.note]]
+anchor = "\"format\": schema,"
+beginner = "The reply's shape is enforced while the model writes, not checked afterwards only."
+technical = "Ollama compiles the JSON Schema into a grammar that constrains token sampling."
+
+[[code.note]]
+anchor = "\"stream\": False,"
+beginner = "Wait for the whole reply rather than reading it word by word."
+technical = "One complete JSON document; streaming partial JSON would need incremental parsing."
+
+[[code]]
+id = "llm.generation-options"
+source = "backend/app/services/llm_service.py::GenerationOptions"
+inputs = "Per-prompt sampling settings."
+outputs = "The `options` Ollama samples with."
+
+[[code]]
+id = "llm.trace-metrics"
+source = "backend/app/services/llm_service.py::_trace_metrics"
+inputs = "Ollama's reply, with its counters in nanoseconds."
+outputs = "Token counts, timings in milliseconds and tokens per second, for the trace."
+
+[[code]]
+id = "config.llm-model"
+source = "backend/app/core/config.py::Settings.model"
+title = "Settings.model"
+
+[[code]]
+id = "llm.generate-structured"
+
+[deep]
+terms = [
+  ["Token", "The unit a model reads and writes: a word, part of a word or a symbol."],
+  ["Parameters", "The learned numbers inside the model (about 8 billion in llama3.1)."],
+  ["Transformer", "The neural network design behind modern LLMs, built from attention and feed-forward layers."],
+  ["Self-attention", "Each position weighs how much every earlier position matters to it."],
+  ["Logits", "The raw score the model gives every token in its vocabulary for the next position."],
+  ["Temperature / top-p", "Sampling settings: how random the choice is, and how much of the unlikely tail is cut off."],
+  ["Context window", "How many tokens the model can take into account at once (num_ctx)."],
+]
+math = """
+p(token) = softmax(logits / T). With logits [4, 3, 1] and T = 1 the probabilities are about
+[0.71, 0.26, 0.04]; with T = 0.5 they become [0.88, 0.12, 0.00]; with T = 2, [0.55, 0.33, 0.12].
+Attention for one position: softmax(q · kᵢ / √d) over the earlier positions i, used to average their
+value vectors.
+"""
+tradeoffs = """
+- A local 8 B model is free and private but slower and less capable than large hosted models.
+- Low temperature gives consistent, factual text; higher temperature gives livelier styles with more risk.
+- A larger context window lets the model read more passages but uses more memory and time.
+- Structured output (a JSON Schema) makes replies reliable to parse, at a small cost in flexibility.
+"""
+
+[[deep.interview]]
+question = "Why can an LLM hallucinate even at temperature 0?"
+answer = """
+Temperature only changes how the next token is chosen from the model's distribution. If the model's
+most likely continuation is wrong (the fact isn't in its training data, or patterns point the wrong
+way), greedy decoding confidently produces the wrong text. Grounding (RAG) and verification address
+this; sampling settings don't.
+"""
+
+[[deep.interview]]
+question = "What does Ollama report about each call, and why record it?"
+answer = """
+Prompt and output token counts, model load time, prompt-evaluation and generation times. Explainify
+records them in the trace (`_trace_metrics`) so a learner can see where the time went, for example a
+long prompt versus a long answer, or a model loading for the first time.
+"""

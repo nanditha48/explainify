@@ -1,0 +1,635 @@
+{
+ "id": "claim-verification",
+ "title": "Claim verification and hallucination prevention",
+ "path": 3,
+ "order": 1,
+ "implemented": "yes",
+ "icon": "✅",
+ "hook": "Checking every sentence of an answer against the passages it claims to come from.",
+ "summary": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Even with the right passages in front of it, a model can add something the document never says. Explainify checks every sentence of a document answer against its sources with a second, smaller model, and refuses to answer when a question names something the document doesn't mention."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "AnswerVerifier.verify"
+     ],
+     [
+      "t",
+      " splits the answer into claims, applies exact checks on numbers, codes and units, then scores each remaining claim with an NLI cross-encoder ("
+     ],
+     [
+      "c",
+      "nli-deberta-v3-xsmall"
+     ],
+     [
+      "t",
+      ") against sliding windows of its cited passages. Before generation, "
+     ],
+     [
+      "c",
+      "check_coverage"
+     ],
+     [
+      "t",
+      " abstains when a specific term of the question doesn't occur anywhere in the document."
+     ]
+    ]
+   }
+  ]
+ },
+ "understand": {
+  "beginner": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "After the model writes a document answer, Explainify doesn't simply trust it."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "1. The answer is split into sentences, called "
+     ],
+     [
+      "b",
+      "claims"
+     ],
+     [
+      "t",
+      ", each with the sources it cites. 2. "
+     ],
+     [
+      "b",
+      "Exact checks"
+     ],
+     [
+      "t",
+      ": any number or code in a claim must appear in its source. If the claim says \"error E-305\" and the source never mentions E-305, the claim fails, whatever else it says. A number with the wrong unit (\"40 miles\" for \"40 kilometres\") fails too. 3. "
+     ],
+     [
+      "b",
+      "A second model"
+     ],
+     [
+      "t",
+      " reads each claim next to its source and judges: does the source say this ("
+     ],
+     [
+      "b",
+      "supported"
+     ],
+     [
+      "t",
+      "), say the opposite ("
+     ],
+     [
+      "b",
+      "contradicted"
+     ],
+     [
+      "t",
+      "), or neither ("
+     ],
+     [
+      "b",
+      "unsupported"
+     ],
+     [
+      "t",
+      ")?"
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "If every claim passes, the answer is supported. If some fail, the model gets one retry, told exactly which sentences failed; if a partial answer is still the best, only the supported sentences are kept. Before any of this, if your question names something specific (a code, a product, a name) that appears nowhere in the document, Explainify says so and doesn't ask the model at all."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "The checker is strict on purpose, and sometimes too strict: below you'll see a correct sentence that scores just under the bar."
+     ]
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "c",
+      "split_claims"
+     ],
+     [
+      "t",
+      " splits on sentence ends and list items, strips citations and lead-ins (\"According to the document\"), reattaches a citation stranded after a full stop, and skips introductions (\"Here are the steps:\") and fragments too short to check. A claim's evidence is its own "
+     ],
+     [
+      "c",
+      "[n]"
+     ],
+     [
+      "t",
+      " citations, else the answer's other inline citations, else the sources the model listed, else every passage."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Exact checks run first: "
+     ],
+     [
+      "c",
+      "fabricated_codes"
+     ],
+     [
+      "t",
+      " flags numbers and codes absent from the evidence (tolerating \"E271\" for \"E-271\", \"5GHz\" for \"5 GHz\"), and with normalisation on, "
+     ],
+     [
+      "c",
+      "mismatched_quantities"
+     ],
+     [
+      "t",
+      " flags a number paired with a different unit or currency than its evidence. A flagged claim is unsupported without calling the model."
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "Otherwise the NLI model scores (premise, hypothesis) pairs. Premises are windows of "
+     ],
+     [
+      "c",
+      "verifier_premise_window"
+     ],
+     [
+      "t",
+      " (3) sentences of each cited passage, prefixed with the document title, because NLI models are trained on short premises and a whole chunk dilutes entailment. The best window counts: entailment ≥ 0.88 → supported; else contradiction ≥ 0.97 → contradicted; else unsupported. Both thresholds were calibrated on validation data, never on the test set. The answer is supported when every checkable claim is, partial when some are, and contradicted or unsupported when none are."
+     ]
+    ]
+   }
+  ],
+  "analogy": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A strict examiner with the textbook open: for every sentence in your answer, they look at the page you cited and ask \"does it actually say that?\". A sentence the page doesn't support gets crossed out, however well written it is."
+     ]
+    ]
+   }
+  ],
+  "why": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "A language model is built to produce plausible text, and plausible isn't the same as true. In a document answer the most dangerous mistake is a confident sentence that looks sourced but isn't: a wrong number, an invented error code, a rule the manual never states. Checking each sentence catches those before the learner trusts them."
+     ]
+    ]
+   }
+  ],
+  "everyday": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "A teacher marking an essay against the textbook, sentence by sentence."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A newspaper fact-checker asking \"where does this number come from?\"."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Proof-reading a contract against the original agreement."
+      ]
+     ]
+    ]
+   }
+  ],
+  "example": [
+   {
+    "type": "p",
+    "parts": [
+     [
+      "t",
+      "\"If E-271 appears twice, choose another dock [1]. If it appears a third time, the dock shows error E-305 [1].\" The first claim is entailed by the passage (0.988, supported). The second contains E-305, which the passage never mentions: it fails the exact check before the model is consulted. The answer is partial, and in the app the retry prompt would name the E-305 sentence."
+     ]
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "It checks that the answer matches its passages, not that the passages are right or answer the question (that's the coverage check and retrieval)."
+      ]
+     ],
+     [
+      [
+       "t",
+       "It can reject correct sentences, especially instructions and paraphrases: strictness was chosen over leniency."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Absence isn't evidence: \"the document doesn't say X\" can't be verified, so such claims are unsupported."
+      ]
+     ],
+     [
+      [
+       "t",
+       "The NLI model is small and English-trained; long or unusual sentences are judged less reliably."
+      ]
+     ]
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question": [
+     [
+      "t",
+      "Why not ask llama3.1 to check its own answer?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Its errors are correlated with the answer it just wrote, and it would add seconds per answer. An NLI model is trained for exactly this judgement, is small, and runs in tens of milliseconds per claim."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why are numbers and codes checked exactly, not by the model?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "The NLI model can be lenient about small strings: \"five\" versus \"twelve\" seconds, E-271 versus E-217. A deterministic rule can't be talked round: a code that isn't in the evidence fails."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "What does the coverage check catch that verification can't?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A question about something the document doesn't contain. Verification only checks that the answer matches its passages; passages about a different product can fully support a wrong answer. Coverage refuses before generation when a specific term of the question is absent from the whole document."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "visualise": [
+  {
+   "kind": "your-run",
+   "title": "The checks on your document answer",
+   "caption": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "From your most recent recorded document question in this tab: the coverage check and the verification of each draft, with counts of supported and failed claims (never their text)."
+      ]
+     ]
+    }
+   ],
+   "spans": [
+    "coverage.check",
+    "answer.verify"
+   ],
+   "view": "stations"
+  }
+ ],
+ "code": [
+  "verify.answer-verifier",
+  "claims.split-claims",
+  "claims.fabricated-codes",
+  "normalise.mismatched-quantities",
+  "verify.check-coverage",
+  "rag.verify-draft"
+ ],
+ "decisions": [
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Judge support with an NLI model, not the reranker (relevance isn't support) or the same LLM grading itself (correlated errors, more latency)."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage1-reliability.md#why-an-nli-model-and-not-the-reranker-or-the-llm-itself",
+   "heading": "Why an NLI model, and not the reranker or the LLM itself"
+  },
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Numbers and codes are checked exactly: a claim with a number or code its evidence lacks is unsupported, whatever the model says."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage1-reliability.md#exact-checks-on-numbers-and-codes",
+   "heading": "Exact checks on numbers and codes"
+  },
+  {
+   "text": [
+    {
+     "type": "p",
+     "parts": [
+      [
+       "t",
+       "Abstain before generation when a specific term of the question is missing from the whole document; measured: 0 of 43 answerable development questions wrongly refused."
+      ]
+     ]
+    }
+   ],
+   "source": "docs/phase5-stage1-reliability.md#3-abstention-the-coverage-check-answeringcoveragepy",
+   "heading": "3. Abstention: the coverage check (`answering/coverage.py`)"
+  }
+ ],
+ "components": [
+  "verification",
+  "rag-answering"
+ ],
+ "related": [
+  "rag",
+  "prompts-structured-output",
+  "evaluation-observability"
+ ],
+ "deep": {
+  "terms": [
+   {
+    "term": "Hallucination",
+    "meaning": [
+     [
+      "t",
+      "Fluent model output that isn't supported by the sources or by fact."
+     ]
+    ]
+   },
+   {
+    "term": "Claim",
+    "meaning": [
+     [
+      "t",
+      "One checkable sentence of an answer, with the sources it cites."
+     ]
+    ]
+   },
+   {
+    "term": "NLI",
+    "meaning": [
+     [
+      "t",
+      "Natural language inference: does a premise entail, contradict or neither, a hypothesis?"
+     ]
+    ]
+   },
+   {
+    "term": "Entailment",
+    "meaning": [
+     [
+      "t",
+      "The premise states (or directly implies) the hypothesis."
+     ]
+    ]
+   },
+   {
+    "term": "Premise window",
+    "meaning": [
+     [
+      "t",
+      "A few consecutive sentences of a passage, scored separately; the best one counts."
+     ]
+    ]
+   },
+   {
+    "term": "Coverage check",
+    "meaning": [
+     [
+      "t",
+      "Refusing early when the question names something absent from the document."
+     ]
+    ]
+   },
+   {
+    "term": "Abstention",
+    "meaning": [
+     [
+      "t",
+      "Saying the document doesn't provide enough information, instead of guessing."
+     ]
+    ]
+   }
+  ],
+  "math": [],
+  "tradeoffs": [
+   {
+    "type": "ul",
+    "items": [
+     [
+      [
+       "t",
+       "Strict thresholds (0.88 entailment, 0.97 contradiction) mean fewer false answers and more false refusals."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Windows of three sentences balance focus (one fact) against context (facts split across sentences)."
+      ]
+     ],
+     [
+      [
+       "t",
+       "A retry fixes many failures but costs a second generation (several seconds)."
+      ]
+     ],
+     [
+      [
+       "t",
+       "Exact checks are cheap and unforgiving; they can flag a correct paraphrase of a number (\"a dozen\")."
+      ]
+     ]
+    ]
+   }
+  ],
+  "interview": [
+   {
+    "question": [
+     [
+      "t",
+      "Your verifier rejects correct answers. How would you improve it without overfitting?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "Measure first on held-out data with human labels: precision and recall of the verdicts, by error category. Then change one thing at a time on the development split (premise windows, normalisation of units and currencies, expanding short fragments with the question) and confirm on validation, never on the test set. Explainify's verifier remediation did exactly this and kept only the changes that held up."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "question": [
+     [
+      "t",
+      "Why split the answer into sentences before checking?"
+     ]
+    ],
+    "answer": [
+     {
+      "type": "p",
+      "parts": [
+       [
+        "t",
+        "A paragraph can be mostly right with one invented sentence. Checking sentences separately finds that sentence, lets the retry prompt name it, and lets a partial answer keep the supported sentences."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "codeEntries": [
+  {
+   "id": "verify.answer-verifier",
+   "title": "AnswerVerifier.verify",
+   "language": "python",
+   "file": "backend/app/services/answering/verifier.py",
+   "symbol": "AnswerVerifier.verify",
+   "startLine": 188,
+   "endLine": 238
+  },
+  {
+   "id": "claims.split-claims",
+   "title": "split_claims",
+   "language": "python",
+   "file": "backend/app/services/answering/claims.py",
+   "symbol": "split_claims",
+   "startLine": 71,
+   "endLine": 89
+  },
+  {
+   "id": "claims.fabricated-codes",
+   "title": "fabricated_codes",
+   "language": "python",
+   "file": "backend/app/services/answering/claims.py",
+   "symbol": "fabricated_codes",
+   "startLine": 147,
+   "endLine": 164
+  },
+  {
+   "id": "normalise.mismatched-quantities",
+   "title": "mismatched_quantities",
+   "language": "python",
+   "file": "backend/app/services/answering/normalise.py",
+   "symbol": "mismatched_quantities",
+   "startLine": 124,
+   "endLine": 138
+  },
+  {
+   "id": "verify.check-coverage",
+   "title": "check_coverage",
+   "language": "python",
+   "file": "backend/app/services/answering/coverage.py",
+   "symbol": "check_coverage",
+   "startLine": 119,
+   "endLine": 125
+  },
+  {
+   "id": "rag.verify-draft",
+   "title": "verify_draft",
+   "language": "python",
+   "file": "backend/app/services/answering/common.py",
+   "symbol": "verify_draft",
+   "startLine": 147,
+   "endLine": 158
+  }
+ ]
+}

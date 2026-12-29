@@ -1,0 +1,5 @@
+{
+ "about": "The handbook as one page of text, as Explainify's chunk_pages() cuts it.",
+ "source": "backend/app/services/chunking.py::chunk_pages",
+ "text": "To unlock a bike, scan the QR code on the handlebar with the Harbourline app, or tap your rider card on the dock reader. The dock light turns green and the lock opens within five seconds. If the light stays red, the bike is reserved or out of service. A day pass costs 6 pounds and includes unlimited rides of up to 45 minutes each for 24 hours. Longer rides cost 1 pound for every extra 15 minutes. Monthly members pay 18 pounds a month. Error E-271 means the dock could not read the bike's tag. Lift the front wheel, push the bike firmly back into the dock and wait for three beeps. If E-271 appears twice, choose another dock. When a bike will not release from its dock, check the app for a hold on your account first. Holds are placed when a previous ride was not ended properly. Ending the ride in the app removes the hold."
+}

@@ -1,0 +1,98 @@
+{
+ "about": "llama3.1 answering from handbook passages, through Explainify's real RAG prompt and verifier. Run step by step, with the app's bounded retry: the passages are the three the reranker put first (the app's relevance gate, context selection and final answer shaping are not part of this recording).",
+ "meta": {
+  "recordedOn": "2026-12-28",
+  "commit": "c477070",
+  "models": {
+   "llm": "llama3.1",
+   "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "nli": "cross-encoder/nli-deberta-v3-xsmall"
+  },
+  "machine": "Darwin arm64, CPU",
+  "generator": "backend/learning_tools/record_examples.py"
+ },
+ "promptVersion": "v2",
+ "maxAttempts": 2,
+ "runs": [
+  {
+   "question": "My bike is stuck and won't come out of the dock",
+   "passages": [
+    "P4",
+    "P3",
+    "P1"
+   ],
+   "attempts": [
+    {
+     "answer": "Check the app for a hold on your account first. If there is one, ending the ride in the app removes it [1]. If that doesn't work, try lifting the front wheel and pushing the bike firmly back into the dock and wait for three beeps [2].",
+     "citedSources": [
+      1,
+      2
+     ],
+     "supported": true,
+     "rejectedBefore": [],
+     "generationSeconds": 7.3,
+     "verification": "supported",
+     "claims": [
+      {
+       "text": "Check the app for a hold on your account first.",
+       "verdict": "supported"
+      },
+      {
+       "text": "If there is one, ending the ride in the app removes it.",
+       "verdict": "supported"
+      },
+      {
+       "text": "If that doesn't work, try lifting the front wheel and pushing the bike firmly back into the dock and wait for three beeps.",
+       "verdict": "supported"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Can I bring a bike on the boat?",
+   "passages": [
+    "P5",
+    "P1",
+    "P3"
+   ],
+   "attempts": [
+    {
+     "answer": "Yes, bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends.",
+     "citedSources": [
+      1
+     ],
+     "supported": true,
+     "rejectedBefore": [],
+     "generationSeconds": 5.7,
+     "verification": "supported",
+     "claims": [
+      {
+       "text": "Yes, bikes may travel on the Harbour Ferry outside the morning peak, from 10:00 to 16:00 on weekdays and all day at weekends.",
+       "verdict": "supported"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does Harbourline offer bike insurance?",
+   "passages": [
+    "P1",
+    "P5",
+    "P8"
+   ],
+   "attempts": [
+    {
+     "answer": "The document does not provide enough information to answer this question.",
+     "citedSources": [],
+     "supported": false,
+     "rejectedBefore": [],
+     "generationSeconds": 4.6,
+     "verification": null,
+     "claims": []
+    }
+   ]
+  }
+ ]
+}
