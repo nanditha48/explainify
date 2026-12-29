@@ -7,6 +7,8 @@ components = ["evaluation", "observability"]
 icon = "📊"
 hook = "Measuring how well the system works, and seeing what happened inside one request."
 related = ["claim-verification", "hybrid-rrf", "fine-tuning"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["llm evaluation", "ai evaluation", "evaluating ai", "ndcg", "llm observability"]
 
 [summary]
 beginner = """

@@ -1,0 +1,180 @@
+// The site header. Learn is shown as the main destination (a tinted pill); Memory is a quiet
+// setting on the far right. Under 760px the links move into a menu sheet, with Learn kept outside.
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-radius: 999px;
+  &:hover,
+  &.active {
+    color: var(--ink);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+// Learn: always tinted, solid when you're on it.
+a.primary {
+  padding: 6px 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  &:hover {
+    color: var(--accent-hover);
+  }
+  &.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--text-sm);
+  a:not(.primary, .memory).active {
+    font-weight: 600;
+    box-shadow: 0 2px 0 var(--accent);
+    border-radius: 0;
+  }
+}
+.memory {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: var(--space-2);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  &.active {
+    border-color: var(--accent-border);
+  }
+}
+
+.compact,
+.sheet {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    display: none;
+  }
+  .compact {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    &[aria-expanded='true'] {
+      border-color: var(--accent-border);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+  .bars {
+    display: grid;
+    gap: 3px;
+    span {
+      display: block;
+      width: 14px;
+      height: 1.5px;
+      background: currentColor;
+    }
+  }
+  .sheet {
+    display: block;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    padding-block: var(--space-2) var(--space-4);
+    .container {
+      display: flex;
+      flex-direction: column;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: var(--text-base);
+      &.active:not(.primary) {
+        background: var(--surface-muted);
+        font-weight: 600;
+      }
+    }
+    a.primary {
+      margin-bottom: var(--space-2);
+      font-size: var(--text-lg);
+    }
+    a.memory {
+      margin: var(--space-2) 0 0;
+      border: 0;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      font-size: var(--text-sm);
+    }
+  }
+}

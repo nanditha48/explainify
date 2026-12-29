@@ -7,6 +7,8 @@ components = ["bm25", "ollama", "local-models"]
 icon = "🧩"
 hook = "Before any model can read text, the text is cut into pieces called tokens."
 related = ["llm-fundamentals", "bm25-dense", "embeddings"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["tokenization", "tokenisation", "tokenizer", "tokeniser", "llm tokens", "ai tokens"]
 
 [summary]
 beginner = """

@@ -7,6 +7,8 @@ components = ["bm25", "dense-retrieval"]
 icon = "🔎"
 hook = "Two ways to find the right passage: matching words, and matching meaning."
 related = ["embeddings", "hybrid-rrf", "tokens"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["bm25", "keyword search", "dense retrieval", "sparse retrieval"]
 
 [summary]
 beginner = """

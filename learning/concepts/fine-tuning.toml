@@ -7,6 +7,8 @@ components = ["lora-experiment"]
 icon = "🧪"
 hook = "Changing a model's weights with your own examples, and what Explainify's experiment found."
 related = ["llm-fundamentals", "evaluation-observability", "rag"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["fine tuning", "finetuning", "fine tune", "lora", "low rank adaptation"]
 
 [summary]
 beginner = """

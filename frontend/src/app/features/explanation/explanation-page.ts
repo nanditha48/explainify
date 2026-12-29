@@ -38,6 +38,10 @@ import { SampleNotice } from '../../shared/components/sample-notice/sample-notic
 import { StateMessage } from '../../shared/components/state-message/state-message';
 import { StylePicker } from '../../shared/components/style-picker/style-picker';
 import { TraceLink } from '../../shared/components/trace-link/trace-link';
+import { conceptForTopic } from '../learn/ai-bridge';
+import { Catalogue } from '../learn/catalogue';
+import { ConceptSummary } from '../learn/catalogue.model';
+import { NextStep, NextSteps } from './next-steps';
 import { BehindTheScenes } from '../../shared/components/behind-the-scenes/behind-the-scenes';
 import { Quiz } from '../quiz/quiz';
 import { ExplanationState, QuizState } from './explanation-state';
@@ -63,9 +67,19 @@ import { ExplanationState, QuizState } from './explanation-state';
  */
 @Component({
   selector: 'app-explanation-page',
-  imports: [RouterLink, StylePicker, Quiz, SampleNotice, AiNotice, StateMessage, TraceLink, BehindTheScenes],
+  imports: [
+    RouterLink,
+    StylePicker,
+    Quiz,
+    SampleNotice,
+    AiNotice,
+    StateMessage,
+    TraceLink,
+    BehindTheScenes,
+    NextSteps,
+  ],
   templateUrl: './explanation-page.html',
-  styleUrl: './explanation-page.scss',
+  styleUrls: ['./explanation-page.scss', './explanation-next.scss'],
 })
 export class ExplanationPage {
   private readonly api = inject(ExplanationApi);
@@ -107,6 +121,8 @@ export class ExplanationPage {
   protected readonly conversationUnavailable = signal(false);
   protected readonly memoryState = signal<MemoryState | null>(null);
   protected readonly saveNotice = signal<string | null>(null);
+  /** The 15 AI concepts (from the bundled catalogue), for the "how it works" bridge. */
+  private readonly concepts = signal<readonly ConceptSummary[]>([]);
   private conversationId: string | null = conversationStore.get('explain');
   /** A follow-up's answer, kept for the URL change that follows it (no second request). */
   private cached: { key: string; data: Explanation } | null = null;
@@ -188,6 +204,27 @@ export class ExplanationPage {
     this.router.navigate([], { queryParams: { style }, queryParamsHandling: 'merge' });
   }
 
+  /**
+   * The concept that teaches this topic, when it is about AI ("How does ChatGPT work?" → LLM
+   * fundamentals). A fixed alias lookup: no model call, and nothing for other topics.
+   */
+  protected readonly bridge = computed(() => {
+    const s = this.state();
+    if (s.status !== 'success') return null;
+    const all = this.concepts();
+    return conceptForTopic(all, s.data.topic) ?? conceptForTopic(all, s.data.title);
+  });
+
+  /** What the learner can do next, each pointing at a section that is on the page. */
+  protected nextSteps(e: Explanation): NextStep[] {
+    return [
+      ...(this.conversationsAvailable ? [{ target: 'h-conversation', icon: '💬', label: 'Ask a follow-up' }] : []),
+      { target: 'h-quiz', icon: '🧠', label: 'Take the quiz' },
+      { target: 'style-switch', icon: '🎚️', label: 'Change style' },
+      ...(e.followUpQuestions.length ? [{ target: 'h-follow', icon: '🔭', label: 'Related topics' }] : []),
+    ];
+  }
+
   protected explainFollowUp(question: string): void {
     this.router.navigate([], { queryParams: { topic: question }, queryParamsHandling: 'merge' });
   }
@@ -201,6 +238,10 @@ export class ExplanationPage {
   }
 
   constructor() {
+    inject(Catalogue)
+      .loadMap()
+      .then((m) => this.concepts.set(m.concepts))
+      .catch(() => {}); // the bridge is optional: without the catalogue it simply isn't offered
     // A follow-up stays "pending" until the URL shows what it resolved to; only then does the
     // page go back to following the URL (and finds the answer in the cache). Waiting for the
     // inputs, not for navigate() to resolve, makes this independent of router timing.

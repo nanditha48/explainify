@@ -128,6 +128,8 @@ export interface ConceptSummary {
   /** One line: what the concept is about. */
   hook: string;
   implemented: Implemented;
+  /** Learn-page topics this concept teaches: lowercase words, matched whole (see ai-bridge.ts). */
+  aliases: string[];
 }
 
 export interface SystemMap {

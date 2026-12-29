@@ -3083,7 +3083,21 @@
    "order": 1,
    "icon": "🧠",
    "hook": "How a language model writes: predicting the next piece of text, one piece at a time.",
-   "implemented": "partly"
+   "implemented": "partly",
+   "aliases": [
+    "ai chatbot",
+    "ai chatbots",
+    "chat gpt",
+    "chatgpt",
+    "generative ai",
+    "gpt",
+    "language model",
+    "language models",
+    "large language model",
+    "large language models",
+    "llm",
+    "llms"
+   ]
   },
   {
    "id": "tokens",
@@ -3092,7 +3106,15 @@
    "order": 2,
    "icon": "🧩",
    "hook": "Before any model can read text, the text is cut into pieces called tokens.",
-   "implemented": "partly"
+   "implemented": "partly",
+   "aliases": [
+    "ai tokens",
+    "llm tokens",
+    "tokenisation",
+    "tokeniser",
+    "tokenization",
+    "tokenizer"
+   ]
   },
   {
    "id": "prompts-structured-output",
@@ -3101,7 +3123,15 @@
    "order": 3,
    "icon": "📜",
    "hook": "Writing the model's instructions, and making sure its reply comes back in an exact shape.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "ai prompts",
+    "chatgpt prompts",
+    "json mode",
+    "prompt engineering",
+    "prompting",
+    "structured output"
+   ]
   },
   {
    "id": "chunking-ingestion",
@@ -3110,7 +3140,13 @@
    "order": 1,
    "icon": "✂️",
    "hook": "Cutting a long document into small pieces that can each be found and cited.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "chunking",
+    "document chunking",
+    "document ingestion",
+    "text chunking"
+   ]
   },
   {
    "id": "embeddings",
@@ -3119,7 +3155,18 @@
    "order": 2,
    "icon": "🧭",
    "hook": "Turning text into numbers, so that similar meanings sit close together.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "embedding",
+    "embeddings",
+    "semantic search",
+    "vector database",
+    "vector databases",
+    "vector embedding",
+    "vector embeddings",
+    "vector search",
+    "word embeddings"
+   ]
   },
   {
    "id": "bm25-dense",
@@ -3128,7 +3175,13 @@
    "order": 3,
    "icon": "🔎",
    "hook": "Two ways to find the right passage: matching words, and matching meaning.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "bm25",
+    "dense retrieval",
+    "keyword search",
+    "sparse retrieval"
+   ]
   },
   {
    "id": "hybrid-rrf",
@@ -3137,7 +3190,12 @@
    "order": 4,
    "icon": "🤝",
    "hook": "Merging the keyword and meaning rankings into one list, by position rather than score.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "hybrid search",
+    "rank fusion",
+    "reciprocal rank fusion"
+   ]
   },
   {
    "id": "reranking",
@@ -3146,7 +3204,15 @@
    "order": 5,
    "icon": "🏆",
    "hook": "A careful second reading of the shortlist, to put the best passages first.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "cross encoder",
+    "cross encoders",
+    "re ranking",
+    "reranker",
+    "rerankers",
+    "reranking"
+   ]
   },
   {
    "id": "rag",
@@ -3155,7 +3221,11 @@
    "order": 6,
    "icon": "📖",
    "hook": "Answering from your document: find the passages, answer only from them, then check.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "rag",
+    "retrieval augmented generation"
+   ]
   },
   {
    "id": "claim-verification",
@@ -3164,7 +3234,15 @@
    "order": 1,
    "icon": "✅",
    "hook": "Checking every sentence of an answer against the passages it claims to come from.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "ai hallucination",
+    "ai hallucinations",
+    "chatgpt hallucinations",
+    "hallucination detection",
+    "llm hallucination",
+    "llm hallucinations"
+   ]
   },
   {
    "id": "evaluation-observability",
@@ -3173,7 +3251,14 @@
    "order": 2,
    "icon": "📊",
    "hook": "Measuring how well the system works, and seeing what happened inside one request.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "ai evaluation",
+    "evaluating ai",
+    "llm evaluation",
+    "llm observability",
+    "ndcg"
+   ]
   },
   {
    "id": "langgraph",
@@ -3182,7 +3267,17 @@
    "order": 1,
    "icon": "🔀",
    "hook": "A document answer as a map of steps, where code decides which path to take next.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "agentic workflow",
+    "agentic workflows",
+    "ai agent",
+    "ai agents",
+    "ai workflow",
+    "ai workflows",
+    "langchain",
+    "langgraph"
+   ]
   },
   {
    "id": "memory",
@@ -3191,7 +3286,13 @@
    "order": 2,
    "icon": "📓",
    "hook": "How an app that calls a forgetful model can still follow a conversation, and your preferences.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "ai memory",
+    "chatbot memory",
+    "chatgpt memory",
+    "llm memory"
+   ]
   },
   {
    "id": "mcp",
@@ -3200,7 +3301,13 @@
    "order": 3,
    "icon": "🔌",
    "hook": "A standard plug that lets other AI assistants use Explainify's abilities as tools.",
-   "implemented": "yes"
+   "implemented": "yes",
+   "aliases": [
+    "function calling",
+    "mcp",
+    "model context protocol",
+    "tool calling"
+   ]
   },
   {
    "id": "fine-tuning",
@@ -3209,7 +3316,14 @@
    "order": 1,
    "icon": "🧪",
    "hook": "Changing a model's weights with your own examples, and what Explainify's experiment found.",
-   "implemented": "experiment"
+   "implemented": "experiment",
+   "aliases": [
+    "fine tune",
+    "fine tuning",
+    "finetuning",
+    "lora",
+    "low rank adaptation"
+   ]
   }
  ]
 }

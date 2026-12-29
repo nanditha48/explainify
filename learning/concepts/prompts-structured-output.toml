@@ -7,6 +7,8 @@ components = ["prompts", "ollama", "explanation-service"]
 icon = "📜"
 hook = "Writing the model's instructions, and making sure its reply comes back in an exact shape."
 related = ["llm-fundamentals", "rag", "claim-verification"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["ai prompts", "chatgpt prompts", "prompting", "prompt engineering", "structured output", "json mode"]
 
 [summary]
 beginner = """

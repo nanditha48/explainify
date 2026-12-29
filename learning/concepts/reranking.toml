@@ -7,6 +7,8 @@ components = ["reranker", "retrieval-service", "local-models"]
 icon = "🏆"
 hook = "A careful second reading of the shortlist, to put the best passages first."
 related = ["hybrid-rrf", "embeddings", "rag"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["reranking", "re ranking", "reranker", "rerankers", "cross encoder", "cross encoders"]
 
 [summary]
 beginner = """

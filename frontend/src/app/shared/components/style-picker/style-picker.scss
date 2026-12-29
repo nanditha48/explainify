@@ -14,7 +14,7 @@
 
 .options {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
   gap: var(--space-3);
 }
 
@@ -22,7 +22,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4);
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -61,6 +61,29 @@
 .description {
   font-size: var(--text-sm);
   color: var(--ink-muted);
+}
+
+/* Cards on a phone: one short row per style, description kept, so all five fit on one screen. */
+@media (max-width: 600px) {
+  :host(:not(.compact)) {
+    .options {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    .option {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      min-height: 52px;
+      &:hover {
+        transform: none;
+      }
+    }
+    .description {
+      font-size: var(--text-xs);
+    }
+  }
 }
 
 /* Compact variant: a single row of pills, used on the results page. */

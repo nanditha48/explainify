@@ -770,6 +770,20 @@ def test_deep_dive_and_understand_extras_are_compiled(repo: Path):
     assert [q["question"] for q in c["deep"]["interview"]] == [[["t", "Why an index?"]], [["t", "What does it cost?"]]]
 
 
+def test_aliases_are_optional_normalised_and_only_in_the_summary(repo: Path):
+    out = bc.build(repo)
+    assert load(out, "system-map.json")["concepts"][0]["aliases"] == []
+    edit(repo, "learning/concepts/searching.toml", 'related = []', 'related = []\naliases = ["search engine", "index"]')
+    out = bc.build(repo)
+    assert load(out, "system-map.json")["concepts"][0]["aliases"] == ["index", "search engine"]
+    assert "aliases" not in load(out, "concepts/searching.json")
+
+
+def test_aliases_must_be_plain_lowercase_words(repo: Path):
+    edit(repo, "learning/concepts/searching.toml", 'related = []', 'related = []\naliases = ["Re-ranking"]')
+    assert [e for e in errors(repo) if "aliases must be lowercase words" in e]
+
+
 def test_every_problem_is_reported_at_once(repo: Path):
     edit(repo, "learning/concepts/searching.toml", "search.py::search", "search.py::find")
     edit(repo, "learning/concepts/searching.toml", "#why-search", "#why-not")

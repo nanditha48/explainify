@@ -2,29 +2,24 @@
   <section class="hero">
     <p class="eyebrow">Your AI learning companion</p>
     <h1 class="title">Understand anything.<br /><span class="accent">Your way.</span></h1>
-    <p class="lede">
-      Type any topic, pick how you like to learn, and get a clear explanation with an analogy, a
-      real-world example, key takeaways and a quick quiz.
-    </p>
+    <p class="lede">Ask about any topic and get it explained the way you like to learn.</p>
   </section>
 
   <form class="ask card" (submit)="onSubmit($event)" novalidate>
     <label for="topic" class="field-label">What do you want to understand?</label>
-    <div class="input-row">
-      <input
-        id="topic"
-        name="topic"
-        type="text"
-        class="topic-input"
-        placeholder="e.g. How neural networks learn"
-        autocomplete="off"
-        [attr.maxlength]="maxLength"
-        [value]="topic()"
-        (input)="topic.set($any($event.target).value)"
-        [attr.aria-invalid]="showError()"
-        [attr.aria-describedby]="showError() ? 'topic-error' : null"
-      />
-    </div>
+    <input
+      id="topic"
+      name="topic"
+      type="text"
+      class="topic-input"
+      placeholder="e.g. How does ChatGPT work?"
+      autocomplete="off"
+      [attr.maxlength]="maxLength"
+      [value]="topic()"
+      (input)="topic.set($any($event.target).value)"
+      [attr.aria-invalid]="showError()"
+      [attr.aria-describedby]="showError() ? 'topic-error what-next' : 'what-next'"
+    />
     @if (showError()) {
       <p id="topic-error" class="field-error" role="alert">{{ topicError() }}</p>
     }
@@ -32,19 +27,17 @@
     <app-style-picker [value]="style()" (valueChange)="pickStyle($event)" legend="Explain it…" />
 
     <div class="submit-row">
+      <p id="what-next" class="what-next">
+        You’ll get an explanation, an analogy, a real example and a quick quiz. Then keep asking.
+      </p>
       <button type="submit" class="btn btn-primary">
         Explain it <span aria-hidden="true">→</span>
       </button>
     </div>
   </form>
 
-  <p class="pdf-cta">
-    Have your own notes or a textbook chapter?
-    <a routerLink="/documents">Ask questions about a PDF →</a>
-  </p>
-
   <section class="suggestions" aria-labelledby="suggestions-heading">
-    <h2 id="suggestions-heading" class="suggestions-heading">Or start with a suggestion</h2>
+    <h2 id="suggestions-heading" class="suggestions-heading">Or try one of these</h2>
     <ul class="chips" role="list">
       @for (s of suggestions; track s.topic) {
         <li>
@@ -56,21 +49,27 @@
     </ul>
   </section>
 
-  <section class="how" aria-label="What you get">
-    <div class="how-item">
-      <span class="how-num">1</span>
-      <h3>Choose your style</h3>
-      <p>From “Like I’m Five” to Technical, or something with more drama.</p>
-    </div>
-    <div class="how-item">
-      <span class="how-num">2</span>
-      <h3>See it click</h3>
-      <p>An explanation, analogy and example that build on each other.</p>
-    </div>
-    <div class="how-item">
-      <span class="how-num">3</span>
-      <h3>Check yourself</h3>
-      <p>A mini quiz and follow-up questions to keep you curious.</p>
+  <section class="more" aria-labelledby="more-heading">
+    <h2 id="more-heading" class="more-heading">More ways to learn</h2>
+    <div class="more-links">
+      <a routerLink="/documents" class="more-link">
+        <span class="more-icon" aria-hidden="true">📄</span>
+        <span>
+          <strong>Your own notes</strong>
+          <span class="more-say">Upload a PDF and ask questions about it.</span>
+        </span>
+        <span class="more-arrow" aria-hidden="true">→</span>
+      </a>
+      <a routerLink="/under-the-hood/concepts" class="more-link">
+        <span class="more-icon" aria-hidden="true">🤖</span>
+        <span>
+          <strong>How AI works, from zero</strong>
+          <span class="more-say"
+            >No background needed: see and try how tools like ChatGPT work.</span
+          >
+        </span>
+        <span class="more-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </div>

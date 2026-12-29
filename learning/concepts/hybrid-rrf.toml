@@ -7,6 +7,8 @@ components = ["hybrid-rrf"]
 icon = "🤝"
 hook = "Merging the keyword and meaning rankings into one list, by position rather than score."
 related = ["bm25-dense", "reranking", "evaluation-observability"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["hybrid search", "reciprocal rank fusion", "rank fusion"]
 
 [summary]
 beginner = """

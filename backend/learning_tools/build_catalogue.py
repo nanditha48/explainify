@@ -52,6 +52,7 @@ ICONS = ("screen", "door", "spark", "answer", "flow", "scroll", "plug", "scissor
          "merge", "podium", "magnifier", "chip", "brain", "check", "recorder", "grade", "notebook", "person", "flask")
 LEARN_KEYS = ("friendly", "what", "why", "takes", "gives")
 ID = re.compile(r"^[a-z0-9][a-z0-9.-]*[a-z0-9]$")
+ALIAS = re.compile(r"^[a-z0-9]+( [a-z0-9]+)*$")
 
 SECRET_PATTERNS = (
     ("credentials in a URL", re.compile(r"://[^/\s:@'\"]+:[^/\s@'\"]+@")),
@@ -678,11 +679,12 @@ def build(root: Path) -> dict[str, bytes]:
         return found[anchor]
 
     concepts_out: dict[str, dict] = {}
+    alias_owner: dict[str, str] = {}
     for rel, data in concepts_raw:
         where = f"{rel}"
         if not _keys(data, where, {"id", "title", "path", "order", "implemented", "icon", "hook", "summary",
                                    "understand", "visualise", "code", "components", "related", "deep"},
-                     {"decision"}, problems):
+                     {"decision", "aliases"}, problems):
             continue
         cid = data["id"]
         if not ID.match(str(cid)) or Path(rel).stem != cid:
@@ -709,6 +711,16 @@ def build(root: Path) -> dict[str, bytes]:
             problems.add(where, "icon must be one emoji")
         if not isinstance(data["related"], list) or cid in data["related"]:
             problems.add(where, "related must list other concepts")
+        # Topics on the Learn page that this concept teaches, matched as whole words after the topic
+        # is lowercased and every run of other characters becomes one space (frontend: ai-bridge.ts).
+        aliases = data.get("aliases", [])
+        if not isinstance(aliases, list) or not all(isinstance(a, str) and ALIAS.match(a) for a in aliases):
+            problems.add(where, "aliases must be lowercase words (a-z, 0-9) separated by single spaces")
+            aliases = []
+        for a in aliases:
+            if a in alias_owner and alias_owner[a] != cid:
+                problems.add(where, f"alias '{a}' is already used by {alias_owner[a]}")
+            alias_owner.setdefault(a, cid)
         checks = u.get("check", [])
         if len(checks) < 3:
             problems.add(where, "understand needs at least 3 self-check questions")
@@ -773,6 +785,7 @@ def build(root: Path) -> dict[str, bytes]:
             "summary": {"beginner": blocks(summary.get("beginner", "")), "technical": blocks(summary.get("technical", ""))},
             "understand": understand, "visualise": visuals, "code": code_ids, "decisions": decisions,
             "components": data["components"], "related": data["related"], "deep": deep_out,
+            "aliases": sorted(set(aliases)),
         }
 
     for k, c in concepts_out.items():
@@ -831,7 +844,7 @@ def build(root: Path) -> dict[str, bytes]:
             "codeRefs": refs_of.get(e.id, []), "usedBy": used_by[e.id],
         })
     for k, c in sorted(concepts_out.items()):
-        files[f"concepts/{k}.json"] = _json({**c, "codeEntries": [summary_of(entries[eid]) for eid in c["code"]]})
+        files[f"concepts/{k}.json"] = _json({**{x: v for x, v in c.items() if x != "aliases"}, "codeEntries": [summary_of(entries[eid]) for eid in c["code"]]})
     files["system-map.json"] = _json({
         "layers": list(LAYERS),
         "components": [{
@@ -849,7 +862,7 @@ def build(root: Path) -> dict[str, bytes]:
                      "external": sorted(external), "dynamic": dynamic_refs},
         "paths": sorted(paths_out, key=lambda p: p["number"]),
         "concepts": [{"id": k, "title": c["title"], "path": c["path"], "order": c["order"], "icon": c["icon"],
-                      "hook": c["hook"], "implemented": c["implemented"]}
+                      "hook": c["hook"], "implemented": c["implemented"], "aliases": c["aliases"]}
                      for k, c in sorted(concepts_out.items(), key=lambda kv: (kv[1]["path"], kv[1]["order"]))],
     })
     files["index.ts"] = _index_ts(sorted(entries), sorted(concepts_out)).encode()

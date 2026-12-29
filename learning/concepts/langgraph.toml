@@ -7,6 +7,8 @@ components = ["langgraph", "rag-answering"]
 icon = "🔀"
 hook = "A document answer as a map of steps, where code decides which path to take next."
 related = ["rag", "claim-verification", "memory"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["langgraph", "langchain", "agentic workflow", "agentic workflows", "ai workflow", "ai workflows", "ai agents", "ai agent"]
 
 [summary]
 beginner = """

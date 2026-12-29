@@ -7,6 +7,8 @@ components = ["rag-answering", "retrieval-service", "prompts", "ollama"]
 icon = "📖"
 hook = "Answering from your document: find the passages, answer only from them, then check."
 related = ["reranking", "claim-verification", "langgraph"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["rag", "retrieval augmented generation"]
 
 [summary]
 beginner = """

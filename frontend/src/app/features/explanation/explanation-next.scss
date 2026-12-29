@@ -1,0 +1,68 @@
+// What next: the strip under the summary, the bridge to How AI works, and the jump targets.
+
+.next-bar {
+  display: block;
+}
+.card,
+.style-switch {
+  scroll-margin-top: 80px;
+}
+
+// The strip stays in reach while reading on wide screens; on narrow ones it scrolls with the page.
+@media (min-width: 1024px) {
+  .next-bar {
+    position: sticky;
+    top: 72px;
+    z-index: 4;
+  }
+  .card,
+  .style-switch {
+    scroll-margin-top: 140px;
+  }
+}
+
+.bridge-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+  strong {
+    display: block;
+  }
+  > span:last-child {
+    color: var(--accent);
+  }
+  &:hover {
+    border-color: var(--accent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+.bridge-icon {
+  font-size: 1.25rem;
+}
+.bridge-say {
+  color: var(--ink-muted);
+}
+.new-topic {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+}
+
+// Long words or links in a model's answer wrap instead of widening the card on a phone.
+.card {
+  overflow-wrap: break-word;
+}

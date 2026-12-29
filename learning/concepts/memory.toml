@@ -7,6 +7,8 @@ components = ["conversation-memory", "learner-preferences"]
 icon = "📓"
 hook = "How an app that calls a forgetful model can still follow a conversation, and your preferences."
 related = ["langgraph", "prompts-structured-output", "mcp"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["chatbot memory", "ai memory", "llm memory", "chatgpt memory"]
 
 [summary]
 beginner = """

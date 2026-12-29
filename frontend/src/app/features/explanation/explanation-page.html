@@ -61,12 +61,16 @@
           <p class="summary">{{ e.summary }}</p>
         </header>
 
-        <app-style-picker
-          variant="compact"
-          legend="Switch style"
-          [value]="currentStyle()"
-          (valueChange)="changeStyle($event)"
-        />
+        <app-next-steps class="next-bar" [steps]="nextSteps(e)" [concept]="bridge()" />
+
+        <div class="style-switch" id="style-switch">
+          <app-style-picker
+            variant="compact"
+            legend="Switch style"
+            [value]="currentStyle()"
+            (valueChange)="changeStyle($event)"
+          />
+        </div>
 
         @if (e.source === 'sample') {
           <app-sample-notice />
@@ -257,6 +261,17 @@
                 </li>
               }
             </ul>
+            @if (bridge(); as c) {
+              <a class="bridge-card" [routerLink]="['/under-the-hood/concepts', c.id]">
+                <span class="bridge-icon" aria-hidden="true">{{ c.icon }}</span>
+                <span>
+                  <strong>See how {{ c.title }} works, step by step</strong>
+                  <span class="bridge-say">Watch it, try it, then find it in Explainify’s own code.</span>
+                </span>
+                <span aria-hidden="true">→</span>
+              </a>
+            }
+            <p class="new-topic"><a routerLink="/">Explain a new topic →</a></p>
           </section>
         </div>
       </article>

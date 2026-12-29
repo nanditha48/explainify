@@ -367,6 +367,10 @@
    "102"
   ],
   [
+   "1024",
+   "1024"
+  ],
+  [
    "103",
    "103"
   ],
@@ -515,6 +519,10 @@
    "128"
   ],
   [
+   "1280",
+   "1280"
+  ],
+  [
    "1287",
    "1287"
   ],
@@ -581,6 +589,10 @@
   [
    "142",
    "142"
+  ],
+  [
+   "1440",
+   "1440"
   ],
   [
    "145",
@@ -1245,6 +1257,10 @@
   [
    "39",
    "39"
+  ],
+  [
+   "390",
+   "390"
   ],
   [
    "39036",
@@ -2939,6 +2955,10 @@
    "aibi"
   ],
   [
+   "aims",
+   "aim"
+  ],
+  [
    "ainvoke",
    "ainvok"
   ],
@@ -4181,6 +4201,10 @@
   [
    "branches",
    "branch"
+  ],
+  [
+   "brand",
+   "brand"
   ],
   [
    "bread",
@@ -7783,6 +7807,10 @@
    "explor"
   ],
   [
+   "explored",
+   "explor"
+  ],
+  [
    "explorer",
    "explor"
   ],
@@ -8456,6 +8484,10 @@
   ],
   [
    "forget",
+   "forget"
+  ],
+  [
+   "forgets",
    "forget"
   ],
   [
@@ -9479,6 +9511,10 @@
    "httpx"
   ],
   [
+   "hub",
+   "hub"
+  ],
+  [
    "hugging",
    "hug"
   ],
@@ -9761,6 +9797,10 @@
   [
    "incorrect",
    "incorrect"
+  ],
+  [
+   "increments",
+   "increment"
   ],
   [
    "independence",
@@ -10703,6 +10743,10 @@
    "less"
   ],
   [
+   "lessons",
+   "lesson"
+  ],
+  [
    "let",
    "let"
   ],
@@ -11481,6 +11525,10 @@
   [
    "mentions",
    "mention"
+  ],
+  [
+   "menu",
+   "menu"
   ],
   [
    "mercury",
@@ -12371,6 +12419,10 @@
    "omit"
   ],
   [
+   "onboarding",
+   "onboard"
+  ],
+  [
    "once",
    "onc"
   ],
@@ -12636,6 +12688,10 @@
   ],
   [
    "overlay",
+   "overlay"
+  ],
+  [
+   "overlays",
    "overlay"
   ],
   [
@@ -13431,6 +13487,10 @@
    "prepar"
   ],
   [
+   "prerequisites",
+   "prerequisit"
+  ],
+  [
    "preselected",
    "preselect"
   ],
@@ -13493,6 +13553,10 @@
   [
    "prices",
    "price"
+  ],
+  [
+   "primary",
+   "primari"
   ],
   [
    "print",
@@ -13779,12 +13843,20 @@
    "push"
   ],
   [
+   "pushed",
+   "push"
+  ],
+  [
    "put",
    "put"
   ],
   [
    "puts",
    "put"
+  ],
+  [
+   "px",
+   "px"
   ],
   [
    "py",
@@ -13917,6 +13989,10 @@
   [
    "quickly",
    "quick"
+  ],
+  [
+   "quiet",
+   "quiet"
   ],
   [
    "quiz",
@@ -15943,6 +16019,10 @@
    "sharpli"
   ],
   [
+   "sheet",
+   "sheet"
+  ],
+  [
    "shell",
    "shell"
   ],
@@ -16189,6 +16269,10 @@
   [
    "sliding",
    "slide"
+  ],
+  [
+   "slot",
+   "slot"
   ],
   [
    "slow",
@@ -17039,6 +17123,10 @@
    "tabl"
   ],
   [
+   "tabs",
+   "tab"
+  ],
+  [
    "tag",
    "tag"
   ],
@@ -17561,6 +17649,10 @@
   [
    "touching",
    "touch"
+  ],
+  [
+   "tour",
+   "tour"
   ],
   [
    "tousererror",
@@ -18239,6 +18331,10 @@
    "uvicorn"
   ],
   [
+   "ux",
+   "ux"
+  ],
+  [
    "v",
    "v"
   ],
@@ -18483,6 +18579,10 @@
    "visibl"
   ],
   [
+   "visit",
+   "visit"
+  ],
+  [
    "visitor",
    "visitor"
   ],
@@ -18673,6 +18773,10 @@
   [
    "weights",
    "weight"
+  ],
+  [
+   "welcome",
+   "welcom"
   ],
   [
    "well",

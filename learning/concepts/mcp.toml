@@ -7,6 +7,8 @@ components = ["mcp"]
 icon = "🔌"
 hook = "A standard plug that lets other AI assistants use Explainify's abilities as tools."
 related = ["langgraph", "memory", "prompts-structured-output"]
+# Learn-page topics that this concept teaches (whole words; see build_catalogue ALIAS).
+aliases = ["mcp", "model context protocol", "tool calling", "function calling"]
 
 [summary]
 beginner = """
